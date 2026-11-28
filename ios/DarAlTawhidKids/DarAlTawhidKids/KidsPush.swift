@@ -78,6 +78,8 @@ final class KidsPush: NSObject, UNUserNotificationCenterDelegate {
 #endif
         // Keep the local learning reminders in sync with the stored choice (e.g. after an update).
         scheduleLearning(prefs)
+        // KIDS_PRAYER_V1: local prayer-time reminders (device only), refreshed on open and in background.
+        KidsPrayer.shared.bootstrap()
     }
 
 #if !KIDS_CREATOR_TEST
@@ -109,6 +111,8 @@ final class KidsPush: NSObject, UNUserNotificationCenterDelegate {
             disableAll()
         case "test":
             sendLocalTest()
+        case "prayerStatus", "prayerPlace", "prayerSave", "prayerTest":
+            _ = KidsPrayer.shared.handle(action: action, body: body)
         case "openSettings":
             DispatchQueue.main.async {
                 if let url = URL(string: UIApplication.openSettingsURLString) {

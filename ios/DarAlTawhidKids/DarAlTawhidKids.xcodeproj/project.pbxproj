@@ -15,6 +15,8 @@
 		A10000000000000000000005 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000015 /* PrivacyInfo.xcprivacy */; };
 		A10000000000000000000006 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000016 /* WebKit.framework */; };
 		A10000000000000000000008 /* KidsVisitorLaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001A /* KidsVisitorLaunchScreen.storyboard */; };
+		A1000000000000000000F101 /* KidsPrayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000F001 /* KidsPrayer.swift */; };
+		A1000000000000000000F102 /* KidsPrayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000F002 /* KidsPrayerEngine.swift */; };
 		A10000000000000000000009 /* KidsPush.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000001B /* KidsPush.swift */; };
 		A1000000000000000000000A /* OneSignalFramework in Frameworks */ = {isa = PBXBuildFile; productRef = A100000000000000000000A2 /* OneSignalFramework */; };
 /* End PBXBuildFile section */
@@ -31,6 +33,8 @@
 		A10000000000000000000017 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000018 /* DarAlTawhidKids.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DarAlTawhidKids.entitlements; sourceTree = "<group>"; };
 		A1000000000000000000001A /* KidsVisitorLaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = KidsVisitorLaunchScreen.storyboard; sourceTree = "<group>"; };
+		A1000000000000000000F001 /* KidsPrayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KidsPrayer.swift; sourceTree = "<group>"; };
+		A1000000000000000000F002 /* KidsPrayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KidsPrayerEngine.swift; sourceTree = "<group>"; };
 		A1000000000000000000001B /* KidsPush.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KidsPush.swift; sourceTree = "<group>"; };
 		A1000000000000000000001C /* DarAlTawhidKids-Visitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "DarAlTawhidKids-Visitor.entitlements"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -65,6 +69,8 @@
 				A10000000000000000000013 /* KidsAppShell.swift */,
 				A10000000000000000000019 /* KidsNativeIntro.swift */,
 				A1000000000000000000001B /* KidsPush.swift */,
+				A1000000000000000000F002 /* KidsPrayerEngine.swift */,
+				A1000000000000000000F001 /* KidsPrayer.swift */,
 				A10000000000000000000014 /* Assets.xcassets */,
 				A10000000000000000000015 /* PrivacyInfo.xcprivacy */,
 				A10000000000000000000017 /* Info.plist */,
@@ -174,6 +180,8 @@
 				A10000000000000000000003 /* KidsAppShell.swift in Sources */,
 				A10000000000000000000007 /* KidsNativeIntro.swift in Sources */,
 				A10000000000000000000009 /* KidsPush.swift in Sources */,
+				A1000000000000000000F102 /* KidsPrayerEngine.swift in Sources */,
+				A1000000000000000000F101 /* KidsPrayer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
