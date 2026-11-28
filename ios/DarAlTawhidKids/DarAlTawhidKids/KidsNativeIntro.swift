@@ -59,33 +59,20 @@ struct KidsRootView: View {
                 .background(Color(red: 12.0 / 255, green: 38.0 / 255, blue: 54.0 / 255))
 
             if visitorStartVisible {
-                GeometryReader { geometry in
-                    ZStack(alignment: .bottom) {
-                        Image("KidsVisitorLaunchPoster")
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: geometry.size.width, height: geometry.size.height)
-                            .clipped()
-
-                        KidsVisitorLaunchProgress(
-                            percent: visitorLoadProgress,
-                            failed: visitorLoadFailed,
-                            slow: visitorLoadSlow,
-                            retry: {
-                                visitorLoadProgress = 0
-                                visitorLoadFailed = false
-                                visitorLoadSlow = false
-                                NotificationCenter.default.post(
-                                    name: Notification.Name("DarKidsVisitorRetryInitialLoad"),
-                                    object: nil
-                                )
-                            }
+                KidsVisitorLaunchSplash(
+                    percent: visitorLoadProgress,
+                    failed: visitorLoadFailed,
+                    slow: visitorLoadSlow,
+                    retry: {
+                        visitorLoadProgress = 0
+                        visitorLoadFailed = false
+                        visitorLoadSlow = false
+                        NotificationCenter.default.post(
+                            name: Notification.Name("DarKidsVisitorRetryInitialLoad"),
+                            object: nil
                         )
-                        .padding(.horizontal, 22)
-                        .padding(.bottom, max(geometry.safeAreaInsets.bottom, 16) + 32)
                     }
-                    .frame(width: geometry.size.width, height: geometry.size.height)
-                }
+                )
                 .ignoresSafeArea()
                 .transition(.opacity)
                 .zIndex(2)
@@ -202,56 +189,118 @@ private struct KidsCreatorPanel: View {
 
 
 #if !KIDS_CREATOR_TEST
-/// The illustrated first frame is native: actual WebKit progress, completed page at 100%.
-private struct KidsVisitorLaunchProgress: View {
+/// Illustrated first frame with the loading bar integrated into the artwork (same look as the
+/// web splash): the 9:16 poster is always fully visible (never cropped, never stretched), the
+/// bar sits on the painted carpet at poster-relative coordinates, and the blurred backdrop that
+/// fills the letterbox is the same asset the launch storyboard uses, so the hand-over is seamless.
+/// Real WebKit progress; the completed page is reported as 100 %.
+private struct KidsVisitorLaunchSplash: View {
     let percent: Int
     let failed: Bool
     let slow: Bool
     let retry: () -> Void
 
-    private let gold = Color(red: 0.93, green: 0.81, blue: 0.59)
+    private let posterAspect: CGFloat = 1122.0 / 2000.0
+    private let gold = Color(red: 1.0, green: 0.83, blue: 0.44)
+    private let paleGold = Color(red: 1.0, green: 0.94, blue: 0.70)
 
     var body: some View {
-        VStack(spacing: 12) {
-            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                Text(failed ? "Verbindung fehlgeschlagen" :
-                     slow ? "Laden dauert länger" : "Kinderwelt wird vorbereitet")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.white)
-                    .lineLimit(2)
-                Spacer(minLength: 4)
-                Text("\(percent) %")
-                    .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(gold)
-            }
-            ProgressView(value: Double(percent), total: 100)
-                .progressViewStyle(.linear)
-                .tint(gold)
+        GeometryReader { geo in
+            let w = geo.size.width
+            let h = geo.size.height
+            let pw = min(w, h * posterAspect)
+            let ph = pw / posterAspect
+            let px = (w - pw) / 2
+            let py = (h - ph) / 2
+            let trackH = min(max(ph * 0.031, 18), 40)
+            let edgeFont = min(max(ph * 0.019, 11), 19)
+            let percentFont = min(max(ph * 0.026, 16), 34)
+
+            ZStack(alignment: .topLeading) {
+                Image("KidsVisitorLaunchBackdrop")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: w, height: h)
+                    .clipped()
+
+                Image("KidsVisitorLaunchPoster")
+                    .resizable()
+                    .frame(width: pw, height: ph)
+                    .offset(x: px, y: py)
+
+                VStack(spacing: 0) {
+                    HStack(spacing: min(max(w * 0.01, 4), 10)) {
+                        Text("0%")
+                            .font(.system(size: edgeFont, weight: .heavy, design: .rounded))
+                            .foregroundStyle(paleGold)
+                            .shadow(color: Color(red: 0.01, green: 0.08, blue: 0.18), radius: 4, y: 1)
+                            .frame(width: max(21, pw * 0.11), alignment: .trailing)
+                        track(height: trackH)
+                        Text("100%")
+                            .font(.system(size: edgeFont, weight: .heavy, design: .rounded))
+                            .foregroundStyle(paleGold)
+                            .shadow(color: Color(red: 0.01, green: 0.08, blue: 0.18), radius: 4, y: 1)
+                            .frame(width: max(34, pw * 0.13), alignment: .leading)
+                    }
+                    Text("\(percent)%")
+                        .font(.system(size: percentFont, weight: .heavy, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(gold)
+                        .shadow(color: Color(red: 0, green: 0.07, blue: 0.2), radius: 6, y: 2)
+                        .padding(.top, min(max(ph * 0.007, 4), 10))
+                    if failed || slow {
+                        VStack(spacing: 8) {
+                            Text(failed ? "Verbindung fehlgeschlagen" : "Laden dauert länger")
+                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .foregroundStyle(.white)
+                            Button(action: retry) {
+                                Text("Erneut laden")
+                                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 8)
+                                    .background(Capsule().fill(Color(red: 0.97, green: 0.84, blue: 0.51)))
+                                    .foregroundStyle(Color(red: 0.03, green: 0.13, blue: 0.23))
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(
+                            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                                .fill(Color(red: 0.01, green: 0.07, blue: 0.17).opacity(0.86))
+                        )
+                        .padding(.top, 8)
+                    }
+                }
+                .frame(width: pw * 0.86)
+                .offset(x: px + pw * 0.07, y: py + ph * 0.8105)
+                .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Ladefortschritt")
                 .accessibilityValue("\(percent) Prozent")
-            if failed || slow {
-                Button(action: retry) {
-                    Label("Erneut laden", systemImage: "arrow.clockwise")
-                        .font(.system(size: 13, weight: .bold, design: .rounded))
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(gold)
-                .foregroundStyle(Color(red: 0.06, green: 0.15, blue: 0.20))
+            }
+            .frame(width: w, height: h, alignment: .topLeading)
+        }
+        .ignoresSafeArea()
+    }
+
+    private func track(height: CGFloat) -> some View {
+        GeometryReader { g in
+            ZStack(alignment: .leading) {
+                Capsule().fill(LinearGradient(
+                    colors: [Color(red: 0, green: 0.08, blue: 0.22), Color(red: 0.02, green: 0.28, blue: 0.55)],
+                    startPoint: .top, endPoint: .bottom))
+                Capsule()
+                    .fill(LinearGradient(
+                        colors: [Color(red: 1, green: 0.95, blue: 0.64), Color(red: 1, green: 0.87, blue: 0.31),
+                                 Color(red: 0.96, green: 0.64, blue: 0.04)],
+                        startPoint: .top, endPoint: .bottom))
+                    .frame(width: max(0, (g.size.width - 6) * CGFloat(min(max(percent, 0), 100)) / 100))
+                    .shadow(color: Color(red: 1, green: 0.74, blue: 0.25).opacity(0.7), radius: 6)
+                    .padding(3)
+                Capsule().stroke(Color(red: 0.96, green: 0.76, blue: 0.30), lineWidth: 2)
             }
         }
-        .padding(.horizontal, 19)
-        .padding(.vertical, 17)
-        .frame(maxWidth: 420)
-        .background(
-            RoundedRectangle(cornerRadius: 21, style: .continuous)
-                .fill(Color(red: 0.04, green: 0.12, blue: 0.19).opacity(0.91))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 21, style: .continuous)
-                .stroke(gold.opacity(0.35), lineWidth: 1)
-        )
-        .shadow(color: .black.opacity(0.24), radius: 16, y: 7)
+        .frame(height: height)
+        .clipShape(Capsule())
     }
 }
 #endif

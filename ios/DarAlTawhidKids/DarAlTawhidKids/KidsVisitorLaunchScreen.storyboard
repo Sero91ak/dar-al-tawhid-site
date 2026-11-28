@@ -12,12 +12,19 @@
           <view key="view" contentMode="scaleToFill" clipsSubviews="YES" id="kids-visitor-launch-view">
             <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
             <subviews>
+              <imageView userInteractionEnabled="NO" clipsSubviews="YES" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="KidsVisitorLaunchBackdrop" translatesAutoresizingMaskIntoConstraints="NO" id="kids-visitor-launch-backdrop">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+              </imageView>
               <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1" verticalCompressionResistancePriority="1" image="KidsVisitorLaunchPoster" translatesAutoresizingMaskIntoConstraints="NO" id="kids-visitor-launch-art">
                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
               </imageView>
             </subviews>
             <color key="backgroundColor" name="LaunchBackground"/>
             <constraints>
+              <constraint firstItem="kids-visitor-launch-backdrop" firstAttribute="top" secondItem="kids-visitor-launch-view" secondAttribute="top" id="b-top"/>
+              <constraint firstItem="kids-visitor-launch-backdrop" firstAttribute="bottom" secondItem="kids-visitor-launch-view" secondAttribute="bottom" id="b-bottom"/>
+              <constraint firstItem="kids-visitor-launch-backdrop" firstAttribute="leading" secondItem="kids-visitor-launch-view" secondAttribute="leading" id="b-leading"/>
+              <constraint firstItem="kids-visitor-launch-backdrop" firstAttribute="trailing" secondItem="kids-visitor-launch-view" secondAttribute="trailing" id="b-trailing"/>
               <constraint firstItem="kids-visitor-launch-art" firstAttribute="centerX" secondItem="kids-visitor-launch-view" secondAttribute="centerX" id="l-centerX"/>
               <constraint firstItem="kids-visitor-launch-art" firstAttribute="centerY" secondItem="kids-visitor-launch-view" secondAttribute="centerY" id="l-centerY"/>
               <constraint firstItem="kids-visitor-launch-art" firstAttribute="width" secondItem="kids-visitor-launch-art" secondAttribute="height" multiplier="0.561" id="l-aspect"/>
@@ -33,6 +40,7 @@
     </scene>
   </scenes>
   <resources>
+    <image name="KidsVisitorLaunchBackdrop" width="360" height="642"/>
     <image name="KidsVisitorLaunchPoster" width="1122" height="2000"/>
     <namedColor name="LaunchBackground"><color red="0.047" green="0.149" blue="0.212" alpha="1" colorSpace="custom" customColorSpace="sRGB"/></namedColor>
   </resources>
