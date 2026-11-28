@@ -535,6 +535,11 @@ self.addEventListener("fetch",function(event){
      url.pathname==="/kids/kids-profile-layout-contract-v1447.css"){
     event.respondWith(networkFirst(request));return;
   }
+  /* KIDS_PUSH_V1: parent reminder settings for the native app stay current. */
+  if(url.pathname==="/kids/kids-push-v1.js"){
+    event.respondWith(networkFirst(request));
+    return;
+  }
   if(url.pathname==="/kids/parent-notifications-visitor-v1.js"||
      url.pathname==="/kids/parent-notifications-visitor-v1.css"){
     event.respondWith(networkFirst(request));
