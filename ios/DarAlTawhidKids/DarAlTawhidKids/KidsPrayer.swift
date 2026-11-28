@@ -112,7 +112,33 @@ final class KidsPrayer {
             self?.scheduleBackgroundRefresh()
         }
         reschedule()
+#if DEBUG
+        if CommandLine.arguments.contains("-KidsPrayerSelfTest") { selfTest() }
+#endif
     }
+
+#if DEBUG
+    /// Debug builds only, launch argument -KidsPrayerSelfTest. Prints what would be scheduled for
+    /// Meckenheim (all five prayers, 5 min before) and schedules ONE reminder about a minute ahead.
+    /// Persists nothing: the stored choices and the real pending reminders stay untouched.
+    private func selfTest() {
+        var p = Prefs()
+        for key in KidsPrayerEngine.keys { p.enabled[key] = true }
+        p.advance = 5
+        guard let place = Place(["lat": 50.629, "lon": 7.026, "tz": "Europe/Berlin", "name": "Meckenheim"]) else { return }
+        let requests = Self.buildRequests(prefs: p, place: place, from: Date())
+        print("KIDSPRAYER requests-built=\(requests.count) budget=\(Self.budget)")
+        for r in requests.prefix(12) {
+            let t = (r.trigger as? UNCalendarNotificationTrigger)?.dateComponents
+            print("KIDSPRAYER \(t?.year ?? 0)-\(t?.month ?? 0)-\(t?.day ?? 0) \(String(format: "%02d:%02d", t?.hour ?? 0, t?.minute ?? 0)) | \(r.content.title) | \(r.content.body)")
+        }
+        UNUserNotificationCenter.current().getNotificationSettings { s in
+            print("KIDSPRAYER authorization=\(s.authorizationStatus.rawValue)")
+            self.sendTest()
+            print("KIDSPRAYER test reminder requested for ~60 s ahead at \(Date())")
+        }
+    }
+#endif
 
     private func registerBackgroundRefresh() {
         // Registering an identifier that is not in Info.plist raises an exception, so check first.
