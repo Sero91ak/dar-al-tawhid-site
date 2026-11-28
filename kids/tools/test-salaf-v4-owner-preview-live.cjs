@@ -43,6 +43,9 @@ for(const story of catalog.items){
     assert.equal(a.timingStatus,"character-alignment-exact");
     assert.deepEqual(a.timings,e.timings);
   }
+  /* KIDS_SALAF_SAME_ORIGIN_PREVIEW_V1: provenance URL stays pinned above; the playable copy is the SAME bytes shipped with the app. */
+  assert.equal(a.sameOriginUrl,"/kids/assets/salaf-audio-preview/"+story.id+".m4a","Same-origin preview path mismatch");
+  assert.equal(crypto.createHash("sha256").update(fs.readFileSync("kids"+a.sameOriginUrl.slice("/kids".length))).digest("hex"),a.sha256,story.id+": shipped preview bytes differ from the SHA-pinned original");
   assert.equal(a.textSha256,e.textSha256);
   assert.equal(a.textSha256,crypto.createHash("sha256").update(story.masterStoryText,"utf8").digest("hex"));
   assert.equal(a.voiceId,"DkU7j9uO4ZEtLD2iRZSH");
@@ -61,6 +64,6 @@ assert.equal(seen.size,33);
 const js=read("kids/salaf-library-v1.js");
 assert(js.includes("owner-direct-preview-pending-human-qa"));
 assert(js.includes("HÖRPROBE")&&js.includes("Vorhörfassung"));
-assert(js.includes("audioPreview")&&js.includes("raw.githubusercontent.com"));
+assert(js.includes("audioPreview")&&js.includes("raw.githubusercontent.com")&&js.includes("sameOriginUrl"));
 assert(js.includes('if(url&&!i.audioPreview)window.DARKidsItemDownloads?.storyDetail'),"Uncached cross-origin previews must not falsely claim offline support");
 console.log("PASS: 32 unchanged Salaf previews + one SHA-pinned corrected Abū ʿĀṣim preview; rejected master blocked; no fake human QA");
