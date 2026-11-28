@@ -11,6 +11,7 @@ Stand 28.11.2026, nach Abschalten der Kinder-Konten (kein Supabase), Entfernen v
 | Ortsfreigabe (optional) | auf 3 Dezimalstellen (~110 m) gerundete Koordinaten an eigenen Endpunkt `/api/prayer/times`; Antwort wird nur berechnet | nein, keine Speicherung, keine Verknüpfung |
 | Ortssuche | lokal auf dem Gerät (kein Dienst) | nein |
 | Lernerinnerung (optional, Eltern) | lokal auf dem Gerät geplant | nein |
+| Gebetszeiten-Erinnerung (optional, Eltern) | lokal auf dem Gerät berechnet (gleiche Formel wie die Haupt-App) und als lokale Mitteilungen geplant; Ort und Auswahl nur in UserDefaults; keine Übertragung | nein |
 | Mitteilungen „Neue Geschichten“ / „Neue Themen“ (optional, Eltern) | OneSignal (Auftragsverarbeiter): APNs-Token, OneSignal-Subscription-ID, Gerätetyp, iOS-/App-Version, Sprache, Zeitzone, Tags `kids_content`/`kids_topics`/`kids_env`/`kids_lang`; kein External-ID, keine E-Mail | bei OneSignal, bis Opt-out/App gelöscht |
 | Mikrofon, Kamera, Kontakte, Fotos | nicht verwendet | – |
 | Werbe-ID / Tracking | nicht verwendet | – |

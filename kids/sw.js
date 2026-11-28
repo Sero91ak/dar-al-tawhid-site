@@ -12,7 +12,7 @@ const CORE_PRECACHE=[
   "/kids/assets/fonts/fredoka-latin.woff2",
   "/kids/assets/fonts/fredoka-latin-ext.woff2",
   "/kids/assets/fonts/noto-naskh-arabic-arabic.woff2",
-  "/kids/kids-local-geocode-v1.js?v=1482",
+  "/kids/kids-local-geocode-v1.js?v=1483",
   "/kids/kids-quran-audio-v1.js?v=1482",
   "/kids/kids-parent-gate-v1.js?v=1482",
   "/kids/datenschutz.html",
@@ -536,7 +536,7 @@ self.addEventListener("fetch",function(event){
     event.respondWith(networkFirst(request));return;
   }
   /* KIDS_PUSH_V1: parent reminder settings for the native app stay current. */
-  if(url.pathname==="/kids/kids-push-v1.js"){
+  if(url.pathname==="/kids/kids-push-v1.js"||url.pathname==="/kids/kids-prayer-push-v1.js"){
     event.respondWith(networkFirst(request));
     return;
   }
