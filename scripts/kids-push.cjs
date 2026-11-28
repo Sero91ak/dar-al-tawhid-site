@@ -100,15 +100,15 @@ function copyFor(category, items) {
   if (category === "topics") {
     const t = items[0] && items[0].title;
     return {
-      title: "Neues Thema in der Lernakademie 🌟",
+      title: "Neues Thema in der Lernakademie",
       body: t ? `Heute neu: ${t}. Komm, wir lernen es zusammen!` : "Ein neues Thema wartet auf dich. Komm, wir lernen es zusammen!",
       path: "/kids/akademie/index.html"
     };
   }
   if (items.length === 1) {
-    return { title: "Eine neue Geschichte ist da 📖", body: `${items[0].title} – hör gleich rein!`, path: "/kids/start" };
+    return { title: "Eine neue Geschichte ist da", body: `${items[0].what}: ${items[0].title}. Hör gleich rein!`, path: "/kids/start" };
   }
-  return { title: "Neue Geschichten sind da 📖", body: `${items.length} neue Geschichten warten auf dich. Hör gleich rein!`, path: "/kids/start" };
+  return { title: "Neue Geschichten sind da", body: `${items.length} neue Geschichten warten auf dich. Hör gleich rein!`, path: "/kids/start" };
 }
 
 function buildPayload(category, items, { testSubscription = "", seed = "" } = {}) {

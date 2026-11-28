@@ -210,13 +210,13 @@ final class KidsPush: NSObject, UNUserNotificationCenterDelegate {
     // MARK: Local learning reminder
 
     private static let learnCopy: [(String, String)] = [
-        ("Hallo, kleiner Lernstern ⭐", "Deine Lernakademie freut sich auf dich."),
-        ("Zeit für die Lernakademie 🌙", "Ein neues Stück Wissen wartet auf dich. Komm, wir lernen zusammen!"),
-        ("Kleine Schritte, großer Lohn ✨", "Schon ein paar Minuten Lernen machen dein Herz froh."),
-        ("Bereit zum Lernen? 📖", "In der Lernakademie wartet heute dein nächstes Thema."),
-        ("Weiter geht's! 🌱", "Mach dort weiter, wo du aufgehört hast. Du schaffst das!"),
-        ("Wissen ist ein Licht 💡", "Komm in die Lernakademie und entdecke heute etwas Schönes."),
-        ("Lernzeit! 🕌", "Hör zu, schau hin und lerne etwas Neues über deinen Dīn.")
+        ("Hallo, kleiner Lernstern", "Deine Lernakademie freut sich auf dich."),
+        ("Zeit für die Lernakademie", "Ein neues Stück Wissen wartet auf dich. Komm, wir lernen zusammen!"),
+        ("Kleine Schritte, großer Lohn", "Schon ein paar Minuten Lernen machen dein Herz froh."),
+        ("Bereit zum Lernen?", "In der Lernakademie wartet heute dein nächstes Thema."),
+        ("Weiter geht's!", "Mach dort weiter, wo du aufgehört hast. Du schaffst das!"),
+        ("Wissen ist ein Licht", "Komm in die Lernakademie und entdecke heute etwas Schönes."),
+        ("Lernzeit!", "Hör zu, schau hin und lerne etwas Neues über deinen Dīn.")
     ]
 
     private func scheduleLearning(_ p: Prefs) {
@@ -245,7 +245,7 @@ final class KidsPush: NSObject, UNUserNotificationCenterDelegate {
 
     private func sendLocalTest() {
         let content = UNMutableNotificationContent()
-        content.title = "Assalāmu ʿalaikum! 🌟"
+        content.title = "As-Salāmu ʿalaykum!"
         content.body = "So sehen die Erinnerungen von TAWḤĪD KIDS aus."
         content.sound = .default
         content.userInfo = ["kids_local": "test", "kids_path": "/kids/start"]

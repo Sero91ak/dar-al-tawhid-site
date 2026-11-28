@@ -42,14 +42,14 @@ async function uuid(seed) {
 function copyFor(item) {
   const kind = String(item?.kind || "story");
   const titleMap = {
-    story: "Eine neue Geschichte ist da 📖",
-    quiz: "Ein neues Quiz wartet auf dich 🎯",
-    game: "Ein neues Spiel ist da 🎈",
-    lesson: "Neues Thema in der Lernakademie 🌟"
+    story: "Eine neue Geschichte ist da",
+    quiz: "Ein neues Quiz wartet auf dich",
+    game: "Ein neues Spiel ist da",
+    lesson: "Neues Thema in der Lernakademie"
   };
   const name = String(item?.title || "").trim();
   return {
-    title: String(item?.push?.title || titleMap[kind] || "Etwas Neues bei TAWḤĪD KIDS ✨").trim(),
+    title: String(item?.push?.title || titleMap[kind] || "Etwas Neues bei TAWḤĪD KIDS").trim(),
     body: String(item?.push?.body || (name ? `${name} – schau gleich rein!` : "Etwas Neues wartet auf dich.")).trim()
   };
 }

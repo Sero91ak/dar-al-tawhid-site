@@ -1,6 +1,6 @@
 /* KIDS_PUSH_V1: parent-controlled reminders for the native TAWHID KIDS iOS app.
    - Runs ONLY inside the native app (message handler "darKidsPush"); in a normal browser nothing is shown.
-   - No third-party script, no network request, no web push. The native app talks to OneSignal itself.
+   - No third-party script, no network request, no web push. The native app talks to the push service itself.
    - Only three yes/no category choices and a reminder time are sent to the device; no names, e-mails,
      child profiles or location. Opening the settings always passes the parent gate first. */
 (function(){
@@ -169,7 +169,7 @@ function mount(){
  css();
  var card=el("section","parent-card");card.id="kidsPushEntry";
  var b=el("button","kp-entry");b.type="button";b.id="kpOpen";
- var bell=el("span","kp-bell","🔔");bell.setAttribute("aria-hidden","true");
+ var bell=el("span","kp-bell","✦");bell.setAttribute("aria-hidden","true");
  var copy=el("span","kp-copy");copy.append(el("small","","ELTERN · MITTEILUNGEN"),el("strong","","Erinnerungen einstellen"));
  var s=el("span","","Noch keine Erinnerungen eingeschaltet");s.id="kpEntryStatus";copy.append(s);
  var ch=el("span","kp-chev","›");ch.setAttribute("aria-hidden","true");
