@@ -20,7 +20,7 @@ html.kids-visitor-booting body > :not(#kids-visitor-boot):not(script){visibility
  filter:blur(18px) saturate(1.06);transform:scale(1.08);pointer-events:none}
 #kids-visitor-boot .ktb-poster{position:relative;flex:none;
  width:min(100%,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625));
- height:min(calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),calc(100% * 16 / 9));
+ height:auto;
  max-width:100%;max-height:100%;aspect-ratio:9/16;
  background:#061a3b var(--ktb-art) center / 100% 100% no-repeat;
  box-shadow:0 0 60px rgba(0,3,17,.28);overflow:hidden;transform:none}
