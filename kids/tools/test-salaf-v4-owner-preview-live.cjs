@@ -63,7 +63,7 @@ for(const story of catalog.items){
 assert.equal(seen.size,33);
 const js=read("kids/salaf-library-v1.js");
 assert(js.includes("owner-direct-preview-pending-human-qa"));
-assert(js.includes("HÖRPROBE")&&js.includes("Vorhörfassung"));
+assert(!js.includes("HÖRPROBE")&&!js.includes("Vorhörfassung"),"owner released the 33 Salaf recordings: no preview labels");assert(js.includes("HÖRGESCHICHTE"));
 assert(js.includes("audioPreview")&&js.includes("raw.githubusercontent.com")&&js.includes("sameOriginUrl"));
 assert(js.includes('if(url&&!i.audioPreview)window.DARKidsItemDownloads?.storyDetail'),"Uncached cross-origin previews must not falsely claim offline support");
 console.log("PASS: 32 unchanged Salaf previews + one SHA-pinned corrected Abū ʿĀṣim preview; rejected master blocked; no fake human QA");

@@ -51,7 +51,7 @@
     /* Never play the SHA-locked, owner-rejected original, even if a stale catalog is served. */
     if(i?.id==="abu-asim-die-zunge-bewahren"&&a.sha256==="eaebc06624b95886afacdced30c1ab4cdbd04e629a20b2f0292169bb3d6deb14")return "";
     if(a===i.audioPreview){
-      /* Owner-authorized, SHA-bound live previews, NOT confirmed human QA. */
+      /* Owner-authorized, SHA-bound recordings (released by the owner 2026-11-28; shown as normal audio, no preview label). Manifest keeps the provenance flags. */
       if(a.ownerAuthorizedPublicPreview!==true||a.humanListeningApproved!==false||
          a.approvedForPlayback!==false||a.releaseEnabled!==false||
          a.previewStatus!=="owner-direct-preview-pending-human-qa"||
@@ -134,7 +134,7 @@
       '<span class="salaf-story-art" style="background-image:url(&quot;'+esc(img)+'&quot;)"></span>'+
       '<span class="salaf-story-copy"><small>'+esc(i.person)+'</small><strong>'+esc(i.title)+'</strong>'+
       '<span>'+esc(i.summary||"Eine wahre Begebenheit entdecken")+'</span>'+
-      '<em>'+(i.audioPreview&&soundFor(i)?"▶ Vorhörfassung · Hören & lesen":soundFor(i)?"▶ Hören & lesen":"Geschichte lesen")+'</em></span><span aria-hidden="true">›</span></button>';
+      '<em>'+(soundFor(i)?"▶ Hören & lesen":"Geschichte lesen")+'</em></span><span aria-hidden="true">›</span></button>';
   }
   function renderCards(target,arr){
     target.innerHTML=arr.length?'<div class="salaf-story-grid">'+arr.map(card).join("")+'</div>':
@@ -265,7 +265,7 @@
   function showStory(i){
     if(!i||!textFor(i))return;closeStory();active=i;
     q("#salafDetailTitle").textContent=i.title;q("#salafDetailPerson").textContent=i.person;
-    q("#salafDetailKicker").textContent=i.audioPreview&&soundFor(i)?"HÖRPROBE":soundFor(i)?"HÖRGESCHICHTE":"GESCHICHTE ZUM LESEN";
+    q("#salafDetailKicker").textContent=soundFor(i)?"HÖRGESCHICHTE":"GESCHICHTE ZUM LESEN";
     q("#salafStoryNavTitle").textContent=i.title;
     /* KIDS_SALAF_GIRL_PALETTE_V1415: do not stamp blue inline gradients
        over the girl profile's approved plum/rose story cover. */
@@ -317,9 +317,7 @@ function compactSalafReference(raw){
     var url=soundFor(i);
     if(url){
       audio.src=url;audio.preload="metadata";
-      q("#salafAudioStatus").textContent=i.audioPreview?
-        "Vorhörfassung · Noch ohne abschließende Sprach- und Geräteabnahme. Deine Hörposition wird gespeichert.":
-        "Deine Hörposition wird automatisch gespeichert.";
+      q("#salafAudioStatus").textContent="Deine Hörposition wird automatisch gespeichert.";
     }
     else{audio.removeAttribute("src");audio.load();q("#salafAudioStatus").textContent="Diese Geschichte kannst du jetzt lesen. Hören ist noch nicht verfügbar."}
     renderModeButtons();
