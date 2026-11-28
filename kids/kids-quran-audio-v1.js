@@ -12,8 +12,12 @@
     for (var i = 0; i < s - 1; i++) base += COUNTS[i];
     return base + n;
   }
+  // Der /quran-audio-Endpunkt existiert nur im Produktions-Router. Auf den Test-/Creator-Hosts
+  // (workers.dev) wuerde der relative Pfad 404 liefern -> dort dieselbe Produktionsquelle nutzen.
+  var HOST = (window.location && window.location.hostname) || "";
+  var BASE = /(^|\.)workers\.dev$/i.test(HOST) ? "https://dar-al-tawhid.de" : "";
   function url(surah, ayah, edition) {
-    return "/quran-audio/" + (edition || EDITION) + "/" + globalAyah(surah, ayah) + ".mp3";
+    return BASE + "/quran-audio/" + (edition || EDITION) + "/" + globalAyah(surah, ayah) + ".mp3";
   }
   window.DARKidsQuranAudio = { edition: EDITION, globalAyah: globalAyah, url: url };
 })();
