@@ -570,6 +570,11 @@ self.addEventListener("fetch",function(event){
     event.respondWith(networkFirst(request));
     return;
   }
+  /* KIDS_READER_FRESH_V1: shared follow-reader (listen position restore) stays current in installed apps. */
+  if(url.pathname==="/kids/story-follow-reader.js"){
+    event.respondWith(networkFirst(request));
+    return;
+  }
   if(url.pathname==="/kids/dua-hub-v1219.js"){
     event.respondWith(networkFirst(request));
     return;
