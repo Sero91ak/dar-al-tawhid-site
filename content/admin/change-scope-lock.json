@@ -10101,6 +10101,17 @@
         ".github/workflows/deploy-kids-live.yml"
       ],
       "expiresAt": "2026-12-05T00:00:00Z"
+    },
+    {
+      "id": "lernen-shared-quiz-redesign-owner-20261128",
+      "at": "2026-11-28T15:29:00+01:00",
+      "approvedBy": "owner-serhat-explicit-lernen-redesign-t53u-20261128",
+      "reason": "Serhat (t53u) ordered the professional redesign of all /lernen/ quiz pages with one shared template after the audit. This unlock covers only the two new shared learning-quiz files. globalLock stays on. No post, no push, no push-system code, Kids, prayer, location or Qibla change; questions, answers and translations stay unchanged.",
+      "paths": [
+        "assets/learning-quiz.css",
+        "assets/learning-quiz.js"
+      ],
+      "expiresAt": "2026-12-12T23:59:59+01:00"
     }
   ],
   "enabled": true

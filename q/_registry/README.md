@@ -109,3 +109,11 @@ node q/_registry/register-shortlink.mjs \
 - `q/index.html` ist der Kurz-Einstieg.
 - `q/<nummer>/index.html` ist der stabile, versionierte Link.
 - In GitHub immer zuerst `q/README.md` prüfen: dort steht `q/<nummer>` mit Thema und Sprecher.
+
+## Lernseiten: gemeinsame Quiz-Vorlage (LEARNING_QUIZ_SHARED_V1, 28.11.2026)
+- Layout, Hell/Dunkel (gleicher Zustand wie die Q-Karten: `dar-quellen-royal-theme`), RTL/Arabisch-Schrift, Fortschritt, Antwortkarten, Erklärung, Ergebnis und Barrierefreiheit liegen zentral in `assets/learning-quiz.css` und `assets/learning-quiz.js`.
+- Jede Ja/Nein-Lernseite enthält nur noch ihre unveränderten Daten (`<script type="application/json" id="data">`) und eine kleine Konfiguration (`id="lq-config"`: Q-Nummer, Antwortschlüssel, Feld der Aussagen, Feld/Felder der Erklärungen).
+- Neue Lernseite erzeugen: `node q/_registry/render-learning-quiz.mjs --new <slug> --q <N> --data daten.json --keys true,false,true,false` (optional `--question 1 --explain 2`). Bestehende alte Ja/Nein-Seite übernehmen: `--migrate lernen/<slug>/index.html` (Datenblock bleibt bytegleich).
+- Ältere Lernseiten mit eigener Quizlogik laden dieselben Dateien als Skin (`body.lq-skin`) und deklarieren ihre echten Sprachen in `<html data-lq-locales="…">`. Fehlt eine Sprache, wird Deutsch mit kurzem Hinweis gezeigt statt Platzhaltern.
+- Ab Q47 enthält die Quizseite keinen `<a href="/q/N/">`; der dezente Rückweg „Quelle QN ↗“ ist ein Button (QUIZ_SOURCE_SEPARATION_GATE).
+- Prüfung: `node q/_registry/check-learning-quiz.cjs` (alle Lernseiten).
