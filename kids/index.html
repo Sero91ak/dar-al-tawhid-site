@@ -2606,6 +2606,11 @@ html[data-sky="day"] .sky-rays,html[data-sky="dawn"] .sky-rays{opacity:.7}
 html:not([data-view="today"]) .shell{
   padding-top:max(58px, env(safe-area-inset-top, 0px))!important;
 }
+/* KIDS_HOME_SAFE_TOP_V1 — Home keeps the same top as at cold start after any tab switch / resume
+   (data-view="today" used to fall through to .shell{padding-top:0} and lift the whole page by one safe-area) */
+html[data-view="today"] .shell{
+  padding-top:max(58px, env(safe-area-inset-top, 0px))!important;
+}
 html:not([data-view="today"]) .page-head{
   padding-top:0!important;
 }
@@ -9824,6 +9829,7 @@ html[data-view="stories"] #view-stories > :last-child{
 }
 </style>
 
+<script src="/kids/top-stability-v1.js?v=20261128-top1"></script>
 <script src="/kids/navigation-v1182.js?v=1425"></script>
 
 <style id="kids-home-cinema-v1185">

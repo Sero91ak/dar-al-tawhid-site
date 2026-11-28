@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1482";
+const CACHE_NAME="dar-al-tawhid-kids-v1483";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -209,6 +209,7 @@ const CORE_PRECACHE=[
   "/kids/assets/dua-3d/mosque.svg?v=1221",
   "/kids/assets/dua-3d/shield.svg?v=1221",
   "/kids/navigation-v1182.js?v=1425",
+  "/kids/top-stability-v1.js?v=20261128-top1",
   "/kids/kids-age-typography.css?v=5",
   "/kids/story-library-cards.css?v=9",
   "/kids/kids-touch-rail.css?v=17",
