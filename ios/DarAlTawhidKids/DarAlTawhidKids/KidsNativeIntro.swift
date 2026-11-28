@@ -189,10 +189,11 @@ private struct KidsCreatorPanel: View {
 
 
 #if !KIDS_CREATOR_TEST
-/// Illustrated first frame with the loading bar integrated into the artwork (same look as the
-/// web splash): the 9:16 poster is always fully visible (never cropped, never stretched), the
-/// bar sits on the painted carpet at poster-relative coordinates, and the blurred backdrop that
-/// fills the letterbox is the same asset the launch storyboard uses, so the hand-over is seamless.
+/// Illustrated first frame, full-bleed on every screen: no bands, no blur strips, no stretching.
+/// Three artworks cover the aspect-ratio classes (tall/standard phone, tablet portrait, wide).
+/// Each is cover-scaled and centred, so the launch storyboard (iPhone: phone art, iPad: tablet art)
+/// hands over seamlessly. The loading bar sits on the painted carpet at art-relative coordinates,
+/// clamped to the visible width; the painted "Deine Lernwelt wird vorbereitet" stays in the picture.
 /// Real WebKit progress; the completed page is reported as 100 %.
 private struct KidsVisitorLaunchSplash: View {
     let percent: Int
@@ -200,7 +201,28 @@ private struct KidsVisitorLaunchSplash: View {
     let slow: Bool
     let retry: () -> Void
 
-    private let posterAspect: CGFloat = 1122.0 / 2000.0
+    private struct Art {
+        let name: String
+        let aspect: CGFloat      // art width / height
+        let barTop: CGFloat      // top of the track, fraction of art height
+        let barWidth: CGFloat    // fraction of art width (clamped to the screen)
+        let trackH: CGFloat      // fraction of art height
+        let percentH: CGFloat    // fraction of art height
+    }
+
+    private static let phone = Art(name: "KidsLaunchArtPhone", aspect: 1122.0 / 2000.0,
+                                   barTop: 0.8105, barWidth: 0.86, trackH: 0.031, percentH: 0.026)
+    private static let tablet = Art(name: "KidsLaunchArtTablet", aspect: 0.75,
+                                    barTop: 0.815, barWidth: 0.56, trackH: 0.028, percentH: 0.024)
+    private static let wide = Art(name: "KidsLaunchArtWide", aspect: 16.0 / 9.0,
+                                  barTop: 0.858, barWidth: 0.34, trackH: 0.024, percentH: 0.020)
+
+    private static func art(forAspect a: CGFloat) -> Art {
+        if a < 0.62 { return phone }
+        if a < 0.85 { return tablet }
+        return wide
+    }
+
     private let gold = Color(red: 1.0, green: 0.83, blue: 0.44)
     private let paleGold = Color(red: 1.0, green: 0.94, blue: 0.70)
 
@@ -208,25 +230,22 @@ private struct KidsVisitorLaunchSplash: View {
         GeometryReader { geo in
             let w = geo.size.width
             let h = geo.size.height
-            let pw = min(w, h * posterAspect)
-            let ph = pw / posterAspect
-            let px = (w - pw) / 2
-            let py = (h - ph) / 2
-            let trackH = min(max(ph * 0.031, 18), 40)
-            let edgeFont = min(max(ph * 0.019, 11), 19)
-            let percentFont = min(max(ph * 0.026, 16), 34)
+            let art = Self.art(forAspect: w / max(h, 1))
+            let scale = max(w / art.aspect, h) // art height after cover-scaling
+            let sh = scale
+            let sw = scale * art.aspect
+            let oy = (h - sh) / 2
+            let rowW = min(art.barWidth * sw, w * 0.9)
+            let trackH = min(max(sh * art.trackH, 18), 40)
+            let edgeFont = min(max(sh * art.trackH * 0.62, 11), 19)
+            let percentFont = min(max(sh * art.percentH, 16), 34)
 
             ZStack(alignment: .topLeading) {
-                Image("KidsVisitorLaunchBackdrop")
+                Image(art.name)
                     .resizable()
                     .scaledToFill()
                     .frame(width: w, height: h)
                     .clipped()
-
-                Image("KidsVisitorLaunchPoster")
-                    .resizable()
-                    .frame(width: pw, height: ph)
-                    .offset(x: px, y: py)
 
                 VStack(spacing: 0) {
                     HStack(spacing: min(max(w * 0.01, 4), 10)) {
@@ -234,20 +253,20 @@ private struct KidsVisitorLaunchSplash: View {
                             .font(.system(size: edgeFont, weight: .heavy, design: .rounded))
                             .foregroundStyle(paleGold)
                             .shadow(color: Color(red: 0.01, green: 0.08, blue: 0.18), radius: 4, y: 1)
-                            .frame(width: max(21, pw * 0.11), alignment: .trailing)
+                            .frame(width: max(21, rowW * 0.11), alignment: .trailing)
                         track(height: trackH)
                         Text("100%")
                             .font(.system(size: edgeFont, weight: .heavy, design: .rounded))
                             .foregroundStyle(paleGold)
                             .shadow(color: Color(red: 0.01, green: 0.08, blue: 0.18), radius: 4, y: 1)
-                            .frame(width: max(34, pw * 0.13), alignment: .leading)
+                            .frame(width: max(34, rowW * 0.13), alignment: .leading)
                     }
                     Text("\(percent)%")
                         .font(.system(size: percentFont, weight: .heavy, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(gold)
                         .shadow(color: Color(red: 0, green: 0.07, blue: 0.2), radius: 6, y: 2)
-                        .padding(.top, min(max(ph * 0.007, 4), 10))
+                        .padding(.top, min(max(sh * 0.006, 3), 10))
                     if failed || slow {
                         VStack(spacing: 8) {
                             Text(failed ? "Verbindung fehlgeschlagen" : "Laden dauert länger")
@@ -271,8 +290,8 @@ private struct KidsVisitorLaunchSplash: View {
                         .padding(.top, 8)
                     }
                 }
-                .frame(width: pw * 0.86)
-                .offset(x: px + pw * 0.07, y: py + ph * 0.8105)
+                .frame(width: rowW)
+                .offset(x: (w - rowW) / 2, y: oy + sh * art.barTop)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Ladefortschritt")
                 .accessibilityValue("\(percent) Prozent")
