@@ -4958,7 +4958,7 @@ document.getElementById("recordingPlayback")?.addEventListener("click",function(
 document.getElementById("recitationPlaybackAudio")?.addEventListener("ended",function(){
   document.getElementById("recordingPlayback").textContent=" Meine Aufnahme anhören";
 });
-document.getElementById("ayahPlay").addEventListener("click",function(){
+document.getElementById("ayahPlay")?.addEventListener("click",function(){
   if(!quranAudio.paused){quranAudio.pause();document.getElementById("ayahPlay").textContent=" HÖREN";return}
   quranMode="listen";
   document.getElementById("speakAlong").classList.remove("active");
