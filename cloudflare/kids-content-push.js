@@ -1,13 +1,16 @@
-const DEFAULT_APP_ID = "786d7cd6-0455-4434-ab14-0c10a7bc6b1e";
+/* KIDS_PUSH_V1: Kids pushes go ONLY to the separate OneSignal app "TAWḤĪD KIDS" (iOS Kids app),
+   never to the adult DĀR AL TAWḤĪD app. Audience = parents who switched the category on (tags). */
+const DEFAULT_APP_ID = "f8d837a0-406a-4a8a-8c6a-e0c2f8bc2766";
 
 function key(env) {
-  return String(env.ONESIGNAL_API_KEY_NEW || env.ONESIGNAL_API_KEY || env.ONESIGNAL_APP_API_KEY || "")
+  // Own key for the Kids app; the adult app key must never be used here.
+  return String(env.ONESIGNAL_KIDS_API_KEY || "")
     .replace(/\s+/g, "")
     .trim();
 }
 
 function appId(env) {
-  return String(env.ONESIGNAL_APP_ID || DEFAULT_APP_ID).trim();
+  return String(env.ONESIGNAL_KIDS_APP_ID || DEFAULT_APP_ID).trim();
 }
 
 function kidsBase(env) {
@@ -39,14 +42,15 @@ async function uuid(seed) {
 function copyFor(item) {
   const kind = String(item?.kind || "story");
   const titleMap = {
-    story: "Neue Kindergeschichte",
-    quiz: "Neues Kids-Quiz",
-    game: "Neues Kids-Spiel",
-    lesson: "Neue Kids-Lerneinheit"
+    story: "Eine neue Geschichte ist da 📖",
+    quiz: "Ein neues Quiz wartet auf dich 🎯",
+    game: "Ein neues Spiel ist da 🎈",
+    lesson: "Neues Thema in der Lernakademie 🌟"
   };
+  const name = String(item?.title || "").trim();
   return {
-    title: String(item?.push?.title || titleMap[kind] || "Neuer Kids-Inhalt").trim(),
-    body: String(item?.push?.body || item?.title || "Etwas Neues wartet auf dich.").trim()
+    title: String(item?.push?.title || titleMap[kind] || "Etwas Neues bei TAWḤĪD KIDS ✨").trim(),
+    body: String(item?.push?.body || (name ? `${name} – schau gleich rein!` : "Etwas Neues wartet auf dich.")).trim()
   };
 }
 
@@ -60,20 +64,22 @@ function launchUrl(env, item) {
   return u.toString();
 }
 
-function audienceFilters(item) {
-  const groups = ageGroupsFor(item);
-  const filters = [
-    { field: "tag", key: "dar_kids", relation: "=", value: "true" }
-  ];
-  if (!groups.length) return filters;
+function categoryTag(item) {
+  return String(item?.kind || "story") === "lesson" ? "kids_topics" : "kids_content";
+}
 
-  // OneSignal: AND zwischen Kids-Tag und geklammerter Alters-OR-Gruppe.
-  filters.push({ operator: "AND" });
-  groups.forEach((label, index) => {
-    if (index) filters.push({ operator: "OR" });
-    filters.push({ field: "tag", key: "kids_age", relation: "=", value: label });
-  });
-  return filters;
+function audienceFilters(item) {
+  // The iOS Kids app sets kids_content / kids_topics = "1" only after a parent opted in.
+  return [
+    { field: "tag", key: categoryTag(item), relation: "=", value: "1" },
+    { operator: "AND" },
+    { field: "tag", key: "kids_env", relation: "=", value: "live" }
+  ];
+}
+
+function kidsPath(env, item) {
+  const u = new URL(launchUrl(env, item));
+  return u.pathname + u.search;
 }
 
 export async function sendKidsContentPush(env, item) {
@@ -94,9 +100,10 @@ export async function sendKidsContentPush(env, item) {
     filters: audienceFilters(item),
     headings: { de: copy.title, en: copy.title },
     contents: { de: copy.body, en: copy.body },
-    url,
+    // No `url`: OneSignal would open Safari. The app opens data.kids_path inside the Kids shell.
     data: {
       type: "kids_content",
+      kids_path: kidsPath(env, item),
       contentId: item.id,
       kind: item.kind,
       title: item.title,
@@ -106,13 +113,13 @@ export async function sendKidsContentPush(env, item) {
       publishedAt: item.publishedAt
     },
     idempotency_key: await uuid(seed),
-    chrome_web_icon: "https://dar-al-tawhid.de/kids/icons/icon-192.png?v=logo28",
-    chrome_web_badge: "https://dar-al-tawhid.de/notification-badge-96.png?v=3",
-    firefox_icon: "https://dar-al-tawhid.de/kids/icons/icon-192.png?v=logo28",
+    ios_interruption_level: "active",
+    ios_sound: "default",
+    thread_id: "kids." + (categoryTag(item) === "kids_topics" ? "topics" : "content"),
     name: `kids-content-${item.id}-r${item.publishedRevision || item.revision || 1}`
   };
 
-  const res = await fetch("https://api.onesignal.com/notifications", {
+  const res = await fetch("https://api.onesignal.com/notifications?c=push", {
     method: "POST",
     headers: {
       Authorization: `Key ${apiKey}`,

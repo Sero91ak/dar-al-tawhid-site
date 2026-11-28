@@ -1,0 +1,100 @@
+name: Kids Push (TAWHID KIDS iOS)
+
+# KIDS_PUSH_V1 – sends reminders ONLY to the OneSignal app "TAWḤĪD KIDS" and ONLY to devices
+# where a parent switched the category on (tags kids_content / kids_topics = "1").
+# Safety:
+#  - automatic sends on main need the repository variable KIDS_PUSH_AUTO = "on"; otherwise dry-run only
+#  - manual runs default to dry-run; "test" targets exactly one OneSignal subscription id
+#  - the API key comes from the secret ONESIGNAL_KIDS_API_KEY and is never printed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'kids/data/prophet-stories.json'
+      - 'kids/data/sahabiyyat-stories.json'
+      - 'kids/data/mubashshirun-stories.json'
+      - 'kids/data/salaf-library-v1.json'
+      - 'kids/data/stories-authentic.json'
+      - 'kids/data/short-stories-voice.json'
+      - 'kids/data/deen-lessons.json'
+      - 'kids/data/academy-topic-batches/release-state-v1.json'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'dry-run (nichts senden) | test (nur Test-Gerät) | live (alle Eltern mit Opt-in)'
+        type: choice
+        options: [dry-run, test, live]
+        default: dry-run
+      test_subscription_id:
+        description: 'OneSignal Subscription-ID des Test-Geräts (nur für mode=test)'
+        required: false
+        default: ''
+      category:
+        description: 'Eigene Mitteilung: content (Geschichten) | topics (Lernakademie). Leer = Änderung des letzten Commits erkennen'
+        required: false
+        default: ''
+      title:
+        description: 'Eigene Mitteilung: Titel'
+        required: false
+        default: ''
+      body:
+        description: 'Eigene Mitteilung: Text'
+        required: false
+        default: ''
+
+concurrency:
+  group: kids-push
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  kids-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Prepare before/after trees
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base="${BEFORE:-}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            base="$(git rev-parse HEAD~1)"
+          fi
+          mkdir -p /tmp/kids-before
+          git archive "$base" kids/data kids/akademie | tar -x -C /tmp/kids-before
+          echo "Vergleich: $base -> $(git rev-parse HEAD)"
+      - name: Detect and send
+        env:
+          ONESIGNAL_KIDS_API_KEY: ${{ secrets.ONESIGNAL_KIDS_API_KEY }}
+          AUTO: ${{ vars.KIDS_PUSH_AUTO }}
+          EVENT: ${{ github.event_name }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_SUB: ${{ inputs.test_subscription_id }}
+          IN_CAT: ${{ inputs.category }}
+          IN_TITLE: ${{ inputs.title }}
+          IN_BODY: ${{ inputs.body }}
+        run: |
+          set -euo pipefail
+          mode="dry-run"
+          if [ "$EVENT" = "push" ]; then
+            if [ "${AUTO:-}" = "on" ]; then mode="live"; else echo "KIDS_PUSH_AUTO ist nicht 'on' -> nur Probelauf."; fi
+          else
+            mode="${IN_MODE:-dry-run}"
+          fi
+          extra=()
+          if [ "$mode" = "test" ]; then extra+=(--test-subscription "$IN_SUB"); fi
+          if [ -n "${IN_CAT:-}" ]; then
+            node scripts/kids-push.cjs custom --category "$IN_CAT" --title "$IN_TITLE" --body "$IN_BODY" --mode "$mode" "${extra[@]}"
+          else
+            node scripts/kids-push.cjs run --before /tmp/kids-before --after . --mode "$mode" "${extra[@]}"
+          fi
