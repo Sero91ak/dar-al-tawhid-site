@@ -5086,6 +5086,39 @@ bindTextListen($("#quranChildListen"),()=>$("#quranChildExplain")?.textContent);
 bindTextListen($("#hadithTextListen"),()=>$("#hadithQuote")?.textContent);
 bindTextListen($("#hadithChildListen"),()=>$("#hadithChildExplain")?.textContent);
 bindTextListen($("#evidenceLeadListen"),()=>$("#evidenceLead")?.textContent);
+/* KIDS_NO_SILENT_LISTEN_V1: "Hören" next to the evidence lead / Qurʾān meaning only appears when a recording exists
+   for exactly that sentence (today: the Ṣidq pilot). No system TTS, no dead button; shows up by itself once a clip is published. */
+(function(){
+ const pairs=[
+  ["#evidenceLeadListen","#evidenceLead",()=>$("#evidenceLead")?.textContent],
+  ["#quranMeaningListen","#quranMeaningQuote",()=>["„"+plainSpeakText($("#quranMeaningQuote")?.textContent)+"“",plainSpeakText($("#quranMeaningQuote")?.textContent)]]
+ ];
+ function certified(t){
+  const owner=window.DARKidsOwnerVoice;if(!t||!owner||typeof owner.entry!=="function")return false;
+  const e=owner.entry(t);
+  return academyCanPlay(t)&&isAcademyStoryMaster(t)&&!!(e&&e.url&&e.voiceProfileId==="serhat-owner-voice-2026"&&e.sourceVoice==="authorized-owner-voice"&&(e.sourceSpeaker==="Serhat Abu Malik"||e.sourceType==="local-owner-generated"));
+ }
+ /* The quoted and the plain variant of the Qurʾān meaning can differ in recording status; speak the one that is actually certified. */
+ const mb=$("#quranMeaningListen");
+ if(mb)mb.onclick=()=>{
+  const q=plainSpeakText($("#quranMeaningQuote")?.textContent);
+  const line=[("„"+q+"“"),q].find(t=>certified(t));
+  if(line)speak(step,[line]);
+ };
+ function sync(){
+  for(const [bs,,get] of pairs){
+   const b=$(bs);if(!b)continue;
+   let has=false;try{const v=get();const vs=Array.isArray(v)?v:[v];has=vs.some(x=>{const t=String(x||'').trim();return !!t&&(certified(t)||certified(plainSpeakText(t)))})}catch(_){has=false}
+   b.hidden=!has;b.style.display=has?"":"none";
+  }
+ }
+ let queued=false;const later=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;sync()})};
+ const root=$("#lessonMain")||document.body;
+ if("MutationObserver" in window)new MutationObserver(later).observe(root,{childList:true,characterData:true,subtree:true});
+ document.addEventListener("click",()=>setTimeout(sync,0),true);
+ window.addEventListener("dar-kids-owner-voice-ready",sync);
+ sync();setTimeout(sync,1200);setTimeout(sync,3500);
+})();
 bindTextListen($("#buddyListen"),()=>(($("#academyBuddyTitle")?.textContent||"")+" "+($("#academyBuddyText")?.textContent||"")).trim());
 bindTextListen($("#questionBridgeListen"),()=>$("#questionBridgeText")?.textContent);
 $("#feedbackListen").onclick=()=>{
@@ -5242,31 +5275,27 @@ html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain #less
 </style>
 
 <style id="kids-academy-dock-clearance-v1473">
-/* Keep the existing look. The lesson column ends above the real Kids tab bar
-   so play buttons are never painted underneath it, on any aspect ratio. */
+/* V1484: the lesson column (scrollport + in-flow footer buttons) ends right above
+   the real Kids tab bar, so play/next buttons are never painted under it.
+   --kids-academy-dock-clearance is MEASURED by the parent (viewport height minus
+   dock top, plus a small gap) and therefore already contains the bottom safe area.
+   Do NOT add env(safe-area-inset-bottom) here again: that counted the home-indicator
+   area twice and left a ~50px dark strip above the dock with the card cut off. */
 html body[data-kids-portal="true"][data-academy-view="lesson"] > main.wrap > #lessonMain.lesson-main:not([hidden]){
-  /* Win over V1445 padding-bottom:0. Shrink the flex column so it stops above the dock. */
   box-sizing:border-box!important;
-  padding-bottom:calc(var(--kids-academy-dock-clearance) + 8px + env(safe-area-inset-bottom,0px))!important;
+  padding-bottom:max(0px,calc(var(--kids-academy-dock-clearance) - 6px))!important;
 }
 html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain #stageSurface > .lesson-stage:not([hidden]){
-  /* Do not vertically center a short card into the dock overlay zone. */
   margin-top:0!important;
   margin-bottom:0!important;
 }
 html body[data-kids-portal="true"] :is(#academyHome,#academySubject){
-  padding-bottom:calc(var(--kids-academy-dock-clearance) + 24px + env(safe-area-inset-bottom,0px))!important;
-  scroll-padding-block-end:calc(var(--kids-academy-dock-clearance) + 24px + env(safe-area-inset-bottom,0px))!important;
+  padding-bottom:calc(var(--kids-academy-dock-clearance) + 16px)!important;
+  scroll-padding-block-end:calc(var(--kids-academy-dock-clearance) + 16px)!important;
 }
 html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain #stageSurface{
-  /* The scrollport itself now ends above the dock; only a modest inner gap remains. */
-  padding-bottom:24px!important;
-  scroll-padding-block-end:24px!important;
-}
-html body[data-kids-portal="true"][data-academy-view="lesson"][data-academy-step="0"] #lessonMain #stageSurface{
-  /* Welcome: room for the in-lesson primary action, without counting the dock twice. */
-  padding-bottom:98px!important;
-  scroll-padding-block-end:98px!important;
+  padding-bottom:16px!important;
+  scroll-padding-block-end:16px!important;
 }
 html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain .focus-page-navigation,
 html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain .stage-audio{

@@ -481,6 +481,48 @@ for (const vp of VIEWPORTS_RUN) {
   } catch (e) {
     rec.error = String(e).slice(0, 300);
   }
+  // Quiz-Lernwelt: every topic hero / filter tile / row thumbnail must have a loaded image from our own origin.
+  try {
+    await page.goto(START, { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => { try { window.openKidsQuizHub(); } catch (e) {} });
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => {
+      const b = [...document.querySelectorAll('button')].find(x => /Alle Fragen/.test(x.textContent || ''));
+      if (b) b.click();
+    });
+    await page.waitForTimeout(1500);
+    const quiz = await page.evaluate(async () => {
+      const urlOf = (el) => {
+        const cs = getComputedStyle(el);
+        const m = /url\("?([^")]+)"?\)/.exec(cs.backgroundImage + ' ' + (el.style.getPropertyValue('--quiz-row-art') || '') + ' ' + (el.style.getPropertyValue('--quiz-cat-art') || ''));
+        return m ? m[1] : '';
+      };
+      const targets = [...document.querySelectorAll('#quizLibraryHero, #quizLibraryCategories > *, .quiz-library-row')];
+      const seen = new Map();
+      let missing = 0, foreign = 0;
+      for (const el of targets) {
+        const u = urlOf(el);
+        if (!u) { missing++; continue; }
+        if (!/^\//.test(u) && new URL(u, location.href).origin !== location.origin) foreign++;
+        if (!seen.has(u)) {
+          seen.set(u, await new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth > 0); i.onerror = () => res(false); i.src = u; }));
+        }
+      }
+      const broken = [...seen.entries()].filter(([, ok]) => !ok).length;
+      return { checked: targets.length, urls: seen.size, missing, foreign, broken, fn: typeof window.quizArtworkForBand };
+    });
+    const qinfo = await shot(page, dir, 'quiz-library');
+    qinfo.audit = qinfo.audit || { issues: [] };
+    qinfo.audit.issues = qinfo.audit.issues || [];
+    if (quiz.fn !== 'function' || quiz.missing || quiz.foreign || quiz.broken || !quiz.urls) {
+      qinfo.audit.issues.push({ type: 'quiz-artwork', ...quiz });
+    }
+    qinfo.quiz = quiz;
+    rec.pages.quiz_library = qinfo;
+  } catch (e) {
+    rec.pages.quiz_library = { error: String(e).slice(0, 240) };
+  }
   await ctx.close();
 
   // Privacy

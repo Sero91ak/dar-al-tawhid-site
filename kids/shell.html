@@ -8,25 +8,28 @@
 html.kids-visitor-booting,html.kids-visitor-booting body{margin:0;background:#07152f!important;overflow:hidden!important;color-scheme:dark}
 html.kids-visitor-booting body>:not(#kids-visitor-boot):not(script){visibility:hidden!important}
 #kids-visitor-boot{display:none!important}
-html.kids-visitor-booting #kids-visitor-boot{position:fixed!important;inset:0!important;z-index:2147483645!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden;background:#07152f!important;visibility:visible!important;color:#fff5d8;text-align:center;font-family:system-ui,sans-serif;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box}
-html.kids-visitor-booting #kids-visitor-boot::before{content:"";position:absolute;inset:-8%;background:#07152f url("/kids/assets/kids-splash-20261017-v1.jpg") center/cover no-repeat;filter:blur(18px);transform:scale(1.08);pointer-events:none}
-#kids-visitor-boot .ktb-poster{position:relative;flex:none;width:min(100%,56.25dvh);height:auto;max-width:100%;max-height:100%;aspect-ratio:9/16;overflow:hidden;background:#07152f url("/kids/assets/kids-splash-20261017-v1.jpg") center/100% 100% no-repeat}
-#kids-visitor-boot .ktb-loading{position:absolute;top:81%;left:7%;width:86%;z-index:2}
-#kids-visitor-boot .ktb-progress-labels{display:grid;grid-template-columns:28px 1fr 44px;gap:7px;align-items:center}
-#kids-visitor-boot .ktb-track{height:clamp(21px,3.45dvh,36px);border-radius:99px;border:2px solid #f3b83d;background:#002654;overflow:hidden;padding:3px}
+#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-20261017-v1.jpg");--ktb-ar:.5625;--ktb-bar-top:81.05%;--ktb-bar-w:86%;--ktb-tf:.031;--ktb-pf:.026;--ktb-ph:max(100dvh,calc(100vw / var(--ktb-ar)))}
+@media (min-aspect-ratio:62/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-tablet-20261128-v1.jpg");--ktb-ar:.75;--ktb-bar-top:81.5%;--ktb-bar-w:56%;--ktb-tf:.028;--ktb-pf:.024}}
+@media (min-aspect-ratio:85/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-wide-20261128-v1.jpg");--ktb-ar:1.7778;--ktb-bar-top:85.8%;--ktb-bar-w:34%;--ktb-tf:.024;--ktb-pf:.020}}
+html.kids-visitor-booting #kids-visitor-boot{position:fixed!important;inset:0!important;z-index:2147483645!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden;background:#07152f!important;visibility:visible!important;color:#fff5d8;text-align:center;font-family:system-ui,sans-serif;box-sizing:border-box}
+#kids-visitor-boot .ktb-poster{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;width:max(100vw,calc(100dvh * var(--ktb-ar)));height:max(100dvh,calc(100vw / var(--ktb-ar)));background:#07152f var(--ktb-art) center/100% 100% no-repeat}
+#kids-visitor-boot .ktb-loading{position:absolute;top:var(--ktb-bar-top);left:50%;transform:translateX(-50%);width:min(var(--ktb-bar-w),90vw);z-index:2}
+@media (min-aspect-ratio:19/10){#kids-visitor-boot .ktb-poster{top:auto;bottom:0;transform:translateX(-50%)}}
+#kids-visitor-boot .ktb-progress-labels{display:grid;grid-template-columns:minmax(21px,.11fr) minmax(0,1fr) minmax(34px,.13fr);gap:7px;align-items:center}
+#kids-visitor-boot .ktb-track{height:clamp(18px,calc(var(--ktb-ph) * var(--ktb-tf)),40px);border-radius:99px;border:2px solid #f3b83d;background:#002654;overflow:hidden;padding:3px}
 #kids-visitor-boot .ktb-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(#ffeda1,#e9a30c)}
-#kids-visitor-boot .ktb-percent{margin:7px 0 0;font-weight:900;font-size:clamp(20px,4.2vw,29px);color:#ffd16a}
+#kids-visitor-boot .ktb-percent{margin:clamp(3px,calc(var(--ktb-ph) * .006),10px) 0 0;font-weight:900;font-size:clamp(16px,calc(var(--ktb-ph) * var(--ktb-pf)),34px);color:#ffd16a}
 #kids-visitor-boot .ktb-recover{display:none}
 </style>
 <link rel="preload" as="image" href="/kids/assets/kids-splash-20261017-v1.jpg">
-<link rel="stylesheet" href="/kids/splash-visitor-v1.css?v=20261127-fluid" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/kids/splash-visitor-v1.css?v=20261128-bleed" media="print" onload="this.media='all'">
 <script defer src="/kids/splash-visitor-v1.js?v=20261018-1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c2636">
 <script src="/kids/kids-birth-month-v1431.js?v=1431"></script>
 <script src="/kids/kids-local-geocode-v1.js?v=1482"></script>
-<script src="/kids/kids-quran-audio-v1.js?v=1482"></script>
+<script src="/kids/kids-quran-audio-v1.js?v=1483"></script>
 <script src="/kids/kids-parent-gate-v1.js?v=1482"></script>
 <link rel="stylesheet" href="/kids/kids-birth-month-v1431.css?v=1431">
 <script id="kids-profile-first-paint-v1348">
@@ -2603,6 +2606,11 @@ html[data-sky="day"] .sky-rays,html[data-sky="dawn"] .sky-rays{opacity:.7}
 html:not([data-view="today"]) .shell{
   padding-top:max(58px, env(safe-area-inset-top, 0px))!important;
 }
+/* KIDS_HOME_SAFE_TOP_V1 — Home keeps the same top as at cold start after any tab switch / resume
+   (data-view="today" used to fall through to .shell{padding-top:0} and lift the whole page by one safe-area) */
+html[data-view="today"] .shell{
+  padding-top:max(58px, env(safe-area-inset-top, 0px))!important;
+}
 html:not([data-view="today"]) .page-head{
   padding-top:0!important;
 }
@@ -4958,7 +4966,7 @@ document.getElementById("recordingPlayback")?.addEventListener("click",function(
 document.getElementById("recitationPlaybackAudio")?.addEventListener("ended",function(){
   document.getElementById("recordingPlayback").textContent=" Meine Aufnahme anhören";
 });
-document.getElementById("ayahPlay").addEventListener("click",function(){
+document.getElementById("ayahPlay")?.addEventListener("click",function(){
   if(!quranAudio.paused){quranAudio.pause();document.getElementById("ayahPlay").textContent=" HÖREN";return}
   quranMode="listen";
   document.getElementById("speakAlong").classList.remove("active");
@@ -5395,6 +5403,8 @@ function renderDua(){
   }catch(e){}
   var progressText=duaProgressLabel(d.id);
   duaQuestionPassed=false;
+  /* KIDS_DUA_QUIZ_OPTIONAL_V1: 100 of 120 Duʿāʾ carry no legacy quiz block; the audio buttons must render and play anyway. */
+  var duaQuiz=d.quiz&&typeof d.quiz.question==="string"&&Array.isArray(d.quiz.answers)?d.quiz:null;
   var older="";
   if(d.olderNote&&age!=="4–5"){
     older='<div class="dua-old-note"><strong>'+d.olderNote.title+'</strong><div class="ar">'+d.olderNote.arabic+'</div><div class="dua-tr">'+d.olderNote.transliteration+'</div></div>';
@@ -5421,12 +5431,12 @@ function renderDua(){
       '<div class="dua-meaning">'+d.meaning+'</div>'+
       '<button id="duaGermanListen" class="dua-audio-de">Deutsch hören</button>'+
     '</section>'+
-    '<div class="dua-question"><h3>'+d.quiz.question+'</h3><div id="duaAnswers" class="dua-answer-grid"></div><div id="duaFeedback" class="dua-feedback">'+progressText+'</div></div>'+
+    '<div class="dua-question">'+(duaQuiz?'<h3>'+duaQuiz.question+'</h3>':'')+'<div id="duaAnswers" class="dua-answer-grid"></div><div id="duaFeedback" class="dua-feedback">'+progressText+'</div></div>'+
     '<div class="dua-footer-nav"><button id="duaPrevItem" class="dua-nav-btn">‹ Vorheriges</button><span class="dua-counter">'+(currentDuaIndex+1)+' / '+list.length+'</span><button id="duaNextItem" class="dua-nav-btn">Nächstes ›</button></div>'+
     '<div class="dua-source">'+d.source+'</div>';
 
   var answers=document.getElementById("duaAnswers");
-  d.quiz.answers.forEach(function(a){
+  (duaQuiz?duaQuiz.answers:[]).forEach(function(a){
     var b=document.createElement("button");
     b.className="dua-answer";
     b.textContent=a.label;
@@ -7030,7 +7040,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
   // The next navigation uses network-first and receives the latest release.
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1482",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1483",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -9819,6 +9829,7 @@ html[data-view="stories"] #view-stories > :last-child{
 }
 </style>
 
+<script src="/kids/top-stability-v1.js?v=20261128-top1"></script>
 <script src="/kids/navigation-v1182.js?v=1425"></script>
 
 <style id="kids-home-cinema-v1185">
@@ -11951,6 +11962,7 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 <!-- TAWḤĪD KIDS Visitor Settings v1: Parent notifications + Quick Qibla -->
 <link rel="stylesheet" href="/kids/parent-notifications-visitor-v1.css?v=1">
 <script src="/kids/parent-notifications-visitor-v1.js?v=1" defer></script>
+<script src="/kids/kids-push-v1.js?v=1" defer></script>
 <!-- KIDS_QIBLA_FOCUS_V1442: kids-only compact home CTA, real GPS and sensor-based compass, profile color authority -->
 <link rel="stylesheet" href="/kids/kids-qibla-focus-v1442.css?v=1448">
 <script src="/kids/kids-qibla-focus-v1442.js?v=1448" defer></script>

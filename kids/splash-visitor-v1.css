@@ -1,36 +1,32 @@
 /* Only the existing native visitor container activates this boot. */
 #kids-visitor-boot{display:none!important}
 html.kids-visitor-booting #kids-visitor-boot{display:flex!important}
-/* KIDS VISITOR iOS · illustrated boot that fits every aspect ratio.
- * The poster is a contained 9:16 box (never cropped, never stretched).
- * Loading stays over the painted bar in that box (~81%), so the look is unchanged.
- * Letterboxed regions are filled by a blurred cover of the same art. */
+/* KIDS VISITOR iOS · illustrated boot, full-bleed on every aspect ratio.
+ * Three artworks (phone 9:16, tablet 3:4, wide 16:9) are cover-scaled and centred: no bands, no blur strips, no stretching.
+ * The loading bar sits on the painted carpet at art-relative coordinates, clamped to 90vw. */
 html.kids-visitor-booting,html.kids-visitor-booting body{background:#07132d!important;overflow:hidden!important}
 html.kids-visitor-booting body > :not(#kids-visitor-boot):not(script){visibility:hidden!important}
 #kids-visitor-boot,#kids-visitor-boot *{box-sizing:border-box}
+#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-20261017-v1.jpg");--ktb-ar:.5625;--ktb-bar-top:81.05%;--ktb-bar-w:86%;--ktb-tf:.031;--ktb-pf:.026;--ktb-ph:max(100dvh,calc(100vw / var(--ktb-ar)))}
+@media (min-aspect-ratio:62/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-tablet-20261128-v1.jpg");--ktb-ar:.75;--ktb-bar-top:81.5%;--ktb-bar-w:56%;--ktb-tf:.028;--ktb-pf:.024}}
+@media (min-aspect-ratio:85/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-wide-20261128-v1.jpg");--ktb-ar:1.7778;--ktb-bar-top:85.8%;--ktb-bar-w:34%;--ktb-tf:.024;--ktb-pf:.020}}
+
 #kids-visitor-boot{position:fixed!important;inset:0!important;z-index:2147483645!important;visibility:visible!important;
  display:flex;align-items:center;justify-content:center;background:#07152f;color:#fff5d8;
  font-family:"SF Pro Rounded","Arial Rounded MT Bold",Nunito,system-ui,sans-serif;
  opacity:1;overflow:hidden;text-align:center;isolation:isolate;
- padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
- --ktb-art:url("/kids/assets/kids-splash-20261017-v1.jpg")}
-#kids-visitor-boot::before{content:"";position:absolute;inset:-8%;z-index:-1;
- background:linear-gradient(180deg,rgba(3,9,28,.32),rgba(4,14,34,.76)),
- var(--ktb-art) center /cover no-repeat;
- filter:blur(18px) saturate(1.06);transform:scale(1.08);pointer-events:none}
-#kids-visitor-boot .ktb-poster{position:relative;flex:none;
- width:min(100%,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * .5625));
- height:min(calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),calc(100% * 16 / 9));
- max-width:100%;max-height:100%;aspect-ratio:9/16;
- background:#061a3b var(--ktb-art) center / 100% 100% no-repeat;
- box-shadow:0 0 60px rgba(0,3,17,.28);overflow:hidden;transform:none}
-#kids-visitor-boot .ktb-loading{position:absolute;left:7%;width:86%;top:81.05%;height:auto;max-height:18%;
- padding:0;z-index:1;text-align:center;overflow:visible}
+ }
+#kids-visitor-boot .ktb-poster{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;
+ width:max(100vw,calc(100dvh * var(--ktb-ar)));height:max(100dvh,calc(100vw / var(--ktb-ar)));
+ background:#061a3b var(--ktb-art) center / 100% 100% no-repeat;overflow:visible}
+#kids-visitor-boot .ktb-loading{position:absolute;top:var(--ktb-bar-top);left:50%;transform:translateX(-50%);
+ width:min(var(--ktb-bar-w),90vw);z-index:2;text-align:center}
+@media (min-aspect-ratio:19/10){#kids-visitor-boot .ktb-poster{top:auto;bottom:0;transform:translateX(-50%)}}
 #kids-visitor-boot .ktb-progress-labels{display:grid;grid-template-columns:minmax(21px,.11fr) minmax(0,1fr) minmax(34px,.13fr);
  align-items:center;gap:clamp(4px,1vw,10px);width:100%}
-#kids-visitor-boot .ktb-edge{font-weight:950;color:#fff0b3;font-size:clamp(12px,min(2.5vw,2.2vh),19px);
+#kids-visitor-boot .ktb-edge{font-weight:950;color:#fff0b3;font-size:clamp(11px,calc(var(--ktb-ph) * var(--ktb-tf) * .62),19px);
  text-shadow:0 2px 8px #02152d}
-#kids-visitor-boot .ktb-track{height:clamp(21px,3.45dvh,43px);width:100%;padding:3px;border-radius:999px;
+#kids-visitor-boot .ktb-track{height:clamp(18px,calc(var(--ktb-ph) * var(--ktb-tf)),40px);width:100%;padding:3px;border-radius:999px;
  background:linear-gradient(180deg,#001437,#06488b);border:2px solid #f6c14d;
  box-shadow:0 0 0 2px rgba(2,18,56,.82),0 0 14px rgba(255,187,72,.28),inset 0 2px 8px #00112b;
  overflow:hidden;position:relative}
@@ -39,7 +35,7 @@ html.kids-visitor-booting body > :not(#kids-visitor-boot):not(script){visibility
  box-shadow:inset 0 1px 0 #fff8bd,0 0 15px #ffbd3f;transition:width .12s linear;overflow:hidden}
 #kids-visitor-boot .ktb-fill:after{content:"";position:absolute;inset:0;border-radius:999px;
  background:repeating-linear-gradient(110deg,transparent 0 20px,rgba(255,255,255,.44) 24px 26px,transparent 29px 48px)}
-#kids-visitor-boot .ktb-percent{margin:clamp(5px,1.0vh,12px) 0 0;line-height:1;font-size:clamp(20px,min(4.2vw,6.2vh),38px);
+#kids-visitor-boot .ktb-percent{margin:clamp(3px,calc(var(--ktb-ph) * .006),10px) 0 0;line-height:1;font-size:clamp(16px,calc(var(--ktb-ph) * var(--ktb-pf)),34px);
  color:#ffd371;font-weight:950;text-shadow:0 3px 12px #001333,0 1px 2px #001333}
 #kids-visitor-boot .ktb-status{position:relative;bottom:auto;left:auto;right:auto;margin:.3em 0 0;
  font-size:clamp(11px,min(1.8vw,2.2vh),16px);line-height:1.25;font-weight:800;color:white;

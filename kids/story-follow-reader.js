@@ -262,12 +262,15 @@ function create(options){
     try{window.dispatchEvent(new CustomEvent("dar-kids-story-resume"))}catch(_){}
   }
   function restore(){
-    const key=storyKey();
+    /* KIDS_RESTORE_LIVE_KEY_V1: the opened story (getContent) is the truth. currentContent is only refreshed when the reader opens,
+       so a fast loadedmetadata used the PREVIOUS story's key and started the new audio at the old story's position. */
+    let live=null;try{live=content()}catch(_){}
+    const key=live&&live.key?storyKey(live):storyKey();
     if(!key)return false;
     const src=String(audio.currentSrc||audio.src||"");
     const token=key+"|"+src;
     if(restoredToken===token)return false;
-    const saved=readProgress();
+    const saved=key?safeJsonRead(progressStorageKey(key)):null;
     const duration=Number(audio.duration)||Number(saved?.duration)||0;
     if(!saved||Number(saved.time)<1){
       restoredToken=token;
