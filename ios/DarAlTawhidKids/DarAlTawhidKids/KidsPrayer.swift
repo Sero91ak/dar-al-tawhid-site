@@ -79,7 +79,9 @@ final class KidsPrayer {
     //
     // KIDS_PRAYER_COPY_V1: a narrow, documented exception to KIDS_NO_SYSTEM_EMOJI.
     // 1–2 child-friendly Unicode emojis are allowed ONLY in these notification
-    // texts (not in the Kids UI). Three variants rotate by local day so a
+    // texts (not in the Kids UI). Emojis: Fajr 🌤️, Dhuhr ☀️, ʿAṣr 🌞 (sun with rays,
+    // distinct from Fajr on iOS), Maghrib 🌥️, ʿIshāʾ 🌙. Address the child alone;
+    // the app does not pray with the child. Three variants rotate by local day so a
     // reschedule does not shuffle the wording. No invented ḥadīth: simple
     // encouragement (Wuḍūʾ, Gebetsmatte, together). `{min}` becomes
     // "5 Minuten" / "1 Minute".
@@ -91,37 +93,37 @@ final class KidsPrayer {
 
     private static let nowCopy: [String: [(String, String)]] = [
         "fajr": [
-            ("Zeit für Fajr 🌅", "Das Morgengebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
-            ("Fajr ist da 🌅", "Der neue Tag beginnt mit dem Gebet. Komm, wir beten zusammen. 🤲"),
-            ("Komm zum Morgengebet 🌅", "Steh auf, mach Wuḍūʾ und komm zur Gebetsmatte.")
+            ("Zeit für Fajr 🌤️", "Das Morgengebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
+            ("Fajr ist da 🌤️", "Der neue Tag beginnt mit dem Gebet. Mach Wuḍūʾ und bete Fajr. 🤲"),
+            ("Komm zum Morgengebet 🌤️", "Steh auf, mach Wuḍūʾ und komm zur Gebetsmatte.")
         ],
         "dhuhr": [
             ("Zeit für Dhuhr ☀️", "Das Mittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
-            ("Dhuhr ist da ☀️", "Eine kleine Pause für das Gebet. Komm, wir beten zusammen. 🤲"),
+            ("Dhuhr ist da ☀️", "Eine kleine Pause für das Gebet. Mach Wuḍūʾ und bete Dhuhr. 🤲"),
             ("Komm zum Mittagsgebet ☀️", "Die Sonne steht hoch. Mach Wuḍūʾ und bete Dhuhr.")
         ],
         "asr": [
-            ("Zeit für ʿAṣr 🌤️", "Das Nachmittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
-            ("ʿAṣr ist da 🌤️", "Komm, wir beten zusammen, bevor der Abend kommt. 🤲"),
-            ("Komm zum Nachmittagsgebet 🌤️", "Mach Wuḍūʾ und bete ʿAṣr. Eine schöne Pause am Nachmittag.")
+            ("Zeit für ʿAṣr 🌞", "Das Nachmittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
+            ("ʿAṣr ist da 🌞", "Mach Wuḍūʾ und bete ʿAṣr, bevor der Abend kommt. 🤲"),
+            ("Komm zum Nachmittagsgebet 🌞", "Mach Wuḍūʾ und bete ʿAṣr. Eine schöne Pause am Nachmittag.")
         ],
         "maghrib": [
-            ("Zeit für Maghrib 🌇", "Die Sonne ist untergegangen. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
-            ("Maghrib ist da 🌇", "Das Abendgebet beginnt jetzt. Komm, wir beten zusammen. 🤲"),
-            ("Komm zum Abendgebet 🌇", "Der Tag geht zu Ende. Mach Wuḍūʾ und bete Maghrib.")
+            ("Zeit für Maghrib 🌥️", "Die Sonne ist untergegangen. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
+            ("Maghrib ist da 🌥️", "Das Abendgebet beginnt jetzt. Mach Wuḍūʾ und bete Maghrib. 🤲"),
+            ("Komm zum Abendgebet 🌥️", "Der Tag geht zu Ende. Mach Wuḍūʾ und bete Maghrib.")
         ],
         "isha": [
             ("Zeit für ʿIshāʾ 🌙", "Das Nachtgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
-            ("ʿIshāʾ ist da 🌙", "Bevor du schlafen gehst, komm, wir beten zusammen. 🤲"),
+            ("ʿIshāʾ ist da 🌙", "Bevor du schlafen gehst, mach Wuḍūʾ und bete ʿIshāʾ. 🤲"),
             ("Komm zum Nachtgebet 🌙", "Mach Wuḍūʾ und bete ʿIshāʾ. Danach kannst du ruhig schlafen.")
         ]
     ]
 
     private static let beforeCopy: [String: [(String, String)]] = [
         "fajr": [
-            ("Gleich ist Fajr 🌅", "In {min} beginnt das Morgengebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
-            ("Bald ist Fajr 🌅", "In {min} ist Zeit für das Morgengebet. Werd langsam wach und mach dich bereit. 🤲"),
-            ("Fajr kommt gleich 🌅", "Noch {min} bis zum Morgengebet. Leg deine Gebetsmatte schon bereit.")
+            ("Gleich ist Fajr 🌤️", "In {min} beginnt das Morgengebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
+            ("Bald ist Fajr 🌤️", "In {min} ist Zeit für das Morgengebet. Werd langsam wach und mach dich bereit. 🤲"),
+            ("Fajr kommt gleich 🌤️", "Noch {min} bis zum Morgengebet. Leg deine Gebetsmatte schon bereit.")
         ],
         "dhuhr": [
             ("Gleich ist Dhuhr ☀️", "In {min} beginnt das Mittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
@@ -129,14 +131,14 @@ final class KidsPrayer {
             ("Dhuhr kommt gleich ☀️", "Noch {min} bis zum Mittagsgebet. Komm, mach dich bereit.")
         ],
         "asr": [
-            ("Gleich ist ʿAṣr 🌤️", "In {min} beginnt das Nachmittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
-            ("Bald ist ʿAṣr 🌤️", "In {min} ist Zeit für das Nachmittagsgebet. Leg deine Gebetsmatte bereit. 🤲"),
-            ("ʿAṣr kommt gleich 🌤️", "Noch {min} bis zum Nachmittagsgebet. Komm, mach dich bereit.")
+            ("Gleich ist ʿAṣr 🌞", "In {min} beginnt das Nachmittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
+            ("Bald ist ʿAṣr 🌞", "In {min} ist Zeit für das Nachmittagsgebet. Leg deine Gebetsmatte bereit. 🤲"),
+            ("ʿAṣr kommt gleich 🌞", "Noch {min} bis zum Nachmittagsgebet. Komm, mach dich bereit.")
         ],
         "maghrib": [
-            ("Gleich ist Maghrib 🌇", "In {min} geht die Sonne unter und Maghrib beginnt. Mach schon Wuḍūʾ. 🕌"),
-            ("Bald ist Maghrib 🌇", "In {min} beginnt das Abendgebet. Leg deine Gebetsmatte bereit. 🤲"),
-            ("Maghrib kommt gleich 🌇", "Noch {min} bis zum Abendgebet. Komm, mach dich bereit.")
+            ("Gleich ist Maghrib 🌥️", "In {min} geht die Sonne unter und Maghrib beginnt. Mach schon Wuḍūʾ. 🕌"),
+            ("Bald ist Maghrib 🌥️", "In {min} beginnt das Abendgebet. Leg deine Gebetsmatte bereit. 🤲"),
+            ("Maghrib kommt gleich 🌥️", "Noch {min} bis zum Abendgebet. Komm, mach dich bereit.")
         ],
         "isha": [
             ("Gleich ist ʿIshāʾ 🌙", "In {min} beginnt das Nachtgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
@@ -375,7 +377,7 @@ final class KidsPrayer {
                 return
             }
             let c = UNMutableNotificationContent()
-            c.title = "Zeit für Maghrib 🌇"
+            c.title = "Zeit für Maghrib 🌥️"
             c.body = "Das ist nur eine Probe. So erinnert dich TAWḤĪD KIDS an die Gebetszeiten. 🕌"
             c.sound = .default
             c.threadIdentifier = "kids.prayer"

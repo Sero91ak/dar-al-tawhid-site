@@ -16,10 +16,10 @@ var LABELS={fajr:"Morgengebet",dhuhr:"Mittagsgebet",asr:"Nachmittagsgebet",maghr
 var ADV=[[0,"Nur zur Gebetszeit"],[5,"Zusätzlich 5 Minuten vorher"],[10,"Zusätzlich 10 Minuten vorher"],[15,"Zusätzlich 15 Minuten vorher"]];
 /* Example texts (variant 0). The device rotates 3 variants per prayer; emojis are for notifications only. */
 var PREVIEW={
- fajr:{now:["Zeit für Fajr 🌅","Das Morgengebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist Fajr 🌅","In {min} beginnt das Morgengebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]},
+ fajr:{now:["Zeit für Fajr 🌤️","Das Morgengebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist Fajr 🌤️","In {min} beginnt das Morgengebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]},
  dhuhr:{now:["Zeit für Dhuhr ☀️","Das Mittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist Dhuhr ☀️","In {min} beginnt das Mittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]},
- asr:{now:["Zeit für ʿAṣr 🌤️","Das Nachmittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist ʿAṣr 🌤️","In {min} beginnt das Nachmittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]},
- maghrib:{now:["Zeit für Maghrib 🌇","Die Sonne ist untergegangen. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist Maghrib 🌇","In {min} geht die Sonne unter und Maghrib beginnt. Mach schon Wuḍūʾ. 🕌"]},
+ asr:{now:["Zeit für ʿAṣr 🌞","Das Nachmittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist ʿAṣr 🌞","In {min} beginnt das Nachmittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]},
+ maghrib:{now:["Zeit für Maghrib 🌥️","Die Sonne ist untergegangen. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist Maghrib 🌥️","In {min} geht die Sonne unter und Maghrib beginnt. Mach schon Wuḍūʾ. 🕌"]},
  isha:{now:["Zeit für ʿIshāʾ 🌙","Das Nachtgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist ʿIshāʾ 🌙","In {min} beginnt das Nachtgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]}
 };
 function previewPhrase(n){return n===1?"1 Minute":n+" Minuten"}

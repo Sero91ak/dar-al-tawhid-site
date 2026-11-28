@@ -217,7 +217,7 @@ final class KidsPush: NSObject, UNUserNotificationCenterDelegate {
     // notification texts (narrow exception to KIDS_NO_SYSTEM_EMOJI; not in the UI).
     private static let learnCopy: [(String, String)] = [
         ("Hallo, kleiner Lernstern 🌟", "Deine Lernakademie freut sich auf dich."),
-        ("Zeit für die Lernakademie 📚", "Ein neues Stück Wissen wartet auf dich. Komm, wir lernen zusammen!"),
+        ("Zeit für die Lernakademie 📚", "Ein neues Stück Wissen wartet auf dich. Öffne die Lernakademie und lerne weiter."),
         ("Kleine Schritte, großer Lohn 🌱", "Schon ein paar Minuten Lernen machen dein Herz froh."),
         ("Bereit zum Lernen? 📚", "In der Lernakademie wartet heute dein nächstes Thema."),
         ("Weiter geht's! 🌟", "Mach dort weiter, wo du aufgehört hast. Du schaffst das!"),

@@ -11,8 +11,8 @@ const push = read("ios/DarAlTawhidKids/DarAlTawhidKids/KidsPush.swift");
 const pbx = read("ios/DarAlTawhidKids/DarAlTawhidKids.xcodeproj/project.pbxproj");
 const stage = read("kids/prayer-stage-v1261.js");
 const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2B50}\u{2728}]/u;
-// Narrow allowlist: prayer-notification emojis only (Fajr dawn, Dhuhr sun, ʿAṣr pale sun, Maghrib sunset, ʿIshāʾ moon, mosque, praying hands).
-const allowed = /[🌅☀️🌤️🌇🌙🕌🤲]/gu;
+// Narrow allowlist: Fajr 🌤️, Dhuhr ☀️, ʿAṣr 🌞, Maghrib 🌥️, ʿIshāʾ 🌙, mosque, praying hands.
+const allowed = /[🌤️☀️🌞🌥️🌙🕌🤲]/gu;
 const withoutAllowed = (s) => s.replace(allowed, "");
 assert(/if\(!bridge\(\)\)return;/.test(web), "web module inert without native bridge");
 assert(!/fetch\(|XMLHttpRequest|onesignal|open-meteo|<script/i.test(web), "web module: no network/third party");
@@ -33,13 +33,15 @@ assert(!emoji.test(eng), "engine must stay emoji-free (pure maths)");
 assert(!emoji.test(withoutAllowed(sch)), "scheduler has unexpected emoji outside the notification allowlist");
 assert(!emoji.test(withoutAllowed(web)), "web module has unexpected emoji outside the notification preview allowlist");
 assert(!/Serhat/i.test(sch) && !/Serhat/i.test(web) && !/Serhat/i.test(eng), "must not contain a personal name");
+assert(!/wir beten|wir lernen|beten zusammen|lernen zusammen|gemeinsam beten/i.test(sch+web), "notification copy must address the child alone");
 for (const t of ["Zeit für Fajr", "Gleich ist Fajr", "Zeit für Dhuhr", "Gleich ist Dhuhr", "Zeit für ʿAṣr", "Gleich ist ʿAṣr", "Zeit für Maghrib", "Gleich ist Maghrib", "Zeit für ʿIshāʾ", "Gleich ist ʿIshāʾ", "Wuḍūʾ", "Gebetsmatte"]) {
   assert(sch.includes(t), "copy missing: " + t);
 }
-for (const e of ["🌅", "☀️", "🌤️", "🌇", "🌙"]) assert(sch.includes(e) && web.includes(e), "prayer emoji missing: " + e);
+for (const e of ["🌤️", "☀️", "🌞", "🌥️", "🌙"]) assert(sch.includes(e) && web.includes(e), "prayer emoji missing: " + e);
+assert(!/🌅|🌇/.test(sch+web), "retired Fajr 🌅 / Maghrib 🌇 must not remain");
 // Three rotating variants for both "at time" and "X minutes before", every prayer:
 // the distinctive prayer emoji appears once in each of the 6 titles (3 now + 3 before).
-for (const [key, e] of [["fajr","🌅"],["dhuhr","☀️"],["asr","🌤️"],["maghrib","🌇"],["isha","🌙"]]) {
+for (const [key, e] of [["fajr","🌤️"],["dhuhr","☀️"],["asr","🌞"],["maghrib","🌥️"],["isha","🌙"]]) {
   const n = sch.split(e).length - 1;
   assert(n >= 6, key + " should have at least 6 titles with " + e + ", got " + n);
 }

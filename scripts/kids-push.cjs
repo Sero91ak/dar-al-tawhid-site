@@ -101,7 +101,7 @@ function copyFor(category, items) {
     const t = items[0] && items[0].title;
     return {
       title: "Neues Thema in der Lernakademie 📚",
-      body: t ? `Heute neu: ${t}. Komm, wir lernen es zusammen!` : "Ein neues Thema wartet auf dich. Komm, wir lernen es zusammen!",
+      body: t ? `Heute neu: ${t}. Öffne die Lernakademie und lerne es.` : "Ein neues Thema wartet auf dich. Öffne die Lernakademie und lerne es.",
       path: "/kids/akademie/index.html"
     };
   }

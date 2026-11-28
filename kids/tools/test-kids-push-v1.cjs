@@ -37,6 +37,7 @@ for (const [n, s] of [["swift", swift], ["worker", worker], ["script", script]])
 }
 for (const [n, s] of [["web", web], ["swift", swift], ["worker", worker], ["script", script]]) {
   assert(!/Serhat/i.test(s), n + " must not contain a personal name");
+  assert(!/wir beten|wir lernen|beten zusammen|lernen zusammen|gemeinsam beten/i.test(s), n + " must address the child alone");
 }
 assert(swift.includes("Hallo, kleiner Lernstern 🌟") && worker.includes("Eine neue Geschichte ist da 📖") && script.includes("Neues Thema in der Lernakademie 📚"), "notification titles keep their child-friendly emoji");
 const { detect, buildPayload } = require(path.join(root, "scripts/kids-push.cjs"));
