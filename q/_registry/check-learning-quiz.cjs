@@ -85,4 +85,78 @@ assert.ok(colorContrast("#245B35","#E8F3E8")>=4.5,"positive feedback must meet W
 assert.ok(colorContrast("#873B37","#F9ECE8")>=4.5,"negative feedback must meet WCAG AA normal text");
 
 
+/* LEARNING_QUIZ_SHARED_V1 — every /lernen/ quiz page (not only Q46).
+ * Shared-template pages: structure, data integrity (nine locales, one statement and
+ * explanation per question), meta tags, theme, accessibility, no Q links (Q47+ gate).
+ * Legacy pages: German fallback opt-in and shared skin/engine loaded before the locale runtime. */
+const LOCALES=["de","ar","en","tr","ku","ckb","bs","fr","es"];
+const need=(v,re,label)=>assert.ok(re.test(v),label);
+const HUBS=new Set(["beitrag","frauen-wissen"]); // dynamic hubs with their own validators
+const sharedCss=fs.readFileSync(path.join(root,"assets/learning-quiz.css"),"utf8");
+const sharedJs=fs.readFileSync(path.join(root,"assets/learning-quiz.js"),"utf8");
+new vm.Script(sharedJs,{filename:"learning-quiz.js"});
+for(const [re,label] of [
+  [/html\[data-q-theme="dark"\]\{/,"dark tokens"],[/html\[data-q-theme="light"\]/,"light tokens"],
+  [/"LQ Naskh"/,"Arabic Naskh font"],[/--lq-scale:1\.2/,"Arabic size scale"],[/:focus-visible\{outline:3px/,"visible focus ring"],
+  [/prefers-reduced-motion:reduce/,"reduced motion"],[/border-inline-start/,"logical RTL properties"],[/LEARNING_QUIZ_LEGACY_SKIN_V1/,"legacy skin"],
+  [/html\.lq-embedded body\.lq-page \.lq-home\{display:none\}/,"no Home inside the embedded app reader"]])
+  need(sharedCss,re,"learning-quiz.css: "+label+" missing");
+for(const [re,label] of [[/dar-quellen-royal-theme/,"Q theme sync"],[/darAdultPreferredLocaleV1/,"shared locale key"],
+  [/data-dar-no-translate","lernen-de-fallback"/,"German fallback guard"],[/notice:/,"fallback notice text"],[/window\.self!==window\.top/,"embedded detection"]])
+  need(sharedJs,re,"learning-quiz.js: "+label+" missing");
+for(const code of LOCALES)assert.ok(new RegExp("\\n "+code+":\\{home:").test(sharedJs),"learning-quiz.js UI strings missing for "+code);
+const slugs=fs.readdirSync(path.join(root,"lernen"),{withFileTypes:true}).filter(d=>d.isDirectory()&&fs.existsSync(path.join(root,"lernen",d.name,"index.html"))).map(d=>d.name);
+let sharedCount=0,legacyCount=0;
+for(const slug of slugs){
+  if(HUBS.has(slug))continue;
+  const page=fs.readFileSync(path.join(root,"lernen",slug,"index.html"),"utf8"),L="lernen/"+slug+": ";
+  need(page,/<body[^>]*class="[^"]*\bheritage-learning\b/,L+"shared heritage class missing");
+  need(page,new RegExp('<link rel="canonical" href="https://dar-al-tawhid\\.de/lernen/'+slug+'/">'),L+"canonical URL wrong");
+  assert.ok(!/هذا القسم غير متاح باللغة المختارة/.test(page),L+"static placeholder text");
+  if(page.includes('id="lq-config"')){
+    sharedCount++;
+    const cfg=JSON.parse(page.match(/<script type="application\/json" id="lq-config">([\s\S]*?)<\/script>/)[1]);
+    const data=JSON.parse(page.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/)[1]);
+    assert.ok(Number.isInteger(cfg.q)&&cfg.q>0,L+"Q number missing");
+    assert.ok(Array.isArray(cfg.keys)&&cfg.keys.length>=3&&cfg.keys.every(k=>typeof k==="boolean"),L+"answer keys invalid");
+    assert.ok(cfg.keys.includes(true)&&cfg.keys.includes(false),L+"answer positions must vary");
+    for(const code of LOCALES){
+      const d=data.loc[code],u=data.ui[code];
+      assert.ok(d&&u,L+"locale "+code+" missing");
+      assert.ok(typeof d[0]==="string"&&d[0].trim(),L+code+" topic title missing");
+      const qs=d[cfg.question];
+      assert.ok(Array.isArray(qs)&&qs.length===cfg.keys.length&&qs.every(x=>typeof x==="string"&&x.trim()),L+code+" statements incomplete");
+      for(let i=0;i<cfg.keys.length;i++){
+        const ex=Array.isArray(cfg.explain)?d[cfg.explain[i]]:(d[cfg.explain]||[])[i];
+        assert.ok(typeof ex==="string"&&ex.trim().length>8,L+code+" explanation "+(i+1)+" missing");
+      }
+      for(const k of [0,10,11,12,13,14,15,16,17])assert.ok(typeof u[k]==="string"&&u[k].trim(),L+code+" UI label "+k+" missing");
+    }
+    need(page,/\/assets\/learning-quiz\.css\?v=/,L+"shared CSS missing");
+    need(page,/\/assets\/learning-quiz\.js\?v=/,L+"shared engine missing");
+    need(page,/<h1 class="lq-title" id="title">/,L+"topic must be the H1");
+    assert.ok(!/<title>[^<]*· Q\d+/.test(page),L+"title must not carry the internal Q number");
+    for(const re of [/<meta name="description" content="[^"]{20,}">/,/<meta property="og:title"/,/<meta property="og:image"/,/<meta property="og:url" content="https:\/\/dar-al-tawhid\.de\/lernen\//,/<link rel="icon"/])
+      need(page,re,L+"meta tag missing: "+re);
+    for(const id of ["lqHome","themeToggle","language","lqSource","question","yes","no","feedback","next","result","again","lqTrack","lqNotice"])
+      need(page,new RegExp('id="'+id+'"'),L+"#"+id+" missing");
+    need(page,/id="feedback" role="status" aria-live="polite"/,L+"feedback must be announced");
+    need(page,/id="next" disabled/,L+"next must wait for an answer");
+    need(page,/id="result" hidden/,L+"separate result stage missing");
+    need(page,/data-dar-no-translate="qsource-nine-locales"/,L+"nine-locale page must not be auto-translated");
+    assert.equal((page.match(/<option value="/g)||[]).length,9,L+"language picker needs nine options");
+    assert.ok(!/<a\b[^>]*href=["']\/q\/\d+/i.test(page),L+"quiz page must not contain Q links (QUIZ_SOURCE_SEPARATION_GATE)");
+  }else{
+    legacyCount++;
+    const locs=(page.match(/<html[^>]*data-lq-locales="([^"]+)"/)||[])[1];
+    assert.ok(locs&&locs.split(",").includes("de"),L+"legacy page must declare its real languages (data-lq-locales)");
+    const engine=page.indexOf("/assets/learning-quiz.js"),head=page.indexOf("</head>");
+    assert.ok(engine>0&&engine<head,L+"shared engine must load in <head> before the deferred locale runtime");
+    if(slug!=="wissen-adab")need(page,/<body[^>]*class="[^"]*\blq-skin\b/,L+"shared legacy skin missing");
+  }
+}
+assert.ok(sharedCount>=8,"expected at least eight shared-template quiz pages, found "+sharedCount);
+console.log("OK: shared learning template – "+sharedCount+" template pages, "+legacyCount+" legacy pages with German fallback and shared skin.");
+
+
 console.log("OK: Q46 four-question single-screen quiz, source-grounded content, Salbei quiz feedback contrast, scripts.");
