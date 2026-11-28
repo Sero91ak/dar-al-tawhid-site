@@ -213,14 +213,16 @@ final class KidsPush: NSObject, UNUserNotificationCenterDelegate {
 
     // MARK: Local learning reminder
 
+    // KIDS_PUSH_COPY_V1: 1 child-friendly emoji allowed ONLY in these local
+    // notification texts (narrow exception to KIDS_NO_SYSTEM_EMOJI; not in the UI).
     private static let learnCopy: [(String, String)] = [
-        ("Hallo, kleiner Lernstern", "Deine Lernakademie freut sich auf dich."),
-        ("Zeit für die Lernakademie", "Ein neues Stück Wissen wartet auf dich. Komm, wir lernen zusammen!"),
-        ("Kleine Schritte, großer Lohn", "Schon ein paar Minuten Lernen machen dein Herz froh."),
-        ("Bereit zum Lernen?", "In der Lernakademie wartet heute dein nächstes Thema."),
-        ("Weiter geht's!", "Mach dort weiter, wo du aufgehört hast. Du schaffst das!"),
-        ("Wissen ist ein Licht", "Komm in die Lernakademie und entdecke heute etwas Schönes."),
-        ("Lernzeit!", "Hör zu, schau hin und lerne etwas Neues über deinen Dīn.")
+        ("Hallo, kleiner Lernstern 🌟", "Deine Lernakademie freut sich auf dich."),
+        ("Zeit für die Lernakademie 📚", "Ein neues Stück Wissen wartet auf dich. Komm, wir lernen zusammen!"),
+        ("Kleine Schritte, großer Lohn 🌱", "Schon ein paar Minuten Lernen machen dein Herz froh."),
+        ("Bereit zum Lernen? 📚", "In der Lernakademie wartet heute dein nächstes Thema."),
+        ("Weiter geht's! 🌟", "Mach dort weiter, wo du aufgehört hast. Du schaffst das!"),
+        ("Wissen ist ein Licht ✨", "Komm in die Lernakademie und entdecke heute etwas Schönes."),
+        ("Lernzeit! 📚", "Hör zu, schau hin und lerne etwas Neues über deinen Dīn.")
     ]
 
     private func scheduleLearning(_ p: Prefs) {

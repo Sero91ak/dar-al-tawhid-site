@@ -41,11 +41,13 @@ async function uuid(seed) {
 
 function copyFor(item) {
   const kind = String(item?.kind || "story");
+  /* KIDS_PUSH_COPY_V1: 1 child-friendly emoji in the notification title only
+     (narrow exception to KIDS_NO_SYSTEM_EMOJI; not used in the Kids UI). */
   const titleMap = {
-    story: "Eine neue Geschichte ist da",
-    quiz: "Ein neues Quiz wartet auf dich",
-    game: "Ein neues Spiel ist da",
-    lesson: "Neues Thema in der Lernakademie"
+    story: "Eine neue Geschichte ist da 📖",
+    quiz: "Ein neues Quiz wartet auf dich 🌟",
+    game: "Ein neues Spiel ist da 🎯",
+    lesson: "Neues Thema in der Lernakademie 📚"
   };
   const name = String(item?.title || "").trim();
   return {

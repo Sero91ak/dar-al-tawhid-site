@@ -95,20 +95,20 @@ function uuidFrom(seed) {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${((parseInt(h.slice(16, 18), 16) & 0x3f) | 0x80).toString(16)}${h.slice(18, 20)}-${h.slice(20, 32)}`;
 }
 
-/** Child-friendly copy. Never contains a personal name of the publisher. */
+/** Child-friendly copy (KIDS_PUSH_COPY_V1: 1 emoji in the title only; never a personal name). */
 function copyFor(category, items) {
   if (category === "topics") {
     const t = items[0] && items[0].title;
     return {
-      title: "Neues Thema in der Lernakademie",
+      title: "Neues Thema in der Lernakademie 📚",
       body: t ? `Heute neu: ${t}. Komm, wir lernen es zusammen!` : "Ein neues Thema wartet auf dich. Komm, wir lernen es zusammen!",
       path: "/kids/akademie/index.html"
     };
   }
   if (items.length === 1) {
-    return { title: "Eine neue Geschichte ist da", body: `${items[0].what}: ${items[0].title}. Hör gleich rein!`, path: "/kids/start" };
+    return { title: "Eine neue Geschichte ist da 📖", body: `${items[0].what}: ${items[0].title}. Hör gleich rein!`, path: "/kids/start" };
   }
-  return { title: "Neue Geschichten sind da", body: `${items.length} neue Geschichten warten auf dich. Hör gleich rein!`, path: "/kids/start" };
+  return { title: "Neue Geschichten sind da 📖", body: `${items.length} neue Geschichten warten auf dich. Hör gleich rein!`, path: "/kids/start" };
 }
 
 function buildPayload(category, items, { testSubscription = "", seed = "" } = {}) {
