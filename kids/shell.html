@@ -8,18 +8,21 @@
 html.kids-visitor-booting,html.kids-visitor-booting body{margin:0;background:#07152f!important;overflow:hidden!important;color-scheme:dark}
 html.kids-visitor-booting body>:not(#kids-visitor-boot):not(script){visibility:hidden!important}
 #kids-visitor-boot{display:none!important}
-html.kids-visitor-booting #kids-visitor-boot{position:fixed!important;inset:0!important;z-index:2147483645!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden;background:#07152f!important;visibility:visible!important;color:#fff5d8;text-align:center;font-family:system-ui,sans-serif;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box}
-html.kids-visitor-booting #kids-visitor-boot::before{content:"";position:absolute;inset:-8%;background:#07152f url("/kids/assets/kids-splash-20261017-v1.jpg") center/cover no-repeat;filter:blur(18px);transform:scale(1.08);pointer-events:none}
-#kids-visitor-boot .ktb-poster{position:relative;flex:none;width:min(100%,56.25dvh);height:auto;max-width:100%;max-height:100%;aspect-ratio:9/16;overflow:hidden;background:#07152f url("/kids/assets/kids-splash-20261017-v1.jpg") center/100% 100% no-repeat}
-#kids-visitor-boot .ktb-loading{position:absolute;top:81%;left:7%;width:86%;z-index:2}
-#kids-visitor-boot .ktb-progress-labels{display:grid;grid-template-columns:28px 1fr 44px;gap:7px;align-items:center}
-#kids-visitor-boot .ktb-track{height:clamp(21px,3.45dvh,36px);border-radius:99px;border:2px solid #f3b83d;background:#002654;overflow:hidden;padding:3px}
+#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-20261017-v1.jpg");--ktb-ar:.5625;--ktb-bar-top:81.05%;--ktb-bar-w:86%;--ktb-tf:.031;--ktb-pf:.026;--ktb-ph:max(100dvh,calc(100vw / var(--ktb-ar)))}
+@media (min-aspect-ratio:62/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-tablet-20261128-v1.jpg");--ktb-ar:.75;--ktb-bar-top:81.5%;--ktb-bar-w:56%;--ktb-tf:.028;--ktb-pf:.024}}
+@media (min-aspect-ratio:85/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-wide-20261128-v1.jpg");--ktb-ar:1.7778;--ktb-bar-top:85.8%;--ktb-bar-w:34%;--ktb-tf:.024;--ktb-pf:.020}}
+html.kids-visitor-booting #kids-visitor-boot{position:fixed!important;inset:0!important;z-index:2147483645!important;display:flex!important;align-items:center;justify-content:center;overflow:hidden;background:#07152f!important;visibility:visible!important;color:#fff5d8;text-align:center;font-family:system-ui,sans-serif;box-sizing:border-box}
+#kids-visitor-boot .ktb-poster{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;width:max(100vw,calc(100dvh * var(--ktb-ar)));height:max(100dvh,calc(100vw / var(--ktb-ar)));background:#07152f var(--ktb-art) center/100% 100% no-repeat}
+#kids-visitor-boot .ktb-loading{position:absolute;top:var(--ktb-bar-top);left:50%;transform:translateX(-50%);width:min(var(--ktb-bar-w),90vw);z-index:2}
+@media (min-aspect-ratio:19/10){#kids-visitor-boot .ktb-poster{top:auto;bottom:0;transform:translateX(-50%)}}
+#kids-visitor-boot .ktb-progress-labels{display:grid;grid-template-columns:minmax(21px,.11fr) minmax(0,1fr) minmax(34px,.13fr);gap:7px;align-items:center}
+#kids-visitor-boot .ktb-track{height:clamp(18px,calc(var(--ktb-ph) * var(--ktb-tf)),40px);border-radius:99px;border:2px solid #f3b83d;background:#002654;overflow:hidden;padding:3px}
 #kids-visitor-boot .ktb-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(#ffeda1,#e9a30c)}
-#kids-visitor-boot .ktb-percent{margin:7px 0 0;font-weight:900;font-size:clamp(20px,4.2vw,29px);color:#ffd16a}
+#kids-visitor-boot .ktb-percent{margin:clamp(3px,calc(var(--ktb-ph) * .006),10px) 0 0;font-weight:900;font-size:clamp(16px,calc(var(--ktb-ph) * var(--ktb-pf)),34px);color:#ffd16a}
 #kids-visitor-boot .ktb-recover{display:none}
 </style>
 <link rel="preload" as="image" href="/kids/assets/kids-splash-20261017-v1.jpg">
-<link rel="stylesheet" href="/kids/splash-visitor-v1.css?v=20261128-fit" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/kids/splash-visitor-v1.css?v=20261128-bleed" media="print" onload="this.media='all'">
 <script defer src="/kids/splash-visitor-v1.js?v=20261018-1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
