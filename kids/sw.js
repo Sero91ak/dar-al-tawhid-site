@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1469";
+const CACHE_NAME="dar-al-tawhid-kids-v1482";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -6,6 +6,16 @@ const KIDS_BUILD_ID="kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren";
 const DUA_AUDIO_RUNTIME="1244";
 // QUIZ_HOME_RESTORE_V1225: refresh installed PWAs with the restored Quiz entry.
 const CORE_PRECACHE=[
+  "/kids/kids-fonts-v1.css?v=1482",
+  "/kids/assets/fonts/cinzel-latin.woff2",
+  "/kids/assets/fonts/cinzel-latin-ext.woff2",
+  "/kids/assets/fonts/fredoka-latin.woff2",
+  "/kids/assets/fonts/fredoka-latin-ext.woff2",
+  "/kids/assets/fonts/noto-naskh-arabic-arabic.woff2",
+  "/kids/kids-local-geocode-v1.js?v=1482",
+  "/kids/kids-quran-audio-v1.js?v=1482",
+  "/kids/kids-parent-gate-v1.js?v=1482",
+  "/kids/datenschutz.html",
   "/kids/splash-visitor-v1.css?v=20261018-1",
   "/kids/splash-visitor-v1.js?v=20261018-1",
   "/kids/assets/kids-splash-20261017-v1.jpg",
@@ -15,7 +25,7 @@ const CORE_PRECACHE=[
   "/kids/kids-motion-v1422.css?v=1422",
   "/kids/kids-girl-palette-authority-v1427.css?v=1428",
   "/kids/kids-academy-girl-seam-v1421.css?v=1422",
-  "/kids/kids-academy-portal-v1421.js?v=1425",
+  "/kids/kids-academy-portal-v1421.js?v=1428-dock",
   "/kids/assets/kids-icons/learning-book-3d-v1422.png?v=1422",
   "/kids/assets/kids-icons/dua-real-v12.png?v=1421",
   "/kids/kids-ui-contract-v1420.css?v=1425",
@@ -204,7 +214,7 @@ const CORE_PRECACHE=[
   "/kids/kids-touch-rail.css?v=17",
   "/kids/kids-card-interaction.js?v=7",
   "/kids/kids-age-typography.js?v=3",
-  "/kids/owner-voice.js?v=20261026-premium1&v4only=20261027",
+  "/kids/owner-voice.js?v=20261127-sidq-asidq",
   "/kids/dua-smart-learn.css?v=1261",
   "/kids/dua-layout-v1259.css?v=1311",
   "/kids/dua-learn-cinema-v1261.css?v=1261",
@@ -307,7 +317,7 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/global-detail-dock-v1247.css?v=1428",
   "/kids/global-detail-dock-v1247.js?v=1428",
   "/kids/kids-ui-contract-v1420.css?v=1425",
-  "/kids/kids-academy-portal-v1421.js?v=1425",
+  "/kids/kids-academy-portal-v1421.js?v=1428-dock",
   "/kids/kids-academy-girl-seam-v1421.css?v=1422",
   "/kids/kids-nav-v1421.css?v=1422",
   "/kids/start",
@@ -362,8 +372,8 @@ const KIDS_BOOT_PRECACHE=[
 "/kids/akademie/curriculum-v28.js?v=20261012-28",
   "/kids/akademie/curriculum-v29.js?v=20261012-29",
   "/kids/akademie/school-progress-v11.js?v=20261012-31",
-  "/kids/owner-voice.js?v=academy-serhat-v1-20261010",
-  "/kids/data/academy-audio.json?v=20261126-v4-fill"
+  "/kids/owner-voice.js?v=20261127-sidq-asidq",
+  "/kids/data/academy-audio.json?v=20261127-sidq-asidq"
 ];
 
 function addQuiet(cache,url){
@@ -679,8 +689,8 @@ const KIDS_OFFLINE_SEEDS=[
   "/kids/akademie/curriculum-v28.js?v=20261012-28",
   "/kids/akademie/curriculum-v29.js?v=20261012-29",
   "/kids/akademie/school-progress-v11.js?v=20261012-31",
-  "/kids/owner-voice.js?v=academy-serhat-v1-20261010",
-  "/kids/data/academy-audio.json?v=20261126-v4-fill",
+  "/kids/owner-voice.js?v=20261127-sidq-asidq",
+  "/kids/data/academy-audio.json?v=20261127-sidq-asidq",
   "/kids/data/owner-voice-audio.json?v=2",
   "/kids/data/dua-audio.json?v=8",
   "/kids/data/dua-arabic-audio.json?v=8",
