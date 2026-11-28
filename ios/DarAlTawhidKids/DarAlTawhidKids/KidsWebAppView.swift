@@ -69,6 +69,7 @@ struct KidsWebAppView: UIViewRepresentable {
         webView.alpha = 1
 
         context.coordinator.attach(webView)
+        context.coordinator.installOuterScrollGuard(webView)
         context.coordinator.loadKidsHome(in: webView)
         return webView
     }
@@ -77,6 +78,7 @@ struct KidsWebAppView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
         private weak var webView: WKWebView?
+        private var outerScrollGuard: NSKeyValueObservation?
         private var hasPresentedInitialPage = false
         private var remoteCommandsReady = false
         private var nowPlayingArt: UIImage?
@@ -235,7 +237,25 @@ struct KidsWebAppView: UIViewRepresentable {
         }
 #endif
 
+        /// The Kids web app scrolls inside its own .shell container; the outer WKWebView scroll view
+        /// must always rest at zero. WebKit can nudge it by the top safe-area inset (status bar /
+        /// Dynamic Island) after a safe-area or viewport change, which shifts the whole page up
+        /// under the clock. Pull it back whenever the document itself has nothing to scroll.
+        func installOuterScrollGuard(_ webView: WKWebView) {
+            outerScrollGuard = webView.scrollView.observe(\.contentOffset, options: [.new]) { [weak self] scrollView, _ in
+                self?.restoreOuterScrollIfNeeded(scrollView)
+            }
+        }
+
+        private func restoreOuterScrollIfNeeded(_ scrollView: UIScrollView) {
+            guard !scrollView.isTracking, !scrollView.isDragging, !scrollView.isDecelerating else { return }
+            guard scrollView.contentSize.height <= scrollView.bounds.height + 1,
+                  abs(scrollView.contentOffset.y) > 0.5 else { return }
+            scrollView.setContentOffset(.zero, animated: false)
+        }
+
         @objc private func appDidBecomeActive() {
+            if let scrollView = webView?.scrollView { restoreOuterScrollIfNeeded(scrollView) }
             UIApplication.shared.isIdleTimerDisabled = readingKeepsScreenAwake
             guard hasKidsNowPlaying else { return }
             webView?.evaluateJavaScript(
