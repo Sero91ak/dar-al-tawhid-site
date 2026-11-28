@@ -5242,31 +5242,27 @@ html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain #less
 </style>
 
 <style id="kids-academy-dock-clearance-v1473">
-/* Keep the existing look. The lesson column ends above the real Kids tab bar
-   so play buttons are never painted underneath it, on any aspect ratio. */
+/* V1484: the lesson column (scrollport + in-flow footer buttons) ends right above
+   the real Kids tab bar, so play/next buttons are never painted under it.
+   --kids-academy-dock-clearance is MEASURED by the parent (viewport height minus
+   dock top, plus a small gap) and therefore already contains the bottom safe area.
+   Do NOT add env(safe-area-inset-bottom) here again: that counted the home-indicator
+   area twice and left a ~50px dark strip above the dock with the card cut off. */
 html body[data-kids-portal="true"][data-academy-view="lesson"] > main.wrap > #lessonMain.lesson-main:not([hidden]){
-  /* Win over V1445 padding-bottom:0. Shrink the flex column so it stops above the dock. */
   box-sizing:border-box!important;
-  padding-bottom:calc(var(--kids-academy-dock-clearance) + 8px + env(safe-area-inset-bottom,0px))!important;
+  padding-bottom:max(0px,calc(var(--kids-academy-dock-clearance) - 6px))!important;
 }
 html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain #stageSurface > .lesson-stage:not([hidden]){
-  /* Do not vertically center a short card into the dock overlay zone. */
   margin-top:0!important;
   margin-bottom:0!important;
 }
 html body[data-kids-portal="true"] :is(#academyHome,#academySubject){
-  padding-bottom:calc(var(--kids-academy-dock-clearance) + 24px + env(safe-area-inset-bottom,0px))!important;
-  scroll-padding-block-end:calc(var(--kids-academy-dock-clearance) + 24px + env(safe-area-inset-bottom,0px))!important;
+  padding-bottom:calc(var(--kids-academy-dock-clearance) + 16px)!important;
+  scroll-padding-block-end:calc(var(--kids-academy-dock-clearance) + 16px)!important;
 }
 html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain #stageSurface{
-  /* The scrollport itself now ends above the dock; only a modest inner gap remains. */
-  padding-bottom:24px!important;
-  scroll-padding-block-end:24px!important;
-}
-html body[data-kids-portal="true"][data-academy-view="lesson"][data-academy-step="0"] #lessonMain #stageSurface{
-  /* Welcome: room for the in-lesson primary action, without counting the dock twice. */
-  padding-bottom:98px!important;
-  scroll-padding-block-end:98px!important;
+  padding-bottom:16px!important;
+  scroll-padding-block-end:16px!important;
 }
 html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain .focus-page-navigation,
 html body[data-kids-portal="true"][data-academy-view="lesson"] #lessonMain .stage-audio{
