@@ -46,4 +46,12 @@ for (const [key, e] of [["fajr","🌤️"],["dhuhr","☀️"],["asr","🌞"],["m
   assert(n >= 6, key + " should have at least 6 titles with " + e + ", got " + n);
 }
 assert(web.includes("kppPreview") && web.includes("So klingt eine Erinnerung"), "Eltern sheet previews a notification");
+// Boy/girl colour world: no hard-coded gold left in the Eltern cards/sheets (both modules).
+for (const f of ["kids/kids-prayer-push-v1.js", "kids/kids-push-v1.js"]) {
+  const src = fs.readFileSync(path.join(__dirname, "..", "..", f), "utf8");
+  const body = src.slice(src.indexOf("function css(){"), src.indexOf("function build(){"));
+  assert(!/#e5c47d|rgba\(229,196,125/i.test(body), f + ": accent colours must come from --kp-* theme variables");
+  assert(src.includes('data-kp-theme="girl"') || src.includes('data-kp-theme=\\"girl\\"'), f + ": girl palette present");
+  assert(src.includes('getAttribute("data-gender")'), f + ": follows the app's boy/girl profile");
+}
 console.log("PASS KIDS_PRAYER_V1: local-only, parent gate, main-app maths, notification-emoji allowlist, 3 variants × 5 prayers");
