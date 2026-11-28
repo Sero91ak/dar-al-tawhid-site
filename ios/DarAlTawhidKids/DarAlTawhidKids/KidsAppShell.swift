@@ -20,6 +20,14 @@ enum KidsAppShell {
     static let hosts: Set<String> = ["dar-al-tawhid.de", "www.dar-al-tawhid.de"]
 #endif
 
+    /// KIDS_PUSH_V1: only relative /kids paths from a notification may be opened, always on our own host.
+    static func urlForPushPath(_ raw: String) -> URL? {
+        let path = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard path.hasPrefix("/kids"), !path.contains(".."), !path.contains("//"), path.count <= 300 else { return nil }
+        guard let url = URL(string: "https://\(canonicalHost)\(path)"), isKidsURL(url) else { return nil }
+        return url
+    }
+
     static func isOwnHost(_ url: URL) -> Bool {
         guard let host = url.host?.lowercased() else { return false }
         return hosts.contains(host)

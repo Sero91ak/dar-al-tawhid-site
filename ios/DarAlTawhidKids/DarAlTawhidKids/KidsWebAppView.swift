@@ -17,6 +17,7 @@ struct KidsWebAppView: UIViewRepresentable {
         configuration.defaultWebpagePreferences.allowsContentJavaScript = true
         configuration.userContentController.add(context.coordinator, name: "darKidsNowPlaying")
         configuration.userContentController.add(context.coordinator, name: "darKidsScreenAwake")
+        configuration.userContentController.add(context.coordinator, name: "darKidsPush")
 
 #if KIDS_CREATOR_TEST
         let officialMarker = ""
@@ -30,6 +31,7 @@ struct KidsWebAppView: UIViewRepresentable {
             window.DAR_IOS_NATIVE_APP=true;
             \(officialMarker)
             window.DAR_KIDS_NATIVE_NOW_PLAYING=true;
+            window.DAR_KIDS_PUSH_NATIVE=true;
             var root=document.documentElement;
             if(root){
               root.classList.add("dar-ios-native-app","kids-ios-app");
@@ -91,6 +93,17 @@ struct KidsWebAppView: UIViewRepresentable {
 
         func attach(_ webView: WKWebView) {
             self.webView = webView
+            KidsPush.shared.replyHandler = { [weak webView] js in
+                webView?.evaluateJavaScript(js, completionHandler: nil)
+            }
+            KidsPush.shared.openHandler = { [weak webView] url in
+                guard let page = webView else { return }
+                page.load(URLRequest(
+                    url: KidsAppShell.inAppURL(from: url),
+                    cachePolicy: .reloadIgnoringLocalCacheData,
+                    timeoutInterval: 30
+                ))
+            }
             NotificationCenter.default.addObserver(
                 self,
                 selector: #selector(appDidBecomeActive),
@@ -141,6 +154,7 @@ struct KidsWebAppView: UIViewRepresentable {
             }
             webView?.configuration.userContentController.removeScriptMessageHandler(forName: "darKidsNowPlaying")
             webView?.configuration.userContentController.removeScriptMessageHandler(forName: "darKidsScreenAwake")
+            webView?.configuration.userContentController.removeScriptMessageHandler(forName: "darKidsPush")
         }
 
         func loadKidsHome(in webView: WKWebView) {
@@ -370,6 +384,12 @@ struct KidsWebAppView: UIViewRepresentable {
                 applyKidsNowPlaying(body)
             case "darKidsScreenAwake":
                 applyKidsScreenAwake(body)
+            case "darKidsPush":
+                // Only our own main-frame Kids page may change reminder settings.
+                guard message.frameInfo.isMainFrame,
+                      let url = message.frameInfo.request.url,
+                      KidsAppShell.isOwnHost(url) else { return }
+                KidsPush.shared.handle(body)
             default:
                 break
             }
