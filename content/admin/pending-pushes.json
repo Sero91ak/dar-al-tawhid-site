@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-27T11:37:12.000Z",
+  "generated": "2026-11-28T12:11:55.000Z",
   "pushes": {
     "wahrer-iman-zeigt-sich-in-den-taten-452": {
       "postId": "wahrer-iman-zeigt-sich-in-den-taten-452",
@@ -2131,6 +2131,50 @@
           "chrome_web_push": 5
         },
         "idempotencyKey": "526809d2-f8b0-4344-aeaf-4b44bdcb5e86"
+      }
+    },
+    "hassan-wara-zweifel-ruhe-20261128-q72-501": {
+      "postId": "hassan-wara-zweifel-ruhe-20261128-q72-501",
+      "filename": "hassan-wara-zweifel-ruhe-20261128-q72.md",
+      "postTitle": "Lass das Zweifelhafte und finde Ruhe",
+      "postPath": "content/posts/hassan-wara-zweifel-ruhe-20261128-q72.md",
+      "publishedAt": "2026-11-28T10:45:00.000Z",
+      "status": "sent",
+      "pushApproved": true,
+      "pushApprovedAt": "2026-11-28T12:11:55.000Z",
+      "sentAt": "2026-11-28T12:11:55.000Z",
+      "updatedAt": "2026-11-28T12:11:55.000Z",
+      "lastError": "",
+      "mustNotResend": true,
+      "liveCheck": {
+        "ok": true,
+        "deploymentRun": 46143044871,
+        "sourceLive": true,
+        "postsIndexParity": true,
+        "qUrl": "https://dar-al-tawhid.de/q/72/",
+        "learnUrl": "https://dar-al-tawhid.de/lernen/hassan-wara-zweifel-ruhe/"
+      },
+      "pushResult": {
+        "target": "DAR_PUSH",
+        "notificationId": "3f7d9a96-08f8-4aa5-b9d7-e9788cc44b60",
+        "successful": 121,
+        "failed": 0,
+        "remaining": 0,
+        "targetUrl": "https://dar-al-tawhid.de/?post=hassan-wara-zweifel-ruhe-20261128-q72-501#post/hassan-wara-zweifel-ruhe-20261128-q72-501",
+        "headings": {
+          "de": "Neuer Beitrag",
+          "en": "New post"
+        },
+        "contents": {
+          "de": "Lass das Zweifelhafte und finde Ruhe",
+          "en": "Leave the Doubtful and Find Peace"
+        },
+        "platforms": {
+          "ios": 107,
+          "safari_web_push": 9,
+          "chrome_web_push": 5
+        },
+        "idempotencyKey": "06aa072e-836b-45d8-b56a-a3d38d628c75"
       }
     }
   }
