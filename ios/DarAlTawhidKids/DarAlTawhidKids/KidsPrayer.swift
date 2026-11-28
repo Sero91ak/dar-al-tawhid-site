@@ -75,13 +75,93 @@ final class KidsPrayer {
         "maghrib": ("Maghrib", "Abendgebet"),
         "isha": ("ʿIshāʾ", "Nachtgebet")
     ]
-    private static let nowLine: [String: String] = [
-        "fajr": "Das Morgengebet beginnt jetzt. Komm, wir beten zusammen.",
-        "dhuhr": "Das Mittagsgebet beginnt jetzt. Zeit, kurz innezuhalten und zu beten.",
-        "asr": "Das Nachmittagsgebet beginnt jetzt. Komm, wir beten zusammen.",
-        "maghrib": "Das Abendgebet beginnt jetzt. Die Sonne ist untergegangen.",
-        "isha": "Das Nachtgebet beginnt jetzt. Bete, bevor du schlafen gehst."
+    // MARK: Notification copy (ages 6–7)
+    //
+    // KIDS_PRAYER_COPY_V1: a narrow, documented exception to KIDS_NO_SYSTEM_EMOJI.
+    // 1–2 child-friendly Unicode emojis are allowed ONLY in these notification
+    // texts (not in the Kids UI). Three variants rotate by local day so a
+    // reschedule does not shuffle the wording. No invented ḥadīth: simple
+    // encouragement (Wuḍūʾ, Gebetsmatte, together). `{min}` becomes
+    // "5 Minuten" / "1 Minute".
+
+    struct NoticeCopy {
+        let title: String
+        let body: String
+    }
+
+    private static let nowCopy: [String: [(String, String)]] = [
+        "fajr": [
+            ("Zeit für Fajr 🌅", "Das Morgengebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
+            ("Fajr ist da 🌅", "Der neue Tag beginnt mit dem Gebet. Komm, wir beten zusammen. 🤲"),
+            ("Komm zum Morgengebet 🌅", "Steh auf, mach Wuḍūʾ und komm zur Gebetsmatte.")
+        ],
+        "dhuhr": [
+            ("Zeit für Dhuhr ☀️", "Das Mittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
+            ("Dhuhr ist da ☀️", "Eine kleine Pause für das Gebet. Komm, wir beten zusammen. 🤲"),
+            ("Komm zum Mittagsgebet ☀️", "Die Sonne steht hoch. Mach Wuḍūʾ und bete Dhuhr.")
+        ],
+        "asr": [
+            ("Zeit für ʿAṣr 🌤️", "Das Nachmittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
+            ("ʿAṣr ist da 🌤️", "Komm, wir beten zusammen, bevor der Abend kommt. 🤲"),
+            ("Komm zum Nachmittagsgebet 🌤️", "Mach Wuḍūʾ und bete ʿAṣr. Eine schöne Pause am Nachmittag.")
+        ],
+        "maghrib": [
+            ("Zeit für Maghrib 🌇", "Die Sonne ist untergegangen. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
+            ("Maghrib ist da 🌇", "Das Abendgebet beginnt jetzt. Komm, wir beten zusammen. 🤲"),
+            ("Komm zum Abendgebet 🌇", "Der Tag geht zu Ende. Mach Wuḍūʾ und bete Maghrib.")
+        ],
+        "isha": [
+            ("Zeit für ʿIshāʾ 🌙", "Das Nachtgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"),
+            ("ʿIshāʾ ist da 🌙", "Bevor du schlafen gehst, komm, wir beten zusammen. 🤲"),
+            ("Komm zum Nachtgebet 🌙", "Mach Wuḍūʾ und bete ʿIshāʾ. Danach kannst du ruhig schlafen.")
+        ]
     ]
+
+    private static let beforeCopy: [String: [(String, String)]] = [
+        "fajr": [
+            ("Gleich ist Fajr 🌅", "In {min} beginnt das Morgengebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
+            ("Bald ist Fajr 🌅", "In {min} ist Zeit für das Morgengebet. Werd langsam wach und mach dich bereit. 🤲"),
+            ("Fajr kommt gleich 🌅", "Noch {min} bis zum Morgengebet. Leg deine Gebetsmatte schon bereit.")
+        ],
+        "dhuhr": [
+            ("Gleich ist Dhuhr ☀️", "In {min} beginnt das Mittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
+            ("Bald ist Dhuhr ☀️", "In {min} ist Zeit für das Mittagsgebet. Leg deine Gebetsmatte bereit. 🤲"),
+            ("Dhuhr kommt gleich ☀️", "Noch {min} bis zum Mittagsgebet. Komm, mach dich bereit.")
+        ],
+        "asr": [
+            ("Gleich ist ʿAṣr 🌤️", "In {min} beginnt das Nachmittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
+            ("Bald ist ʿAṣr 🌤️", "In {min} ist Zeit für das Nachmittagsgebet. Leg deine Gebetsmatte bereit. 🤲"),
+            ("ʿAṣr kommt gleich 🌤️", "Noch {min} bis zum Nachmittagsgebet. Komm, mach dich bereit.")
+        ],
+        "maghrib": [
+            ("Gleich ist Maghrib 🌇", "In {min} geht die Sonne unter und Maghrib beginnt. Mach schon Wuḍūʾ. 🕌"),
+            ("Bald ist Maghrib 🌇", "In {min} beginnt das Abendgebet. Leg deine Gebetsmatte bereit. 🤲"),
+            ("Maghrib kommt gleich 🌇", "Noch {min} bis zum Abendgebet. Komm, mach dich bereit.")
+        ],
+        "isha": [
+            ("Gleich ist ʿIshāʾ 🌙", "In {min} beginnt das Nachtgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"),
+            ("Bald ist ʿIshāʾ 🌙", "In {min} ist Zeit für das Nachtgebet. Leg deine Gebetsmatte bereit. 🤲"),
+            ("ʿIshāʾ kommt gleich 🌙", "Noch {min} bis zum Nachtgebet. Danach darfst du schlafen.")
+        ]
+    ]
+
+    static func notice(for key: String, before advance: Int?, on day: KidsPrayerEngine.LocalDay) -> NoticeCopy {
+        let bank = (advance != nil ? beforeCopy[key] : nowCopy[key]) ?? []
+        guard !bank.isEmpty else { return NoticeCopy(title: "", body: "") }
+        let idx = variantIndex(day: day, key: key) % bank.count
+        var body = bank[idx].1
+        if let n = advance {
+            body = body.replacingOccurrences(of: "{min}", with: n == 1 ? "1 Minute" : "\(n) Minuten")
+        }
+        return NoticeCopy(title: bank[idx].0, body: body)
+    }
+
+    /// Stable per local day and prayer, so refreshing the schedule keeps the same wording.
+    private static func variantIndex(day: KidsPrayerEngine.LocalDay, key: String) -> Int {
+        let salt = KidsPrayerEngine.keys.firstIndex(of: key) ?? 0
+        return abs(day.year * 400 + day.month * 32 + day.day + salt * 3)
+    }
+
 
     var prefs: Prefs {
         get { Prefs(UserDefaults.standard.dictionary(forKey: Self.prefsKey)) }
@@ -259,17 +339,18 @@ final class KidsPrayer {
                 guard minute > previous else { continue }
                 previous = minute
                 guard prefs.enabled[key] == true, let at = KidsPrayerEngine.instant(day: day, minute: minute, timeZone: tz) else { continue }
-                let d = display[key]!
                 if prefs.advance > 0 {
                     let before = at.addingTimeInterval(-Double(prefs.advance) * 60)
+                    let copy = notice(for: key, before: prefs.advance, on: day)
                     let c = UNMutableNotificationContent()
-                    c.title = "Gleich ist \(d.name)"
-                    c.body = "In \(prefs.advance) Minuten beginnt das \(d.label). Mach dich bereit."
+                    c.title = copy.title
+                    c.body = copy.body
                     items.append((before, "\(idPrefix)\(day.isoString).\(key).before", c))
                 }
+                let copy = notice(for: key, before: nil, on: day)
                 let c = UNMutableNotificationContent()
-                c.title = "Zeit für \(d.name)"
-                c.body = nowLine[key] ?? ""
+                c.title = copy.title
+                c.body = copy.body
                 items.append((at, "\(idPrefix)\(day.isoString).\(key).now", c))
             }
         }
@@ -294,8 +375,8 @@ final class KidsPrayer {
                 return
             }
             let c = UNMutableNotificationContent()
-            c.title = "Zeit für Maghrib"
-            c.body = "Das ist nur eine Probe. So erinnert dich TAWḤĪD KIDS an die Gebetszeiten."
+            c.title = "Zeit für Maghrib 🌇"
+            c.body = "Das ist nur eine Probe. So erinnert dich TAWḤĪD KIDS an die Gebetszeiten. 🕌"
             c.sound = .default
             c.threadIdentifier = "kids.prayer"
             c.userInfo = ["kids_local": "prayer", "kids_path": "/kids/start"]

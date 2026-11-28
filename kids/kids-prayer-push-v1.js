@@ -14,6 +14,16 @@ var KEYS=["fajr","dhuhr","asr","maghrib","isha"];
 var NAMES={fajr:"Fajr",dhuhr:"Dhuhr",asr:"ʿAṣr",maghrib:"Maghrib",isha:"ʿIshāʾ"};
 var LABELS={fajr:"Morgengebet",dhuhr:"Mittagsgebet",asr:"Nachmittagsgebet",maghrib:"Abendgebet",isha:"Nachtgebet"};
 var ADV=[[0,"Nur zur Gebetszeit"],[5,"Zusätzlich 5 Minuten vorher"],[10,"Zusätzlich 10 Minuten vorher"],[15,"Zusätzlich 15 Minuten vorher"]];
+/* Example texts (variant 0). The device rotates 3 variants per prayer; emojis are for notifications only. */
+var PREVIEW={
+ fajr:{now:["Zeit für Fajr 🌅","Das Morgengebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist Fajr 🌅","In {min} beginnt das Morgengebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]},
+ dhuhr:{now:["Zeit für Dhuhr ☀️","Das Mittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist Dhuhr ☀️","In {min} beginnt das Mittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]},
+ asr:{now:["Zeit für ʿAṣr 🌤️","Das Nachmittagsgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist ʿAṣr 🌤️","In {min} beginnt das Nachmittagsgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]},
+ maghrib:{now:["Zeit für Maghrib 🌇","Die Sonne ist untergegangen. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist Maghrib 🌇","In {min} geht die Sonne unter und Maghrib beginnt. Mach schon Wuḍūʾ. 🕌"]},
+ isha:{now:["Zeit für ʿIshāʾ 🌙","Das Nachtgebet beginnt jetzt. Mach Wuḍūʾ und komm zur Gebetsmatte. 🕌"],before:["Gleich ist ʿIshāʾ 🌙","In {min} beginnt das Nachtgebet. Mach schon Wuḍūʾ, dann bist du bereit. 🕌"]}
+};
+function previewPhrase(n){return n===1?"1 Minute":n+" Minuten"}
+function fillPreview(body,n){return String(body||"").replace("{min}",previewPhrase(n||5))}
 var state={permission:"unknown",prefs:blank(),today:[],scheduled:0,place:null},opened=false,lastFocus=null,draft=null,searchTimer=null;
 function blank(){var p={advance:0};KEYS.forEach(function(k){p[k]=false});return p}
 function $(id){return document.getElementById(id)}
@@ -64,6 +74,14 @@ function refresh(){
  var pe=$("kppPermission");if(pe)pe.textContent=permText();
  var os=$("kppOpenSettings");if(os)os.hidden=state.permission!=="denied";
  var te=$("kppTest");if(te)te.disabled=!(state.permission==="granted"||state.permission==="provisional"||state.permission==="ephemeral");
+ var box=$("kppPreview");
+ if(box){
+  var key=KEYS.filter(function(k){return cur[k]})[0]||"fajr";
+  var ex=PREVIEW[key],min=cur.advance||5,html="";
+  html+="<strong>"+ex.now[0]+"</strong> "+ex.now[1];
+  if(cur.advance>0) html+="<br><strong>"+ex.before[0]+"</strong> "+fillPreview(ex.before[1],min);
+  box.innerHTML=html;
+ }
 }
 function css(){
  if($("kidsPrayerPushStyle"))return;
@@ -111,6 +129,8 @@ function css(){
  S+" .kpp-primary{background:#e5c47d;color:#112536;border-color:#e5c47d}",
  S+" button:focus-visible,"+S+" select:focus-visible,"+S+" input:focus-visible{outline:3px solid #e5c47d;outline-offset:2px}",
  S+" .kpp-note{font-size:12.5px!important;opacity:.75}",
+ S+" .kpp-preview{margin:8px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(229,196,125,.10);border:1px solid rgba(229,196,125,.35);font-size:14px;line-height:1.45;overflow-wrap:anywhere}",
+ S+" .kpp-preview strong{display:inline;color:#e5c47d;font-weight:700}",
  S+" .kpp-status{min-height:1.4em;font-weight:600;color:#e5c47d}"
  ].join("\n");
  document.head.appendChild(st);
@@ -147,6 +167,10 @@ function build(){
  ADV.forEach(function(a){var o=el("option","",a[1]);o.value=String(a[0]);sel.append(o)});
  sel.addEventListener("change",function(){draft=clean(draft||state.prefs);draft.advance=Number(sel.value);refresh()});
  panel.append(sel);
+ panel.append(el("h3","","So klingt eine Erinnerung"));
+ var prevNote=el("p","kpp-note","Die Texte sind für Kinder geschrieben und wechseln von Tag zu Tag. Hier ein Beispiel:");
+ panel.append(prevNote);
+ var prev=el("p","kpp-preview");prev.id="kppPreview";panel.append(prev);
  panel.append(el("h3","","Gebetszeiten heute"));
  var dt=el("p","kpp-note");dt.id="kppDate";panel.append(dt);
  var ul=el("ul","kpp-times");ul.id="kppToday";panel.append(ul);
