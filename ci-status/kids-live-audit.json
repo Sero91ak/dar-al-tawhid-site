@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-11-28T12:10:13Z",
+  "timestamp": "2026-11-29T09:29:18Z",
   "trigger": "workflow_run",
   "finishedDeployConclusion": "success",
-  "finishedDeployRun": "46143044871",
+  "finishedDeployRun": "46247150961",
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
-    "homeBytes": 549556,
+    "homeBytes": 550800,
     "homeContainsPrayerAssets1275": false,
     "homeContainsBuild1275": false,
     "cssBytes": 109300,
@@ -24,12 +24,12 @@
     "versionJsonReadable": true,
     "trilingualWordLearningReady": true,
     "parentsDashboard": {
-      "expectedSWRef": "/kids/sw.js?v=1482",
+      "expectedSWRef": "/kids/sw.js?v=1483",
       "manifestSWCacheVersion": null,
-      "actualSWCacheVersion": "1482",
-      "workerBytes": 47371,
+      "actualSWCacheVersion": "1483",
+      "workerBytes": 47831,
       "observedSWRefs": [
-        "/kids/sw.js?v=1482"
+        "/kids/sw.js?v=1483"
       ],
       "hasServiceWorkerRegisterCall": true,
       "htmlReferencesNewDashboard": true,
@@ -90,6 +90,15 @@
   "lastDeployRuns": [
     {
       "conclusion": "success",
+      "created_at": "2026-11-29T09:23:15Z",
+      "head_sha": "53801a17d5f6835b350bc2f7f80a0c19bb9b575b",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/46247150961",
+      "id": 46247150961,
+      "status": "completed",
+      "updated_at": "2026-11-29T09:29:06Z"
+    },
+    {
+      "conclusion": "success",
       "created_at": "2026-11-28T12:06:48Z",
       "head_sha": "cde2942b2746afeabfa9ef18608312ca079fc5d2",
       "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/46143044871",
@@ -132,15 +141,6 @@
       "id": 46080007171,
       "status": "completed",
       "updated_at": "2026-11-27T23:03:55Z"
-    },
-    {
-      "conclusion": "success",
-      "created_at": "2026-11-27T14:58:23Z",
-      "head_sha": "4b79f47890e7af38222440b10a1c8bb8fa30979a",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/46020678607",
-      "id": 46020678607,
-      "status": "completed",
-      "updated_at": "2026-11-27T15:02:32Z"
     }
   ]
 }
