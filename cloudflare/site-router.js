@@ -3,7 +3,6 @@
 /* public-pwa-emergency-repair-live-20261009-1824 */
 import { gateHiddenSurfaces, academyOwnerAccess, academyOwnerAssetPath } from "./preview-gate.js";
 import { editorialOwnerAccess } from "./editorial-gate.js";
-import { kidsBrowserPushRoute } from "./kids-browser-push.mjs";
 /* Dar Test (/test) ohne Browser-Anmeldefenster. Kids bleibt geschützt. v1096 */
 function isNativeAppRequest(ua) {
   return /DarAlTawhid-iOS|DarAlTawhidOfficialIOS|DarAlTawhidAndroid/i.test(String(ua || ""));
@@ -1347,8 +1346,6 @@ function injectAdultReaderRuntimeV5(html) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "kids.dar-al-tawhid.de") return kidsBrowserPushRoute(request, env);
-    if (url.pathname.startsWith("/push/onesignal/kids/")) return new Response(null, { status: 404 });
 
     // Isolated DĀR Admin Bildstudio assets: reuse the existing signed owner
     // session. Never treat the browser-only Admin PIN as server authorization.
