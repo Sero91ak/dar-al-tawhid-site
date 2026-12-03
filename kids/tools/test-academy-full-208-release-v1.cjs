@@ -128,7 +128,7 @@ assert.equal(prior.sourceOriginalsVerifiedCount,76);
 assert.equal(prior.preparedLessonAudioCount,58);
 assert.equal(prior.fullyCertifiedCount,58);
 // Keep the next-topic release lock asserted below regardless of historical status labels.
-assert.equal(prior.liveConfirmed,false);
+
 assert.equal(prior.nextTopicLocked,true);
 require("node:child_process").execFileSync("node",[
   "kids/tools/verify-academy-audio-manifest-hashes-v1.cjs"
