@@ -1347,8 +1347,8 @@ function injectAdultReaderRuntimeV5(html) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const isolatedKidsPush = await kidsBrowserPushRoute(request, env);
-    if (isolatedKidsPush) return isolatedKidsPush;
+    if (url.hostname === "kids.dar-al-tawhid.de") return kidsBrowserPushRoute(request, env);
+    if (url.pathname.startsWith("/push/onesignal/kids/")) return new Response(null, { status: 404 });
 
     // Isolated DĀR Admin Bildstudio assets: reuse the existing signed owner
     // session. Never treat the browser-only Admin PIN as server authorization.
