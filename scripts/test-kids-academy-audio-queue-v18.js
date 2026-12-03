@@ -54,26 +54,66 @@ require("node:child_process").execFileSync("python3",[
 ],{cwd:require("node:path").resolve(__dirname,".."),stdio:"inherit"});
 // The 100%-complete thematic release gate is a separate, non-billable check.
 // It must NOT publish a partial Ṣidq lesson, even if a four-clip batch passes.
-const academyRelease=JSON.parse(require("node:child_process").execFileSync("python3",[
-  "kids/tools/publish-academy-topic-v1.py","--status"
-],{cwd:require("node:path").resolve(__dirname,".."),encoding:"utf8"}));
-assert.equal(academyRelease.subject,"akhlaq");
-assert.equal(academyRelease.topic,"sidq");
-assert.equal(academyRelease.required,58);
-assert.equal(academyRelease.nextTopicLocked,true);
-assert.equal(academyRelease.publicManifestModified,false);
-assert.equal(academyRelease.canPublish,academyRelease.confirmed===academyRelease.required);
 const academyFs=require("node:fs");
-const academyCrypto=require("node:crypto");
+const academyPath=require("node:path");
+const academyOs=require("node:os");
+const academyChild=require("node:child_process");
+const academyRoot=academyPath.resolve(__dirname,"..");
+const academyGate="kids/tools/publish-academy-topic-v1.py";
 const academyPublicPath="kids/data/academy-audio.json";
 const academyStatePath="kids/data/academy-topic-batches/release-state-v1.json";
-const academyBefore=[academyPublicPath,academyStatePath].map(p=>academyCrypto.createHash("sha256").update(academyFs.readFileSync(p)).digest("hex"));
-const refusedPublish=require("node:child_process").spawnSync("python3",[
-  "kids/tools/publish-academy-topic-v1.py","--publish"
-],{cwd:require("node:path").resolve(__dirname,".."),encoding:"utf8"});
-assert.notEqual(refusedPublish.status,0,"Incomplete Ṣidq must refuse --publish");
-const academyAfter=[academyPublicPath,academyStatePath].map(p=>academyCrypto.createHash("sha256").update(academyFs.readFileSync(p)).digest("hex"));
-assert.deepEqual(academyAfter,academyBefore,"Refused partial publication must leave both manifests unchanged");
+const academyLedgerPath="kids/data/academy-topic-batches/akhlaq-sidq-review-ledger-v1.json";
+const liveState=JSON.parse(academyFs.readFileSync(academyPath.join(academyRoot,academyStatePath),"utf8"));
+assert.equal(liveState.status,"live-confirmed");
+assert.equal(liveState.currentSubject,"akhlaq");
+assert.equal(liveState.currentTopic,"sidq");
+assert.equal(liveState.expectedCount,58);
+assert.equal(liveState.fullyCertifiedCount,58);
+assert.equal(liveState.liveConfirmed,true);
+assert.equal(liveState.nextTopicLocked,true);
+// This old publisher must not reopen an already-live topic. The production
+// manifest and its media are independently verified by the hash test below.
+const liveRefusal=academyChild.spawnSync("python3",[academyGate,"--status"],{
+ cwd:academyRoot,encoding:"utf8"
+});
+assert.equal(liveRefusal.status,1);
+assert.match(liveRefusal.stderr,/Next-topic lock or unexpected state; publication refused/);
+// Exercise the historical incomplete-release path on a disposable pre-live
+// fixture, not by altering today's live state or shared checkout.
+const academyFixture=academyFs.mkdtempSync(academyPath.join(academyOs.tmpdir(),"kids-academy-release-"));
+try {
+ for (const p of [
+  academyGate,"kids/data/academy-sidq-voice-plan-v18.json",
+  "kids/data/academy-full-salam-voice-plan-v19.json"
+ ]) {
+  const dst=academyPath.join(academyFixture,p);
+  academyFs.mkdirSync(academyPath.dirname(dst),{recursive:true});
+  academyFs.copyFileSync(academyPath.join(academyRoot,p),dst);
+ }
+ academyFs.mkdirSync(academyPath.dirname(academyPath.join(academyFixture,academyStatePath)),{recursive:true});
+ const write=(p,v)=>academyFs.writeFileSync(academyPath.join(academyFixture,p),JSON.stringify(v));
+ write(academyStatePath,{currentSubject:"akhlaq",currentTopic:"sidq",status:"qa",nextTopicLocked:true});
+ write(academyLedgerPath,{subject:"akhlaq",lessonId:"sidq",entries:{}});
+ write(academyPublicPath,{entries:{}});
+ const inputs=[academyPublicPath,academyStatePath,academyLedgerPath];
+ const snapshot=()=>inputs.map(p=>academyFs.readFileSync(academyPath.join(academyFixture,p)));
+ const before=snapshot();
+ const status=JSON.parse(academyChild.execFileSync("python3",[academyGate,"--status"],{
+  cwd:academyFixture,encoding:"utf8"
+ }));
+ assert.deepEqual(status,{
+  subject:"akhlaq",topic:"sidq",complete:false,confirmed:0,required:58,
+  missing:58,canPublish:false,nextTopicLocked:true,publicManifestModified:false
+ });
+ const refused=academyChild.spawnSync("python3",[academyGate,"--publish"],{
+  cwd:academyFixture,encoding:"utf8"
+ });
+ assert.equal(refused.status,1,"Incomplete Ṣidq must refuse --publish");
+ assert.match(refused.stderr,/Ṣidq is incomplete: 0\/58 certified/);
+ assert.deepEqual(snapshot(),before,"Refused partial publication must leave all fixture inputs unchanged");
+} finally {
+ academyFs.rmSync(academyFixture,{recursive:true,force:true});
+}
 // The complete Ṣidq owner-authorized production manifest can be imported
 // only when the original 76 paid MP3 files are actually present. This check
 // validates all source associations without paying credits or publishing.
