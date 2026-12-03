@@ -1,0 +1,224 @@
+/* TAWḤĪD KIDS · touch tablets, including iPad (portrait and landscape).
+   Full-bleed art, safe interactive surfaces, unchanged phone layout.
+   This layer is last in the Kids shells. It has no JS or prayer/push changes. */
+@media (min-width: 750px) and (min-height: 620px) and (any-pointer: coarse) {
+  html {
+    --kids-tablet-left: env(safe-area-inset-left, 0px);
+    --kids-tablet-right: env(safe-area-inset-right, 0px);
+    --kids-tablet-top: env(safe-area-inset-top, 0px);
+    --kids-tablet-bottom: env(safe-area-inset-bottom, 0px);
+    --kids-tablet-gutter: clamp(20px, 2.45vw, 36px);
+    --kids-tablet-pad-l: calc(var(--kids-tablet-left) + var(--kids-tablet-gutter));
+    --kids-tablet-pad-r: calc(var(--kids-tablet-right) + var(--kids-tablet-gutter));
+    --kids-tablet-gap: clamp(12px, 1.65vw, 24px);
+    --kids-dock-clearance: calc(110px + var(--kids-tablet-bottom));
+    --kids-tablet-dock-space: calc(105px + var(--kids-tablet-bottom));
+  }
+
+  html body .app {
+    width: 100% !important;
+    padding-inline: 0 !important;
+  }
+  html body .app .shell,
+  html[data-view="today"] body .app .shell {
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: var(--kids-tablet-pad-l) !important;
+    padding-right: var(--kids-tablet-pad-r) !important;
+    padding-top: max(16px, calc(var(--kids-tablet-top) + 10px)) !important;
+    height: calc(100dvh - var(--kids-tablet-dock-space)) !important;
+    max-height: calc(100dvh - var(--kids-tablet-dock-space)) !important;
+    min-height: 0 !important;
+    scroll-padding-bottom: var(--kids-dock-clearance) !important;
+  }
+  html body .app .shell > .view {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+  }
+  html body .app #view-today .brand-line {
+    min-height: 44px;
+  }
+
+  /* Only the Home backdrop bleeds through the side insets. Content
+     inside the backdrop keeps the same safe margins as sibling views. */
+  html body .app #view-today.view > .kids-salah-home-world,
+  html.kids-ios-app body .app #view-today.view > .kids-salah-home-world,
+  html.dar-ios-native-app body .app #view-today.view > .kids-salah-home-world,
+  html:not(.kids-ios-app):not(.dar-ios-native-app) body .app #view-today.view > .kids-salah-home-world {
+    width: auto !important;
+    max-width: none !important;
+    margin-left: calc(-1 * var(--kids-tablet-pad-l)) !important;
+    margin-right: calc(-1 * var(--kids-tablet-pad-r)) !important;
+    margin-top: 0 !important;
+    padding-left: var(--kids-tablet-pad-l) !important;
+    padding-right: var(--kids-tablet-pad-r) !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+  }
+
+  html body .app #view-today.view > :is(#kidsAcademyPriority,.big-choice-grid,.kids-salaf-feature,#knowledgeCard,.daily-journey) {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body .app #view-today.view > .big-choice-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)) !important;
+    gap: var(--kids-tablet-gap) !important;
+  }
+  html body .app #view-today.view > .big-choice-grid > .choice {
+    min-width: 0 !important;
+    min-height: 150px !important;
+    height: auto !important;
+  }
+  html body .app #view-today.view > #kidsAcademyPriority.kids-academy-priority {
+    min-height: clamp(160px, 19.5dvh, 214px) !important;
+    height: auto !important;
+    padding: var(--kids-tablet-gap) !important;
+  }
+
+  html body .app #view-stories.view.active {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: var(--kids-tablet-gap);
+  }
+  html body .app #view-stories.view.active > :is(.stories-world-head,.kids-listening-shortcuts) {
+    grid-column: 1 / -1;
+  }
+  html body .app #view-stories.view.active > :is(.stories-world-head,.kids-listening-shortcuts,.deen-entry,.ps-entry,.ms-entry,.sy-entry) {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    min-width: 0 !important;
+  }
+
+  html body #duaModal.open .modal-shell,
+  html body #quizModal.open .modal-shell {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding-left: var(--kids-tablet-pad-l) !important;
+    padding-right: var(--kids-tablet-pad-r) !important;
+    padding-top: max(14px, calc(var(--kids-tablet-top) + 8px)) !important;
+    padding-bottom: max(18px, calc(var(--kids-tablet-bottom) + 8px)) !important;
+    scroll-padding-bottom: calc(var(--kids-tablet-bottom) + 24px) !important;
+    box-sizing: border-box !important;
+  }
+  /* Widen the panel without turning reading text into full-width lines. */
+  html body #duaModal.open :is(#duaBody,#duaStage) {
+    width: min(100%, 72rem) !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    min-width: 0 !important;
+  }
+
+  html body .app .shell:has(> #view-today.active) {
+    padding-top: 0 !important;
+  }
+  html body #duaSmartLearn.dsl.open > .dsl-sheet,
+  html body:has(.app[data-gender]) #duaSmartLearn.dsl.open > .dsl-sheet {
+    inset-inline: 0 !important;
+    width: calc(100% - var(--kids-tablet-pad-l) - var(--kids-tablet-pad-r)) !important;
+    max-width: 72rem !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+  html body .app #view-parents.view {
+    --kids-parent-content-max: min(100%, 72rem);
+  }
+  html body .ms-library-page .ms-list,
+  html body .ps-library-page .ps-list {
+    width: min(calc(100% - var(--kids-tablet-pad-l) - var(--kids-tablet-pad-r)), 78rem) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+  }
+  html body #kidsAcademyPortal.kids-academy-portal:not([hidden]) {
+    padding-left: var(--kids-tablet-left);
+    padding-right: var(--kids-tablet-right);
+    box-sizing: border-box;
+  }
+  html body .app .bottom-nav {
+    left: calc(50% + (var(--kids-tablet-left) - var(--kids-tablet-right)) / 2) !important;
+    right: auto !important;
+    bottom: calc(var(--kids-tablet-bottom) + 9px) !important;
+    width: min(560px, calc(100% - var(--kids-tablet-pad-l) - var(--kids-tablet-pad-r))) !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px) and (any-pointer: coarse) {
+  /* No vw-derived hero floor or negative height formula. Logo and salām
+     participate in real flow while the existing art layers remain untouched. */
+  html body .app #view-today.view > .kids-salah-home-world {
+    display: grid !important;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    gap: var(--kids-tablet-gap);
+    align-items: center;
+    padding-block: max(18px, calc(var(--kids-tablet-top) + 10px)) 18px !important;
+  }
+}
+@media (min-width: 750px) and (min-height: 620px) and (any-pointer: coarse) {
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] {
+    --kids-tablet-hero-min: clamp(280px, 37dvh, 365px);
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: clamp(10px, 2dvh, 20px);
+    width: 100% !important;
+    height: auto !important;
+    min-height: var(--kids-tablet-hero-min) !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 18px 12px !important;
+    overflow: visible !important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world > .hero > :is(.kids-wordmark,.hero-copy),
+  html:not(.kids-ios-app):not(.dar-ios-native-app) body .app #view-today.view.active > .kids-salah-home-world > .hero > :is(.kids-wordmark,.hero-copy),
+  html.kids-ios-app body .app #view-today.view .kids-salah-home-world > .hero > :is(.kids-wordmark,.hero-copy),
+  html.dar-ios-native-app body .app #view-today.view .kids-salah-home-world > .hero > :is(.kids-wordmark,.hero-copy) {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    translate: none !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-self: stretch !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world > .hero > .kids-wordmark > img.wm-dar-reference-v1222,
+  html.kids-ios-app body .app #view-today.view .kids-salah-home-world .kids-wordmark > img.wm-dar-reference-v1222 {
+    width: min(86%,390px) !important;
+    max-width: 100% !important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world > .hero > .kids-wordmark > .wm-kids {
+    font-size: clamp(39px, 6.7dvh, 65px) !important;
+    line-height: .96 !important;
+  }
+  html body .app #view-today.view .kids-salah-home-world > .kids-salah-stage,
+  html.kids-ios-app body .app #view-today.view .kids-salah-home-world > .kids-salah-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: clamp(8px,1.5dvh,16px) !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media (orientation: portrait) and (min-width: 750px) and (min-height: 620px) and (any-pointer: coarse) {
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world {
+    padding-top: max(18px, calc(var(--kids-tablet-top) + 10px)) !important;
+  }
+}
