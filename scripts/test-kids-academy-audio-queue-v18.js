@@ -149,9 +149,50 @@ require("node:child_process").execFileSync("node",[
 ],{cwd:require("node:path").resolve(__dirname,".."),stdio:"inherit"});
 // Source-exact continuous production queue across ALL 66 existing lessons.
 // 142 remaining editorial-only slots never enter the child app's audio catalog.
-const academyNext=JSON.parse(require("node:child_process").execFileSync("python3",[
+const productionNext=academyChild.spawnSync("python3",[
   "kids/tools/academy-next-topic-production-v1.py","--status"
-],{cwd:require("node:path").resolve(__dirname,".."),encoding:"utf8"}));
+],{cwd:academyRoot,encoding:"utf8"});
+assert.equal(productionNext.status,1,"Inconsistent production release state must fail closed");
+assert.match(productionNext.stderr,/First-topic lock or production state mismatch/);
+// Exercise the prepared queue only on disposable pre-live fixture data.
+const nextFixture=academyFs.mkdtempSync(academyPath.join(academyOs.tmpdir(),"kids-academy-next-topic-"));
+let academyNext;
+try {
+ const nextFiles=[
+  "kids/tools/academy-next-topic-production-v1.py",
+  "kids/data/academy-full-release-sequence-v1.json",
+  "kids/data/academy-topic-batches/academy-topic-live-history-v1.json",
+  "kids/data/academy-topic-batches/release-state-v1.json",
+  "kids/data/academy-voice-plan-v9.json",
+  "kids/data/academy-sidq-voice-plan-v18.json",
+  "kids/data/academy-voice-plan-v22.json",
+  "kids/data/academy-voice-plan-v25.json",
+  "kids/data/academy-voice-plan-v26.json",
+  "kids/data/academy-voice-plan-v27.json",
+  "kids/data/academy-voice-plan-v28.json",
+  "kids/data/academy-voice-plan-v29.json",
+  "kids/data/academy-vocabulary-voice-plan-v24.json",
+  "kids/data/academy-full-salam-voice-plan-v19.json"
+ ];
+ for(const file of nextFiles){
+  const source=academyPath.join(academyRoot,file);
+  if(!academyFs.existsSync(source))continue;
+  const dest=academyPath.join(nextFixture,file);
+  academyFs.mkdirSync(academyPath.dirname(dest),{recursive:true});
+  academyFs.copyFileSync(source,dest);
+ }
+ const fixtureStatePath=academyPath.join(nextFixture,"kids/data/academy-topic-batches/release-state-v1.json");
+ const fixtureState=JSON.parse(academyFs.readFileSync(fixtureStatePath,"utf8"));
+ fixtureState.status="qa";
+ fixtureState.liveConfirmed=false;
+ fixtureState.nextTopicLocked=true;
+ academyFs.writeFileSync(fixtureStatePath,JSON.stringify(fixtureState));
+ academyNext=JSON.parse(academyChild.execFileSync("python3",[
+  "kids/tools/academy-next-topic-production-v1.py","--status"
+ ],{cwd:nextFixture,encoding:"utf8"}));
+} finally {
+ academyFs.rmSync(nextFixture,{recursive:true,force:true});
+}
 assert.equal(academyNext.lessonId,"sidq");
 assert.equal(academyNext.exactUniquePhrases,58);
 assert.equal(academyNext.remainingExistingTopicsIncludingCurrent,66);
