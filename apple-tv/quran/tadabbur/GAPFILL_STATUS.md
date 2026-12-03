@@ -1,8 +1,8 @@
 # Qurʾān Tadabbur – Gap-Fill Status
 
 Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs  
-Branch: `main` (Live für Web, iOS, Android, Apple TV)  
-Letzter Voll-Audit: 24.09.2026
+Kanonisches Lieferziel: `main` (Web, iOS, Android, Apple TV); 06-281 hier als geprüfter Kandidat, nicht als Live-Nachweis  
+Historischer Dedupe-Voll-Audit: 24.09.2026; Kandidat 06-281 erneut vollständig strukturell auditiert am 03.12.2026
 
 ## Aktueller auditfester Stand
 
@@ -26,15 +26,15 @@ duplicate-review-archive.json
 
 archiviert. Die jeweils erste registrierte Referenz bleibt kanonisch.
 
-Nach Dedupe-Reparatur und den Gap-Fill-Batches `06-001` bis `06-280` gilt jetzt:
+Nach Dedupe-Reparatur und den Gap-Fill-Batches `06-001` bis `06-281` gilt jetzt:
 
 ```text
 Qurʾān-Gesamtverse: 6236
-entriesCount: 4852
-totalVerifiedEntries: 4852
-loadedEntries: 4852
-uniqueVerifiedReferences: 4852
-missingCount: 1384
+entriesCount: 4855
+totalVerifiedEntries: 4855
+loadedEntries: 4855
+uniqueVerifiedReferences: 4855
+missingCount: 1381
 duplicateCount: 0
 invalidCount: 0
 countMismatchCount: 0
@@ -42,11 +42,11 @@ firstMissingReference: 2:82
 lastMissingReference: 19:98
 letzter fortlaufender Batch: entries-batch-05z-116.json
 letzter fortlaufender Vers: 114:6
-letzter Gap-Fill-Batch: entries-gap-06-280.json
-nächster Gap-Fill-Batch: entries-gap-06-281.json
+letzter Gap-Fill-Batch: entries-gap-06-281.json
+nächster Gap-Fill-Batch: entries-gap-06-282.json
 ```
 
-Seit der Dedupe-Basis `4190` wurden damit `662` neue eindeutige, geprüfte Referenzen registriert.
+Seit der Dedupe-Basis `4190` wurden damit `665` neue eindeutige, geprüfte Referenzen registriert.
 
 ## Warum kein `entries-batch-05z-117.json`?
 
@@ -747,3 +747,8 @@ Ein Vers: 6:85, isnād ḥasan, mit aṭ-Ṭabarīs eigenem Vorbehalt. 239 Stell
 ## Batch 06-280 — 26.11.2026
 
 Sechs Verse aus Tafsīr aṭ-Ṭabarī: 9:65, 9:66, 9:74, 9:107, 13:13, 13:30. Der Durchgang von 7:83 bis 19:98 ist sonst ohne zugelassene Stufe im Prüfprotokoll. 15:86 und 16:105 haben in der erreichbaren Ṭabarī-Fassung keinen Text und in den sechs Hadithbüchern keinen Treffer. Sie stehen ebenfalls im Prüfprotokoll. Der offene Rest ab 7:83 ist damit durchgesehen. Katalog 4852/6236, Lücken 1384. Details in SOURCE_REVIEW_06-280.md.
+
+
+## Batch 06-281 — 03.12.2026 (Prüfzweig)
+
+Drei zuvor gesperrte Referenzen mit neuen direkten Quellenbelegen: 9:35, 10:90, 18:54. Originalstellen, Textvarianten und die getrennten Grade stehen in SOURCE_REVIEW_06-281.md. Der geprüfte Kandidat enthält 4855 von 6236, davon 1381 offen; Freigabe und Live-Auslieferung separat. Bei weiteren gesperrten Versen nur mit neuem Quellenweg fortfahren.
