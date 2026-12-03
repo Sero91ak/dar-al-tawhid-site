@@ -278,9 +278,9 @@
     var text=(newV4&&newV4.has(q,"question"))?"approved-v4":"";
     if(!listen)return;
     listen.disabled=!text;
-    listen.textContent=text?"▶ Frage anhören":"Audio noch nicht freigegeben";
+    listen.textContent=text?"▶ Frage anhören":"Die Frage kannst du gerade nur lesen.";
     listen.setAttribute("aria-label",text?"Quizfrage anhören":
-      "Diese Quizfrage hat noch keine zum Abspielen freigegebene V4-Aufnahme");
+      "Die Frage ist gerade nur zum Lesen verfügbar.");
   }
   function refreshLocalQuizAudioControls(q){
     if(!q||localRound[localIndex]!==q)return;
@@ -307,7 +307,7 @@
     if(localAnswered&&lesson&&!lesson.hidden&&btn){
       var available=!!(v4&&v4.has(q,"explanation"));
       btn.disabled=!available;
-      btn.textContent=available?"▶ V4-Erklärung anhören":"V4-Erklärung noch nicht freigegeben";
+      btn.textContent=available?"▶ Erklärung anhören":"Die Erklärung kannst du gerade nur lesen.";
     }
   }
   window.addEventListener("dar-kids-quiz-v4-approved-ready",function(){
@@ -337,7 +337,7 @@
     body.innerHTML='<section class="quiz-local-learning" aria-label="Islamisches Wissensquiz" style="grid-column:1/-1!important">'+
       '<div class="quiz-question">'+escapeHtml(q.question)+'</div>'+
       '<div class="quiz-help">'+escapeHtml(q.category||"Quiz")+' · '+escapeHtml(ageLabel())+'</div>'+
-      '<button id="quizLocalListen" type="button" class="quiz-library-audio" disabled>Audio wird geprüft</button>'+
+      '<button id="quizLocalListen" type="button" class="quiz-library-audio" disabled>Audio wird geladen …</button>'+
       '<div class="quiz-answers">'+answerHtml+'</div>'+
       '<div id="quizLocalFeedback" class="quiz-feedback" role="status" aria-live="polite"></div>'+
       '<section id="quizLocalLearning" class="quiz-local-explanation" hidden>'+
@@ -389,7 +389,7 @@
         if(explanationAudio){
           var approved=!!(v4&&v4.has(q,"explanation"));
           explanationAudio.disabled=!approved;
-          explanationAudio.textContent=approved?"▶ Erklärung anhören":"Erklär-Audio noch nicht freigegeben";
+          explanationAudio.textContent=approved?"▶ Erklärung anhören":"Die Erklärung kannst du gerade nur lesen.";
           explanationAudio.addEventListener("click",function(){localQuizPlay(q,"explanationAudioText")});
         }
         localQuizPlay(q,"correctAudioText",{
@@ -513,15 +513,11 @@
       '</section>':"";
 
     var voicePlayer=window.DARKidsQuizV4Approved;
-    var v4Preview=!!(voicePlayer&&voicePlayer.isTestPreview);
-    var ownerReleased=!!(voicePlayer&&typeof voicePlayer.isOwnerAuthorized==="function"&&voicePlayer.isOwnerAuthorized());
-    var voiceNote=v4Preview
-      ?"TEST-HÖRVORSCHAU · Frage, Lob, Ermutigung und Erklärung als echte ElevenLabs-V4-Aufnahme anhören. Die Fuṣḥā-Hörprüfung ist noch offen."
-      :ownerReleased
-      ?"NEUES ELEVENLABS V4 · 450 Fragen mit Frage, Lob, Ermutigung und Erklärung jetzt hörbar. Vom Eigentümer zur Veröffentlichung freigegeben; Fuṣḥā-Hörprüfung bleibt offen."
-      :"ELEVENLABS V4 · Die neuen Originalaufnahmen werden geladen. Frage, Lob, Ermutigung und Erklärung sind erst mit passendem V4-Manifest abspielbar.";
-    box.innerHTML=
-      '<p class="quiz-v4-release-status" role="status">'+escapeHtml(voiceNote)+'</p>'+
+    // Internal release details are useful only inside the designated listening preview.
+    var previewNote=voicePlayer&&voicePlayer.isTestPreview
+      ?'<p class="quiz-v4-release-status" role="status">TEST-HÖRVORSCHAU · Frage, Lob, Ermutigung und Erklärung als echte ElevenLabs-V4-Aufnahme anhören. Die Fuṣḥā-Hörprüfung ist noch offen.</p>'
+      :"";
+    box.innerHTML=previewNote+
       '<section class="quiz-premium-welcome" aria-label="Islamische Quiz-Lernreise">'+
         '<div class="quiz-premium-copy">'+
           '<span class="quiz-premium-kicker"><span aria-hidden="true">✦</span> Bismi-llāh · '+escapeHtml(ageLabel())+'</span>'+

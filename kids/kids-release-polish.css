@@ -1,0 +1,36 @@
+/* The compact landscape hero is intentionally short. In that layout the
+   wordmark/profile and greeting must occupy separate horizontal lanes;
+   raising z-index alone leaves the text underneath the animated letters. */
+@media (orientation: landscape) and (min-width: 568px) {
+  html body .app #view-today.view .hero > .kids-wordmark,
+  html.kids-ios-app body .app #view-today.view .hero > .kids-wordmark,
+  html.dar-ios-native-app body .app #view-today.view .hero > .kids-wordmark,
+  html body .app #view-today.view .kids-salah-home-world .hero > .kids-wordmark {
+    top: 50% !important;
+    bottom: auto !important;
+    left: 5% !important;
+    right: auto !important;
+    width: 41% !important;
+    max-width: 41% !important;
+    transform: translateY(-50%) !important;
+  }
+  html body .app #view-today.view .hero > .hero-copy,
+  html.kids-ios-app body .app #view-today.view .hero > .hero-copy,
+  html.dar-ios-native-app body .app #view-today.view .hero > .hero-copy,
+  html body .app #view-today.view .kids-salah-home-world .hero > .hero-copy {
+    top: 50% !important;
+    bottom: auto !important;
+    left: 50% !important;
+    right: 4% !important;
+    width: auto !important;
+    max-width: none !important;
+    transform: translateY(-50%) !important;
+  }
+  html body .app #view-today.view .hero > .kids-wordmark > img.wm-dar-reference-v1222,
+  html body .app #view-today.view .kids-salah-home-world .hero > .kids-wordmark > img.wm-dar-reference-v1222,
+  html.kids-ios-app body .app #view-today.view .kids-salah-home-world .hero > .kids-wordmark > img.wm-dar-reference-v1222,
+  html.dar-ios-native-app body .app #view-today.view .kids-salah-home-world .hero > .kids-wordmark > img.wm-dar-reference-v1222 {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}

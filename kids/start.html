@@ -5527,7 +5527,7 @@ function setQuizListenState(state){
   if(!btn)return;
   if(state==="missing"){
     btn.disabled=true;
-    btn.textContent=" V4-Audio noch nicht freigegeben";
+    btn.textContent=" Die Frage kannst du gerade nur lesen.";
     return;
   }
   btn.disabled=false;
@@ -5592,7 +5592,7 @@ function refreshQuizRetryAudioState(){
   var button=document.createElement("button");
   button.type="button";button.className="quiz-retry-replay";
   button.textContent="▶ Ermutigung noch einmal hören";
-  button.setAttribute("aria-label","Ermutigung mit der V4-Masterstimme erneut anhören");
+  button.setAttribute("aria-label","Ermutigung noch einmal anhören");
   button.addEventListener("click",function(){
     if(quizLocked||currentQuiz[currentQuizIndex]!==q)return;
     quizSpeak(quizV4Text(q,"retryAudioText",q.retry),{
@@ -5614,7 +5614,7 @@ function refreshQuizPraiseAudioState(){
   if(box.querySelector(".quiz-praise-replay"))return;
   var button=document.createElement("button");
   button.type="button";button.className="quiz-praise-replay";
-  button.textContent="▶ Lob mit V4-Masterstimme anhören";
+  button.textContent="▶ Lob noch einmal anhören";
   button.setAttribute("aria-label","Das gesprochene Lob noch einmal anhören");
   button.addEventListener("click",function(){
     if(currentQuiz[currentQuizIndex]!==q)return;
@@ -5636,11 +5636,11 @@ function refreshQuizExplanationAudioState(){
   button.hidden=!available;button.disabled=!available;
   var status=document.getElementById("quizExplanationAudioStatus");
   if(status)status.textContent=available
-    ?"Die V4-Erklärung ist verfügbar. Tippe zum Anhören."
-    :"Der Erklärungstext ist bereit. Das V4-Audio ist noch nicht freigegeben.";
+    ?"Du kannst dir die Erklärung anhören."
+    :"Die Erklärung kannst du gerade nur lesen.";
   if(available&&!button.dataset.quizV4Bound){
     button.dataset.quizV4Bound="true";
-    button.textContent="▶ Erklärung mit der V4-Masterstimme hören";
+    button.textContent="▶ Erklärung anhören";
     button.addEventListener("click",function(){
       if(currentQuiz[currentQuizIndex]!==q)return;
       quizSpeak(quizV4Text(q,"explanationAudioText",q.explanation),{
@@ -6328,8 +6328,8 @@ function chooseQuizAnswer(index,button){
     var canExplain=!!(q.explanation&&newV4&&newV4.has(q,"explanation"));
     var audioStatus=document.getElementById("quizExplanationAudioStatus");
     if(audioStatus)audioStatus.textContent=canExplain
-      ?"Die V4-Erklärung ist verfügbar. Du kannst sie anhören."
-      :"Der Erklärungstext ist bereit. Das V4-Audio ist noch nicht freigegeben.";
+      ?"Du kannst dir die Erklärung anhören."
+      :"Die Erklärung kannst du gerade nur lesen.";
     refreshQuizExplanationAudioState();
     function questionStillOpen(){
       var modal=document.getElementById("quizModal");
@@ -8086,7 +8086,7 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/quiz-v4-approved-player.js?v=20261027-owner-v4"></script>
 <script src="/kids/quiz-v4-test-preview.js?v=20261026-audition1&recovery=20261027-v1&listen=20261027-v2&playback=20261027-v4"></script>
 <script>window.DARKidsQuizV4Approved&&window.DARKidsQuizV4Approved.load();</script>
-<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462"></script>
+<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203"></script>
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full" data-kids-section-heroes-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1148" data-kids-stories-home-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1138.css?v=1152" data-kids-stories-home-polish="1">
@@ -11969,4 +11969,5 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 <!-- KIDS_PROFILE_LAYOUT_CONTRACT_V1447: automatic parent card width and boy/girl colour inheritance -->
 <link rel="stylesheet" href="/kids/kids-profile-layout-contract-v1447.css?v=1447">
 <link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
+<link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
 </html>
