@@ -3886,6 +3886,9 @@ body[data-kids-portal="true"][data-profile="girl"] .academy-header.kids-detail-a
 <script src="/kids/parents-compact-timer-v1436.js?v=1440" defer></script>
 
 <style id="kids-academy-choice-only-v2">#lessonMain #choices:not([hidden]){display:grid}#lessonMain #answerModeCaption{font-size:clamp(14px,2.5vw,17px);font-weight:700}</style>
+<style id="kids-academy-focus-intro">
+.lesson-stage[data-lesson-step="2"] .spoken-line[hidden]:has(> #evidenceLead){display:none!important}
+</style>
 </head>
 <body data-profile="boy" data-preview-release="V17.0-voice-sandbox-20261011" data-preview-deploy="v11-progressive-school-lessons"><main class="wrap">
 
@@ -3957,7 +3960,7 @@ body[data-kids-portal="true"][data-profile="girl"] .academy-header.kids-detail-a
   <div class="arabic-listen-row">
     <button type="button" class="arabic-play-button" data-arabic-audio="quran:9:119" aria-label="Sūrat at-Tawbah, Vers 119 auf Arabisch anhören" aria-pressed="false">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M5 9v6h4l5 4V5L9 9H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 9a4 4 0 0 1 0 6m2.5-9a8 8 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span>Anhören</span>
+      <span>Vers anhören</span>
     </button>
     <div class="arabic-verse" data-audio-text="quran:9:119" lang="ar" dir="rtl">يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ الصَّادِقِينَ</div>
   </div>
@@ -4175,7 +4178,7 @@ function stopSpeech(){
 function stopAudio(note){
  if(audio){audio.onerror=null;audio.onended=null;try{audio.pause();audio.removeAttribute("src");audio.load()}catch(_){}}
  audio=null;audioKey="";fallbackTried=false;
- all("[data-arabic-audio]").forEach(x=>{x.setAttribute("aria-pressed","false");x.querySelector("span").textContent="Anhören"});
+ all("[data-arabic-audio]").forEach(x=>{x.setAttribute("aria-pressed","false");x.querySelector("span").textContent="Vers anhören"});
  all(".arabic-verse").forEach(x=>x.classList.remove("is-audio-playing"));
  $("#arabicAudioStatus").textContent=note||"Rezitation des vollständigen Verses";
 }
@@ -4665,6 +4668,9 @@ function focusUpdate(stageNumber,target,{silent=false}={}){
  }
  if(stageNumber===2){
   el.querySelector(".stage-audio").classList.toggle("is-focus-selected",i===2);
+  // The Qurʾān introduction belongs to the Qurʾān card, not to Sunnah or explanation.
+  const sourceIntro=$("#evidenceLead")?.closest(".spoken-line");
+  if(sourceIntro)sourceIntro.hidden=i!==0;
  }
  if(stageNumber===4){
   el.querySelector(".stage-audio").classList.toggle("is-focus-selected",i<3);
