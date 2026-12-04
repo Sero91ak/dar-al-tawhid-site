@@ -124,6 +124,7 @@ function renderCards(){
   const ag=$("#msAge");if(ag)ag.textContent="";
   const entryCopy=$("#msEntry .ms-entry-copy > span:last-child");
   if(entryCopy)entryCopy.textContent=isAudioOnlyAge()?"10 Ṣaḥābah · Hörgeschichten":"10 Ṣaḥābah · ihre Geschichten · lesen & hören";
+  window.DARKidsStoryAlbum?.mount("sahaba",$("#msAlbumControl"));
 }
 function insertEntry(view){
   if($("#msEntry"))return;
@@ -157,6 +158,7 @@ function ensureUi(){
       '<div><strong>Die zehn Mubaschschirūn</strong><span>al-ʿAšarah al-Mubaššarūn · 10 Gefährten</span></div>'+
     '</div>'+
     '<div class="ms-library-scroll" id="msLibraryScroll">'+
+      '<div id="msAlbumControl" data-kids-album-host="sahaba"></div>'+
       '<div id="msGrid" class="ms-list"></div>'+
     '</div>';
   document.body.appendChild(page);
@@ -262,12 +264,13 @@ function unlockLibrary(){
   const p=$("#msLibraryPage");if(p?.classList.contains("open")){p.removeAttribute("inert");p.removeAttribute("aria-hidden")}
   document.documentElement.classList.remove("ms-modal-open");
 }
-function openStory(id){
+function openStory(id,options={}){
+  if(!options.album)window.DARKidsStoryAlbum?.interrupt("sahaba");
   active=items.find(x=>x.id===id);if(!active)return;
   stopAudio();renderActive();
   $("#msModal").classList.add("open");lockLibrary();$("#msScroll").scrollTop=0;$("#msClose").focus();
 }
-function closeStory(){followReader?.close();stopAudio();$("#msModal")?.classList.remove("open");unlockLibrary();clearStoryDeepLink("sahabi");active=null}
+function closeStory(){window.DARKidsStoryAlbum?.interrupt("sahaba");followReader?.close();stopAudio();$("#msModal")?.classList.remove("open");unlockLibrary();clearStoryDeepLink("sahabi");active=null}
 function renderActive(){
   if(!active)return;
   activeText=textFor(active);
@@ -402,5 +405,6 @@ async function init(){
   }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
-window.DARKidsMubashshirun={open:openStory,openLibrary,closeLibrary,stop:stopAudio};
+window.DARKidsMubashshirun={id:"sahaba",label:"Die Ṣaḥābah",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:art(item,"cover"),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>art(item,"hero"),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
+window.DARKidsStoryAlbum?.register(window.DARKidsMubashshirun);
 })();

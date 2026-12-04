@@ -124,6 +124,7 @@ function renderCards(){
   const ag=$("#syAge");if(ag)ag.textContent="";
   const entryCopy=$("#syEntry .ms-entry-copy > span:last-child");
   if(entryCopy)entryCopy.textContent=isAudioOnlyAge()?"14 Ṣaḥābiyyāt · Hörgeschichten":"14 Ṣaḥābiyyāt · ihre Geschichten · lesen & hören";
+  window.DARKidsStoryAlbum?.mount("sahabiyyat",$("#syAlbumControl"));
 }
 function bindEntry(entry){
   if(!entry||entry.dataset.syBound==="1")return entry;
@@ -190,6 +191,7 @@ function ensureUi(){
       '<div><strong>Ṣaḥābiyyāt</strong><span>Frauen der ersten Generation · 14 Geschichten</span></div>'+
     '</div>'+
     '<div class="ms-library-scroll" id="syLibraryScroll">'+
+      '<div id="syAlbumControl" data-kids-album-host="sahabiyyat"></div>'+
       '<div id="syGrid" class="ms-list"></div>'+
     '</div>';
   document.body.appendChild(page);
@@ -296,12 +298,13 @@ function unlockLibrary(){
   const p=$("#syLibraryPage");if(p?.classList.contains("open")){p.removeAttribute("inert");p.removeAttribute("aria-hidden")}
   document.documentElement.classList.remove("ms-modal-open");
 }
-function openStory(id){
+function openStory(id,options={}){
+  if(!options.album)window.DARKidsStoryAlbum?.interrupt("sahabiyyat");
   active=items.find(x=>x.id===id);if(!active)return;
   stopAudio();renderActive();
   $("#syModal").classList.add("open");lockLibrary();$("#syScroll").scrollTop=0;$("#syClose").focus();
 }
-function closeStory(){followReader?.close();stopAudio();$("#syModal")?.classList.remove("open");unlockLibrary();clearStoryDeepLink("sahabiyyah");active=null}
+function closeStory(){window.DARKidsStoryAlbum?.interrupt("sahabiyyat");followReader?.close();stopAudio();$("#syModal")?.classList.remove("open");unlockLibrary();clearStoryDeepLink("sahabiyyah");active=null}
 function renderActive(){
   if(!active)return;
   activeText=textFor(active);
@@ -437,5 +440,6 @@ async function init(){
   }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
-window.DARKidsSahabiyyat={open:openStory,openLibrary,closeLibrary,stop:stopAudio};
+window.DARKidsSahabiyyat={id:"sahabiyyat",label:"Die Ṣaḥābiyyāt",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:art(item,"cover"),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>art(item,"hero"),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
+window.DARKidsStoryAlbum?.register(window.DARKidsSahabiyyat);
 })();

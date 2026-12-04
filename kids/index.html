@@ -2888,11 +2888,12 @@ html:not([data-view="today"]) .view.active{
 <!-- Launch v174: native/PWA opens directly on the approved mosque background; no obsolete intro overlay or audio. -->
 
 
-<link rel="stylesheet" href="/kids/prophet-stories.css?v=43">
+<link rel="stylesheet" href="/kids/prophet-stories.css?v=44">
 <link rel="stylesheet" href="/kids/mubashshirun-stories.css?v=29">
 <link rel="stylesheet" href="/kids/sahabiyyat-stories.css?v=7">
 <link rel="stylesheet" href="/kids/story-follow-reader.css?v=11">
 <link rel="stylesheet" href="/kids/story-hub.css?v=12">
+<link rel="stylesheet" href="/kids/story-album-player.css?v=1">
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1152">
 <style id="kids-dua-learning-v1207">
@@ -7052,7 +7053,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
   // Recover a stale shell only after a new worker controls this page and the
   // child is safely back on Today. Never interrupt lessons, audio, or dialogs.
   var kidsControllerReloadKey="kids.pwa.controller.reload.";
-  var KIDS_SW_VERSION="1485";
+  var KIDS_SW_VERSION="1486";
   var kidsControllerReloadPending=false;
   function kidsCanReloadStaleShell(){
     var today=document.getElementById("view-today");
@@ -7083,7 +7084,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1485",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1486",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8115,10 +8116,11 @@ html[data-view="stories"] #view-stories > :last-child{
 <link rel="stylesheet" href="/kids/kids-age-typography.css?v=5">
 <script src="/kids/screen-awake.js?v=1"></script>
 <script src="/kids/story-follow-reader.js?v=19-salaf1"></script>
+<script src="/kids/story-album-player.js?v=1"></script>
 <script src="/kids/story-policy.js?v=2"></script>
-<script src="/kids/prophet-stories.js?v=43&outrofix=20261017"></script>
-<script src="/kids/mubashshirun-stories.js?v=1414&outrofix=20261017"></script>
-<script src="/kids/sahabiyyat-stories.js?v=1414&outrofix=20261017"></script>
+<script src="/kids/prophet-stories.js?v=44&outrofix=20261017"></script>
+<script src="/kids/mubashshirun-stories.js?v=1415&outrofix=20261017"></script>
+<script src="/kids/sahabiyyat-stories.js?v=1415&outrofix=20261017"></script>
 <script src="/kids/deen-lessons.js?v=14"></script>
 <script src="/kids/global-story-glow-v1216.js?v=1218-calm"></script>
 <script src="/kids/term-learning.js?v=1"></script>
@@ -11817,7 +11819,7 @@ html body .app:has(#view-parents.view.active) .shell{
 <script defer src="/kids/girls-profile-theme-v1332.js?v=1348" data-kids-girls-system-tint="1332"></script>
 <!-- KIDS_SALAF_LIBRARY_V1: fifth tab, isolated source-gated library; after other profile palettes -->
 <link rel="stylesheet" href="/kids/salaf-library-v1.css?v=1">
-<script defer src="/kids/salaf-library-v1.js?v=1441"></script>
+<script defer src="/kids/salaf-library-v1.js?v=1442"></script>
 <!-- KIDS_OFFLINE_LIBRARY_V1: independent storage controls for the Parents tab -->
 <script defer src="/kids/offline-library-v1.js?v=1"></script>
 <!-- KIDS_SALAH_STAGE_V1261: placed after hero, before continue-listening -->
