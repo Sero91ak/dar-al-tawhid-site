@@ -79,6 +79,9 @@
         q.verification==="approved"&&q.status==="published"&&q.reviewStatus==="approved";
     }).sort(function(a,b){return Number(a.number||0)-Number(b.number||0)});
   }
+  function artwork(q){
+    try{return window.KidsQuizArtwork&&window.KidsQuizArtwork.resolve(q||{})||window.quizArtworkForBand&&window.quizArtworkForBand(q)||{}}catch(_){return{}}
+  }
   function bandItems(){
     var band=bandId();
     return canonicalItems().filter(function(q){return q.ageBand===band});
@@ -496,8 +499,10 @@
     var categoryHtml=cats.map(function(c){
       var st=c.stats;
       var pct=st.total?Math.round((st.secure/st.total)*100):0;
+      var art=artwork({category:c.name});
       var motif=/(taw|allah|ʿaq|aqi|īmān|iman)/i.test(c.name)?"✦":/(qur|sūra|ayat|āya)/i.test(c.name)?"📖":/(adab|aḫlāq|akhl|verhalten)/i.test(c.name)?"🌿":/(duʿ|dua|gebet|ṣalāh)/i.test(c.name)?"🤲":/(ḥadīṯ|hadith|sunna)/i.test(c.name)?"☀":/(engel|malā)/i.test(c.name)?"☆":"✧";
       return '<button class="quiz-topic-card" type="button" data-quiz-topic="'+escapeHtml(c.name)+'">'+
+        (art.url?'<span class="quiz-topic-art" aria-hidden="true"></span>':'')+
         '<span class="quiz-topic-symbol" aria-hidden="true">'+motif+'</span>'+
         '<span class="quiz-topic-name">'+escapeHtml(c.name)+'</span>'+
         '<span class="quiz-topic-meta">'+st.total+' Fragen · '+st.secure+' sicher'+(st.errors?' · '+st.errors+' Fehler':'')+'</span>'+
@@ -556,6 +561,13 @@
       '<section class="quiz-topic-section"><div class="quiz-topic-head"><div><span class="quiz-dash-eyebrow">Themen frei wählen</span><h3>Was möchtest du üben?</h3></div><button id="quizOpenAllQuestions" type="button">Alle Fragen</button></div>'+
         '<div class="quiz-topic-grid">'+categoryHtml+'</div>'+
       '</section>';
+
+    var welcome=box.querySelector(".quiz-premium-welcome"),welcomeArt=artwork({});
+    if(welcome&&welcomeArt.url){welcome.style.setProperty("--quiz-welcome-art",'url("'+welcomeArt.url.replace(/"/g,"%22")+'")');if(window.KidsQuizArtwork)window.KidsQuizArtwork.preload(welcomeArt.candidates)}
+    box.querySelectorAll(".quiz-topic-card").forEach(function(card){
+      var art=artwork({category:card.getAttribute("data-quiz-topic")});
+      if(art.url){card.style.setProperty("--quiz-topic-art",'url("'+art.url.replace(/"/g,"%22")+'")');if(window.KidsQuizArtwork)window.KidsQuizArtwork.preload([art.url])}
+    });
 
     if(byId("quizResumeRound"))byId("quizResumeRound").addEventListener("click",function(){
       mode="play";
@@ -719,7 +731,7 @@
     if(count)count.textContent=filtered.length+" Fragen";
     if(age)age.textContent=category==="all"?ageLabel()+" · vollständig":ageLabel()+" · "+category;
     if(hero&&typeof window.quizArtworkForBand==="function"){
-      var art=category==="all"?window.quizArtworkForBand():window.quizArtworkForBand({category:category,scene:""});
+      var art=category==="all"?artwork({}):artwork({category:category});
       art=art||{};
       if(art.url){
         hero.style.backgroundImage='linear-gradient(180deg,rgba(3,14,23,.03),rgba(3,14,23,.10)),url("'+String(art.url).replace(/"/g,"%22")+'")';
@@ -738,13 +750,14 @@
       b.setAttribute("aria-pressed",category===cat?"true":"false");
       var art={};
       if(typeof window.quizArtworkForBand==="function"){
-        try{art=cat==="all"?window.quizArtworkForBand():window.quizArtworkForBand({category:cat,scene:""})||{}}catch(_){art={}}
+        try{art=cat==="all"?artwork({}):artwork({category:cat})||{}}catch(_){art={}}
       }
       if(art.url){
         b.classList.add("has-art");
         b.style.setProperty("--quiz-cat-art",'url("'+String(art.url).replace(/"/g,"%22")+'")');
         b.style.setProperty("--quiz-cat-pos",String(art.position||"50% 50%"));
         b.setAttribute("data-quiz-family",String(art.family||"age"));
+        if(window.KidsQuizArtwork)window.KidsQuizArtwork.preload([art.url]);
       }
       b.innerHTML='<span class="quiz-cat-label">'+escapeHtml(cat==="all"?"Alle Themen":cat)+'</span>';
       b.addEventListener("click",function(){category=cat;visibleLimit=PAGE_SIZE;renderCategories();setHero();renderList()});
@@ -764,8 +777,7 @@
     return v4&&typeof v4.state==="function"&&v4.state()==="loading"?"loading":"missing";
   }
   function rowArtwork(q){
-    if(typeof window.quizArtworkForBand!=="function")return{url:"",position:"50% 50%",family:"age"};
-    try{return window.quizArtworkForBand(q)||{url:"",position:"50% 50%",family:"age"}}catch(_){return{url:"",position:"50% 50%",family:"age"}}
+    return artwork(q);
   }
   function scheduleVoiceRefresh(){
     clearTimeout(voiceRefreshTimer);

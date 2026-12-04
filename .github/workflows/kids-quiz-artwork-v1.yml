@@ -1,0 +1,54 @@
+name: Kids Quiz Artwork V1
+
+on:
+  pull_request:
+    paths:
+      - 'kids/quiz-artwork-v1.js'
+      - 'kids/assets/quiz-artwork/**'
+      - 'kids/quiz-library.js'
+      - 'kids/quiz-library.css'
+      - 'kids/quiz-premium-v1.css'
+      - 'kids/section-heroes-v1095.css'
+      - 'kids/shell.html'
+      - 'kids/index.html'
+      - 'kids/start.html'
+      - 'kids/sw.js'
+      - 'kids/version.json'
+      - 'kids/tools/test-quiz-artwork-v1.cjs'
+  push:
+    branches:
+      - 'kids/quiz-image-integration-*'
+    paths:
+      - 'kids/quiz-artwork-v1.js'
+      - 'kids/assets/quiz-artwork/**'
+      - 'kids/quiz-library.js'
+      - 'kids/quiz-library.css'
+      - 'kids/quiz-premium-v1.css'
+      - 'kids/section-heroes-v1095.css'
+      - 'kids/shell.html'
+      - 'kids/index.html'
+      - 'kids/start.html'
+      - 'kids/sw.js'
+      - 'kids/version.json'
+      - 'kids/tools/test-quiz-artwork-v1.cjs'
+
+permissions:
+  contents: read
+
+jobs:
+  artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate every public quiz artwork assignment
+        run: node kids/tools/test-quiz-artwork-v1.cjs
+      - name: Validate quiz runtime syntax
+        run: |
+          node --check kids/quiz-artwork-v1.js
+          node --check kids/quiz-library.js
+          node --check kids/sw.js
+      - name: Verify identical Kids web entry shells
+        run: cmp kids/index.html kids/start.html && cmp kids/start.html kids/shell.html

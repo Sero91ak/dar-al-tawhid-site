@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1483";
+const CACHE_NAME="dar-al-tawhid-kids-v1484";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -246,9 +246,11 @@ const PRECACHE=CORE_PRECACHE.concat([
   "/kids/assets/quiz-scenes/quiz-7-8-v2.png?v=20261004-v2",
   "/kids/assets/quiz-scenes/quiz-9-10-v2.png?v=20261004-v2",
   "/kids/assets/quiz-scenes/topic-creation-v2.png?v=20261004-v2",
+  "/kids/assets/quiz-artwork/originals/quiz_hero_allgemein_nacht.webp",
   "/kids/assets/quiz-scenes/quiz-7-8.svg?v=20261004-real1",
   "/kids/assets/quiz-scenes/quiz-9-10.svg?v=20261004-real1",
   "/kids/assets/quiz-scenes/topic-creation.svg?v=20261004-topic1",
+  "/kids/quiz-artwork-v1.js?v=20261204",
   "/kids/assets/quiz-scenes/topic-quran.svg?v=20261004-topic1",
   "/kids/assets/quiz-scenes/topic-home.svg?v=20261004-topic1",
   "/kids/assets/quiz-scenes/topic-salah.svg?v=20261004-topic1",
@@ -265,12 +267,13 @@ const PRECACHE=CORE_PRECACHE.concat([
   "/kids/data/quiz-audio.json",
   "/kids/data/dua-audio.json",
   "/kids/data/owner-voice-audio.json",
-  "/kids/quiz-library.css?v=20261026-premium1",
-  "/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462",
+  "/kids/quiz-library.css?v=20261026-premium1&artwork=20261204",
+  "/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204",
   "/kids/quiz-v4-bridge.js?v=20261013-academy1",
   "/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027",
   "/kids/quiz-v4-approved-player.js?v=20261027-owner-v4",
   "/kids/quiz-v4-test-preview.js?v=20261026-audition1&recovery=20261027-v1&listen=20261027-v2&playback=20261027-v4",
+  "/kids/quiz-artwork-v1.js?v=20261204",
   "/kids/assets/sahaba-mubashshirun/abu-bakr.jpg",
   "/kids/assets/sahaba-mubashshirun/umar.jpg",
   "/kids/assets/sahaba-mubashshirun/uthman.jpg",
@@ -489,12 +492,18 @@ self.addEventListener("fetch",function(event){
   if(url.pathname==="/kids/akademie/answer-choice-only-v1.js"){
     event.respondWith(networkFirst(request));return;
   }
-  if(url.pathname==="/kids/quiz-library.js"||url.pathname==="/kids/quiz-library.css"){
+  if(url.pathname==="/kids/quiz-library.js"||url.pathname==="/kids/quiz-library.css"||url.pathname==="/kids/quiz-artwork-v1.js"){
     // Stable offline fallback for a stale cache-busted HTML entry (iOS PWA).
     var quizFallback=url.pathname==="/kids/quiz-library.js"
-      ?"/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027":"/kids/quiz-library.css?v=20261026-premium1";
+      ?"/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204":url.pathname==="/kids/quiz-library.css"
+      ?"/kids/quiz-library.css?v=20261026-premium1&artwork=20261204":"/kids/quiz-artwork-v1.js?v=20261204";
     event.respondWith(networkFirst(request,quizFallback));
     return;
+  }
+  /* Quiz artwork is cached on first use; the full 23-image set is never forced
+     into the initial install quota. This keeps viewed quiz motifs available offline. */
+  if(url.pathname.indexOf("/kids/assets/quiz-artwork/originals/")===0&&/\.webp$/i.test(url.pathname)){
+    event.respondWith(cacheFirst(request));return;
   }
  
 
@@ -722,7 +731,30 @@ const KIDS_OFFLINE_SEEDS=[
   "/kids/data/deen-lessons.json",
   "/kids/data/term-learning-audio.json",
   "/kids/data/verified-content.json",
-  "/kids/data/short-stories-voice.json"
+  "/kids/data/short-stories-voice.json",
+  "/kids/assets/quiz-artwork/originals/quiz_adab_begruessung_jungen.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_akhlaq_ihsan_hilfsbereitschaft.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_akhlaq_teilen.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_akhlaq_wasser_teilen.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dankbarkeit_fruechte.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dankbarkeit_oase.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dankbarkeit_sawm_vorrat.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dankbarkeit_schoepfung_oase.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dua_abend.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dua_dhikr_sonnenuntergang.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_hero_allgemein_nacht.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_ihsan_aelteren_helfen.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_ikhlas_heimliche_hilfe.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_iman_tawhid_sternenhimmel.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_quran_wissen_lesestunde.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_rechtleitung_tawakkul_morgenpfad.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_sabr_olivenbaum.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_sadaqah_zakah_oasenmarkt.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_salah_fiqh_moscheehof.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_schoepfung_natur.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_tazkiyyah_wissen_lesegarten.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_wissen_dawah_gelehrtenstunde.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_wissen_sunnah_lernhof.webp"
 ];
 let kidsOfflineRunning=false,kidsOfflineCancel=false,kidsOfflineNext=null;
 const KIDS_OFFLINE_META="/kids/data/offline-pack-status-v1.json";
@@ -830,6 +862,14 @@ async function kidsOfflineDownload(source,mode){
         .concat(CORE_PRECACHE.filter(p=>/\.(?:png|jpe?g|webp|gif|svg|avif)(?:\?|$)/i.test(p)).slice(0,50))
         .concat(KIDS_BOOT_PRECACHE)
       :CORE_PRECACHE.concat(KIDS_OFFLINE_SEEDS,KIDS_BOOT_PRECACHE);
+    if(mode==="visual"){
+      ["quiz_hero_allgemein_nacht.webp","quiz_adab_begruessung_jungen.webp","quiz_akhlaq_ihsan_hilfsbereitschaft.webp",
+       "quiz_dankbarkeit_fruechte.webp","quiz_dua_abend.webp","quiz_iman_tawhid_sternenhimmel.webp",
+       "quiz_quran_wissen_lesestunde.webp","quiz_sabr_olivenbaum.webp","quiz_salah_fiqh_moscheehof.webp",
+       "quiz_schoepfung_natur.webp","quiz_wissen_sunnah_lernhof.webp"].forEach(function(name){
+        first.push("/kids/assets/quiz-artwork/originals/"+name);
+      });
+    }
     const paths=new Map();
     function append(raw){
       const u=kidsOfflineRequest(raw);

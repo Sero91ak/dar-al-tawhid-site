@@ -666,7 +666,7 @@ jobs:
               "display:flex;align-items:flex-end;justify-content:flex-start;text-align:left",
               "padding-bottom:7px",
               "--quiz-cat-art",
-              "category===\"all\"?window.quizArtworkForBand():window.quizArtworkForBand({category:category,scene:\"\"})",
+              "category===\"all\"?artwork({}):artwork({category:category})",
               "setHero();renderList()",
               "quiz-cat-label",
               "--quiz-cat-art",

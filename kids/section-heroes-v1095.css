@@ -530,9 +530,9 @@ body .app #view-parents.view > .page-head.page-head{
   background-image:linear-gradient(180deg,rgba(4,17,28,.02),rgba(4,17,28,.16) 48%,rgba(4,17,28,.55)),url("/kids/assets/kids-art/dua-day-v11.jpg?v=11-creative1")!important;
 }
 #quizModal .quiz-scene{
-  --quiz-art:url("/kids/assets/kids-art/quiz-courtyard-v11.jpg?v=11-creative1")!important;
-  background-image:linear-gradient(180deg,rgba(4,17,28,.01),rgba(4,17,28,.08) 45%,rgba(4,17,28,.56) 100%),url("/kids/assets/kids-art/quiz-courtyard-v11.jpg?v=11-creative1")!important;
-  background-size:cover!important;background-position:center 50%!important;background-repeat:no-repeat!important;
+  --quiz-art:url("/kids/assets/kids-art/quiz-courtyard-v11.jpg?v=11-creative1");
+  background-image:linear-gradient(180deg,rgba(4,17,28,.01),rgba(4,17,28,.08) 45%,rgba(4,17,28,.56) 100%),var(--quiz-art);
+  background-size:100% 100%,contain;background-position:center,center var(--quiz-art-position,50%);background-repeat:no-repeat;
 }
 
 
