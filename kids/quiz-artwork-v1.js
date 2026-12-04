@@ -17,9 +17,9 @@
     knowledge:"quiz_wissen_dawah_gelehrtenstunde.webp", sunnah:"quiz_wissen_sunnah_lernhof.webp"
   };
   var categories={
-    "Adab":["greeting","helping"],"Aḫlāq":["helping","sharing","elders"],"Dankbarkeit":["fruit","oasis","creationOasis"],
+    "Adab":["greeting","helping","water"],"Aḫlāq":["helping","sharing","elders","water"],"Dankbarkeit":["fruit","oasis","creationOasis"],
     "Daʿwah":["knowledge","greeting"],"Dhikr":["dhikr","dua"],"Duʿāʾ":["dua","dhikr"],"Dīn":["iman","hero"],
-    "Fiqh":["salah","knowledge"],"Ikhlāṣ":["ikhlas","helping"],"Islam":["iman","hero"],"Iḥsān":["helping","elders"],
+    "Fiqh":["salah","knowledge"],"Ikhlāṣ":["ikhlas","helping"],"Islam":["iman","hero"],"Iḥsān":["helping","elders","water"],
     "Qurʾān":["quran","knowledge"],"Rechtleitung":["guidance","hero"],"Schöpfung":["nature","creationOasis","oasis"],
     "Sunnah":["sunnah","knowledge"],"Taqwā":["iman","guidance"],"Tawakkul":["guidance","oasis"],"Tawbah":["dua","guidance"],
     "Tawḥīd":["iman","nature"],"Tazkiyyah":["tazkiyyah","sabr"],"Wissen":["knowledge","quran"],"Zakāh":["charity","sharing"],
