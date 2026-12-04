@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Fetch exact previous live SW baseline (read-only)
+        run: git fetch --no-tags --depth=1 origin c0d278a863dc0f6de5a8deaeec111bbcd7ec7942
       - name: Install isolated browser test dependency
         run: |
           npm install --prefix "$RUNNER_TEMP/kids-sw-qa" --no-audit --no-fund playwright@1.51.1
