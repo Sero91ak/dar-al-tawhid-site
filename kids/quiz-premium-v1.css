@@ -71,11 +71,19 @@ body:has(.app[data-gender="boy"]) #quizModal,
   padding:clamp(22px,3.8vw,54px);
   border-radius:clamp(23px,3vw,36px);
   border:1px solid var(--kqp-border);
-  background:radial-gradient(ellipse at 95% 20%,var(--kqp-petal),transparent 48%),
+  background-image:linear-gradient(90deg,color-mix(in srgb,var(--kqp-bg) 97%,transparent),color-mix(in srgb,var(--kqp-bg) 83%,transparent) 56%,color-mix(in srgb,var(--kqp-bg) 38%,transparent)),var(--quiz-welcome-art),radial-gradient(ellipse at 95% 20%,var(--kqp-petal),transparent 48%),
     radial-gradient(ellipse at 8% 105%,var(--kqp-glow),transparent 55%),
     linear-gradient(135deg,var(--kqp-surface2),var(--kqp-surface) 70%,var(--kqp-bg));
+  background-size:cover,contain,auto,auto,auto;background-position:center,center,center,center,center;
   box-shadow:var(--kqp-shadow);
 }
+#quizModal .quiz-topic-card{position:relative;isolation:isolate;overflow:hidden}
+#quizModal .quiz-topic-card:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--quiz-topic-art) center/auto 100% no-repeat;opacity:.72}
+#quizModal .quiz-topic-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,24,32,.16),rgba(8,24,32,.83))}
+#quizModal .quiz-finish{border:1px solid var(--kqp-border);border-radius:26px;background-image:linear-gradient(180deg,color-mix(in srgb,var(--kqp-bg) 25%,transparent),color-mix(in srgb,var(--kqp-bg) 91%,transparent)),var(--quiz-finish-art);background-size:cover,contain;background-position:center;background-repeat:no-repeat}
+html[data-kids-boot-gender="girl"] #quizModal .quiz-topic-card:after,
+body:has(.app[data-gender="girl"]) #quizModal .quiz-topic-card:after{background:linear-gradient(180deg,rgba(36,20,45,.12),rgba(36,20,45,.84))}
+@media(prefers-reduced-motion:reduce){#quizModal .quiz-topic-card{transition:none!important}}
 #quizModal .quiz-premium-welcome:before {
   content:"";pointer-events:none;position:absolute;inset:0;opacity:.16;z-index:-1;
   background-image:repeating-linear-gradient(45deg,transparent 0 37px,rgba(255,255,255,.14) 38px,transparent 39px),

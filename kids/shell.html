@@ -6077,6 +6077,8 @@ window.openKidsQuizQuestion=function(q){
   return true;
 };
 function quizArtworkForBand(question){
+  if(window.KidsQuizArtwork&&typeof window.KidsQuizArtwork.resolve==="function")
+    return window.KidsQuizArtwork.resolve(question||{});
   var band=currentKidsQuizAgeBand();
   var base=kidsQuizArtwork[band]||{};
   var family="";
@@ -6220,6 +6222,11 @@ function renderQuizQuestion(){
     scene.style.setProperty("--quiz-art",'url("'+art.url.replace(/"/g,"%22")+'")');
     scene.style.setProperty("--quiz-art-position",art.position);
     scene.setAttribute("data-quiz-family",art.family||"age");
+    scene.setAttribute("data-quiz-artwork",art.url);
+    scene.removeAttribute("aria-hidden");
+    scene.setAttribute("role","img");
+    scene.setAttribute("aria-label","Quizmotiv: "+String(q.category||"Lernen"));
+    if(window.KidsQuizArtwork)window.KidsQuizArtwork.preload(art.candidates||[art.url]);
   }else if(scene){
     scene.classList.add("no-art");
   }
@@ -6381,6 +6388,12 @@ function renderQuizFinish(){
     '<p>Du hast '+quizCorrectCount+' von '+currentQuiz.length+' Fragen richtig gelöst.</p>'+
     '<div class="quiz-finish-reward" aria-hidden="true">'+Array(Math.max(1,Math.min(5,quizCorrectCount))).fill("★").join(" ")+'</div>'+
     '<button id="quizAgain" class="primary">Noch einmal spielen</button></div>';
+  var finishArt=window.KidsQuizArtwork&&window.KidsQuizArtwork.resolve({});
+  var finishCard=document.getElementById("quizBody").querySelector(".quiz-finish");
+  if(finishCard&&finishArt&&finishArt.url){
+    finishCard.style.setProperty("--quiz-finish-art",'url("'+finishArt.url.replace(/"/g,"%22")+'")');
+    if(window.KidsQuizArtwork)window.KidsQuizArtwork.preload(finishArt.candidates);
+  }
   document.getElementById("quizAgain").addEventListener("click",openQuiz);
   markDailyDone("quiz");
   quizSpeak("Sehr gut. Du hast das Quiz geschafft.");
@@ -7040,7 +7053,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
   // The next navigation uses network-first and receives the latest release.
   if("serviceWorker" in navigator){
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1483",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1484",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8067,7 +8080,7 @@ html[data-view="stories"] #view-stories > :last-child{
 
 </style>
 <link rel="stylesheet" href="/kids/dua-smart-learn.css?v=1261" data-kids-dua-smart="1">
-<link rel="stylesheet" href="/kids/quiz-library.css?v=20261026-premium1">
+<link rel="stylesheet" href="/kids/quiz-library.css?v=20261026-premium1&artwork=20261204">
 <link rel="stylesheet" href="/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027">
 <link rel="stylesheet" href="/kids/kids-age-typography.css?v=5">
 <script src="/kids/screen-awake.js?v=1"></script>
@@ -8086,7 +8099,8 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/quiz-v4-approved-player.js?v=20261027-owner-v4"></script>
 <script src="/kids/quiz-v4-test-preview.js?v=20261026-audition1&recovery=20261027-v1&listen=20261027-v2&playback=20261027-v4"></script>
 <script>window.DARKidsQuizV4Approved&&window.DARKidsQuizV4Approved.load();</script>
-<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203"></script>
+<script src="/kids/quiz-artwork-v1.js?v=20261204"></script>
+<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204"></script>
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full" data-kids-section-heroes-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1148" data-kids-stories-home-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1138.css?v=1152" data-kids-stories-home-polish="1">

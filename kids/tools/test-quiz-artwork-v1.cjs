@@ -1,0 +1,33 @@
+const fs=require('fs');
+const vm=require('vm');
+const assert=require('assert');
+const path=require('path');
+const source=fs.readFileSync('kids/quiz-artwork-v1.js','utf8');
+const sandbox={window:{},Image:function(){this.src='';}};
+vm.createContext(sandbox);vm.runInContext(source,sandbox);
+const map=sandbox.window.KidsQuizArtwork;
+const bank=JSON.parse(fs.readFileSync('kids/data/quiz-kids-public-450.json','utf8'));
+assert.equal(bank.items.length,450);
+const categories=new Set(bank.items.map(q=>q.category));
+const used=new Set();
+const counts={};
+for(const q of bank.items){
+  const art=map.resolve(q);
+  assert.ok(art.url.startsWith('/kids/assets/quiz-artwork/'),q.id+' external artwork');
+  const file=path.join(process.cwd(),art.url.slice(1));
+  assert.ok(fs.existsSync(file),q.id+' missing '+file);
+  const bytes=fs.readFileSync(file);
+  assert.equal(bytes.subarray(0,4).toString(),'RIFF',q.id+' non-RIFF');
+  assert.equal(bytes.subarray(8,12).toString(),'WEBP',q.id+' non-WebP');
+  assert.ok(art.candidates.includes(art.url));
+  used.add(art.url);counts[q.category]=(counts[q.category]||0)+1;
+}
+for(const category of categories){assert.ok(map.categories[category],category+' category has no mapping')}
+assert.equal(Object.keys(counts).length,29);
+const water=bank.items.filter(q=>/wasser|regen|biene|honig/i.test(q.topic+' '+q.question));
+for(const q of water){assert.notEqual(map.resolve(q).family,'salah',q.id+' water/creation incorrectly routed to prayer')}
+const hajj=bank.items.find(q=>q.category==='Ḥaǧǧ');
+assert.equal(map.resolve(hajj).family,'hero','Ḥaǧǧ must use neutral quiz art');
+const excluded=fs.readdirSync('kids/assets/quiz-artwork').filter(n=>/entwurf|draft/i.test(n));
+assert.deepEqual(excluded,[],'draft asset present in integration directory');
+console.log('PASS quiz artwork:',bank.items.length,'questions /',categories.size,'categories /',used.size,'question motifs /',fs.readdirSync('kids/assets/quiz-artwork').length,'optimized WebP files');
