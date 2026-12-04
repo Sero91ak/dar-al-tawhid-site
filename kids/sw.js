@@ -246,7 +246,7 @@ const PRECACHE=CORE_PRECACHE.concat([
   "/kids/assets/quiz-scenes/quiz-7-8-v2.png?v=20261004-v2",
   "/kids/assets/quiz-scenes/quiz-9-10-v2.png?v=20261004-v2",
   "/kids/assets/quiz-scenes/topic-creation-v2.png?v=20261004-v2",
-  "/kids/assets/quiz-artwork/quiz_hero_allgemein_nacht.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_hero_allgemein_nacht.webp",
   "/kids/assets/quiz-scenes/quiz-7-8.svg?v=20261004-real1",
   "/kids/assets/quiz-scenes/quiz-9-10.svg?v=20261004-real1",
   "/kids/assets/quiz-scenes/topic-creation.svg?v=20261004-topic1",
@@ -502,7 +502,7 @@ self.addEventListener("fetch",function(event){
   }
   /* Quiz artwork is cached on first use; the full 23-image set is never forced
      into the initial install quota. This keeps viewed quiz motifs available offline. */
-  if(url.pathname.indexOf("/kids/assets/quiz-artwork/")===0&&/\.webp$/i.test(url.pathname)){
+  if(url.pathname.indexOf("/kids/assets/quiz-artwork/originals/")===0&&/\.webp$/i.test(url.pathname)){
     event.respondWith(cacheFirst(request));return;
   }
  
@@ -732,29 +732,29 @@ const KIDS_OFFLINE_SEEDS=[
   "/kids/data/term-learning-audio.json",
   "/kids/data/verified-content.json",
   "/kids/data/short-stories-voice.json",
-  "/kids/assets/quiz-artwork/quiz_adab_begruessung_jungen.webp",
-  "/kids/assets/quiz-artwork/quiz_akhlaq_ihsan_hilfsbereitschaft.webp",
-  "/kids/assets/quiz-artwork/quiz_akhlaq_teilen.webp",
-  "/kids/assets/quiz-artwork/quiz_akhlaq_wasser_teilen.webp",
-  "/kids/assets/quiz-artwork/quiz_dankbarkeit_fruechte.webp",
-  "/kids/assets/quiz-artwork/quiz_dankbarkeit_oase.webp",
-  "/kids/assets/quiz-artwork/quiz_dankbarkeit_sawm_vorrat.webp",
-  "/kids/assets/quiz-artwork/quiz_dankbarkeit_schoepfung_oase.webp",
-  "/kids/assets/quiz-artwork/quiz_dua_abend.webp",
-  "/kids/assets/quiz-artwork/quiz_dua_dhikr_sonnenuntergang.webp",
-  "/kids/assets/quiz-artwork/quiz_hero_allgemein_nacht.webp",
-  "/kids/assets/quiz-artwork/quiz_ihsan_aelteren_helfen.webp",
-  "/kids/assets/quiz-artwork/quiz_ikhlas_heimliche_hilfe.webp",
-  "/kids/assets/quiz-artwork/quiz_iman_tawhid_sternenhimmel.webp",
-  "/kids/assets/quiz-artwork/quiz_quran_wissen_lesestunde.webp",
-  "/kids/assets/quiz-artwork/quiz_rechtleitung_tawakkul_morgenpfad.webp",
-  "/kids/assets/quiz-artwork/quiz_sabr_olivenbaum.webp",
-  "/kids/assets/quiz-artwork/quiz_sadaqah_zakah_oasenmarkt.webp",
-  "/kids/assets/quiz-artwork/quiz_salah_fiqh_moscheehof.webp",
-  "/kids/assets/quiz-artwork/quiz_schoepfung_natur.webp",
-  "/kids/assets/quiz-artwork/quiz_tazkiyyah_wissen_lesegarten.webp",
-  "/kids/assets/quiz-artwork/quiz_wissen_dawah_gelehrtenstunde.webp",
-  "/kids/assets/quiz-artwork/quiz_wissen_sunnah_lernhof.webp"
+  "/kids/assets/quiz-artwork/originals/quiz_adab_begruessung_jungen.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_akhlaq_ihsan_hilfsbereitschaft.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_akhlaq_teilen.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_akhlaq_wasser_teilen.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dankbarkeit_fruechte.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dankbarkeit_oase.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dankbarkeit_sawm_vorrat.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dankbarkeit_schoepfung_oase.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dua_abend.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_dua_dhikr_sonnenuntergang.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_hero_allgemein_nacht.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_ihsan_aelteren_helfen.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_ikhlas_heimliche_hilfe.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_iman_tawhid_sternenhimmel.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_quran_wissen_lesestunde.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_rechtleitung_tawakkul_morgenpfad.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_sabr_olivenbaum.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_sadaqah_zakah_oasenmarkt.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_salah_fiqh_moscheehof.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_schoepfung_natur.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_tazkiyyah_wissen_lesegarten.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_wissen_dawah_gelehrtenstunde.webp",
+  "/kids/assets/quiz-artwork/originals/quiz_wissen_sunnah_lernhof.webp"
 ];
 let kidsOfflineRunning=false,kidsOfflineCancel=false,kidsOfflineNext=null;
 const KIDS_OFFLINE_META="/kids/data/offline-pack-status-v1.json";
@@ -867,7 +867,7 @@ async function kidsOfflineDownload(source,mode){
        "quiz_dankbarkeit_fruechte.webp","quiz_dua_abend.webp","quiz_iman_tawhid_sternenhimmel.webp",
        "quiz_quran_wissen_lesestunde.webp","quiz_sabr_olivenbaum.webp","quiz_salah_fiqh_moscheehof.webp",
        "quiz_schoepfung_natur.webp","quiz_wissen_sunnah_lernhof.webp"].forEach(function(name){
-        first.push("/kids/assets/quiz-artwork/"+name);
+        first.push("/kids/assets/quiz-artwork/originals/"+name);
       });
     }
     const paths=new Map();

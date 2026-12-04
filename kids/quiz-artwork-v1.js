@@ -2,7 +2,7 @@
    answer data remain the sole authority for quiz behavior and content. */
 (function(){
   "use strict";
-  var root="/kids/assets/quiz-artwork/";
+  var root="/kids/assets/quiz-artwork/originals/";
   var files={
     greeting:"quiz_adab_begruessung_jungen.webp", helping:"quiz_akhlaq_ihsan_hilfsbereitschaft.webp",
     sharing:"quiz_akhlaq_teilen.webp", water:"quiz_akhlaq_wasser_teilen.webp",

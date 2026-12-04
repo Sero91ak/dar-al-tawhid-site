@@ -9,6 +9,7 @@ const map=sandbox.window.KidsQuizArtwork;
 const bank=JSON.parse(fs.readFileSync('kids/data/quiz-kids-public-450.json','utf8'));
 assert.equal(bank.items.length,450);
 const categories=new Set(bank.items.map(q=>q.category));
+function webps(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?webps(path.join(dir,entry.name)):[entry.name]);}
 const used=new Set();
 const counts={};
 for(const q of bank.items){
@@ -28,6 +29,8 @@ const water=bank.items.filter(q=>/wasser|regen|biene|honig/i.test(q.topic+' '+q.
 for(const q of water){assert.notEqual(map.resolve(q).family,'salah',q.id+' water/creation incorrectly routed to prayer')}
 const hajj=bank.items.find(q=>q.category==='Ḥaǧǧ');
 assert.equal(map.resolve(hajj).family,'hero','Ḥaǧǧ must use neutral quiz art');
-const excluded=fs.readdirSync('kids/assets/quiz-artwork').filter(n=>/entwurf|draft/i.test(n));
+const allFiles=webps('kids/assets/quiz-artwork');
+const excluded=allFiles.filter(n=>/entwurf|draft/i.test(n));
 assert.deepEqual(excluded,[],'draft asset present in integration directory');
-console.log('PASS quiz artwork:',bank.items.length,'questions /',categories.size,'categories /',used.size,'question motifs /',fs.readdirSync('kids/assets/quiz-artwork').length,'optimized WebP files');
+assert.equal(allFiles.length,23,'expected exactly the 23 optimized Drive WebP originals');
+console.log('PASS quiz artwork:',bank.items.length,'questions /',categories.size,'categories /',used.size,'question motifs /',allFiles.length,'optimized WebP files');
