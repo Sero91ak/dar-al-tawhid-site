@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1483";
+const CACHE_NAME="dar-al-tawhid-kids-v1484";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -421,7 +421,18 @@ function isKidsRequest(url){
   if(url.origin!==self.location.origin)return false;
   return url.pathname.indexOf("/kids/")===0;
 }
-function networkFirst(request,fallback){
+// Keep current release first on a new navigation. CacheStorage.match scans
+// caches in creation order; retained rescue caches must not mask a newer shell.
+// Do not force-navigate an open child session, or delete its saved offline pack.
+async function kidsCurrentShellFallback(request,fallback){
+  const current=await caches.open(CACHE_NAME);
+  const bare=new URL(request.url).pathname;
+  return (await current.match(request))||(await current.match(bare))||
+    (await caches.match(request))||(await caches.match(bare))||
+    (fallback&&((await current.match(fallback))||(await caches.match(fallback))))||
+    Response.error();
+}
+function networkFirst(request,fallback,preferCurrentShell){
   return fetch(request,{cache:"no-store"}).then(function(response){
     // HTTP failures must not replace a valid offline quiz catalog.
     if((!response||!response.ok)&&new URL(request.url).pathname==="/kids/data/quiz-kids-public-450.json")
@@ -432,6 +443,7 @@ function networkFirst(request,fallback){
     }
     return response;
   }).catch(function(){
+    if(preferCurrentShell)return kidsCurrentShellFallback(request,fallback);
     return caches.match(request).then(function(hit){
       if(hit)return hit;
       // A previous offline pack may contain the unversioned JSON/JS resource
@@ -499,7 +511,7 @@ self.addEventListener("fetch",function(event){
  
 
   if(request.mode==="navigate"||request.destination==="document"||url.pathname==="/kids/start"||url.pathname==="/kids/start.html"||url.pathname==="/kids/start/"||url.pathname==="/kids/"||url.pathname==="/kids/index.html"||url.pathname==="/kids/shell.html"){
-    event.respondWith(networkFirst(request,"/kids/start"));
+    event.respondWith(networkFirst(request,"/kids/start",true));
     return;
   }
   /* Safari/iOS video uses HTTP Range requests. Never serve MP4 through cacheFirst,

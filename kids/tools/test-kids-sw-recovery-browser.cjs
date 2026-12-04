@@ -64,6 +64,7 @@ const server=http.createServer((req,res)=>{
   assert.notEqual(await page.evaluate(()=>window.documentToken),marker);
   assert.equal(await page.evaluate(()=>localStorage.getItem("qa-only-progress")),"preserve");
   assert.ok(await page.evaluate(async n=>!!await (await caches.open("dar-al-tawhid-kids-v"+n)).match("/kids/start"),current+1),"new shell missing in cache");
+  assert.ok(await page.evaluate(async n=>!!await (await caches.open("dar-al-tawhid-kids-v"+n)).match("/kids/start"),current),"old rescue cache must still be present");
   await context.setOffline(true);
   await page.goto(base+"/kids/start");
   assert.equal(await page.locator("#release").textContent(),"2","offline restart must use new cached shell");
