@@ -71,7 +71,7 @@ jobs:
           const albumJsVersion=String(version.visualSystem?.storyAlbumPlayerJsVersion||"").trim();
           const albumCssVersion=String(version.visualSystem?.storyAlbumPlayerCssVersion||"").trim();
           const prophetJsVersion=String(version.visualSystem?.prophetStoriesJsVersion||"").trim();
-          const sahabaJsVersion=String(version.visualSystem?.mubashshirunStoriesJsVersion||"").trim();
+          const sahabaJsVersion=String(version.visualSystem?.mubashshirunJsVersion||"").trim();
           const salafJsVersion=String(version.visualSystem?.salafLibraryJsVersion||"").trim();
           if(!expected)throw new Error("Kids buildId missing");
           if(!swVersion)throw new Error("Kids serviceWorkerCache missing");
@@ -117,8 +117,8 @@ jobs:
           if(!storyFollowReaderCss.includes("max-height:92dvh")||!storyFollowReaderCss.includes("overflow:auto"))throw new Error("Popup reader internal scroll/readability missing");
           if(storyHubJs.includes("scrollPlayerElementIntoView")||storyHubJs.includes("gh-podcast-meta"))throw new Error("Later inline podcast/page-flow reader regression returned");
           if(storyHubCss.includes("position:sticky!important")||storyHubCss.includes(".gh-podcast-meta")||storyHubCss.includes(".gh-readonly"))throw new Error("Later sticky podcast StoryPlayer styling returned");
-          if(!storyHubJs.includes("playerAtTop"))throw new Error("Story swipe-down guard missing");
-          if(!sw.includes("dar-al-tawhid-kids-v"+swVersion)||!sw.includes("client.navigate"))throw new Error("Kids SW activation recovery missing");
+          if(!storyHubJs.includes("function openCategory(cat)")||!storyHubJs.includes("modernApi(cat)?.api?.openLibrary?.()"))throw new Error("Retired story hub must route into the dedicated story libraries");
+          if(!sw.includes("dar-al-tawhid-kids-v"+swVersion)||!sw.includes("self.clients.claim()")||!sw.includes("versions.slice(0,2)"))throw new Error("Kids SW safe activation and previous-shell fallback missing");
           if(!index.includes('id="syEntry"'))throw new Error("Ṣaḥābiyyāt static hub card missing");
           if(index.includes('class="stories-area-jump"')||index.includes('data-story-area='))throw new Error("Redundant Geschichten capsule navigation returned");
           if(!index.includes('class="stories-world-head stories-hero"')||!index.includes('id="storiesHeroTitle"'))throw new Error("Responsive Geschichten hero missing");
@@ -146,7 +146,7 @@ jobs:
           ALBUM_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.storyAlbumPlayerJsVersion||"")')"
           ALBUM_CSS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.storyAlbumPlayerCssVersion||"")')"
           PROPHET_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.prophetStoriesJsVersion||"")')"
-          SAHABA_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.mubashshirunStoriesJsVersion||"")')"
+          SAHABA_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.mubashshirunJsVersion||"")')"
           SALAF_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.salafLibraryJsVersion||"")')"
           SY_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.sahabiyyatJsVersion||"")')"
           DUA_DE_EXPECT="$(node -p 'require("./kids/data/dua-audio.json").buildId')"
