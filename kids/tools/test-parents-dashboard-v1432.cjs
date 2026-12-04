@@ -86,7 +86,7 @@ assert(reader.includes("kids.storyNowPlaying.v2")&&reader.includes("kids.storyAu
 assert(reader.includes('window.dispatchEvent(new CustomEvent("dar-kids-story-resume"))'),
  "play/seek/pause should refresh parent activity");
 const salaf=read("kids/salaf-library-v1.js");
-assert(salaf.includes("openStory:function(id)")&&salaf.includes("showStory(item)"),
+assert(salaf.includes("openStory:function(id,options)")&&salaf.includes("showStory(item,options)"),
  "Salaf recent item must open in its modern detail view");
 assert(!js.includes("localStorage.setItem("),"parent must never overwrite stored audio/profiles");
 assert(js.includes("progressPanel.after(resume)")&&js.includes("resume.after(timePanel)"),
