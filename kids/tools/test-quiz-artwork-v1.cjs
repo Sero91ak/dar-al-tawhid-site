@@ -8,6 +8,13 @@ vm.createContext(sandbox);vm.runInContext(source,sandbox);
 const map=sandbox.window.KidsQuizArtwork;
 const bank=JSON.parse(fs.readFileSync('kids/data/quiz-kids-public-450.json','utf8'));
 assert.equal(bank.items.length,450);
+const shells=['kids/index.html','kids/start.html','kids/shell.html'].map(file=>fs.readFileSync(file,'utf8'));
+assert.equal(shells[0],shells[1],'Kids entry shells differ');
+assert.equal(shells[1],shells[2],'Kids entry shells differ');
+assert.ok(shells[0].includes('var active=window.DAR_KIDS_IOS_APP===true;'),'native Kids app must activate the 0–100% startup screen');
+assert.ok(!shells[0].includes('window.DAR_KIDS_NATIVE_START;'),'native start flag must not suppress the startup screen');
+assert.ok(shells[0].includes('id="kids-visitor-boot"'),'Kids startup screen markup missing');
+assert.ok(shells[0].includes('/kids/splash-visitor-v1.js'),'Kids startup progress controller missing');
 const categories=new Set(bank.items.map(q=>q.category));
 function webps(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?webps(path.join(dir,entry.name)):[entry.name]);}
 const used=new Set();
