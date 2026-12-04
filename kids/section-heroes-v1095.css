@@ -532,7 +532,7 @@ body .app #view-parents.view > .page-head.page-head{
 #quizModal .quiz-scene{
   --quiz-art:url("/kids/assets/kids-art/quiz-courtyard-v11.jpg?v=11-creative1");
   background-image:linear-gradient(180deg,rgba(4,17,28,.01),rgba(4,17,28,.08) 45%,rgba(4,17,28,.56) 100%),var(--quiz-art);
-  background-size:cover;background-position:center var(--quiz-art-position,50%);background-repeat:no-repeat;
+  background-size:100% 100%,contain;background-position:center,center var(--quiz-art-position,50%);background-repeat:no-repeat;
 }
 
 
