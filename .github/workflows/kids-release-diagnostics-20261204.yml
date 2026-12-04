@@ -1,0 +1,52 @@
+name: Kids Release Diagnostics (no deploy)
+on:
+  pull_request:
+    paths:
+      - 'kids/tools/test-kids-sw-recovery-browser.cjs'
+      - 'test/kids/akademie/**'
+      - 'kids/sw.js'
+      - 'kids/index.html'
+      - 'kids/start.html'
+      - 'kids/shell.html'
+      - '.github/workflows/deploy-kids-live.yml'
+      - '.github/workflows/kids-release-diagnostics-20261204.yml'
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact previous live SW baseline (read-only)
+        run: git fetch --no-tags --depth=1 origin c0d278a863dc0f6de5a8deaeec111bbcd7ec7942
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kids-sw-qa" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/kids-sw-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test real Chromium service worker control transfer, fresh navigation and offline fallback
+        run: KIDS_PLAYWRIGHT_MODULE="$RUNNER_TEMP/kids-sw-qa/node_modules/playwright" node kids/tools/test-kids-sw-recovery-browser.cjs
+  exact-manual-guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run exact Validate Kids release script without publishing
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path(".github/workflows/deploy-kids-live.yml").read_text()
+          block=src.split("      - name: Validate Kids release\n        run: |\n",1)[1].split("\n      - name:",1)[0]
+          Path("/tmp/validate-kids-release.sh").write_text("set -euo pipefail\n"+"\n".join(line[10:] for line in block.splitlines())+"\n")
+          PY
+          bash /tmp/validate-kids-release.sh

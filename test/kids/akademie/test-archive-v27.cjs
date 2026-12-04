@@ -51,4 +51,28 @@ for(const a of ["4-5","6-8","9-10"]){
  assert.deepEqual(JSON.parse(JSON.stringify(savedSidq.questions[a])),JSON.parse(JSON.stringify(actualQuestions[a])));
 }
 assert.deepEqual(["4-5","6-8","9-10"].map(a=>savedSidq.questions[a].length),[2,3,3]);
+// Compare the actual choice renderer, including every prompt, option, answer, hint and explanation.
+// Standalone Ṣidq deliberately uses the same null lesson fallback as activeLesson() in production.
+const projectionPath=page.match(/<script\s+src="(\/kids\/akademie\/answer-choice-only-v1\.js[^"]*)"/)?.[1];
+assert.ok(projectionPath,"production choice script missing");
+assert.ok(html.includes('await loadScript(projection[0])'),"archive must load the actual versioned production projection");
+assert.ok(html.includes('const qs=archiveQuestions(l,age)'),"archive reader must use choice-only renderer");
+assert.ok(page.includes('project(activeLesson(),age,activeLesson()?.questions?.[age]||exercises[age]||[])'));
+assert.ok(!topics.sidq,"standalone lesson fallback changed; update this parity proof");
+new vm.Script(read(projectionPath.split("?")[0].slice(1))).runInContext(ctx);
+const actualProject=ctx.window.DARKidsAcademyChoiceOnlyV1.project;
+const renderer=html.match(/function archiveQuestions\(l,age\)\{[^\n]+\}/)?.[0];
+assert.ok(renderer);
+const archiveProject=vm.runInContext(renderer+";archiveQuestions",ctx);
+for(const age of ["4-5","6-8","9-10"]){
+ for(const l of [savedSidq,...Object.values(topics)]){
+  const original=l.questions[age],before=JSON.stringify(original);
+  const production=actualProject(l.id==="sidq"?null:l,age,l.id==="sidq"?actualQuestions[age]:original);
+  const archived=archiveProject(l,age);
+  assert.deepEqual(JSON.parse(JSON.stringify(archived)),JSON.parse(JSON.stringify(production)),l.id+" "+age);
+  assert.ok(archived.every(q=>q.type==="choice"&&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.correct)&&q.correct>=0&&q.correct<q.options.length),l.id+" "+age);
+  assert.equal(JSON.stringify(original),before,"source mutation "+l.id);
+ }
+}
+console.log("Owner archive matches projected questions across all 66 lessons and three age groups; no source or audio change.");
 console.log("KIDS OWNER ARCHIVE V27+V29 PASS: 66 courses, 142 source-gated plans, 3 age levels, private signed-session URL, no billing or child state changes.");
