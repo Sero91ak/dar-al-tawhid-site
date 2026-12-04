@@ -14,7 +14,7 @@ permissions:
   contents: read
 jobs:
   recovery:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +30,7 @@ jobs:
       - name: Test real Chromium service worker control transfer, fresh navigation and offline fallback
         run: KIDS_PLAYWRIGHT_MODULE="$RUNNER_TEMP/kids-sw-qa/node_modules/playwright" node kids/tools/test-kids-sw-recovery-browser.cjs
   exact-manual-guard:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
