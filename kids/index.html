@@ -7049,11 +7049,41 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
 <script>
 (function(){
   var KIDS_BUILD_ID="kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren";
-  // Stable start: do not reload a visible app when a service worker takes control.
-  // The next navigation uses network-first and receives the latest release.
+  // Recover a stale shell only after a new worker controls this page and the
+  // child is safely back on Today. Never interrupt lessons, audio, or dialogs.
+  var kidsControllerReloadKey="kids.pwa.controller.reload.";
+  var KIDS_SW_VERSION="1485";
+  var kidsControllerReloadPending=false;
+  function kidsCanReloadStaleShell(){
+    var today=document.getElementById("view-today");
+    if(!today||!today.classList.contains("active"))return false;
+    if(document.querySelector(".modal.active,[role=dialog]:not([hidden])"))return false;
+    var players=document.querySelectorAll("audio,video");
+    for(var i=0;i<players.length;i++)if(!players[i].paused)return false;
+    return true;
+  }
+  function kidsRecoverStaleShell(){
+    if(!kidsControllerReloadPending||!kidsCanReloadStaleShell()||navigator.onLine===false)return;
+    var controller=navigator.serviceWorker&&navigator.serviceWorker.controller;
+    if(!controller)return;
+    var controllerVersion="";
+    try{controllerVersion=new URL(controller.scriptURL).searchParams.get("v")||""}catch(e){}
+    if(!controllerVersion||controllerVersion===KIDS_SW_VERSION)return;
+    var key=kidsControllerReloadKey+controllerVersion;
+    if(sessionStorage.getItem(key))return;
+    sessionStorage.setItem(key,"1");
+    location.reload();
+  }
   if("serviceWorker" in navigator){
+    navigator.serviceWorker.addEventListener("controllerchange",function(){
+      kidsControllerReloadPending=true;
+      kidsRecoverStaleShell();
+    });
+    document.addEventListener("click",function(){setTimeout(kidsRecoverStaleShell,120)},true);
+    document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
+    window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1484",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1485",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
