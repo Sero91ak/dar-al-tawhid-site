@@ -9,7 +9,7 @@ for(const text of ['id="kids-academy-writing-keyboard-v1438"','id="answer"','id=
  assert.ok(!page.includes(text),"Removed writing or recording code remains: "+text);
 }
 assert.ok(page.includes('function mode(){')&&page.includes('dataset.answerMode="choices"'),"Choice-only mode must be enforced");
-assert.ok(page.includes('function scrollAcademyViewTop(){'),"Existing screen scrolling missing");
+assert.match(page,/function scrollAcademyViewTop\(top=0\)\s*\{/,"Existing screen scrolling missing");
 assert.ok(page.includes('id="lessonNavigation"')&&page.includes('id="stageSurface"'),"Existing lesson layout missing");
 new vm.Script(portal,{filename:"kids-academy-portal-v1421.js"});
 assert.ok(portal.includes('edgeScroll=1428'),"Existing portal docking missing");
