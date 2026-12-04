@@ -318,6 +318,7 @@
   function renderLocalQuizQuestion(){
     var body=byId("quizBody"),progress=byId("quizProgress");
     if(!body)return;
+    resetQuizStageScroll();
     var q=localRound[localIndex];
     if(!q){
       body.innerHTML='<div class="quiz-finish" role="status"><h3>Geschafft! ⭐</h3><p>'+
@@ -460,6 +461,7 @@
     if(byId("quizLearningDashboard"))byId("quizLearningDashboard").classList.remove("show");
     if(byId("quizLibraryPanel"))byId("quizLibraryPanel").classList.remove("show");
     if(byId("quizLibraryBack"))byId("quizLibraryBack").classList.remove("show");
+    resetQuizStageScroll();
     if(typeof window.startKidsQuizRound==="function"){
       try{window.startKidsQuizRound(cat||"all",roundMode||"normal");return}
       catch(err){try{console.warn("KIDS quiz round fallback",err)}catch(_){}}
@@ -527,6 +529,9 @@
         '</div>'+
         '<div class="quiz-premium-mark" aria-hidden="true"><span class="quiz-premium-spark one">✦</span><span class="quiz-premium-geometry"><span>۞</span></span><span class="quiz-premium-spark two">✧</span></div>'+
       '</section>'+
+      '<section class="quiz-topic-section"><div class="quiz-topic-head"><div><span class="quiz-dash-eyebrow">Themen frei wählen</span><h3>Was möchtest du üben?</h3></div><button id="quizOpenAllQuestions" type="button">Alle Fragen</button></div>'+
+        '<div class="quiz-topic-grid">'+categoryHtml+'</div>'+
+      '</section>'+
       '<section class="quiz-dash-head">'+
         '<div class="quiz-dash-title"><span class="quiz-dash-eyebrow">'+escapeHtml(ageLabel())+' · aus den Einstellungen</span>'+
         '<h2>Dein Lernstand</h2><p>'+stats.seen+' von '+stats.total+' Fragen kennengelernt</p></div>'+
@@ -552,9 +557,6 @@
           '<button id="quizReviewMistakes" type="button" '+(stats.mistakeQuestions?"":"disabled")+'>Fehler wiederholen</button>'+
           '<button id="quizReviewDue" type="button" '+(stats.due?"":"disabled")+'>Jetzt fällig'+(stats.due?" · "+stats.due:"")+'</button>'+
         '</div>'+
-      '</section>'+
-      '<section class="quiz-topic-section"><div class="quiz-topic-head"><div><span class="quiz-dash-eyebrow">Themen frei wählen</span><h3>Was möchtest du üben?</h3></div><button id="quizOpenAllQuestions" type="button">Alle Fragen</button></div>'+
-        '<div class="quiz-topic-grid">'+categoryHtml+'</div>'+
       '</section>';
 
     if(byId("quizResumeRound"))byId("quizResumeRound").addEventListener("click",function(){
@@ -562,6 +564,7 @@
       var modal=byId("quizModal");
       if(modal){modal.classList.remove("quiz-dashboard-mode","quiz-library-mode");modal.classList.add("quiz-round-mode")}
       box.classList.remove("show");
+      resetQuizStageScroll();
       if(typeof window.resumeKidsQuizSession==="function")window.resumeKidsQuizSession();
     });
     if(byId("quizPremiumStart"))byId("quizPremiumStart").addEventListener("click",function(){startRound("all","normal")});
@@ -571,6 +574,13 @@
     if(byId("quizReviewDue"))byId("quizReviewDue").addEventListener("click",function(){startRound("all","due")});
     if(byId("quizOpenAllQuestions"))byId("quizOpenAllQuestions").addEventListener("click",showLibrary);
     box.querySelectorAll("[data-quiz-topic]").forEach(function(btn){
+      // Same existing artwork resolver as the question library. No new data or audio.
+      var art=rowArtwork({category:btn.getAttribute("data-quiz-topic")||"",scene:""});
+      if(art.url&&/^\/(?:kids|desktop-preview\/assets)\//.test(art.url)){
+        btn.classList.add("has-art");
+        btn.style.setProperty("--quiz-topic-art",'url("'+String(art.url).replace(/"/g,"%22")+'")');
+        btn.style.setProperty("--quiz-topic-art-pos",String(art.position||"50% 50%"));
+      }
       btn.addEventListener("click",function(){startRound(btn.getAttribute("data-quiz-topic")||"all","normal")});
     });
   }
@@ -581,6 +591,7 @@
     var value=String(app&&app.getAttribute("data-gender")||root&&root.dataset&&root.dataset.kidsBootGender||"neutral");
     modal.setAttribute("data-quiz-persona",value==="girl"?"girl":value==="boy"?"boy":"neutral");
   }
+  function resetQuizStageScroll(){var stage=byId("quizStage");if(stage)stage.scrollTop=0;}
   function showDashboard(){
     ensureUi();
     mode="dashboard";directQuestion=false;category="all";updateModeButtons();
@@ -597,7 +608,7 @@
     if(byId("quizLibraryBack"))byId("quizLibraryBack").classList.remove("show");
     if(byId("quizProgress"))byId("quizProgress").style.display="";
     if(byId("quizBody"))byId("quizBody").style.display="";
-    renderDashboard();
+    renderDashboard();resetQuizStageScroll();
   }
   window.openKidsQuizHub=function(){
     // KIDS_QUIZ_HOME_ENTRY_V1450: opening the surface must never depend on
@@ -841,7 +852,7 @@
     if(back)back.classList.remove("show");
     refreshSummary();setHero();renderCategories();renderList();
     var label=byId("quizAgeLabel");if(label)label.textContent=ageLabel()+" · alle Fragen";
-    if(panel)panel.scrollTop=0;
+    resetQuizStageScroll();
   }
   function showLibrary(){renderLibrary()}
   function openQuestion(q){
@@ -852,6 +863,7 @@
     if(byId("quizLearningDashboard"))byId("quizLearningDashboard").classList.remove("show");
     if(panel)panel.classList.remove("show");
     if(back)back.classList.add("show");
+    resetQuizStageScroll();
     var opened=false;
     try{if(typeof window.openKidsQuizQuestion==="function")opened=!!window.openKidsQuizQuestion(q)}catch(err){}
     if(!opened){
@@ -892,6 +904,12 @@
 
   function init(){
     ensureUi();
+    var questionBody=byId("quizBody");
+    if(questionBody&&typeof MutationObserver==="function"){
+      new MutationObserver(function(records){
+        if(records.some(function(record){return Array.from(record.addedNodes).some(function(node){return node.nodeType===1&&(node.id==="quizQuestion"||node.classList.contains("quiz-local-learning")||node.classList.contains("quiz-finish"))})}))resetQuizStageScroll();
+      }).observe(questionBody,{childList:true});
+    }
     // Load the bundled 450-question source before the first tile tap.
     if(!canonicalItems().length)ensureQuizData();
     try{localStorage.removeItem("kids.quiz.ageBand")}catch(_){}
