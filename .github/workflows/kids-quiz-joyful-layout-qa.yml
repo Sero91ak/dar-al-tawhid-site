@@ -1,0 +1,41 @@
+name: Kids Quiz Layout Browser QA
+on:
+  pull_request:
+    paths:
+      - 'kids/quiz-premium-v1.css'
+      - 'kids/quiz-library.js'
+      - 'kids/tools/test-quiz-joyful-layout-v1485.cjs'
+      - '.github/workflows/kids-quiz-joyful-layout-qa.yml'
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and existing quiz entry contract
+        run: |
+          node --check kids/quiz-library.js
+          node kids/tools/test-quiz-home-entry-v1450.cjs
+      - name: Install isolated Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kids-quiz-qa" --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/kids-quiz-qa/node_modules/.bin/playwright" install --with-deps chromium webkit
+      - name: Actual quiz in both browser engines and profile themes
+        run: |
+          python3 -m http.server 38287 --bind 127.0.0.1 >/tmp/kids-quiz-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:38287/kids/start.html >/dev/null && break; sleep 1; done
+          KIDS_PLAYWRIGHT_MODULE="$RUNNER_TEMP/kids-quiz-qa/node_modules/playwright" node kids/tools/test-quiz-joyful-layout-v1485.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kids-quiz-layout-browser-screenshots
+          path: /tmp/kids-quiz-layout/
+          if-no-files-found: warn
