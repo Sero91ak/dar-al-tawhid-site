@@ -153,92 +153,26 @@ const SIDQ_ARCHIVE=Object.freeze({
   }
  },
  "questions": {
-  "4-5": [
-   {
-    "type": "choice",
-    "prompt": "Du hast etwas kaputt gemacht. Was sagst du?",
-    "options": [
-     "Ich sage ehrlich: Ich war das.",
-     "Ich sage: Jemand anders war es."
-    ],
-    "correct": 0,
-    "hint": "Überlege: Was bedeutet ehrlich sein?",
-    "explain": "Wahrhaftigkeit bedeutet: Ich sage, was wirklich passiert ist."
-   },
-   {
-    "type": "choice",
-    "prompt": "Was kannst du danach Gutes tun?",
-    "options": [
-     "Ich entschuldige mich und helfe.",
-     "Ich verstecke den Fehler."
-    ],
-    "correct": 0,
-    "hint": "Wenn jemand Hilfe braucht, kannst du mithelfen.",
-    "explain": "Nach einem Fehler können wir um Entschuldigung bitten und ihn wiedergutmachen."
-   }
+  "4-5":[
+    {type:"choice",prompt:"Du hast etwas kaputt gemacht. Was sagst du?",options:["Ich sage ehrlich: Ich war das.","Ich sage: Jemand anders war es."],correct:0,hint:"Überlege: Was bedeutet ehrlich sein?",explain:"Wahrhaftigkeit bedeutet: Ich sage, was wirklich passiert ist."},
+    {type:"choice",prompt:"Was kannst du danach Gutes tun?",options:["Ich entschuldige mich und helfe.","Ich verstecke den Fehler."],correct:0,hint:"Wenn jemand Hilfe braucht, kannst du mithelfen.",explain:"Nach einem Fehler können wir um Entschuldigung bitten und ihn wiedergutmachen."}
   ],
-  "6-8": [
-   {
-    "type": "choice",
-    "prompt": "Du hast versehentlich ein Glas zerbrochen. Was ist eine ehrliche Antwort?",
-    "options": [
-     "Ich war das. Es tut mir leid.",
-     "Das war bestimmt jemand anders.",
-     "Ich tue so, als hätte ich nichts gesehen."
-    ],
-    "correct": 0,
-    "hint": "Was ist wirklich passiert? Sprich es freundlich aus.",
-    "explain": "Die Wahrheit zu sagen ist besser, als jemand anderem die Schuld zuzuschieben."
-   },
-   {
-    "type": "text",
-    "prompt": "Was kannst du tun, nachdem du einen Fehler ehrlich zugegeben hast?",
-    "sample": "Ich kann mich entschuldigen und helfen, den Fehler wiedergutzumachen.",
-    "hint": "Denke an Entschuldigung und Hilfe."
-   },
-   {
-    "type": "choice",
-    "prompt": "Was lehrt uns der Vers aus Sūrat at-Tawbah 9:119?",
-    "options": [
-     "Wir sollen mit den Wahrhaftigen sein.",
-     "Wir dürfen lügen, wenn wir Angst haben.",
-     "Man soll eigene Fehler immer verstecken."
-    ],
-    "correct": 0,
-    "hint": "Lies dir die kurze deutsche Bedeutung des Qurʾān-Verses noch einmal durch.",
-    "explain": "Allah befiehlt den Gläubigen, mit den Wahrhaftigen zu sein."
-   }
+  "6-8":[
+    {type:"choice",prompt:"Du hast versehentlich ein Glas zerbrochen. Was ist eine ehrliche Antwort?",options:["Ich war das. Es tut mir leid.","Das war bestimmt jemand anders.","Ich tue so, als hätte ich nichts gesehen."],correct:0,hint:"Denk in Ruhe nach: Wer hat das Glas berührt? Du darfst es freundlich sagen.",explain:"Genau, das war mutig und freundlich. Wenn du die Wahrheit sagst, kann man den Fehler wieder gutmachen."},
+    {type:"choice",prompt:"Was kannst du tun, nachdem du einen Fehler ehrlich zugegeben hast?",options:["Ich kann mich entschuldigen und helfen, den Fehler wiedergutzumachen.","Ich verstecke den Fehler."],correct:0,hint:"Nach der Wahrheit kommt oft etwas Gutes: sich entschuldigen und helfen.",explain:"Prima! Nach einem ehrlichen Wort kannst du dich entschuldigen und helfen. Das macht vieles wieder gut."},
+    {type:"choice",prompt:"Wie sollen wir leben, wenn es um die Wahrheit geht?",options:["Wir sollen ehrlich sein und uns an Menschen halten, die die Wahrheit sagen.","Wir dürfen lügen, wenn wir Angst haben.","Wir sollen eigene Fehler immer verstecken."],correct:0,hint:"Denk an das, was du gerade gehört hast: Allah möchte, dass wir ehrlich sind und bei ehrlichen Menschen bleiben.",explain:"Richtig! Allah möchte, dass wir die Wahrheit sagen und uns an Menschen halten, die ehrlich sind.",preQuestion:"Allah spricht hier zu den Gläubigen – also zu den Menschen, die an Ihn glauben. Er sagt uns: Fürchtet Allah und bleibt bei denen, die ehrlich sind. Das bedeutet: Halte dich an die Wahrheit und suche Freunde, die auch ehrlich sind. Wenn zum Beispiel in der Schule etwas umfällt und kaputtgeht, sagst du ruhig: Das war ich. So bleibst du bei den Wahrhaftigen."}
   ],
-  "9-10": [
-   {
-    "type": "choice",
-    "prompt": "Welche Aussage entspricht dem Ḥadīṯ über Wahrhaftigkeit?",
-    "options": [
-     "Wahrhaftigkeit führt zur Rechtschaffenheit.",
-     "Wahrheit spielt beim guten Charakter keine Rolle.",
-     "Eine Lüge ist immer die leichtere und richtige Lösung."
-    ],
-    "correct": 0,
-    "hint": "Was führt laut der authentischen Sunnah zur Rechtschaffenheit?",
-    "explain": "Der Prophet ﷺ lehrte, dass Wahrhaftigkeit zur Rechtschaffenheit führt und diese zum Paradies."
-   },
-   {
-    "type": "text",
-    "prompt": "Erkläre in eigenen Worten: Warum gehört Wahrhaftigkeit zu einem guten Charakter?",
-    "sample": "Wahrhaftigkeit führt zu rechtschaffenem Verhalten. Sie bewahrt das Vertrauen und hilft uns, Verantwortung zu übernehmen.",
-    "hint": "Denke an Vertrauen und das Wort des Propheten ﷺ."
-   },
-   {
-    "type": "text",
-    "prompt": "Worin liegt der Unterschied zwischen einem versehentlichen Fehler und einer bewussten Lüge?",
-    "sample": "Einen Fehler kann man unbeabsichtigt machen. Eine bewusste Lüge bedeutet, absichtlich etwas Unwahres zu sagen. Nach einem Fehler sollte man ehrlich bleiben und ihn wiedergutmachen.",
-    "hint": "Denk an den Unterschied zwischen Versehen und absichtlicher Unwahrheit."
-   }
+  "9-10":[
+    {type:"choice",prompt:"Welche Aussage entspricht dem Ḥadīṯ über Wahrhaftigkeit?",options:["Wahrhaftigkeit führt zur Rechtschaffenheit.","Wahrheit spielt beim guten Charakter keine Rolle.","Eine Lüge ist immer die leichtere und richtige Lösung."],correct:0,hint:"Was führt laut der authentischen Sunnah zur Rechtschaffenheit?",explain:"Der Prophet ﷺ lehrte, dass Wahrhaftigkeit zur Rechtschaffenheit führt und diese zum Paradies."},
+    {type:"text",prompt:"Erkläre in eigenen Worten: Warum gehört Wahrhaftigkeit zu einem guten Charakter?",sample:"Wahrhaftigkeit führt zu rechtschaffenem Verhalten. Sie bewahrt das Vertrauen und hilft uns, Verantwortung zu übernehmen.",hint:"Denke an Vertrauen und das Wort des Propheten ﷺ."},
+    {type:"text",prompt:"Worin liegt der Unterschied zwischen einem versehentlichen Fehler und einer bewussten Lüge?",sample:"Einen Fehler kann man unbeabsichtigt machen. Eine bewusste Lüge bedeutet, absichtlich etwas Unwahres zu sagen. Nach einem Fehler sollte man ehrlich bleiben und ihn wiedergutmachen.",hint:"Denk an den Unterschied zwischen Versehen und absichtlicher Unwahrheit."}
   ]
- },
+},
  "sample": "Wenn mir ein Fehler passiert, sage ich die Wahrheit."
 });
 function sidq(){return SIDQ_ARCHIVE}
+// Show exactly the children's read-only choice projection; standalone Ṣidq uses the production null lesson fallback.
+function archiveQuestions(l,age){return window.DARKidsAcademyChoiceOnlyV1.project(l.id==="sidq"?null:l,age,l.questions?.[age]||[])}
 function readyEntry(l,slot,week,day){return {type:"ready",id:l.id,title:l.title||l.topic||l.id,topic:l.topic||"",pillar:getPillar(l),subject:l.subject||"",slot,week,day,lesson:l}}
 function plannedEntry(p){return {type:"planned",id:p.topicId,title:p.title,pillar:p.pillar||"",subject:p.pillar||"",slot:p.editorialSlot,week:p.week,day:p.weekday,plan:p}}
 function renderList(){
@@ -305,9 +239,9 @@ function renderReader(e){
  if(l.sourceAudit?.hadithMeaningIsParaphrase||!l.hadith?.arabic)line(evidence,"p","Deutsche Darstellung ist eine sinngemäße Unterrichtserklärung; nicht als arabisches Originalzitat ausgeben.","meta");
  if(!l.sourceAudit)line(evidence,"p","Quellennachweis aus dem Grundkatalog: exakte Originalstelle und Überlieferungsprüfung separat dokumentieren.","meta");
  const exercise=block(area,"4 · Verständnisfragen für "+age+" Jahre");
- const qs=l.questions?.[age]||[];if(!qs.length)line(exercise,"p","Für dieses Alter liegen noch keine getrennten Fragen vor.");
+ const qs=archiveQuestions(l,age);if(!qs.length)line(exercise,"p","Für dieses Alter liegen noch keine getrennten Fragen vor.");
  for(const [i,item] of qs.entries()){
-  const qa=el("section","","qa");line(qa,"strong",(i+1)+". "+(item.prompt||"Frage"));
+  const qa=el("section","","qa");if(item.preQuestion)line(qa,"p",item.preQuestion,"lesson-intro");line(qa,"strong",(i+1)+". "+(item.prompt||"Frage"));
   if(Array.isArray(item.options)){const list=el("ul");for(let n=0;n<item.options.length;n++)line(list,"li",item.options[n]+(n===item.correct?" ✓":""));qa.append(list)}
   if(item.sample)line(qa,"p","Musterantwort: "+item.sample,"answer");
   if(item.explain)line(qa,"p","Erklärung: "+item.explain,"answer");
@@ -352,6 +286,10 @@ async function start(){
   const unique=[...new Set(scripts)];
   if(unique.length<3)throw Error("Die Unterrichtsdateien wurden nicht vollständig erkannt.");
   for(const file of unique)await loadScript(file);
+  const projection=[...pageText.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/gi)].map(m=>m[1].replace(/&amp;/g,"&")).filter(file=>/^\/kids\/akademie\/answer-choice-only-v1\.js(?:\?[^"<>]*)?$/.test(file));
+  if(projection.length!==1)throw Error("Aktuelle Antwortauswahl nicht eindeutig erkannt.");
+  await loadScript(projection[0]);
+  if(!window.DARKidsAcademyChoiceOnlyV1?.project)throw Error("Aktuelle Antwortauswahl nicht geladen.");
   try{await loadScript("/kids/akademie/term-coach-v24.js")}catch(_){}
   const catalog=window.DARKidsAcademyCurriculum||{};
   lessons=buildSlots(year,catalog,roadmap);
