@@ -10081,6 +10081,16 @@
         "scripts/test-visitor-profile-lock-shortcuts-v1.cjs"
       ],
       "expiresAt": "2026-12-31T23:59:00+01:00"
+    },
+    {
+      "id": "kids-story-album-release-20261204",
+      "at": "2026-12-04T23:11:42Z",
+      "approvedBy": "owner-explicit-live-publish-kids-story-album-20261204",
+      "reason": "Owner explicitly ordered live publication of the Kids story album player. Temporary release unlock covers only the Kids live workflow so it can validate and publicly verify the new player assets. globalLock stays true; no other protected paths are authorized.",
+      "paths": [
+        ".github/workflows/deploy-kids-live.yml"
+      ],
+      "expiresAt": "2026-12-05T00:00:00Z"
     }
   ],
   "enabled": true
