@@ -854,6 +854,7 @@ html body #quizModal.modal.open{
  position:fixed!important;inset:0!important;margin:0!important;padding:0!important;
  width:100%!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;
  overflow:hidden!important;background:var(--kqp-bg)!important;color:var(--kqp-bright)!important;
+ touch-action:pan-x pan-y!important;
 }
 html body:has(#quizModal.open) .app > .bottom-nav{
  visibility:hidden!important;pointer-events:none!important;
@@ -899,7 +900,7 @@ html body #quizModal.modal.open > .modal-shell > #quizStage{
  min-height:0!important;max-height:none!important;margin:0 auto!important;
  padding:var(--ql-gap) max(var(--ql-side),env(safe-area-inset-right,0px)) calc(var(--ql-gap) + env(safe-area-inset-bottom,0px)) max(var(--ql-side),env(safe-area-inset-left,0px))!important;
  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;
- -webkit-overflow-scrolling:touch;touch-action:pan-y!important;
+ -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y!important;
  scroll-padding-bottom:calc(var(--ql-gap) + env(safe-area-inset-bottom,0px))!important;
  scrollbar-gutter:auto!important;align-items:stretch!important;
 }
