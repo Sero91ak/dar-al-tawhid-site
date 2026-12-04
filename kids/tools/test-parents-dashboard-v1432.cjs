@@ -75,7 +75,7 @@ assert(retiredHub.includes("The central Hörwelten route is retired")&&
  !retiredHub.includes("ensureEntry();ensureUi();"),
  "legacy deep links must redirect to current libraries without mounting old player");
 for(const asset of ["story-hub.js?v=29","story-follow-reader.js?v=19-salaf1",
- "salaf-library-v1.js?v=1441","parents-dashboard-v1432.js?v=1441"]){
+ "salaf-library-v1.js?v=1442","parents-dashboard-v1432.js?v=1441"]){
  assert(html.includes(asset)&&sw.includes(asset),"Kids app must ship a consistent fresh story route: "+asset);
 }
 assert(js.includes("window.addEventListener(\"dar-kids-story-resume\",renderLastStory)"),
@@ -86,7 +86,7 @@ assert(reader.includes("kids.storyNowPlaying.v2")&&reader.includes("kids.storyAu
 assert(reader.includes('window.dispatchEvent(new CustomEvent("dar-kids-story-resume"))'),
  "play/seek/pause should refresh parent activity");
 const salaf=read("kids/salaf-library-v1.js");
-assert(salaf.includes("openStory:function(id)")&&salaf.includes("showStory(item)"),
+assert(salaf.includes("openStory:function(id,options)")&&salaf.includes("showStory(item,options)"),
  "Salaf recent item must open in its modern detail view");
 assert(!js.includes("localStorage.setItem("),"parent must never overwrite stored audio/profiles");
 assert(js.includes("progressPanel.after(resume)")&&js.includes("resume.after(timePanel)"),

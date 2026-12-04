@@ -96,6 +96,7 @@
     '<div class="salaf-wrap">'+
       '<div class="salaf-intro"><div class="salaf-intro-top"><span class="salaf-eyebrow">DEINE GESCHICHTENWELT</span>'+
       '<span class="salaf-age" id="salafAge"></span></div><h3>Was möchtest du entdecken?</h3></div>'+
+      '<div id="salafAlbumControl" data-kids-album-host="salaf"></div>'+
       '<div class="salaf-switch" role="group" aria-label="Bibliotheksansicht">'+
         '<button type="button" data-salaf-tab="all" class="selected">Themen</button>'+
         '<button type="button" data-salaf-tab="people">Personen</button>'+
@@ -148,6 +149,7 @@
   }
   function render(){
     root.dataset.profile=gender();
+    window.DARKidsStoryAlbum?.mount("salaf",q("#salafAlbumControl"));
     var detailOpen=tab==="all"&&!!topic;
     root.dataset.topicOpen=detailOpen?"true":"false";
     root.dataset.kidsDetailLayout=detailOpen?"v1390":"";
@@ -257,7 +259,8 @@
     if(audio.paused)void toggleAudio();
   }
   var returnOverviewScroll=0,returnStoryId="";
-  function closeStory(restoreOverview=true){
+  function closeStory(restoreOverview=true,options={}){
+    if(!options.album)window.DARKidsStoryAlbum?.interrupt("salaf");
     pause();reader?.close?.();details.hidden=true;details.setAttribute("aria-hidden","true");
     document.documentElement.classList.remove("salaf-detail-open");
     details.removeAttribute("data-open");active=null;
@@ -271,12 +274,13 @@
       });
     }
   }
-  function showStory(i){
+  function showStory(i,options={}){
+    if(!options.album)window.DARKidsStoryAlbum?.interrupt("salaf");
     if(!i||!textFor(i))return;
     var shell=document.querySelector(".shell");
     returnOverviewScroll=shell?(Number(shell.scrollTop)||0):0;
     returnStoryId=i.id;
-    closeStory(false);active=i;
+    closeStory(false,{album:true});active=i;
     q("#salafDetailTitle").textContent=i.title;q("#salafDetailPerson").textContent=i.person;
     q("#salafDetailKicker").textContent=soundFor(i)?"HÖRGESCHICHTE":"GESCHICHTE ZUM LESEN";
     q("#salafStoryNavTitle").textContent=i.title;
@@ -378,16 +382,21 @@ function compactSalafReference(raw){
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&active)closeStory()});
   var app=document.querySelector(".app");
   if(app&&"MutationObserver" in window){new MutationObserver(function(){if(active)closeStory();render()}).observe(app,{attributes:true,attributeFilter:["data-gender","data-age"]})}
-  window.DARKidsSalafLibrary=Object.freeze({version:1,
+  window.DARKidsSalafLibrary=Object.freeze({version:1,id:"salaf",label:"Schätze der Salaf",audio,
+    getItems:function(){return available().map(function(i){return {...i,title:i.title,url:soundFor(i),image:safeAsset((gender()==="girl"&&i.heroGirl)||i.hero||i.image||""),intro:i.albumIntro||i.summary||""}})},
+    getCurrentId:function(){return active?.id||""},title:function(i){return i.title},image:function(i){return safeAsset((gender()==="girl"&&i.heroGirl)||i.hero||i.image||"")},intro:function(i){return i.albumIntro||i.summary||""},
     open:function(){document.querySelector('.nav-btn[data-target="salaf"]')?.click()},
-    openStory:function(id){
+    openStory:function(id,options){
       var item=items.find(function(i){return i.id===id});
-      if(!item||!textFor(item))return false;
+      if(!item||!textFor(item)||!soundFor(item))return false;
       document.querySelector('.nav-btn[data-target="salaf"]')?.click();
-      showStory(item);
+      showStory(item,options);
       return true;
     },
+    play:toggleAudio,stop:pause,
     refresh:render});
+  window.DARKidsStoryAlbum?.register(window.DARKidsSalafLibrary);
+  window.DARKidsStoryAlbum?.mount("salaf",q("#salafAlbumControl"));
   render();
   fetch(MANIFEST,{cache:"no-store"}).then(function(r){if(!r.ok)throw Error("Manifest nicht erreichbar");return r.json()})
     .then(function(data){items=(Array.isArray(data.items)?data.items:[]).filter(valid);render()})

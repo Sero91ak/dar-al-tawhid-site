@@ -196,6 +196,7 @@ function renderCards(){
   const ageEl=$("#psAgeHero");if(ageEl)ageEl.textContent="";
   const entrySub=$("#psProphetEntry .ps-entry-sub");
   if(entrySub)entrySub.textContent=isAudioOnlyAge()?"25 Hörgeschichten":"25 Geschichten · lesen & hören";
+  window.DARKidsStoryAlbum?.mount("prophets",$("#psAlbumControl"));
 }
 function prepareStoriesHome(view){
   const old=$("#authenticStoryList");
@@ -267,7 +268,7 @@ function ensureUi(){
     '</div>'+
     '<div class="ps-library-scroll" id="psLibraryScroll">'+
       '<div id="psMuhammadFeature" class="ps-muhammad-feature"></div>'+
-      '<div class="ps-sequence-head"><span>IN REIHENFOLGE</span><strong>Die Propheten</strong><small>Danach geht es chronologisch von Ādam bis ʿĪsā weiter.</small></div>'+
+      '<div class="ps-sequence-head"><span>IN REIHENFOLGE</span><strong>Die Propheten</strong><small>Danach geht es chronologisch von Ādam bis ʿĪsā weiter.</small><div id="psAlbumControl" data-kids-album-host="prophets"></div></div>'+
       '<div id="psGrid" class="ps-library-list"></div>'+
     '</div>';
   document.body.appendChild(library);
@@ -417,11 +418,12 @@ function unlockPage(){
   }
   [".shell",".bottom-nav"].forEach(sel=>{const el=$(sel);if(el){el.removeAttribute("inert");el.removeAttribute("aria-hidden")}});
 }
-function openStory(id){
+function openStory(id,options={}){
+  if(!options.album)window.DARKidsStoryAlbum?.interrupt("prophets");
   active=items.find(x=>x.id===id);if(!active)return;
   stopAudio();renderActive();$("#psModal").classList.remove("scrolled");$("#psModal").classList.add("open");lockPage();$("#psScroll").scrollTop=0;$("#psClose")?.focus();
 }
-function closeStory(){followReader?.close();stopAudio();$("#psModal")?.classList.remove("open","scrolled");unlockPage();clearStoryDeepLink("prophet");active=null}
+function closeStory(){window.DARKidsStoryAlbum?.interrupt("prophets");followReader?.close();stopAudio();$("#psModal")?.classList.remove("open","scrolled");unlockPage();clearStoryDeepLink("prophet");active=null}
 function resetAudioForActive(){
   stopAudio();
   const meta=audioMeta(active),note=$("#psVoiceNote");
@@ -512,5 +514,6 @@ async function init(){
   }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.DARKidsProphetStories={open:openStory,openLibrary,closeLibrary,stop:stopAudio};
+window.DARKidsProphetStories={id:"prophets",label:"Die Propheten",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:cardUrl(item),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>heroUrl(item),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
+window.DARKidsStoryAlbum?.register(window.DARKidsProphetStories);
 })();

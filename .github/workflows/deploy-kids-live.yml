@@ -56,6 +56,9 @@ jobs:
           const storyHubCss=fs.readFileSync("kids/story-hub.css","utf8");
           const storyFollowReaderJs=fs.readFileSync("kids/story-follow-reader.js","utf8");
           const storyFollowReaderCss=fs.readFileSync("kids/story-follow-reader.css","utf8");
+          const albumJs=fs.readFileSync("kids/story-album-player.js","utf8");
+          const albumCss=fs.readFileSync("kids/story-album-player.css","utf8");
+          const salafJs=fs.readFileSync("kids/salaf-library-v1.js","utf8");
           const storiesHomeCss=fs.readFileSync("kids/stories-home-v1138.css","utf8");
           const expected=String(version.buildId||"").trim();
           const swVersion=String(version.visualSystem?.serviceWorkerCache||"").replace(/^v/,"");
@@ -65,6 +68,11 @@ jobs:
           const hubJs=String(version.visualSystem?.storyHubJsVersion||"").trim();
           const followJs=String(version.visualSystem?.storyFollowReader||"").replace(/^v/,"").trim();
           const followCss=String(version.visualSystem?.storyFollowReaderCssVersion||"").replace(/^v/,"").trim();
+          const albumJsVersion=String(version.visualSystem?.storyAlbumPlayerJsVersion||"").trim();
+          const albumCssVersion=String(version.visualSystem?.storyAlbumPlayerCssVersion||"").trim();
+          const prophetJsVersion=String(version.visualSystem?.prophetStoriesJsVersion||"").trim();
+          const sahabaJsVersion=String(version.visualSystem?.mubashshirunStoriesJsVersion||"").trim();
+          const salafJsVersion=String(version.visualSystem?.salafLibraryJsVersion||"").trim();
           if(!expected)throw new Error("Kids buildId missing");
           if(!swVersion)throw new Error("Kids serviceWorkerCache missing");
           if(index!==start||index!==shell)throw new Error("Kids entry shells are not identical");
@@ -79,6 +87,14 @@ jobs:
           if(!hubCss||!index.includes("/kids/story-hub.css?v="+hubCss))throw new Error("Universal story hub CSS missing");
           if(!followJs||!index.includes("/kids/story-follow-reader.js?v="+followJs))throw new Error("Current story follow-reader JS missing");
           if(!followCss||!index.includes("/kids/story-follow-reader.css?v="+followCss))throw new Error("Current story follow-reader CSS missing");
+          if(!albumJsVersion||!albumCssVersion||!index.includes("/kids/story-album-player.js?v="+albumJsVersion)||!index.includes("/kids/story-album-player.css?v="+albumCssVersion))throw new Error("Current story album player assets missing");
+          if(!prophetJsVersion||!index.includes("/kids/prophet-stories.js?v="+prophetJsVersion+"&outrofix=20261017"))throw new Error("Current Prophet album adapter version missing");
+          if(!sahabaJsVersion||!index.includes("/kids/mubashshirun-stories.js?v="+sahabaJsVersion+"&outrofix=20261017"))throw new Error("Current Sahaba album adapter version missing");
+          if(!salafJsVersion||!index.includes("/kids/salaf-library-v1.js?v="+salafJsVersion))throw new Error("Current Salaf album adapter version missing");
+          if(!albumJs.includes("function onEnded")||!albumJs.includes("function timerExpired")||!albumJs.includes("localStorage"))throw new Error("Story album sequence, timer, or bookmark support missing");
+          if(!albumCss.includes("prefers-reduced-motion")||!albumCss.includes("orientation:landscape"))throw new Error("Story album responsive or reduced-motion styling missing");
+          if([prophetJs,sahabaJs,sahabiyyatJs,salafJs].some(js=>!js.includes("DARKidsStoryAlbum?.register")))throw new Error("A story library is missing its album adapter");
+          if(!sw.includes("/kids/story-album-player.js?v="+albumJsVersion)||!sw.includes("/kids/story-album-player.css?v="+albumCssVersion))throw new Error("Story album offline precache missing");
           if(!fs.existsSync("kids/story-hub.js")||!fs.existsSync("kids/story-hub.css"))throw new Error("Universal story hub files missing");
           if([prophetJs,sahabaJs,sahabiyyatJs].some(js=>(js.match(/new Audio\(/g)||[]).length!==1))throw new Error("Each story library must own exactly one local Audio engine");
           if([prophetJs,sahabaJs,sahabiyyatJs].some(js=>js.includes("openUniversalAudio")))throw new Error("Central story-player delegation returned");
@@ -127,6 +143,11 @@ jobs:
           EXPECT="$(node -p 'require("./kids/version.json").buildId')"
           SW_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.serviceWorkerCache||"").replace(/^v/,"")')"
           HUB_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.storyHubJsVersion||"")')"
+          ALBUM_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.storyAlbumPlayerJsVersion||"")')"
+          ALBUM_CSS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.storyAlbumPlayerCssVersion||"")')"
+          PROPHET_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.prophetStoriesJsVersion||"")')"
+          SAHABA_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.mubashshirunStoriesJsVersion||"")')"
+          SALAF_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.salafLibraryJsVersion||"")')"
           SY_JS_EXPECT="$(node -p 'String(require("./kids/version.json").visualSystem.sahabiyyatJsVersion||"")')"
           DUA_DE_EXPECT="$(node -p 'require("./kids/data/dua-audio.json").buildId')"
           DUA_AR_EXPECT="$(node -p 'require("./kids/data/dua-arabic-audio.json").buildId')"
@@ -142,6 +163,11 @@ jobs:
             curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/sw.js?cb=$cb" -o /tmp/kids-sw.js || true
             curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/story-hub.js?v=$HUB_JS_EXPECT&cb=$cb" -o /tmp/kids-story-hub.js || true
             curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/sahabiyyat-stories.js?v=$SY_JS_EXPECT&cb=$cb" -o /tmp/kids-sahabiyyat-js.js || true
+            curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/story-album-player.js?v=$ALBUM_JS_EXPECT&cb=$cb" -o /tmp/kids-story-album-player.js || true
+            curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/story-album-player.css?v=$ALBUM_CSS_EXPECT&cb=$cb" -o /tmp/kids-story-album-player.css || true
+            curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/prophet-stories.js?v=$PROPHET_JS_EXPECT&outrofix=20261017&cb=$cb" -o /tmp/kids-prophet-stories.js || true
+            curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/mubashshirun-stories.js?v=$SAHABA_JS_EXPECT&outrofix=20261017&cb=$cb" -o /tmp/kids-mubashshirun-stories.js || true
+            curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/salaf-library-v1.js?v=$SALAF_JS_EXPECT&cb=$cb" -o /tmp/kids-salaf-library.js || true
             curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/data/dua-audio.json?cb=$cb" -o /tmp/kids-dua-de.json || true
             curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/data/dua-arabic-audio.json?cb=$cb" -o /tmp/kids-dua-ar.json || true
             curl -fsS --max-time 25 -A "DarAlTawhidKids-iOS" "https://dar-al-tawhid.de/kids/data/dua-arabic-slow-audio.json?cb=$cb" -o /tmp/kids-dua-slow.json || true
@@ -150,9 +176,19 @@ jobs:
                grep -F -q 'id="syEntry"' /tmp/kids-start.html 2>/dev/null &&
                grep -F -q 'class="stories-world-head stories-hero"' /tmp/kids-start.html 2>/dev/null &&
                grep -F -q 'id="storiesHeroTitle"' /tmp/kids-start.html 2>/dev/null &&
+               grep -F -q "/kids/story-album-player.js?v=$ALBUM_JS_EXPECT" /tmp/kids-start.html 2>/dev/null &&
+               grep -F -q "/kids/story-album-player.css?v=$ALBUM_CSS_EXPECT" /tmp/kids-start.html 2>/dev/null &&
                ! grep -F -q 'class="stories-area-jump"' /tmp/kids-start.html 2>/dev/null &&
                ! grep -F -q 'data-story-area=' /tmp/kids-start.html 2>/dev/null &&
                grep -F -q "dar-al-tawhid-kids-v$SW_EXPECT" /tmp/kids-sw.js 2>/dev/null &&
+               grep -F -q "/kids/story-album-player.js?v=$ALBUM_JS_EXPECT" /tmp/kids-sw.js 2>/dev/null &&
+               grep -F -q "/kids/story-album-player.css?v=$ALBUM_CSS_EXPECT" /tmp/kids-sw.js 2>/dev/null &&
+               grep -F -q "function onEnded" /tmp/kids-story-album-player.js 2>/dev/null &&
+               grep -F -q "prefers-reduced-motion" /tmp/kids-story-album-player.css 2>/dev/null &&
+               grep -F -q "DARKidsStoryAlbum?.register" /tmp/kids-prophet-stories.js 2>/dev/null &&
+               grep -F -q "DARKidsStoryAlbum?.register" /tmp/kids-mubashshirun-stories.js 2>/dev/null &&
+               grep -F -q "DARKidsStoryAlbum?.register" /tmp/kids-sahabiyyat-js.js 2>/dev/null &&
+               grep -F -q "DARKidsStoryAlbum?.register" /tmp/kids-salaf-library.js 2>/dev/null &&
                ! grep -F -q "gh-story-art-name" /tmp/kids-story-hub.js 2>/dev/null &&
                ! grep -F -q "ghPlayerImageName" /tmp/kids-story-hub.js 2>/dev/null &&
                ! grep -F -q "sy-image-name" /tmp/kids-sahabiyyat-js.js 2>/dev/null &&
