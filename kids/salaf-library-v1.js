@@ -256,14 +256,27 @@
     }
     if(audio.paused)void toggleAudio();
   }
-  function closeStory(){
+  var returnOverviewScroll=0,returnStoryId="";
+  function closeStory(restoreOverview=true){
     pause();reader?.close?.();details.hidden=true;details.setAttribute("aria-hidden","true");
     document.documentElement.classList.remove("salaf-detail-open");
     details.removeAttribute("data-open");active=null;
     document.querySelector(".bottom-nav")?.removeAttribute("aria-hidden");
+    if(restoreOverview&&root.classList.contains("active")){
+      var shell=document.querySelector(".shell");
+      requestAnimationFrame(function(){
+        if(shell){try{shell.scrollTo({top:returnOverviewScroll,left:0,behavior:"auto"})}catch(_){shell.scrollTop=returnOverviewScroll}}
+        var card=Array.from(root.querySelectorAll("[data-story-id]")).find(function(item){return item.dataset.storyId===returnStoryId});
+        try{card?.focus({preventScroll:true})}catch(_){}
+      });
+    }
   }
   function showStory(i){
-    if(!i||!textFor(i))return;closeStory();active=i;
+    if(!i||!textFor(i))return;
+    var shell=document.querySelector(".shell");
+    returnOverviewScroll=shell?(Number(shell.scrollTop)||0):0;
+    returnStoryId=i.id;
+    closeStory(false);active=i;
     q("#salafDetailTitle").textContent=i.title;q("#salafDetailPerson").textContent=i.person;
     q("#salafDetailKicker").textContent=soundFor(i)?"HÖRGESCHICHTE":"GESCHICHTE ZUM LESEN";
     q("#salafStoryNavTitle").textContent=i.title;

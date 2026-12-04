@@ -337,7 +337,7 @@ dayPage.querySelector("#kidsSalahDayLocation").addEventListener("click",()=>{
 });
 function closeDay(){
  dayPage.hidden=true;document.body.classList.remove("kids-salah-day-open");
- $("#kidsSalahOpenDay").focus();
+ try{$("#kidsSalahOpenDay").focus({preventScroll:true})}catch(_){$("#kidsSalahOpenDay").focus()}
 }
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&!dayPage.hidden&&overlay.hidden)closeDay();

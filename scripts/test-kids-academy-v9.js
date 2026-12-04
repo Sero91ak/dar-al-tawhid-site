@@ -188,8 +188,10 @@ assert.ok(academyHtml.includes(academyFixedShell+' > main.wrap > .academy-header
 assert.ok(academyHtml.includes(academyFixedShell+' > main.wrap > #academyHome.academy-home:not([hidden])'));
 assert.ok(academyHtml.includes(academyFixedShell+' > main.wrap > #academySubject.subject-detail:not([hidden])'));
 assert.ok(academyHtml.includes('overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch'));
-assert.ok(academyHtml.includes('function scrollAcademyViewTop(){'));
-assert.equal(academyHtml.split('updateAcademyAppbar();scrollAcademyViewTop()').length-1,3);
+assert.match(academyHtml,/function scrollAcademyViewTop\(top=0\)\s*\{/);
+assert.ok(academyHtml.includes('scrollAcademyViewTop(preserveScroll?previousSubjectScroll:0)'));
+assert.ok(academyHtml.includes('scrollAcademyViewTop(academyOverviewScroll.subject)'));
+assert.ok(academyHtml.includes('scrollAcademyViewTop(restoreTop)'));
 // Existing focus lesson keeps its own stageSurface-only scrolling.
 assert.ok(academyHtml.includes('body[data-academy-view="lesson"] #lessonMain #stageSurface'));
 // Full-bleed hero regression: the scrollport must not clip 100vw imagery.

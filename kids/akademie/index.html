@@ -4184,11 +4184,13 @@ function stopAudio(note){
 }
 function stopAll(){stopSpeech();stopAudio()}
 /* Reset the visible inner scrollport on view changes; window scrolling stays locked. */
-function scrollAcademyViewTop(){
+const academyOverviewScroll={home:0,subject:0,subjectKey:null};
+function scrollAcademyViewTop(top=0){
  const pane=!$("#academySubject").hidden?$("#academySubject"):
    !$("#lessonMain").hidden?$("#stageSurface"):$("#academyHome");
- if(pane)pane.scrollTop=0;
- window.scrollTo(0,0);
+ if(!pane)return;
+ const next=Math.max(0,Number(top)||0);
+ try{pane.scrollTo({top:next,left:0,behavior:"auto"})}catch(_){pane.scrollTop=next}
 }
 function hideLesson(){delete document.body.dataset.academyStep;delete document.body.dataset.academyView;$("#academyHome").hidden=false;$("#lessonMain").hidden=true}
 
@@ -4551,10 +4553,13 @@ const SUBJECTS=Object.freeze({
  fiqh:{title:"Fiqh",description:"Reinheit, Wuḍūʾ und Gebet aus Qurʾān und Sunnah.",image:"/kids/assets/deen/ibadah.jpg?v=1205"},
  aqidah:{title:"ʿAqīdah",description:"Tawḥīd, Īmān und Ikhlāṣ aus Qurʾān und Sunnah.",image:"/kids/assets/deen/tawhid.jpg?v=1205"}
 });
-function openCategory(key){
+function openCategory(key,{preserveScroll=false}={}){
  const data=SUBJECTS[key];if(!data)return;
+ const previousSubjectScroll=$("#academySubject").scrollTop||0;
+ if(!$("#academyHome").hidden)academyOverviewScroll.home=$("#academyHome").scrollTop||0;
  stopAll();hideLesson();$("#academyHome").hidden=true;$("#academySubject").hidden=false;
  $("#academySubject").dataset.subject=key;
+ academyOverviewScroll.subjectKey=key;
  const st=academySchoolState(),ids=availableTopics(key),reviewed=ids.filter(x=>st.access(x)==="review");
  const newClass=ids.find(x=>["new","resume"].includes(st.access(x)))||null;
  const due=reviewed.filter(x=>Number(recordFor(x).nextDue)<=Date.now());
@@ -4592,7 +4597,7 @@ function openCategory(key){
     id:lessonId,title:lessonTitle(lessonId),subject:key
   });
  }
- updateAcademyAppbar();scrollAcademyViewTop();
+ updateAcademyAppbar();scrollAcademyViewTop(preserveScroll?previousSubjectScroll:0);
 }
 
 function hideCategory(){$("#academySubject").hidden=true}
@@ -4610,22 +4615,35 @@ function returnToKids(goHome=false){
  }else location.assign("/kids/");
 }
 function academyNavBack(){
- if(!$("#lessonMain").hidden||!$("#academySubject").hidden){home();return}
+ if(!$("#lessonMain").hidden){
+  const key=academyOverviewScroll.subjectKey;
+  if(key&&SUBJECTS[key]){
+   hideLesson();$("#academyHome").hidden=true;$("#academySubject").hidden=false;
+   openCategory(key,{preserveScroll:true});scrollAcademyViewTop(academyOverviewScroll.subject);updateAcademyAppbar();return;
+  }
+  home(academyOverviewScroll.home);return;
+ }
+ if(!$("#academySubject").hidden){home(academyOverviewScroll.home);return}
  returnToKids();
 }
-function home(){stopAll();hideCategory();hideLesson();renderHome();updateAcademyAppbar();scrollAcademyViewTop()}
+function home(restoreTop=0){
+ if(!$("#academySubject").hidden)academyOverviewScroll.subject=$("#academySubject").scrollTop||0;
+ stopAll();hideCategory();hideLesson();renderHome();updateAcademyAppbar();scrollAcademyViewTop(restoreTop);
+}
 function begin(requested){
  syncProfile();if(!AGE_UI[age]){renderHome();return}
+ const enteredFromSubject=!$("#academySubject").hidden;
+ const enteredSubjectKey=enteredFromSubject?$("#academySubject").dataset.subject:null;
+ if(enteredFromSubject)academyOverviewScroll.subject=$("#academySubject").scrollTop||0;
+ else academyOverviewScroll.home=$("#academyHome").scrollTop||0;
  const subject=$("#academySubject").hidden?null:$("#academySubject").dataset.subject;
  const chosen=typeof requested==="string"?requested:subject?availableTopics(subject)[0]:dailyLesson()?.id||"sidq";
  if(!chosen||chosen!=="sidq"&&!CURRICULUM[chosen])return;
  const access=academySchoolState().access(chosen);
  if(!["new","resume","review"].includes(access)){
-  hideLesson();$("#academyHome").hidden=false;
-  renderHome();
-  $("#todaySummary").textContent="Diese Lektion ist noch gesperrt. Schließe erst deinen Unterricht ab. Das nächste Thema öffnet sich am vorgesehenen Lerntag.";
-  updateAcademyAppbar();return;
+  return;
  }
+ academyOverviewScroll.subjectKey=enteredSubjectKey;
  activeLessonId=chosen;sessionStamp=String(Date.now())+"-"+chosen;focusPages[1]=0;focusPages[2]=0;focusPages[4]=0;
  warmAcademyMaster();hideCategory();$("#academyHome").hidden=true;$("#lessonMain").hidden=false;
  applySelectedLesson();refreshSerhatLessonClip();
@@ -4638,7 +4656,7 @@ function begin(requested){
  }else{
   step=0;unlocked=0;qIndex=0;finished=false;score={done:0,correct:0,choices:0,neededHelp:0};
  }
- showStep(step,false);updateAcademyAppbar();scrollAcademyViewTop();
+ showStep(step,true);updateAcademyAppbar();
  if(finished)persist("help",true);
 }
 
@@ -4695,9 +4713,18 @@ function focusUpdate(stageNumber,target,{silent=false}={}){
 /* The appbar remains sticky; the step rail never overlays reading content.
    Scroll alignment is based on the real measured navigation height. */
 /* V7.6: Only the content panel scrolls when its contents exceed its viewport. */
-function scrollLessonToTop(){
+function scrollLessonToTop(stageNumber=step){
  const viewport=$("#stageSurface");
- if(viewport&&!$("#lessonMain").hidden)viewport.scrollTo({top:0,behavior:"auto"});
+ const stage=stages[stageNumber];
+ if(!viewport||!stage||$("#lessonMain").hidden)return;
+ const heading=stage.querySelector("h1,h2,[tabindex='-1']");
+ const top=Math.max(0,viewport.scrollTop+stage.getBoundingClientRect().top-viewport.getBoundingClientRect().top);
+ const reduce=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
+ try{viewport.scrollTo({top,left:0,behavior:reduce?"auto":"smooth"})}catch(_){viewport.scrollTop=top}
+ if(heading){
+  if(!heading.hasAttribute("tabindex"))heading.setAttribute("tabindex","-1");
+  try{heading.focus({preventScroll:true})}catch(_){heading.focus()}
+ }
 }
 
 function focusMove(stageNumber,delta){
@@ -4754,6 +4781,7 @@ function refreshAcademyVocabulary(){
 }
 function showStep(n,scroll=true){
  if(n<0||n>unlocked||n>=5)return;
+ if(n<step)focusPages[n]=0;
  stopAll();step=n;document.body.dataset.academyStep=String(n);document.body.dataset.academyView="lesson";stages.forEach((el,i)=>el.hidden=i!==n);
  if(n===1||n===2)refreshAcademyVocabulary();
  if([1,2,4].includes(n))focusUpdate(n,focusPages[n],{silent:true});
@@ -4766,7 +4794,7 @@ function showStep(n,scroll=true){
  ["Zur Erklärung ","Zu Qurʾān und Sunnah ","Jetzt mitdenken "][n];
  if(n===3&&!finished)showQuestion();if(n===4)showRecap();
  saveDraft();
- if(scroll)requestAnimationFrame(scrollLessonToTop);
+ if(scroll)requestAnimationFrame(()=>scrollLessonToTop(n));
 }
 function nextStep(){
  if((step===1||step===2)&&focusPages[step]<focusPieces(step).length-1){
@@ -5041,7 +5069,7 @@ function persist(level,automatic=false){
 $("#academySerhatLead").onclick=playSerhatLessonClip;
 all("[data-open-lesson]").forEach(b=>b.onclick=()=>begin(b.dataset.openLesson||"sidq"));
 all("[data-open-category]").forEach(b=>b.onclick=()=>openCategory(b.dataset.openCategory));
-$("#subjectBack").onclick=home;$("#subjectStart").onclick=()=>begin($("#subjectStart").dataset.lessonId);
+$("#subjectBack").onclick=academyNavBack;$("#subjectStart").onclick=()=>begin($("#subjectStart").dataset.lessonId);
  $("#academyNavBack").onclick=academyNavBack;
  $("#academyNavHome").onclick=()=>returnToKids(true);
 window.addEventListener("message",event=>{
@@ -5049,7 +5077,7 @@ window.addEventListener("message",event=>{
  if(event.data?.type==="DAR_KIDS_ACADEMY_PAUSE_V1421")stopAll();
  if(event.data?.type==="DAR_KIDS_ACADEMY_RESUME_V1421")syncProfile(true);
 });
-$("#backToAcademy").onclick=home;$("#backAfterLesson").onclick=home;
+$("#backToAcademy").onclick=academyNavBack;$("#backAfterLesson").onclick=academyNavBack;
 $("#previousStep").onclick=()=>{
  if((step===1||step===2)&&focusPages[step]>0){focusMove(step,-1);return;}
  showStep(step-1);
@@ -5077,13 +5105,13 @@ window.addEventListener("storage",e=>{
  if(["kids.activeProfile","kids.profiles.v1","kids.guest.gender.v1","kids.age"].includes(e.key)||e.key?.startsWith("dar.kids.birthMonth.v1."))syncProfile(true);
  else if(e.key&&e.key.startsWith("kids."+VERSION+".")){
   renderHome();
-  if(!$("#academySubject").hidden)openCategory($("#academySubject").dataset.subject);
+  if(!$("#academySubject").hidden)openCategory($("#academySubject").dataset.subject,{preserveScroll:true});
  }
 });
 window.addEventListener("pageshow",()=>syncProfile(true));
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden)stopAll();
- else{syncProfile();renderHome();if(!$("#academySubject").hidden)openCategory($("#academySubject").dataset.subject);}
+ else{syncProfile();renderHome();if(!$("#academySubject").hidden)openCategory($("#academySubject").dataset.subject,{preserveScroll:true});}
 });
 window.addEventListener("pagehide",stopAll);
 
