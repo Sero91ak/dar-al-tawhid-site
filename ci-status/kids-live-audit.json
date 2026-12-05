@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-04T23:27:49Z",
-  "trigger": "workflow_run",
-  "finishedDeployConclusion": "success",
-  "finishedDeployRun": "47446373577",
+  "timestamp": "2026-12-05T00:28:25Z",
+  "trigger": "push",
+  "finishedDeployConclusion": null,
+  "finishedDeployRun": null,
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
@@ -89,6 +89,24 @@
   },
   "lastDeployRuns": [
     {
+      "conclusion": null,
+      "created_at": "2026-12-05T00:28:20Z",
+      "head_sha": "337272f3811c32dc7a86b08aa51d40c10b0ddad1",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/47454598146",
+      "id": 47454598146,
+      "status": "in_progress",
+      "updated_at": "2026-12-05T00:28:23Z"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-04T23:29:32Z",
+      "head_sha": "141eb630d13f7af41fb31fc3550d8e697106fb21",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/47447148460",
+      "id": 47447148460,
+      "status": "completed",
+      "updated_at": "2026-12-04T23:33:21Z"
+    },
+    {
       "conclusion": "success",
       "created_at": "2026-12-04T23:23:39Z",
       "head_sha": "617f40a4431e2c6c14041395e4630be4fb40ff00",
@@ -123,24 +141,6 @@
       "id": 47318801326,
       "status": "completed",
       "updated_at": "2026-12-04T10:47:47Z"
-    },
-    {
-      "conclusion": "success",
-      "created_at": "2026-12-04T08:54:37Z",
-      "head_sha": "9e2c79f817ebf3d9f0a3df005675c5c1df9e62a6",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/47301650180",
-      "id": 47301650180,
-      "status": "completed",
-      "updated_at": "2026-12-04T08:58:38Z"
-    },
-    {
-      "conclusion": "success",
-      "created_at": "2026-12-03T22:08:31Z",
-      "head_sha": "c0d278a863dc0f6de5a8deaeec111bbcd7ec7942",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/47214203467",
-      "id": 47214203467,
-      "status": "completed",
-      "updated_at": "2026-12-03T22:12:41Z"
     }
   ]
 }
