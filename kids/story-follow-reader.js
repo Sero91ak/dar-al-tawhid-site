@@ -520,10 +520,10 @@ function create(options){
     const c=Object.assign({},content(),{audioOnly:false,adultCompanion:true});
     openWithContent(c,"read");
   }
-  function close(){
+  function close(options={}){
     cancelPendingHeroOpen();
     persist(true);
-    try{if(!audio.paused)audio.pause()}catch(_){}
+    if(options.keepAudio!==true)try{if(!audio.paused)audio.pause()}catch(_){}
     root.classList.remove("open");
     root.setAttribute("aria-hidden","true");
     document.documentElement.classList.remove("kids-follow-reader-open");

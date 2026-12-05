@@ -2893,7 +2893,7 @@ html:not([data-view="today"]) .view.active{
 <link rel="stylesheet" href="/kids/sahabiyyat-stories.css?v=7">
 <link rel="stylesheet" href="/kids/story-follow-reader.css?v=11">
 <link rel="stylesheet" href="/kids/story-hub.css?v=12">
-<link rel="stylesheet" href="/kids/story-album-player.css?v=1">
+<link rel="stylesheet" href="/kids/story-album-player.css?v=2">
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1152">
 <style id="kids-dua-learning-v1207">
@@ -7084,7 +7084,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1486",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1487",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8115,8 +8115,8 @@ html[data-view="stories"] #view-stories > :last-child{
 <link rel="stylesheet" href="/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027">
 <link rel="stylesheet" href="/kids/kids-age-typography.css?v=5">
 <script src="/kids/screen-awake.js?v=1"></script>
-<script src="/kids/story-follow-reader.js?v=19-salaf1"></script>
-<script src="/kids/story-album-player.js?v=1"></script>
+<script src="/kids/story-follow-reader.js?v=20-player-keep-audio"></script>
+<script src="/kids/story-album-player.js?v=2"></script>
 <script src="/kids/story-policy.js?v=2"></script>
 <script src="/kids/prophet-stories.js?v=44&outrofix=20261017"></script>
 <script src="/kids/mubashshirun-stories.js?v=1415&outrofix=20261017"></script>
@@ -12016,5 +12016,6 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 <link rel="stylesheet" href="/kids/kids-profile-layout-contract-v1447.css?v=1447">
 <link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
 <link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
-<link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=1">
+<link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=2">
+<script src="/kids/kids-viewport-fit-v1.js?v=1"></script>
 </html>

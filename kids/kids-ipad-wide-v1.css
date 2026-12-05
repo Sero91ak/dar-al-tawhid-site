@@ -222,3 +222,24 @@
     padding-top: max(18px, calc(var(--kids-tablet-top) + 10px)) !important;
   }
 }
+
+/* Use the visible WebView size, which can differ from screen size on folds and during rotation. */
+html body .app {
+  width:var(--kids-viewport-width,100vw)!important;
+  height:var(--kids-viewport-height,100dvh)!important;
+  min-height:var(--kids-viewport-height,100dvh)!important;
+  max-height:var(--kids-viewport-height,100dvh)!important;
+}
+html body .app .shell {
+  width:100%!important;
+  min-height:0!important;
+  height:var(--kids-viewport-height,100dvh)!important;
+  max-height:var(--kids-viewport-height,100dvh)!important;
+}
+@media (min-width:750px) and (min-height:620px) and (any-pointer:coarse) {
+  html body .app .shell,
+  html[data-view="today"] body .app .shell {
+    height:calc(var(--kids-viewport-height,100dvh) - var(--kids-tablet-dock-space))!important;
+    max-height:calc(var(--kids-viewport-height,100dvh) - var(--kids-tablet-dock-space))!important;
+  }
+}

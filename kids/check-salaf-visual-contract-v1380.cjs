@@ -146,9 +146,9 @@ assert.ok(modesCss.includes("KIDS_STORY_MODES_V1"),"Shared mode CSS contract mis
 assert.ok(modesCss.includes('data-salaf-mode="both"'),"Wide primary action CSS missing");
 assert.ok(sharedReader.includes('#salafDetail:not([hidden]) > .salaf-detail-scroll'),"Salaf Hören must scroll to the hero first");
 assert.ok(doc.includes("KIDS_STORY_MODES_V1"),"Future story-mode contract must be documented");
-assert.ok(html.includes("/kids/story-follow-reader.js?v=19-salaf1"),"Reader cache-bust missing");
+assert.ok(html.includes("/kids/story-follow-reader.js?v=20-player-keep-audio"),"Reader cache-bust missing");
 assert.ok(html.includes("/kids/salaf-library-v1.js?v=1442"),"Salaf mode cache-bust missing");
-assert.ok(sw.includes("/kids/story-follow-reader.js?v=19-salaf1"),"Reader offline precache missing");
+assert.ok(sw.includes("/kids/story-follow-reader.js?v=20-player-keep-audio"),"Reader offline precache missing");
 assert.ok(sw.includes("/kids/salaf-library-v1.js?v=1442"),"Salaf mode offline precache missing");
 assert.ok(sw.includes("/kids/salaf-master-v2.css?v=4"),"Shared three-mode stylesheet must be precached");
 

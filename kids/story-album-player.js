@@ -1,229 +1,119 @@
-/* DĀR TAWḤĪD KIDS · one album session shared by the released story libraries. */
+/* DĀR TAWḤĪD KIDS · dedicated story player with a persistent mini-player. */
 (() => {
   "use strict";
-  const KEY="kids.storyAlbum.v1.";
-  const adapters=new Map();
-  const switchingAdapters=new WeakSet();
-  const boundAdapters=new WeakSet();
+  const KEY="kids.storyAlbum.v2.";
+  const labels={prophets:"Propheten",sahaba:"Ṣaḥābah",sahabiyyat:"Ṣaḥābiyyāt",salaf:"Salaf"};
+  const adapters=new Map(),switchingAdapters=new WeakSet(),boundAdapters=new WeakSet();
   const $=(selector,root=document)=>root.querySelector(selector);
   const esc=value=>String(value==null?"":value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  let session=null,transitionTimer=0,tickTimer=0,pendingSeek=null,lastPersist=0;
-  let hud=null,transition=null;
+  let audio=null,session=null,player=null,mini=null,transitionTimer=0,tickTimer=0,lastPersist=0,viewOpen=false;
 
   function readSaved(id){try{const value=JSON.parse(localStorage.getItem(KEY+id)||"null");return value&&typeof value==="object"?value:null}catch(_){return null}}
-  function writeSaved(state){try{localStorage.setItem(KEY+state.category,JSON.stringify({...state,updatedAt:Date.now()}))}catch(_){}}
-  function ensureLayers(){
-    if(!document.body)return;
-    if(!hud){
-      hud=document.createElement("aside");hud.id="kidsAlbumHud";hud.className="kids-album-hud";hud.hidden=true;hud.setAttribute("aria-live","polite");
-      hud.innerHTML='<span class="kids-album-hud-mark" aria-hidden="true">♫</span><span class="kids-album-hud-copy"><strong data-album-hud-title></strong><small data-album-hud-meta></small></span><button type="button" data-album-stop>Album stoppen</button>';
-      document.body.appendChild(hud);
-      hud.querySelector("[data-album-stop]").addEventListener("click",()=>stopSession({keepBookmark:true}));
-    }
-    if(!transition){
-      transition=document.createElement("section");transition.id="kidsAlbumTransition";transition.className="kids-album-transition";transition.hidden=true;transition.setAttribute("role","dialog");transition.setAttribute("aria-modal","true");transition.setAttribute("aria-labelledby","kidsAlbumTransitionTitle");
-      transition.innerHTML='<div class="kids-album-transition-card"><img data-album-transition-image alt=""><div class="kids-album-transition-copy"><small data-album-transition-kicker></small><h2 id="kidsAlbumTransitionTitle"></h2><p data-album-transition-body></p><strong class="kids-album-countdown" data-album-transition-countdown></strong><div class="kids-album-transition-actions"><button type="button" data-album-now>Jetzt hören</button><button type="button" data-album-finish>Album beenden</button></div></div></div>';
-      document.body.appendChild(transition);
-      transition.querySelector("[data-album-now]").addEventListener("click",()=>{
-        if(transition.dataset.mode==="next")beginNext(true);
-        else if(transition.dataset.mode==="complete"&&session)startAlbum(session.category,{minutes:session.durationMinutes,repeat:session.repeat});
-      });
-      transition.querySelector("[data-album-finish]").addEventListener("click",()=>{
-        if(transition.dataset.mode==="next")stopSession({keepBookmark:true,closeTransition:true});
-        else hideTransition();
-      });
-    }
-  }
-  function titleFor(adapter,item){return String(adapter.title(item)||"Geschichte")}
-  function currentTime(adapter){return Math.max(0,Number(adapter.audio?.currentTime)||0)}
-  function currentItem(adapter){return adapter.getItems().find(item=>String(item.id)===String(adapter.getCurrentId()))||null}
-  function normalizeItems(adapter){return adapter.getItems().filter(item=>item&&item.id&&item.url).map(item=>({...item,id:String(item.id),title:titleFor(adapter,item)}))}
+  function title(item){return String(item?.title||item?.name||"Geschichte")}
   function formatTime(seconds){const n=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
-  function remainingMs(){
-    if(!session||session.remainingMs==null)return null;
-    if(session.deadline&&((session.running)||session.transitioning))return Math.max(0,session.deadline-Date.now());
-    return Math.max(0,session.remainingMs);
+  function itemsFor(id){const adapter=adapters.get(id);return adapter?adapter.getItems().filter(item=>item&&item.id&&item.url).map(item=>({...item,id:String(item.id),title:title(item)})):[]}
+  function currentItem(){return session?itemsFor(session.category).find(item=>item.id===session.storyId)||null:null}
+  function remainingMs(){if(!session||session.remainingMs==null)return null;if(session.deadline&&(session.running||session.transitioning))return Math.max(0,session.deadline-Date.now());return Math.max(0,session.remainingMs)}
+  function save(force=false){if(!session)return;const now=Date.now();if(!force&&now-lastPersist<1600)return;lastPersist=now;if(audio&&audio===adapters.get(session.category)?.audio&&!session.transitioning)session.time=Math.max(0,Number(audio.currentTime)||0);session.remainingMs=remainingMs();try{localStorage.setItem(KEY+session.category,JSON.stringify({category:session.category,storyId:session.storyId,index:session.index,time:session.time,repeat:session.repeat,singleStory:session.singleStory,durationMinutes:session.durationMinutes,remainingMs:session.remainingMs,completed:!!session.completed,timerExpired:!!session.timerExpired,updatedAt:now}))}catch(_){}renderMini()}
+
+  function ensureUi(){
+    if(player||!document.body)return;
+    player=document.createElement("section");player.id="kidsStoryPlayer";player.className="kids-story-player";player.hidden=true;player.setAttribute("aria-hidden","true");player.setAttribute("role","dialog");player.setAttribute("aria-modal","true");player.setAttribute("aria-labelledby","kidsStoryPlayerTitle");
+    player.innerHTML='<header class="ksp-top"><button type="button" data-ksp-back aria-label="Zurück und pausieren">‹</button><div><small>DĀR AL TAWḤĪD KIDS · HÖRWELTEN</small><strong id="kidsStoryPlayerTitle">Geschichtenplayer</strong></div><button type="button" data-ksp-close aria-label="Player schließen und stoppen">×</button></header><div class="ksp-layout"><aside class="ksp-library"><div class="ksp-section-title"><small>DEIN HÖRBEREICH</small><h2>Wähle eine Welt</h2></div><nav class="ksp-categories" aria-label="Geschichtenbereiche"></nav><section class="ksp-story-list"><div class="ksp-section-title"><small data-ksp-list-label>GESCHICHTEN</small><h3 data-ksp-category-title></h3></div><div data-ksp-stories></div></section></aside><main class="ksp-now"><section class="ksp-art"><img data-ksp-art alt=""><span class="ksp-art-shade"></span><div class="ksp-art-copy"><small data-ksp-kicker>JETZT IM PLAYER</small><h2 data-ksp-story-title>Wähle eine Geschichte</h2><p data-ksp-summary>Deine Geschichten und Hörbücher an einem Ort.</p></div></section><section class="ksp-controls"><div class="ksp-album-tools"><label>Timer<select data-ksp-timer><option value="0">Ohne Timer</option><option value="5">5 Minuten</option><option value="10">10 Minuten</option><option value="15">15 Minuten</option><option value="20">20 Minuten</option><option value="25">25 Minuten</option><option value="30">30 Minuten</option></select></label><label>Am Ende<select data-ksp-repeat><option value="once">Einmal hören</option><option value="repeat">Album wiederholen</option></select></label><button type="button" data-ksp-start-album>Album starten</button></div><button type="button" class="ksp-resume" data-ksp-resume hidden>Gespeicherte Geschichte fortsetzen</button><div class="ksp-progress-row"><span data-ksp-current>0:00</span><input data-ksp-seek type="range" min="0" max="1000" value="0" aria-label="Wiedergabeposition"><span data-ksp-total>0:00</span></div><div class="ksp-main-controls"><button type="button" data-ksp-prev aria-label="Vorherige Geschichte">|‹</button><button type="button" data-ksp-back15 aria-label="15 Sekunden zurück">−15</button><button type="button" data-ksp-play class="ksp-play" aria-label="Wiedergabe starten">▶</button><button type="button" data-ksp-forward15 aria-label="15 Sekunden vor">+15</button><button type="button" data-ksp-next aria-label="Nächste Geschichte">›|</button></div><div class="ksp-status" data-ksp-status role="status" aria-live="polite">Wähle eine Geschichte oder starte das Album.</div><section class="ksp-intro" data-ksp-intro hidden><img data-ksp-next-art alt=""><div><small>ALS NÄCHSTES</small><strong data-ksp-next-title></strong><p data-ksp-next-copy></p><span data-ksp-countdown></span></div><button type="button" data-ksp-now>Jetzt hören</button><button type="button" data-ksp-stop-album>Album beenden</button></section></section></main></div>';
+    document.body.appendChild(player);
+    mini=document.createElement("aside");mini.id="kidsStoryMini";mini.className="kids-story-mini";mini.hidden=true;mini.setAttribute("aria-label","Hörgeschichte im Hintergrund");
+    mini.innerHTML='<button type="button" class="ksm-open" data-ksm-open aria-label="Geschichtenplayer öffnen"><img data-ksm-art alt=""><span><strong data-ksm-title></strong><small data-ksm-meta></small></span></button><button type="button" data-ksm-toggle aria-label="Wiedergabe pausieren">Ⅱ</button>';
+    document.body.appendChild(mini);
+    player.querySelector("[data-ksp-back]").addEventListener("click",minimize);
+    player.querySelector("[data-ksp-close]").addEventListener("click",closeAndStop);
+    player.querySelector("[data-ksp-play]").addEventListener("click",togglePlayback);
+    player.querySelector("[data-ksp-start-album]").addEventListener("click",()=>startAlbum(selectedCategory(),{minutes:Number($("[data-ksp-timer]",player).value)||0,repeat:$("[data-ksp-repeat]",player).value==="repeat"}));
+    player.querySelector("[data-ksp-resume]").addEventListener("click",()=>startAlbum(selectedCategory(),{resume:true,minutes:Number($("[data-ksp-timer]",player).value)||0,repeat:$("[data-ksp-repeat]",player).value==="repeat"}));
+    player.querySelector("[data-ksp-timer]").addEventListener("change",e=>{if(session&&session.category===selectedCategory()){const minutes=Math.max(0,Math.min(30,Number(e.target.value)||0));session.durationMinutes=minutes;session.remainingMs=minutes?minutes*60000:null;session.deadline=session.running&&minutes?Date.now()+session.remainingMs:null;save(true)}});
+    player.querySelector("[data-ksp-repeat]").addEventListener("change",e=>{if(session&&session.category===selectedCategory()){session.repeat=e.target.value==="repeat";save(true)}});
+    player.querySelector("[data-ksp-prev]").addEventListener("click",()=>step(-1));player.querySelector("[data-ksp-next]").addEventListener("click",()=>step(1));
+    player.querySelector("[data-ksp-back15]").addEventListener("click",()=>seek(-15));player.querySelector("[data-ksp-forward15]").addEventListener("click",()=>seek(15));
+    player.querySelector("[data-ksp-seek]").addEventListener("input",e=>{if(Number(audio.duration))audio.currentTime=(Number(e.target.value)/1000)*audio.duration});
+    player.querySelector("[data-ksp-now]").addEventListener("click",()=>beginNext());player.querySelector("[data-ksp-stop-album]").addEventListener("click",()=>{pause();session.transitioning=false;hideIntro();session.active=false;save(true);renderPlayer()});
+    mini.querySelector("[data-ksm-open]").addEventListener("click",()=>openPlayer(session?.category));mini.querySelector("[data-ksm-toggle]").addEventListener("click",togglePlayback);
+    document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")save(true)});window.addEventListener("pagehide",()=>save(true));
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&viewOpen){e.preventDefault();minimize()}});
+    document.addEventListener("play",e=>{if(e.target!==audio&&session?.running)pause()},{capture:true});
   }
-  function persist(force=false){
-    if(!session)return;
-    const now=Date.now();if(!force&&now-lastPersist<1800)return;lastPersist=now;
-    const adapter=adapters.get(session.category);
-    const current=adapter?currentItem(adapter):null;
-    const t=adapter&&!session.transitioning?currentTime(adapter):Number(session.time)||0;
-    session.time=t;
-    session.remainingMs=remainingMs();
-    if(adapter&&current&&!session.transitioning)session.storyId=current.id;
-    writeSaved({category:session.category,storyId:session.storyId,index:session.index,time:session.time,repeat:session.repeat,
-      durationMinutes:session.durationMinutes,remainingMs:session.remainingMs,completed:!!session.completed,timerExpired:!!session.timerExpired});
-    updateHud();
-  }
-  function renderHud(){
-    ensureLayers();if(!hud)return;
-    if(!session||!session.active){hud.hidden=true;return}
-    const adapter=adapters.get(session.category),item=session.transitioning?adapter?.getItems().find(entry=>String(entry.id)===session.storyId):currentItem(adapter),total=session.playlist.length;
-    const left=remainingMs();
-    hud.hidden=false;
-    const toggle=$("[data-album-toggle]",hud);toggle.textContent=session.running?"Pause":"Weiterhören";toggle.hidden=session.transitioning;
-    $("[data-album-hud-title]",hud).textContent=(adapter?.label||"Geschichtenalbum")+" · "+Math.min(session.index+1,total)+" von "+total;
-    $("[data-album-hud-meta]",hud).textContent=(session.running?"Läuft":"Pausiert")+(item?" · "+titleFor(adapter,item):"")+(left==null?"":" · Timer "+formatTime(left/1000));
-  }
-  function updateHud(){renderHud()}
-  function renderControls(id,host){
-    const adapter=adapters.get(id);if(!adapter||!host)return;
-    const items=normalizeItems(adapter),saved=readSaved(id),hasResume=saved&&saved.storyId&&!saved.completed&&items.some(item=>item.id===saved.storyId);
-    host.innerHTML='<section class="kids-album-panel" data-kids-album="'+esc(id)+'"><div class="kids-album-panel-head"><span class="kids-album-disc" aria-hidden="true">♫</span><span><small>GESCHICHTENALBUM · '+items.length+' HÖRBARE GESCHICHTEN</small><strong>Eine Geschichte nach der anderen</strong></span></div><div class="kids-album-options"><label>Hördauer<select data-album-duration><option value="0">Ohne Timer</option><option value="5">5 Minuten</option><option value="10">10 Minuten</option><option value="15">15 Minuten</option><option value="20">20 Minuten</option><option value="25">25 Minuten</option><option value="30">30 Minuten</option></select></label><label>Am Ende<select data-album-repeat><option value="once">Einmal abspielen</option><option value="repeat">Wiederholen</option></select></label></div><div class="kids-album-panel-actions"><button type="button" data-album-start '+(items.length?'':'disabled')+'>▶ Album starten</button>'+(hasResume?'<button type="button" data-album-resume>Weiterhören · '+esc(saved.time>0?formatTime(saved.time):titleFor(adapter,items.find(item=>item.id===saved.storyId)))+'</button>':'')+'</div><p data-album-status role="status" aria-live="polite">'+(items.length?"Die nächste Geschichte wird mit Bild und kurzer Einführung angekündigt.":"Für diese Geschichten sind noch keine freigegebenen Aufnahmen verfügbar.")+'</p></section>';
-    const panel=host.querySelector(".kids-album-panel");
-    if(saved?.repeat)panel.querySelector("[data-album-repeat]").value="repeat";
-    if(saved?.durationMinutes)panel.querySelector("[data-album-duration]").value=String(saved.durationMinutes);
-    panel.querySelector("[data-album-start]").addEventListener("click",()=>startAlbum(id,{minutes:Number(panel.querySelector("[data-album-duration]").value)||0,repeat:panel.querySelector("[data-album-repeat]").value==="repeat"}));
-    panel.querySelector("[data-album-resume]")?.addEventListener("click",()=>startAlbum(id,{resume:true,minutes:Number(panel.querySelector("[data-album-duration]").value)||0,repeat:panel.querySelector("[data-album-repeat]").value==="repeat"}));
-  }
-  function interrupt(id){if(session&&(!id||session.category===id))stopSession({keepBookmark:true,closeTransition:true})}
-  function startAlbum(id,options={}){
-    const adapter=adapters.get(id),items=adapter?normalizeItems(adapter):[];if(!adapter||!items.length)return false;
-    if(session)stopSession({keepBookmark:true,closeTransition:true});
-    adapters.forEach((other,key)=>{if(key!==id)try{other.stop()}catch(_){}});
-    const saved=options.resume?readSaved(id):null;
-    let index=saved?items.findIndex(item=>item.id===saved.storyId):-1;
-    if(index<0)index=0;
-    const minutes=Math.max(0,Math.min(30,Number(options.minutes)||0));
-    let left=minutes?minutes*60000:null;
-    if(saved&&!saved.timerExpired&&Number(options.minutes)===Number(saved.durationMinutes)&&saved.remainingMs!=null)left=Math.max(0,Number(saved.remainingMs)||0);
-    session={category:id,playlist:items.map(item=>item.id),index,storyId:items[index].id,time:saved?Math.max(0,Number(saved.time)||0):0,
-      repeat:!!options.repeat,durationMinutes:minutes,remainingMs:left,deadline:null,running:false,transitioning:false,active:true,completed:false,timerExpired:false};
-    openCurrent({autoplay:true,time:session.time});
-    persist(true);startTick();updateHud();return true;
-  }
-  function openCurrent({autoplay=false,time=0}={}){
-    if(!session)return;
-    const adapter=adapters.get(session.category),id=session.playlist[session.index];if(!adapter||!id)return;
-    session.storyId=id;session.index=Math.max(0,session.playlist.indexOf(id));session.time=Math.max(0,Number(time)||0);
-    session.transitioning=false;session.running=false;session.active=true;
-    clearTimeout(transitionTimer);transitionTimer=0;hideTransition();
-    switchingAdapters.add(adapter);
-    const openStory=adapter.openAlbumStory||adapter.openStory||adapter.open;
-    let opened=false;
-    try{opened=openStory.call(adapter,id,{album:true})}catch(error){console.warn("[DĀR Kids Album] Story konnte nicht geöffnet werden",error)}finally{switchingAdapters.delete(adapter)}
-    if(opened===false){showNotice("audio-error",null,"Diese Aufnahme ist gerade nicht verfügbar. Deine Stelle wurde gespeichert.");stopSession({keepBookmark:true,closeTransition:false});return}
-    pendingSeek={category:session.category,id,time:session.time};
-    persist(true);updateHud();
-    if(autoplay){
-      try{const result=adapter.play();if(result&&typeof result.catch==="function")result.catch(()=>playFailed(session?.category,id))}catch(_){playFailed(session.category,id)}
+  function selectedCategory(){return player?.dataset.category||adapters.keys().next().value||"prophets"}
+  function status(text){const node=$("[data-ksp-status]",player);if(node)node.textContent=text}
+  function visible(open){viewOpen=!!open;if(!player)return;player.hidden=!open;player.setAttribute("aria-hidden",String(!open));document.documentElement.classList.toggle("kids-story-player-open",open);const app=document.querySelector(".app"),nav=document.querySelector(".bottom-nav");[app,nav].forEach(node=>{if(!node)return;if(open){node.setAttribute("inert","");node.setAttribute("aria-hidden","true")}else{node.removeAttribute("inert");node.removeAttribute("aria-hidden")}});renderMini()}
+  function renderCategories(){const host=$(".ksp-categories",player);if(!host)return;host.innerHTML=Array.from(adapters.values()).map(adapter=>'<button type="button" data-ksp-category="'+esc(adapter.id)+'" class="'+(adapter.id===selectedCategory()?"active":"")+'">'+esc(adapter.label||labels[adapter.id]||"Geschichten")+'</button>').join("");host.querySelectorAll("[data-ksp-category]").forEach(button=>button.addEventListener("click",()=>{player.dataset.category=button.dataset.kspCategory;renderPlayer()}))}
+  function renderStories(){const id=selectedCategory(),adapter=adapters.get(id),host=$("[data-ksp-stories]",player),listLabel=$("[data-ksp-list-label]",player);if(!host)return;const list=itemsFor(id);$("[data-ksp-category-title]",player).textContent=adapter?.label||labels[id]||"Geschichten";if(listLabel)listLabel.textContent=list.length?list.length+" GESCHICHTEN":"BEREICH LÄDT";host.innerHTML=list.length?list.map((item,index)=>'<button type="button" class="ksp-story-option '+(session?.category===id&&session.storyId===item.id?"active":"")+'" data-ksp-story="'+esc(item.id)+'"><img src="'+esc(item.image||"")+'" alt="" loading="lazy"><span><small>GESCHICHTE '+(index+1)+'</small><strong>'+esc(item.title)+'</strong><em>'+esc(item.summary||item.intro||"")+'</em></span><i aria-hidden="true">▶</i></button>').join(""):'<p class="ksp-empty">Die Geschichten werden geladen. Öffne diesen Bereich gleich noch einmal.</p>';host.querySelectorAll("[data-ksp-story]").forEach(button=>button.addEventListener("click",()=>playStory(id,button.dataset.kspStory)))}
+  function renderTrack(){
+    if(!player)return;
+    const item=currentItem(),adapter=session&&adapters.get(session.category),art=$("[data-ksp-art]",player);
+    if(item){
+      $("[data-ksp-story-title]",player).textContent=item.title;
+      $("[data-ksp-summary]",player).textContent=item.summary||item.intro||"";
+      $("[data-ksp-kicker]",player).textContent=(adapter?.label||"GESCHICHTEN")+(session?.singleStory?" · EINZELGESCHICHTE":" · "+Math.min(session.index+1,session.playlist.length)+" VON "+session.playlist.length);
+      const url=item.hero||item.image||"";if(art.dataset.src!==url){art.src=url;art.dataset.src=url}art.hidden=!url;
+    }else{
+      art.removeAttribute("src");delete art.dataset.src;art.hidden=true;
+      $("[data-ksp-story-title]",player).textContent="Wähle eine Geschichte";
+      $("[data-ksp-summary]",player).textContent="Deine Geschichten und Hörbücher an einem Ort.";
+      $("[data-ksp-kicker]",player).textContent="JETZT IM PLAYER";
     }
+    const playButton=$("[data-ksp-play]",player);if(playButton){playButton.textContent=session?.running?"Ⅱ":"▶";playButton.setAttribute("aria-label",session?.running?"Wiedergabe pausieren":"Wiedergabe fortsetzen");playButton.disabled=!session||!session.storyId}
+    const currentTime=Number(audio?.currentTime)||0,duration=Number(audio?.duration)||0;
+    $("[data-ksp-current]",player).textContent=formatTime(currentTime);$("[data-ksp-total]",player).textContent=formatTime(duration);
+    const seekBar=$("[data-ksp-seek]",player);if(seekBar){seekBar.value=String(duration?Math.round(currentTime/duration*1000):0);seekBar.disabled=!duration}
+    if(session){$("[data-ksp-start-album]",player).textContent=session.active&&session.category===selectedCategory()?"Album läuft":"Album starten";const statusNode=$("[data-ksp-status]",player);if(statusNode)statusNode.textContent=session.running?"Die Geschichte läuft. Du kannst den Player minimieren; die Wiedergabe geht weiter.":session.transitioning?"Die nächste Geschichte wird vorgestellt.":session.active?"Pausiert · deine Hörposition ist gespeichert.":"Wähle eine Geschichte oder starte das Album."}
+    const saved=readSaved(selectedCategory()),resume=$("[data-ksp-resume]",player);if(resume){resume.hidden=!(saved&&saved.storyId&&!saved.completed&&itemsFor(selectedCategory()).some(entry=>entry.id===saved.storyId));resume.textContent=saved?.time>0?"Weiterhören · "+formatTime(saved.time):"Gespeicherte Geschichte fortsetzen"}
+    renderMini();
   }
-  function playFailed(category,id){
-    if(!session||session.category!==category||session.storyId!==id)return;
-    session.running=false;session.active=false;session.deadline=null;persist(true);
-    showNotice("audio-error",null,"Die Aufnahme konnte nicht gestartet werden. Deine Hörposition bleibt gespeichert.");refreshControls(category);
-  }
-  function onMetadata(adapter){
-    if(!pendingSeek||pendingSeek.category!==adapter.id||String(adapter.getCurrentId())!==pendingSeek.id)return;
-    const target=pendingSeek.time;pendingSeek=null;
-    try{adapter.audio.currentTime=Math.max(0,Math.min(Number(adapter.audio.duration)||target,target))}catch(_){}
-  }
-  function onPlay(adapter){
-    if(!session||session.category!==adapter.id||!session.active||switchingAdapters.has(adapter)||session.timerExpired)return;
-    session.active=true;session.running=true;session.transitioning=false;
-    if(session.remainingMs!=null)session.deadline=Date.now()+Math.max(0,session.remainingMs);
-    updateHud();persist(true);
-  }
-  function onPause(adapter){
-    if(!session||session.category!==adapter.id||switchingAdapters.has(adapter)||adapter.audio.ended||session.transitioning)return;
-    if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());
-    session.deadline=null;session.running=false;persist(true);
-  }
-  function onTime(adapter){
-    if(!session||session.category!==adapter.id||String(adapter.getCurrentId())!==session.storyId)return;
-    session.time=currentTime(adapter);persist(false);
-  }
-  function nextIndex(){
-    if(!session)return-1;
-    if(session.index+1<session.playlist.length)return session.index+1;
-    return session.repeat?0:-1;
-  }
-  function onEnded(adapter){
-    if(!session||session.category!==adapter.id||!session.active||session.transitioning||String(adapter.getCurrentId())!==session.storyId)return;
-    const left=remainingMs();session.running=false;session.remainingMs=left;session.deadline=session.remainingMs==null?null:Date.now()+Math.max(0,session.remainingMs);
-    const at=nextIndex();
-    if(at<0){finishAlbum(adapter);return}
-    session.index=at;session.storyId=session.playlist[at];session.time=0;session.transitioning=true;
-    const next=normalizeItems(adapter).find(item=>item.id===session.storyId);
-    persist(true);showNotice("next",next,"Gleich beginnt die nächste Geschichte. Hör die kurze Einführung und entdecke, was als Nächstes geschieht.");
-    let seconds=10;
-    const count=$("[data-album-transition-countdown]",transition);count.textContent="Weiter in "+seconds+" Sekunden";
-    clearInterval(transitionTimer);transitionTimer=setInterval(()=>{
-      if(!session||!session.transitioning){clearInterval(transitionTimer);transitionTimer=0;return}
-      const left=remainingMs();if(left!=null&&left<=0){timerExpired();return}
-      seconds=Math.max(0,seconds-1);count.textContent="Weiter in "+seconds+" Sekunden";
-      if(seconds<=0)beginNext(false);
-    },1000);
-  }
-  function showNotice(mode,item,message){
-    ensureLayers();if(!transition)return;
-    const adapter=session?adapters.get(session.category):null;
-    const img=$("[data-album-transition-image]",transition),kicker=$("[data-album-transition-kicker]",transition),title=$("#kidsAlbumTransitionTitle",transition),body=$("[data-album-transition-body]",transition),count=$("[data-album-transition-countdown]",transition),now=$("[data-album-now]",transition),finish=$("[data-album-finish]",transition);
-    transition.dataset.mode=mode;transition.hidden=false;
-    if(mode==="next"&&item){img.src=item.image||"";img.alt="";kicker.textContent=(adapter?.label||"GESCHICHTENALBUM")+" · ALS NÄCHSTES";title.textContent=item.title;body.textContent=item.intro||item.summary||message;count.textContent="Weiter in 10 Sekunden";now.hidden=false;now.textContent="Jetzt hören";finish.hidden=false;finish.textContent="Album beenden"}
-    else{img.src=item?.image||"";img.alt="";kicker.textContent=mode==="complete"?"GESCHICHTENALBUM · GESCHAFFT":mode==="timer"?"DEINE HÖRZEIT":"HÖRBUCH";title.textContent=mode==="complete"?"Das Album ist zu Ende":mode==="timer"?"Dein Timer ist abgelaufen":"Wiedergabe pausiert";body.textContent=message;count.textContent="";now.hidden=mode!=="complete";now.textContent="Noch einmal hören";finish.hidden=false;finish.textContent=mode==="timer"?"Weiterhören später":"Fertig"}
-    transition.setAttribute("aria-hidden","false");
-  }
-  function hideTransition(){if(!transition)return;transition.hidden=true;transition.setAttribute("aria-hidden","true");transition.removeAttribute("data-mode")}
-  function beginNext(skipIntro){
-    if(!session||!session.transitioning)return;
-    if(session.remainingMs!=null&&remainingMs()<=0){timerExpired();return}
-    session.remainingMs=remainingMs();session.deadline=null;
-    clearInterval(transitionTimer);transitionTimer=0;session.transitioning=false;session.running=false;
-    hideTransition();openCurrent({autoplay:true,time:0});
-  }
-  function finishAlbum(adapter){
-    session.running=false;session.transitioning=false;session.active=false;session.completed=true;session.time=Number(adapter.audio.duration)||currentTime(adapter);persist(true);stopTick();
-    showNotice("complete",currentItem(adapter),"Du hast alle Geschichten dieses Bereichs gehört. Möchtest du das Album noch einmal von vorn starten?");
-  }
-  function timerExpired(){
-    if(!session)return;
-    const adapter=adapters.get(session.category),wasTransitioning=session.transitioning;
-    const item=adapter?(wasTransitioning?normalizeItems(adapter).find(entry=>entry.id===session.storyId):currentItem(adapter)):null;
-    session.time=adapter&&!wasTransitioning?currentTime(adapter):(Number(session.time)||0);session.remainingMs=0;session.deadline=null;session.running=false;session.transitioning=false;session.active=false;session.timerExpired=true;
-    clearInterval(transitionTimer);transitionTimer=0;
-    try{adapter?.audio?.pause()}catch(_){}
-    persist(true);stopTick();refreshControls(session.category);
-    showNotice("timer",item,"Deine Hörposition ist gespeichert. Beim nächsten Mal kannst du hier weiterhören.");
-    transition.querySelector("[data-album-now]").hidden=true;
-  }
-  function stopSession({keepBookmark=true,closeTransition=true}={}){
-    if(!session)return;
-    const adapter=adapters.get(session.category);
-    session.time=adapter?currentTime(adapter):session.time;
-    if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());
-    session.deadline=null;session.active=false;session.running=false;session.transitioning=false;
-    clearInterval(transitionTimer);transitionTimer=0;stopTick();
-    const category=session.category;
-    if(keepBookmark)persist(true);else{try{localStorage.removeItem(KEY+category)}catch(_){}}
-    try{adapter?.audio?.pause()}catch(_){}
-    if(closeTransition)hideTransition();renderHud();if(keepBookmark)refreshControls(category);
-  }
-  function startTick(){if(tickTimer)return;tickTimer=setInterval(()=>{
-    if(!session)return;
-    const left=remainingMs();if(left!=null&&left<=0&&(session.running||session.transitioning)){timerExpired();return}
-    updateHud();persist(false);
-  },1000)}
+  function renderPlayer(){if(!player)return;renderCategories();renderStories();const saved=readSaved(selectedCategory());if(saved?.durationMinutes)$("[data-ksp-timer]",player).value=String(saved.durationMinutes);if(saved?.repeat)$("[data-ksp-repeat]",player).value="repeat";renderTrack()}
+  function renderMini(){if(!mini)return;const show=!!session?.active&&!viewOpen;mini.hidden=!show;document.documentElement.classList.toggle("kids-story-mini-open",show);if(!show)return;const item=currentItem();$("[data-ksm-title]",mini).textContent=item?.title||"Geschichtenplayer";$("[data-ksm-meta]",mini).textContent=(adapters.get(session.category)?.label||"Geschichte")+" · "+(session.running?"Läuft":"Pausiert");const image=$("[data-ksm-art]",mini);if(item?.image){image.src=item.image;image.hidden=false}else image.hidden=true;const button=$("[data-ksm-toggle]",mini);button.textContent=session.running?"Ⅱ":"▶";button.setAttribute("aria-label",session.running?"Wiedergabe pausieren":"Wiedergabe fortsetzen")}
+  function openPlayer(category){ensureUi();if(category&&adapters.has(category))player.dataset.category=category;else if(!player.dataset.category)player.dataset.category=adapters.keys().next().value||"prophets";visible(true);renderPlayer();setTimeout(()=>$("[data-ksp-back]",player)?.focus({preventScroll:true}),0)}
+  function dismissStory(adapter){try{adapter.dismissAlbumStory?.()}catch(error){console.warn("[DĀR Kids Player] Detailansicht konnte nicht geschlossen werden",error)}if(viewOpen)player?.querySelector("[data-ksp-play]")?.focus({preventScroll:true})}
+  function stopOtherAudio(category){adapters.forEach((adapter,id)=>{if(id!==category)try{adapter.stop()}catch(_){}})}
+  function playStory(category,id){const adapter=adapters.get(category),list=itemsFor(category),index=list.findIndex(item=>item.id===String(id));if(!adapter||index<0)return false;startAlbum(category,{index,singleStory:true,minutes:Number($("[data-ksp-timer]",player)?.value)||0,repeat:false});return true}
+  function startAlbum(category,options={}){const adapter=adapters.get(category),list=itemsFor(category);if(!adapter||!list.length)return false;if(session)stopSession(true);stopOtherAudio(category);audio=adapter.audio;const saved=options.resume?readSaved(category):null;let index=Number.isInteger(options.index)?options.index:(saved?list.findIndex(item=>item.id===saved.storyId):0);if(index<0||index>=list.length)index=0;const minutes=Math.max(0,Math.min(30,Number(options.minutes)||0));let remaining=minutes?minutes*60000:null;if(saved&&!saved.timerExpired&&Number(options.minutes)===Number(saved.durationMinutes)&&saved.remainingMs!=null)remaining=Math.max(0,Number(saved.remainingMs)||0);session={category,playlist:list.map(item=>item.id),index,storyId:list[index].id,time:saved?Math.max(0,Number(saved.time)||0):0,repeat:!!options.repeat,singleStory:options.singleStory===true||(saved?.singleStory===true),durationMinutes:minutes,remainingMs:remaining,deadline:null,running:false,transitioning:false,active:true,completed:false,timerExpired:false};player.dataset.category=category;hideIntro();openCurrent(session.time);if(options.autoplay!==false)void play();save(true);startTick();renderPlayer();return true}
+  function openCurrent(time=0){if(!session)return;const adapter=adapters.get(session.category),id=session.playlist[session.index];if(!adapter||!id)return;audio=adapter.audio;session.storyId=id;session.time=Math.max(0,Number(time)||0);session.transitioning=false;session.running=false;session.active=true;switchingAdapters.add(adapter);let opened=false;try{const open=adapter.openAlbumStory||adapter.openStory||adapter.open;opened=open.call(adapter,id,{album:true})!==false;dismissStory(adapter)}catch(error){console.warn("[DĀR Kids Player] Geschichte konnte nicht geöffnet werden",error)}finally{switchingAdapters.delete(adapter)}if(!opened){session.active=false;session.running=false;save(true);status("Diese Aufnahme ist gerade nicht verfügbar. Deine Hörposition bleibt gespeichert.");return}const seek=()=>{try{audio.currentTime=Math.max(0,Math.min(Number(audio.duration)||session.time,session.time))}catch(_){}};if(session.time>0){audio.addEventListener("loadedmetadata",seek,{once:true});if(Number(audio.readyState)>=1)seek()}else try{audio.currentTime=0}catch(_){}save(true)}
+  async function play(){if(!session)return;const adapter=adapters.get(session.category);if(!adapter)return;try{await adapter.play()}catch(_){session.running=false;status("Die Aufnahme konnte nicht gestartet werden. Tippe auf Wiedergabe, um es erneut zu versuchen.");save(true)}}
+  function pause(){if(audio&&!audio.paused)audio.pause();if(session){session.running=false;if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;save(true)}}
+  function togglePlayback(){if(!session)return;if(session.transitioning){beginNext();return}if(session.running)pause();else{session.active=true;void play()}}
+  function minimize(){if(!session){visible(false);return}if(session.transitioning){session.remainingMs=remainingMs();session.deadline=null;session.transitioning=false;clearInterval(transitionTimer);transitionTimer=0;hideIntro()}pause();session.active=true;save(true);visible(false)}
+  function closeAndStop(){if(session)stopSession(true);visible(false);renderMini()}
+  function stopSession(keepBookmark=true){if(!session)return;session.time=Math.max(0,Number(audio.currentTime)||session.time);if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;session.active=false;session.running=false;session.transitioning=false;clearInterval(transitionTimer);transitionTimer=0;stopTick();const adapter=adapters.get(session.category);try{audio.pause();audio.removeAttribute("src");audio.load()}catch(_){}try{adapter?.stop()}catch(_){}if(!keepBookmark){try{localStorage.removeItem(KEY+session.category)}catch(_){}}else save(true);hideIntro();renderMini();renderPlayer()}
+  function seek(delta){if(!Number(audio.duration))return;try{audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+delta));session.time=audio.currentTime;save(true)}catch(_){}}
+  function step(delta){if(!session)return;let next=session.index+delta;if(next<0||next>=session.playlist.length){if(!session.repeat)return;next=(next+session.playlist.length)%session.playlist.length}session.index=next;session.storyId=session.playlist[next];session.time=0;openCurrent(0);void play();renderPlayer()}
+  function nextIndex(){if(!session||session.singleStory)return-1;if(session.index+1<session.playlist.length)return session.index+1;return session.repeat?0:-1}
+  function onEnded(){if(!session)return;const left=remainingMs();session.running=false;session.time=0;session.remainingMs=left;session.deadline=left==null?null:Date.now()+left;const next=nextIndex();if(next<0){session.active=false;session.completed=true;save(true);status("Dieses Album ist zu Ende. Deine Hörposition ist gespeichert.");renderMini();return}session.index=next;session.storyId=session.playlist[next];session.transitioning=true;save(true);showIntro();let seconds=10;$("[data-ksp-countdown]",player).textContent="Weiter in 10 Sekunden";clearInterval(transitionTimer);transitionTimer=setInterval(()=>{if(!session?.transitioning){clearInterval(transitionTimer);transitionTimer=0;return}const left=remainingMs();if(left!=null&&left<=0){timerExpired();return}seconds=Math.max(0,seconds-1);$("[data-ksp-countdown]",player).textContent="Weiter in "+seconds+" Sekunden";if(seconds<=0)beginNext()},1000);renderPlayer()}
+  function showIntro(){const next=currentItem(),intro=$("[data-ksp-intro]",player),image=$("[data-ksp-next-art]",player);intro.hidden=false;image.src=next?.image||"";$("[data-ksp-next-title]",player).textContent=next?.title||"Nächste Geschichte";$("[data-ksp-next-copy]",player).textContent=next?.intro||next?.summary||"Gleich beginnt die nächste Geschichte.";$("[data-ksp-now]",player).hidden=false;$("[data-ksp-stop-album]",player).hidden=false}
+  function hideIntro(){const intro=player&&$("[data-ksp-intro]",player);if(intro)intro.hidden=true}
+  function beginNext(){if(!session?.transitioning)return;if(session.remainingMs!=null&&remainingMs()<=0){timerExpired();return}session.remainingMs=remainingMs();clearInterval(transitionTimer);transitionTimer=0;session.transitioning=false;session.running=false;hideIntro();openCurrent(0);void play()}
+  function timerExpired(){if(!session)return;session.time=Math.max(0,Number(audio.currentTime)||session.time);session.remainingMs=0;session.deadline=null;session.running=false;session.transitioning=false;session.active=false;session.timerExpired=true;clearInterval(transitionTimer);transitionTimer=0;pause();hideIntro();status("Deine Hörzeit ist um. Die Stelle ist gespeichert; du kannst später hier fortsetzen.");save(true);renderMini()}
+  function startTick(){if(tickTimer)return;tickTimer=setInterval(()=>{if(!session)return;const left=remainingMs();if(left!=null&&left<=0&&(session.running||session.transitioning)){timerExpired();return}if(session.remainingMs!=null)renderTrack();save(false)},1000)}
   function stopTick(){if(tickTimer){clearInterval(tickTimer);tickTimer=0}}
-  function refreshControls(id){
-    const host=Array.from(document.querySelectorAll("[data-kids-album-host]")).find(node=>node.dataset.kidsAlbumHost===id);
-    if(host)renderControls(id,host);
-  }
+  function mount(id,host){ensureUi();if(!host)return;const adapter=adapters.get(id);if(!adapter)return;host.innerHTML='<button type="button" class="kids-album-entry" data-album-open>♫ <span>Geschichtenplayer öffnen</span><small>Album oder einzelne Geschichte hören</small></button>';host.querySelector("[data-album-open]").addEventListener("click",()=>openPlayer(id))}
+  function refresh(id){const host=Array.from(document.querySelectorAll("[data-kids-album-host]")).find(node=>node.dataset.kidsAlbumHost===id);if(host)mount(id,host);if(viewOpen)renderPlayer()}
+  function interrupt(){if(session)stopSession(true)}
   function register(adapter){
     if(!adapter||!adapter.id||!adapter.audio||typeof adapter.getItems!=="function")return;
-    adapters.set(adapter.id,adapter);ensureLayers();
-    if(boundAdapters.has(adapter))return;boundAdapters.add(adapter);
-    adapter.audio.addEventListener("loadedmetadata",()=>onMetadata(adapter));
-    adapter.audio.addEventListener("timeupdate",()=>onTime(adapter));
-    adapter.audio.addEventListener("play",()=>onPlay(adapter));
-    adapter.audio.addEventListener("pause",()=>onPause(adapter));
-    adapter.audio.addEventListener("ended",()=>onEnded(adapter));
-    adapter.audio.addEventListener("error",()=>{if(session&&session.category===adapter.id&&session.active)playFailed(adapter.id,session.storyId)});
+    adapters.set(adapter.id,adapter);ensureUi();if(boundAdapters.has(adapter))return;boundAdapters.add(adapter);
+    const isCurrent=()=>!!session&&session.category===adapter.id&&audio===adapter.audio;
+    adapter.audio.addEventListener("loadedmetadata",()=>{if(!isCurrent())return;renderTrack()});
+    adapter.audio.addEventListener("timeupdate",()=>{if(!isCurrent())return;session.time=adapter.audio.currentTime;save(false);renderTrack()});
+    adapter.audio.addEventListener("play",()=>{
+      if(session&&session.category!==adapter.id&&session.running)pause();
+      if(!isCurrent())return;
+      session.running=true;session.active=true;if(session.remainingMs!=null)session.deadline=Date.now()+session.remainingMs;
+      renderTrack();save(true);
+    });
+    adapter.audio.addEventListener("pause",()=>{
+      if(!isCurrent()||session.transitioning)return;
+      if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());
+      session.deadline=null;session.running=false;renderMini();renderTrack();save(true);
+    });
+    adapter.audio.addEventListener("ended",()=>{if(isCurrent())onEnded()});
+    adapter.audio.addEventListener("error",()=>{if(!isCurrent())return;session.running=false;session.active=false;status("Diese Aufnahme ist gerade nicht verfügbar. Deine Hörposition bleibt gespeichert.");save(true)});
   }
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist(true)});
-  window.addEventListener("pagehide",()=>persist(true));
-  window.DARKidsStoryAlbum=Object.freeze({register,mount:renderControls,start:startAlbum,interrupt,refresh:refreshControls,isActive:id=>!!session&&session.category===id&&session.active});
+  window.DARKidsStoryAlbum=Object.freeze({register,mount,open:openPlayer,start:startAlbum,interrupt,refresh,isActive:id=>!!session&&session.category===id&&session.active,pauseForOtherAudio:pause});
+  document.addEventListener("DOMContentLoaded",ensureUi,{once:true});
 })();
