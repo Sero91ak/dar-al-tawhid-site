@@ -274,6 +274,11 @@
       });
     }
   }
+  function dismissAlbumStory(){
+    reader?.close?.({keepAudio:true});details.hidden=true;details.setAttribute("aria-hidden","true");
+    document.documentElement.classList.remove("salaf-detail-open");details.removeAttribute("data-open");
+    document.querySelector(".bottom-nav")?.removeAttribute("aria-hidden");
+  }
   function showStory(i,options={}){
     if(!options.album)window.DARKidsStoryAlbum?.interrupt("salaf");
     if(!i||!textFor(i))return;
@@ -385,7 +390,7 @@ function compactSalafReference(raw){
   window.DARKidsSalafLibrary=Object.freeze({version:1,id:"salaf",label:"Schätze der Salaf",audio,
     getItems:function(){return available().map(function(i){return {...i,title:i.title,url:soundFor(i),image:safeAsset((gender()==="girl"&&i.heroGirl)||i.hero||i.image||""),intro:i.albumIntro||i.summary||""}})},
     getCurrentId:function(){return active?.id||""},title:function(i){return i.title},image:function(i){return safeAsset((gender()==="girl"&&i.heroGirl)||i.hero||i.image||"")},intro:function(i){return i.albumIntro||i.summary||""},
-    open:function(){document.querySelector('.nav-btn[data-target="salaf"]')?.click()},
+    open:function(){document.querySelector('.nav-btn[data-target="salaf"]')?.click()},dismissAlbumStory,
     openStory:function(id,options){
       var item=items.find(function(i){return i.id===id});
       if(!item||!textFor(item)||!soundFor(item))return false;

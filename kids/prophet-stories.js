@@ -424,6 +424,7 @@ function openStory(id,options={}){
   stopAudio();renderActive();$("#psModal").classList.remove("scrolled");$("#psModal").classList.add("open");lockPage();$("#psScroll").scrollTop=0;$("#psClose")?.focus();
 }
 function closeStory(){window.DARKidsStoryAlbum?.interrupt("prophets");followReader?.close();stopAudio();$("#psModal")?.classList.remove("open","scrolled");unlockPage();clearStoryDeepLink("prophet");active=null}
+function dismissAlbumStory(){followReader?.close({keepAudio:true});$("#psModal")?.classList.remove("open","scrolled");unlockPage();clearStoryDeepLink("prophet")}
 function resetAudioForActive(){
   stopAudio();
   const meta=audioMeta(active),note=$("#psVoiceNote");
@@ -514,6 +515,6 @@ async function init(){
   }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.DARKidsProphetStories={id:"prophets",label:"Die Propheten",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:cardUrl(item),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>heroUrl(item),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
+window.DARKidsProphetStories={id:"prophets",label:"Die Propheten",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:cardUrl(item),hero:heroUrl(item),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>heroUrl(item),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),dismissAlbumStory,play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
 window.DARKidsStoryAlbum?.register(window.DARKidsProphetStories);
 })();

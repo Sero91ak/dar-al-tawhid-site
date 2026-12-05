@@ -271,6 +271,7 @@ function openStory(id,options={}){
   $("#msModal").classList.add("open");lockLibrary();$("#msScroll").scrollTop=0;$("#msClose").focus();
 }
 function closeStory(){window.DARKidsStoryAlbum?.interrupt("sahaba");followReader?.close();stopAudio();$("#msModal")?.classList.remove("open");unlockLibrary();clearStoryDeepLink("sahabi");active=null}
+function dismissAlbumStory(){followReader?.close({keepAudio:true});$("#msModal")?.classList.remove("open");unlockLibrary();clearStoryDeepLink("sahabi")}
 function renderActive(){
   if(!active)return;
   activeText=textFor(active);
@@ -405,6 +406,6 @@ async function init(){
   }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
-window.DARKidsMubashshirun={id:"sahaba",label:"Die Ṣaḥābah",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:art(item,"cover"),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>art(item,"hero"),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
+window.DARKidsMubashshirun={id:"sahaba",label:"Die Ṣaḥābah",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:art(item,"cover"),hero:art(item,"hero"),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>art(item,"hero"),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),dismissAlbumStory,play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
 window.DARKidsStoryAlbum?.register(window.DARKidsMubashshirun);
 })();
