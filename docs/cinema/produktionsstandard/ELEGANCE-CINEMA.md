@@ -19,7 +19,7 @@ Die Anteile sind Orientierung für das gesamte Design, keine Messvorgabe pro Bil
 - Arabischer Haupttitel: **Amiri**, bei geeigneter dekorativer Gestaltung **Aref Ruqaa** nach Schrift-, Diakritika- und Lesetest. Echtes editierbares RTL-Textfeld. Keine KI-generierten Schriftzüge. Grammatik, Orthografie und Anordnung prüfen.
 - Deutscher Filmuntertitel direkt darunter, kleiner in **Cormorant Garamond**, elegant in Großschrift. **Lora** für deutsche Laufuntertitel. Diese ersetzen nicht den deutschen Filmuntertitel im Intro.
 - Ein durchgehender champagnergoldener Linienzug; optional stetig zu den Enden verjüngen, niemals streifenweise zusammensetzen. Bei kleiner Signatur gleichmäßig fein, nach Handygröße nicht haarfein. Dezentes florales oder epochenpassendes Ornament nur bei Platz und sinnvoller Wirkung.
-- Original-Logo mit 70 % Deckkraft oben links neben öffentlichem Markenschriftzug unverändert. Zweites dezent ins Motiv integriertes Original-Logo ca. 20 % innerhalb jeder Filmsequenz, je nach Kontrast/Komposition, kein zusätzlicher störender Text. Signatur **Sarah Umm Dawud** unten rechts, sichtbar kleiner als das Branding und innerhalb der sicheren Inhaltsfläche.
+- Original-Logo mit 70 % Deckkraft oben links neben öffentlichem Markenschriftzug unverändert. Zweites dezent ins Motiv integriertes Original-Logo ca. 20 % innerhalb jeder Filmsequenz, je nach Kontrast/Komposition, kein zusätzlicher störender Text. Signatur **SARAH UMM DAWUD** stets vollständig in Großschrift unten rechts, sichtbar kleiner als das Branding und innerhalb der sicheren Inhaltsfläche.
 
 ## Intro, Bildsprache und Bewegung
 - Intro: natürliche Reflexe oder leichte Stoffbewegung, Markenzeile sanft einblenden, arabischen Titel vor dem deutschen Filmuntertitel, Signatureinblendung dezent. Ruhig in die erste echte Filmszene übergehen; keine Musik, keine hektischen Effekte, kein dauernder Glanz.
@@ -56,6 +56,6 @@ Deutsche Untertitel vollständig, synchron, max. zwei Zeilen, Lora in Elfenbein 
 
 ## Abschluss, Vorschaubild und Export
 - Eigenes helles App-Outro in Elfenbein, Pflaume und Champagner. Freigegebene echte Icons und richtige Plattformen: DĀR AL TAWḤĪD iPhone/iPad bzw. Android über die offizielle Website, DĀR AL TAWḤĪD TV auf Apple TV, TAWḤĪD KIDS nur mit tatsächlich freigegebener Plattform. Keine irreführenden Store-Angaben. Keine dunkle oder überladene Werbefläche. Sanfter Übergang gemäß gemeinsamer Abschiedsregel.
-- Eigenes Thumbnail je Format: arabischer Titel, deutsche Titelzeile, Originalbranding und Signatur. Auf Smartphone-Größe prüfen, kein Clickbait.
+- Eigenes Thumbnail je Format: arabischer Titel, deutsche Titelzeile, Originalbranding und Signatur **SARAH UMM DAWUD** in Großschrift. Auf Smartphone-Größe prüfen, kein Clickbait.
 - 16:9 und 9:16 eigenständig, hochwertiges 1080p MP4, 24 FPS. 4K zusätzlich nur bei entsprechendem Ausgangsmaterial und sichtbarem Qualitätsgewinn. Begrenzte native Auflösung offenlegen, Upscale nicht als nativ bezeichnen. Kompakte Verteilfassung ohne sichtbare Qualitätseinbußen; Master nicht unnötig neu kodieren.
 - Aktueller Einsatz: **حِينَ يَأْتِي الْعِوَضُ مِنَ اللَّهِ / WENN NACH DEM VERLUST HOFFNUNG BLEIBT**. Bestehende geprüfte Projektassets zuerst nutzen und auf Elegance angleichen, keine unnötigen Nachgenerierungen. Unfertige Fassungen nicht als final ausgeben.
