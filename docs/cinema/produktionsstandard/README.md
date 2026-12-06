@@ -52,6 +52,16 @@ Für historische Buchmotive, echte Ausgaben und redaktionelle Cover gilt zusätz
 - Smartphone-/TV-Vorschau, App-Wiedergabe bei App-Ziel, komplette Dekodierung und Startbild, Sprache und Szenensynchronität. Ergebnis und Kosten erfassen. Technisch geprüft ist nicht gleich öffentlich veröffentlicht.
 - Für das Layout bleibt [IVORY & SAGE](../outro-ivory-sage/) maßgeblich; die obige Übergangsregel ersetzt ältere Timing- und Android-Roboter-Vorgaben; die private Zwei-Badge-Vorschau ist keine Freigabe zur öffentlichen Verwendung.
 
+### Teaser und Eröffnung
+- Wenn der Stoff einen Teaser trägt, die erste Frage, Aussage oder echte Quellenstelle in die ohnehin geplante Eröffnung integrieren. Richtwert 3–5 Sekunden, kein zusätzliches langes Intro. Begrüßung und Erzählfluss nicht abschneiden. Bei reinen Rezitationen oder wenn ein Teaser stören würde, weglassen.
+- Ein separater Social-Teaser ist optional (kurz nach Inhalt, etwa 15–30 Sekunden). Er verlängert den Hauptfilm nicht und ersetzt keine Quellenprüfung. Keine Aufnahme und kein Posting ohne entsprechenden Auftrag.
+
+### Pflichtprüfung: Quellen, Buchschrift und Textlinien in 16:9 und 9:16
+- Vor jedem Export echte Scans und Übersetzungen einzeln abgleichen. Nur die tatsächlich besprochene arabische Zeile oder Wortgruppe nach Wortzeit markieren; Diakritika und benachbarte Zeilen offen lassen. Die Hervorhebung darf nicht auswandern, andere Wörter treffen oder Schrift verdecken. Übersetzung und Quellenzeile mit einer feinen Trennung eng beieinander halten.
+- In bewegten Buchszenen muss Schrift wie Tinte am Papier haften: Perspektive, Seitenwölbung und Bewegung mitführen, Helligkeit und Schatten der Seite übernehmen. Kein Flackern, Springen, Rutschen oder Projektor-Effekt. Bei instabilem Tracking die lesbare Quelle in einer ruhigen Belegeinstellung zeigen statt eine fehlerhafte Einblendung zu übernehmen.
+- Seitliche Linien nach den sichtbaren Ober- und Unterkanten des zugehörigen Textblocks bemessen, nicht nach festen Zeilenkoordinaten. Umbruch und Schriftwechsel je Format erneut prüfen.
+- Logo, Markenname, Sprecherkennung und Quellen in der echten Plattformvorschau prüfen. Insbesondere Suchleiste oben und Bedienleiste rechts sowie Beschreibung unten freihalten; Markenposition oben links und Signatur unten rechts innerhalb der sicheren Fläche. Vollständigen Probeexport in beiden angeforderten Formaten in Bewegung und stichprobenartig Bild für Bild prüfen, nicht nur einzelne Standbilder. Fehler vor Veröffentlichung korrigieren.
+
 ## Referenzen
 - [Adobe Firefly: Bild zu Video](https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/generate-videos-using-images.html)
 - [Adobe Stock: Lizenzen](https://stock.adobe.com/license-terms)
