@@ -62,6 +62,9 @@ Für historische Buchmotive, echte Ausgaben und redaktionelle Cover gilt zusätz
 - Seitliche Linien nach den sichtbaren Ober- und Unterkanten des zugehörigen Textblocks bemessen, nicht nach festen Zeilenkoordinaten. Umbruch und Schriftwechsel je Format erneut prüfen.
 - Logo, Markenname, Sprecherkennung und Quellen in der echten Plattformvorschau prüfen. Insbesondere Suchleiste oben und Bedienleiste rechts sowie Beschreibung unten freihalten; Markenposition oben links und Signatur unten rechts innerhalb der sicheren Fläche. Vollständigen Probeexport in beiden angeforderten Formaten in Bewegung und stichprobenartig Bild für Bild prüfen, nicht nur einzelne Standbilder. Fehler vor Veröffentlichung korrigieren.
 
+### Fester Marken-Hashtag
+- Bei jeder Cinema-Veröffentlichung auf YouTube, TikTok und Instagram, sofern Hashtags unterstützt werden, **#DarAlTawhid** exakt in die Beschreibung bzw. Caption aufnehmen. Auf YouTube den Markenbegriff bei Nutzung des separaten Tag-Felds zusätzlich als `Dar Al Tawhid` hinterlegen. Im sichtbaren Titel und in der Beschreibung die Originalschreibweise **DĀR AL TAWḤĪD** beibehalten; ausgewählte thematische Hashtags ergänzen, nicht in den Film einblenden. Bei der Veröffentlichung die tatsächlich gespeicherte Schreibweise prüfen, damit die Plattform nicht versehentlich einen Vorschlag übernimmt.
+
 ## Referenzen
 - [Adobe Firefly: Bild zu Video](https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/generate-videos-using-images.html)
 - [Adobe Stock: Lizenzen](https://stock.adobe.com/license-terms)
