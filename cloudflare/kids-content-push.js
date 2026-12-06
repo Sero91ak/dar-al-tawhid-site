@@ -1,13 +1,12 @@
-const DEFAULT_APP_ID = "786d7cd6-0455-4434-ab14-0c10a7bc6b1e";
+const EXPECTED_KIDS_APP_ID = "f8d837a0-406a-4a8a-8c6a-e0c2f8bc2766";
 
-function key(env) {
-  return String(env.ONESIGNAL_API_KEY_NEW || env.ONESIGNAL_API_KEY || env.ONESIGNAL_APP_API_KEY || "")
-    .replace(/\s+/g, "")
-    .trim();
-}
-
-function appId(env) {
-  return String(env.ONESIGNAL_APP_ID || DEFAULT_APP_ID).trim();
+function kidsTarget(env) {
+  const id = String(env.KIDS_ONESIGNAL_APP_ID || "").trim();
+  const apiKey = String(env.KIDS_ONESIGNAL_API_KEY || "").trim();
+  const sharedKeys = [env.ONESIGNAL_API_KEY_NEW, env.ONESIGNAL_API_KEY, env.ONESIGNAL_APP_API_KEY]
+    .map(value => String(value || "").trim()).filter(Boolean);
+  if (id !== EXPECTED_KIDS_APP_ID || !apiKey || sharedKeys.includes(apiKey)) return null;
+  return { id, apiKey };
 }
 
 function kidsBase(env) {
@@ -80,10 +79,9 @@ export async function sendKidsContentPush(env, item) {
   if (!item || item?.push?.enabled === false) {
     return { sent: false, skipped: true, reason: "Push für diesen Inhalt deaktiviert" };
   }
-  const apiKey = key(env);
-  if (!apiKey) return { sent: false, skipped: true, reason: "OneSignal API-Key fehlt" };
-  const id = appId(env);
-  if (!id) return { sent: false, skipped: true, reason: "OneSignal App-ID fehlt" };
+  const target = kidsTarget(env);
+  if (!target) return { sent: false, skipped: true, reason: "Separates Kids-OneSignal-Projekt und Kids-Server-Schlüssel fehlen oder passen nicht" };
+  const { id, apiKey } = target;
 
   const copy = copyFor(item);
   const url = launchUrl(env, item);
