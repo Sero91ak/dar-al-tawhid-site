@@ -1,6 +1,25 @@
 # DĀR AL TAWḤĪD | CINEMA · Produktions- und Exportstandard
 **V1 · Gilt projektübergreifend für Cinema, App/Apple TV, YouTube und Social, für Serhat Abu Malik und Sarah Umm Dawud.**
 
+
+## Zwei visuelle Cinema-Linien
+
+### SERHAT ABU MALIK · HERITAGE CINEMA
+Die bestehende kraftvolle, historisch-islamische Farb- und Bildwelt bleibt unverändert. Hierfür gelten die bisherigen Heritage-Einstellungen und Produktionsvorgaben.
+
+### SARAH UMM DAWUD · ELEGANCE CINEMA
+| Farbe | Hex | Rolle |
+| --- | --- | --- |
+| Gedämpftes Pflaumenrot | `#624651` | Schatten in neutralen Partien, fein abgesetzte Text- oder Belegflächen |
+| Edles Altrosé | `#BA9298` | Vereinzelte Kapitel- und Hinweisakzente |
+| Champagnergold | `#B59A76` | Feine auslaufende Trennlinien, kleine Ornamente und Intro-Licht |
+| Sanftes Salbeigrün | `#939B89` | Stoff- oder Vegetationsnuancen, keine deckende grüne Standardfläche |
+| Warmes Elfenbein | `#F2E8DF` | Helle Lesefarbe und ruhige Lichtakzente |
+
+Feminin, emotional und hochwertig, ohne Kitsch: weiches natürliches Licht, feinere, auch auf dem Handy klar lesbare Typografie, sanfte Übergänge. Palette bereits für Firefly/Runway Gen-4 Image in Licht, Bildkomposition und Materialien beschreiben, anschließend im Grading vertiefen, ohne Gegenstände oder Historie durch künstlichen Farbstich zu verfälschen. Falls das gewünschte Modell nicht angeboten wird, Modellabweichung dokumentieren und vorhandene Regel für wirtschaftlichen Ersatz anwenden. In Intro, Titel, Untertiteln, Animationen, Quellenanzeigen, Abspann und Vorschauen beider Formate umsetzen. Originalscans und Original-App-Icons nicht umfärben; die Linie bei ihnen über Licht, Umgebung und Beschriftung tragen. Der helle Aufbau der App-Werbung bleibt erhalten. Das originale Wasserzeichenlogo behält Farbe, Position und 70 % Deckkraft. Bestehende religiöse, historische, akustische und technische Regeln bleiben unverändert.
+
+Erstanwendung: **Wenn nach dem Verlust Hoffnung bleibt**.
+
 ## 1. Erst Wirkung, dann Werkzeug
 - Vor jedem neuen Projekt im tatsächlichen Adobe-Konto prüfen, welche Apps, Modelle, Generativ-Credits und Stock-Lizenzen verfügbar sind. Firefly Premium, Creative Cloud und Stock nicht als identischen Leistungsumfang behandeln. Vor dem Einsatz Kosten/Credits klären, vorhandenes Material und bereits lizenzierte Assets bevorzugen. Kein Kauf und keine kostenpflichtige Massengenerierung ohne Freigabe.
 - Jedes Werkzeug hat einen konkreten Zweck. Wenn die erste Lösung keine glaubwürdige Bewegung, verständliche Stimme oder stabile Qualität liefert: Nutzbarkeit und Kosten der nächsten geeigneten Option prüfen, mit einem kurzen Test anfangen und nur die betroffene Stelle neu machen. Aus einem schlechten Zwischenstand keinen Endexport machen.
