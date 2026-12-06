@@ -10,7 +10,7 @@ Vom Auftraggeber bestätigte Verbesserungen und allgemeine Gestaltungsregeln dir
 
 - Historische Szenen dürfen Personen zeigen. Ṣaḥābah und Ṣaḥābiyyāt nur dort darstellen, wo der Projektauftrag es erlaubt; das Gesicht bleibt bis knapp unter die Augen bedeckt, einschließlich Nase und Mund. Die Augen können sichtbar bleiben.
 - Bei anderen zulässigen historischen Personen, ob bekannt oder namenlos, dürfen Gesichter grundsätzlich sichtbar sein. Die Bekleidungsregeln bleiben davon unberührt: Muslimische Männer mit langem, natürlich wirkendem Vollbart; muslimische Frauen stets mit Niqāb und weiter, blickdichter Kleidung.
-- Schnitt, Stoffe, Accessoires und Trageweise an Epoche, Region und Szene anpassen. Historisch inspirierte Rekonstruktion nicht als belegte Erscheinung einer Person ausgeben. Bestehende Ausschlüsse (insbesondere Propheten und Engel) und strengere Festlegungen eines Einzelprojekts bleiben bestehen.
+- Schnitt, Stoffe, Accessoires und Trageweise an Epoche, Region und Szene anpassen. Historisch inspirierte Rekonstruktion nicht als belegte Erscheinung einer Person ausgeben. Strengere Festlegungen eines Einzelprojekts bleiben bestehen.
 
 ## Zier- und Trennlinien
 
@@ -35,6 +35,12 @@ Feminin, emotional und hochwertig, ohne Kitsch: weiches natürliches Licht, fein
 **Erzählformat:** Bei arabischer Fuṣḥā-Narration steht der arabische Haupttitel oben, seine deutsche Titelzeile unmittelbar darunter. Deutsche Laufuntertitel folgen Sarahs Stimme, bleiben stabil in der unteren Sicherheitszone, sind auf höchstens zwei Zeilen begrenzt und mit einer weichen Kontrasthilfe auf wechselnden Motiven lesbar. Die Erzählung führt. Wesentliche Aussagen oder das überlieferte Bittgebet dürfen sparsam eingeblendet werden. Keine Buchvorführung, keine ausgedehnten Scan-Karten und kein Beweis- oder Widerlegungsaufbau wie in einem Serhat-Erklärfilm. Überlieferungen weiterhin intern prüfen; Quellen als dezente kurze Referenz beim Zitat, im Abspann oder in der Beschreibung führen. Eine abweichende Aufbereitung nur nach ausdrücklichem Auftrag.
 
 Erstanwendung: **Wenn nach dem Verlust Hoffnung bleibt**.
+
+### Nicht verkörperte Personen: bewegliche Kameraperspektive
+
+- Propheten und Ehefrauen des Propheten Muḥammad ﷺ (Mütter der Gläubigen, darunter Umm Salamah) werden nicht durch Darsteller, Avatare, Körperausschnitte, Silhouetten, Schatten, Spiegelungen oder eine nachgespielte Stimme verkörpert. Der bereits festgelegte Ausschluss von Engeldarstellungen bleibt bestehen.
+- Bei einer belegten Begegnung kann die Kamera die räumliche Perspektive der nicht dargestellten Person einnehmen und sich dezent auf Augenhöhe bewegen. Zu sehen sind ausschließlich zulässige Gegenüber, ihre belegte Handlung oder ihre Reaktionen, und die Umgebung. Keine Person hinter der Kamera andeuten, indem Hände, Gewand oder Spiegelung hinzugefügt werden. Überlieferte Worte gegebenenfalls durch die Erzählstimme als Zitat kennzeichnen, keine erfundenen Dialoge oder Reaktionen.
+- Andere zulässige historische Personen, einschließlich Ṣaḥābah und Ṣaḥābiyyāt, dürfen nach den Bekleidungs- und Gesichtsbedeckungsregeln oben verkörpert werden, sofern der konkrete Projektauftrag dies erlaubt.
 
 ## 1. Erst Wirkung, dann Werkzeug
 - Vor jedem neuen Projekt im tatsächlichen Adobe-Konto prüfen, welche Apps, Modelle, Generativ-Credits und Stock-Lizenzen verfügbar sind. Firefly Premium, Creative Cloud und Stock nicht als identischen Leistungsumfang behandeln. Vor dem Einsatz Kosten/Credits klären, vorhandenes Material und bereits lizenzierte Assets bevorzugen. Kein Kauf und keine kostenpflichtige Massengenerierung ohne Freigabe.
