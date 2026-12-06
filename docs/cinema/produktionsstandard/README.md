@@ -16,6 +16,22 @@ Vom Auftraggeber bestätigte Verbesserungen und allgemeine Gestaltungsregeln dir
 
 Titel, Signaturen und kompakte Quellenhinweise erhalten jeweils einen durchgehenden, glatten Strich aus einem Pfad, keine zusammengesetzten Balken, Kanten oder sichtbaren Stufen. Unter der kleinen Signatur ist ein gleichmäßig feiner Strich vorzuziehen. Ein Auslaufen ist nur zulässig, wenn die Breite stufenlos reduziert wird und in der tatsächlichen Handy-Ausgabe sauber bleibt.
 
+### Motion Graphics: kurze Licht- und Linienakzente
+
+Motion Graphics sind ein gezieltes Gestaltungsmittel in **beiden** Cinema-Linien, auch für App-Vorführungen und Clip-Einbindungen. Sie sollen den Blick führen, einen Abschnitt öffnen oder den Übergang in eine neue Szene verständlich machen. Sie ersetzen weder echte Bewegung in der Szene noch eine verständliche Erzählung.
+
+| Einsatz | Umsetzung |
+| --- | --- |
+| Intro, Markenauftritt und Signatur | Ein kurzer Lichtzug über die Trennlinie oder um ein Emblem. Der Effekt liegt auf einer separaten Ebene. Original-Logo, Farbe, 70 % Deckkraft und Position bleiben unverändert. Im laufenden Film keine wiederholte Markenanimation. |
+| Kapitelwechsel, Einblendung oder Übergang in einen eingefügten Clip | Eine durchgehende Linie zeichnet sich kurz auf oder ein weicher Lichtimpuls kündigt die neue Einstellung an. Danach steht die Information ruhig. Keine Animation nur um der Bewegung willen. |
+| App-Demo und Werbeabschluss | Ein kurzer Rahmen oder Lichtakzent darf eine echte Bedienaktion, Funktion oder App-Zeile zeigen. Keine erfundene Oberfläche und keine Überdeckung von Labels, Downloadlinks oder Store-Badges. |
+| HERITAGE CINEMA · Serhat | Antikgold, klare Linienführung und etwas kräftigerer Kontrast, beispielsweise eine gezeichnete Linie zur Kapitelüberschrift. |
+| ELEGANCE CINEMA · Sarah | Champagnergold `#B59A76`, weiche Lichtkante, langsames Ausklingen. Beim arabischen Haupttitel kann das Licht einmal kurz darüberziehen; Schrift und Diakritika bleiben scharf und vollständig sichtbar. |
+
+Ein Ansatz, etwa **0,6–1,2 Sekunden** als Richtwert, dann Ruhe. Keine Blitzfolgen, roten Strobos, Glut-/Funken-Overlays, großen Glows oder Dauerloops. Qurʾān-Verse, Laufuntertitel und Originalscans bleiben ohne Lichtlauf oder Glühen auf dem Inhalt; bei Bedarf nur ein ruhiges Aufblenden der ganzen Einblendung. Schattierung für Lesbarkeit bleibt getrennt vom Lichteffekt.
+
+**Wiederverwendbar aufbauen:** Vektorpfad in After Effects mit **Trim Paths**, separaten Verlauf oder weiches Leuchten auf den Pfad/maskierten Bereich begrenzen. Logo, Text, Pfad, Licht und Hintergrund editierbar halten. Für Premiere als Motion Graphics Template vorbereiten, mit separat einstellbarer Akzentfarbe, Stärke, Dauer und Ein/Aus-Schalter. In 16:9 und 9:16 separat setzen und auf dem Smartphone prüfen: Plattformelemente, Untertitel, Markenzeichen und Signatur dürfen nicht kollidieren. Für diese Grafikanimation kein separates Generatormodell nötig. Die Vorgabe gilt für Medien; Änderungen an der nativen App nur als eigener Auftrag.
+
 ## Zwei visuelle Cinema-Linien
 
 ### SERHAT ABU MALIK · HERITAGE CINEMA
