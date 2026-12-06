@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "standard": "DĀR AL TAWḤĪD | CINEMA — IVORY & SAGE",
+  "scope": "App-Werbung und Filmabschluss; keine übrigen Regeln geändert",
+  "palette": {
+    "ivory": "#F7F4EC", "lightSage": "#DFE8D9", "champagneGold": "#C4A66D",
+    "forest": "#294638", "mutedSage": "#526B58", "white": "#FFFFFF"
+  },
+  "targetAreaPercent": { "light": 70, "sage": 20, "darkAndGold": 10 },
+  "formats": [
+    {"name": "DAT_CINEMA_OUTRO_IVORY_SAGE_16x9", "width": 1920, "height": 1080},
+    {"name": "DAT_CINEMA_OUTRO_IVORY_SAGE_9x16", "width": 1080, "height": 1920},
+    {"name": "DAT_CINEMA_OUTRO_IVORY_SAGE_1x1", "width": 1080, "height": 1080}
+  ],
+  "timing": {"fps": 24, "defaultSeconds": 12, "minSeconds": 10, "maxSeconds": 15, "startsAfterCompleteClosingGreeting": true, "alignToActualVoice": true, "requiresSocialUiPreview": true},
+  "type": {
+    "brand": "Cinzel SemiBold", "headline": "Cormorant Garamond SemiBold",
+    "appName": "Montserrat SemiBold", "platform": "Montserrat Medium",
+    "download": "Montserrat Medium", "url": "Montserrat Medium"
+  },
+  "copy": {"headlineDefault": "Wissen, das dich begleitet.", "website": "dar-al-tawhid.de", "language": "de"},
+  "apps": [
+    {"id": "ios", "name": "DĀR AL TAWḤĪD", "platform": "iPhone & iPad", "cta": "official_localized_app_store_badge", "url": "https://apps.apple.com/de/app/id6805988753"},
+    {"id": "android", "name": "DĀR AL TAWḤĪD", "platform": "ANDROID", "cta": "DOWNLOAD ÜBER UNSERE WEBSITE", "url": "https://dar-al-tawhid.de"},
+    {"id": "tvos", "name": "DĀR AL TAWḤĪD TV", "platform": "Apple TV", "cta": "Auf Apple TV", "badge": "not_duplicated_when_ios_badge_present"},
+    {"id": "kids", "name": "TAWḤĪD KIDS", "enabledByDefault": false, "showOnlyWithVerifiedPublicPlatformAndLink": true, "promoteUnreleasedAndroidInstaller": false}
+  ],
+  "audio": {"music": false, "reuseActualNarrator": true, "optionalSerhatVoiceProfile": "approved_private_cinema_master", "optionalModel": "eleven_v4", "pronounceTVAsLetters": true, "requiresPronunciationReview": true},
+  "release": {"requiresVerifiedIconMasks": true, "requiresBadgeCompliance": true, "requiresDesktopAeExportQA": true, "autoPublishExistingFilms": false}
+}

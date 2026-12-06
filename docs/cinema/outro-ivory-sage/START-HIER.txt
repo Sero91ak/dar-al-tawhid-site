@@ -1,0 +1,52 @@
+DĀR AL TAWḤĪD | CINEMA · IVORY & SAGE
+Bearbeitbares Adobe-After-Effects-Set für den separaten App-Abspann
+
+Enthaltene Kompositionen (alle 24 fps, 12 Sekunden):
+• IVORY & SAGE – 16x9: 1920 × 1080, drei Gruppen nebeneinander.
+• IVORY & SAGE – 9x16: 1080 × 1920, mobile Gruppen untereinander.
+• IVORY & SAGE – 1x1: 1080 × 1080, eigenständige quadratische Anordnung.
+
+Installation
+1. Das Paket vollständig entpacken; der Ordner assets muss neben dem JSX liegen.
+2. Schriften aus fonts installieren bzw. die exakt benannten Schnitte aktivieren.
+   Existieren exakte gleichnamige Schnitte schon, nicht doppelt installieren.
+3. After Effects 24.3 oder neuer starten. Finale Typografie braucht dessen Zeichenbereich-API.
+4. Datei → Skripten → Skriptdatei ausführen… → IVORY & SAGE – AE Master.jsx.
+5. Die passende Komposition im neu angelegten Ordner öffnen. Das JSX verändert keine
+   vorhandenen Projekte und speichert nicht automatisch. Als neue .aep sichern.
+
+Produktion
+Erst nach dem vollständigen Gruß einfügen. 12 Sekunden sind nur die Masterlänge;
+10–15 Sekunden sind pro Film möglich. Der Master enthält keinen Ton und keine Musik.
+Eine Ansage nur bei ausdrücklichem Bedarf und ausschließlich mit der passenden
+Narrationsstimme. Ggf. natürliche, lizenzierte Film-Atmo dezent weiterführen.
+Bei einem harten Zuschnitt ist der Hintergrund direkt sichtbar. Für einen weichen
+Übergang die Komposition als Ebene einsetzen und vor dem statischen Badge
+zur Elfenbeinfläche überblenden. Logo, Produktzeilen und Website erscheinen
+gestaffelt. Der deutsche App-Store-Hinweis ist genau einmal vorhanden, steht nach
+dem Aufbau ruhig und bekommt ausdrücklich keine Animation, Neigung oder Farbänderung.
+Auf Apple TV wird mit eigener Original-Grafik und Plattformname hingewiesen; kein
+zweites Badge. Android über die offizielle Website, kein Google Play. Auf eine
+Dopplung von Badges in anderen Abschnitten desselben Videos verzichten.
+Konturen: iOS nutzt den von Apples Store gelieferten transparenten Alpha-Zuschnitt.
+Android folgt der runden Darstellung des eigenen Website-Installers, nicht einer
+allgemeinen Launcher-Kontur. Apple TV folgt der 16:9-Web-Store-Maske 9 % / 16 %.
+Die Android- und Apple-TV-Kontur sind als Adobe-Ebenenmasken einzeln editierbar.
+Die offizielle Website bleibt als lesbarer Text stehen: dar-al-tawhid.de.
+Alle Form-, Schrift-, Schatten- und Medienebenen bleiben getrennt. Nur unter den
+Icons gibt es Bodenschatten. Die Hintergrundfarbe und Lichtverläufe sind editierbar;
+keine schweren Produktkarten und kein Schatten an Schriften.
+Ein vierter Bereich ist nicht in der Ausgabe aktiv. Für Tawḥīd Kids erst die
+aktuelle Verfügbarkeit, den Original-Icon-Satz und die Zieladresse nachweisen.
+Mit der echten Vorschau der Zielplattform auf Rechts-/Untereinblendungen prüfen.
+
+Prüfstatus
+Das Skript wurde syntaktisch und in einem simulierten AE-Objektmodell geprüft
+(drei Kompositionen, 33 Ebenen je Format, 24 fps; keine Desktop-AE-Ausführung).
+Die drei JPGs zeigen die geprüften statischen Layouts als Vorschau. Die JPGs
+stammen nicht aus einem After-Effects-Render. Nach dem Erstlauf im Desktop-AE
+das tatsächliche Rendering, die Farbverläufe, Schriften und Dateigrößen abnehmen.
+Keine Dateien veröffentlicht, keine bestehenden Filme geändert.
+
+Adobe: https://helpx.adobe.com/after-effects/desktop/automate-in-after-effects/automate-animation/scripts.html
+Apple: https://developer.apple.com/app-store/marketing/guidelines/

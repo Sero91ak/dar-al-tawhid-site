@@ -1,0 +1,41 @@
+{
+  "compositions": [
+    {
+      "name": "IVORY & SAGE – 16x9",
+      "layers": 33,
+      "format": [
+        1920,
+        1080
+      ],
+      "seconds": 12,
+      "fps": 24
+    },
+    {
+      "name": "IVORY & SAGE – 9x16",
+      "layers": 33,
+      "format": [
+        1080,
+        1920
+      ],
+      "seconds": 12,
+      "fps": 24
+    },
+    {
+      "name": "IVORY & SAGE – 1x1",
+      "layers": 33,
+      "format": [
+        1080,
+        1080
+      ],
+      "seconds": 12,
+      "fps": 24
+    }
+  ],
+  "imported": [
+    "Logo.png",
+    "iOS-AppStore-masked.png",
+    "Android.png",
+    "Apple-TV-Store-Web.png",
+    "Badge-AppStore-DE.png"
+  ]
+}

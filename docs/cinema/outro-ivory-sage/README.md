@@ -1,0 +1,19 @@
+# IVORY & SAGE · DĀR AL TAWḤĪD | CINEMA
+
+**Verbindlich nur für App-Werbung und Filmabschluss.** Ersetzt frühere dunkle Outro-Layouts. Bestehende Regeln zur Erzählung, zum religiösen Abschlussgruß, zur Darstellung und zum Ton bleiben bestehen. Keine Änderungen an App-, Kids-, Push-, Web- oder bestehenden Filmdateien aus diesem Vorlagenauftrag.
+
+## Gestaltung und Produktion
+- Nach dem vollständigen Gruß weich aus der letzten Einstellung in Elfenbein und helles Salbei blenden. 70/20/10 ist die gestalterische Gewichtung, kein Messtoleranzwert. Sachlicher Forest-Kontrast für Text, dezente Goldlinien. Keine massive Einzelkarte und keine dunkelgrüne Vollfläche.
+- Original-Icons sind Fokus. Farben, Schrift, Bildinhalt, native Proportionen bewahren. Apple-Vorschau-/Store-Formen und Original-tvOS-Breitformat nutzen; Android-Form aus dem vorgesehenen Launcher/Plattformnachweis übernehmen und keine einheitliche Android-Systemmaske erfinden. Wenn eine Maske nicht belegbar ist, keine Produktionsfreigabe. Weiche Kontakt- und Umgebungsschatten nur als separate Effekte unter Icons, niemals in den Bitmapdateien und nicht hinter Marke oder Sprechername.
+- App-Name klar größer als Plattform und Download. Durchgehend Großschrift für die eigenen App-Namen und ANDROID: DĀR AL TAWḤĪD / iPhone & iPad; DĀR AL TAWḤĪD / ANDROID; DĀR AL TAWḤĪD TV / Apple TV. Die offiziellen Apple-Produktnamen behalten die vorgeschriebene Schreibweise. Kein »Dar al TV«. Android ausschließlich über die offizielle Website, kein Play-Store-Hinweis. TAWḤĪD KIDS nur optional und mit verifiziertem öffentlichem Ziel; kein Hinweis auf private Android-Dateien.
+- Offizielle Apple-Badges unverändert verwenden. Apple erlaubt nur ein App-Store-Badge pro Layout/Video: ein gemeinsames/iOS-Badge im Abspann, keine Nachbildung und kein zweites Apple-TV-Badge. Badge nicht animieren, mindestens 40 Bildpixel hoch und Freiraum von mindestens einem Viertel der Badge-Höhe. Siehe [Apple App Store Marketing Guidelines](https://developer.apple.com/app-store/marketing/guidelines/).
+- In 16:9 horizontal und optisch ausgewogen, im unteren mittleren Bildbereich; in 9:16 die tatsächlich geprüften Plattform-Bedienelemente freihalten und jede App eigenständig lesbar setzen. 1:1 hat sein eigenes Layout. Bei vier Apps das Layout neu ausrichten. Geräte optional, nur mit echten UI-Aufnahmen.
+- Einblendungen: Hintergrund, Marke, kurze Überschrift, Icons mit ihren Texten, Download und Website. Typischer Abspann 12 s bei 24 fps (Range 10–15 s). Ruhige Schluss-Standzeit; wenn eine Werbestimme verwendet wird, Text und Ebenen an ihre tatsächliche Laufzeit anpassen. Kein Musikbett. Keine Standard-Neuvertonung. TV wird T–V gesprochen.
+- Alle Bild- und Textebenen einzeln editierbar halten. Für die Endabnahme beide Videoformate mit den tatsächlichen Schriftdateien in Desktop After Effects rendern, Helligkeit und Icons in den Plattformvorschauen prüfen, dann erst für einen konkreten Film exportieren. Keine bestehende Veröffentlichung automatisch ersetzen.
+
+`ivory-sage.v1.json` hält Farben, Namen, Schriftfunktionen, Formate und Freigabegrenzen lesbar fest. Der Vorlagencode ist für Desktop After Effects; eingesetzte Schriften und Medien gemäß Quellenliste beziehen bzw. aus dem privaten Produktionspaket verwenden. Fremde Marken-Assets werden nicht in dieses öffentliche Repository kopiert.
+
+### Gesprochene Variante (optional)
+„Entdecke authentisches islamisches Wissen mit Dār al-Tawḥīd. Die App findest du für iPhone und iPad im App Store und für Android auf unserer Website. Auf Apple TV gibt es Dār al-Tawḥīd T–V. Mehr auf dar-al-tawhid.de.“
+
+Keine Ansage neu erzeugen, wenn der konkrete Film sie nicht braucht. Anzeige- und Sprechertext bleiben getrennt. Wenn der Sprechertext länger dauert, den Endstand nicht künstlich kürzen oder Wörter beschleunigen: den Text auf den konkreten Abspann abstimmen und die echten Wort-/Satzzeiten messen.
