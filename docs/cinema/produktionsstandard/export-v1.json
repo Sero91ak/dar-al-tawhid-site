@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "policy": "smallest-export-that-passes-visual-audio-and-device-QA",
+  "losslessPromise": "only when bit/pixel-verified; ordinary delivery is visually equivalent, not mathematically lossless",
+  "preserveMaster": true,
+  "transcodeFromTimeline": true,
+  "reuseApprovedAudioWhenUnchanged": true,
+  "avoidUpscaling": true,
+  "defaults": {
+    "container": "mp4",
+    "codec": "h264",
+    "audio": "aac",
+    "progressive": true,
+    "frameRate": "match source; typically 24 fps",
+    "fastStart": true,
+    "landscapeIfSourceSupports": "1920x1080",
+    "portraitIfSourceSupports": "1080x1920",
+    "hevcOnlyAfterPlaybackQA": true
+  },
+  "startingTestsMbps": {
+    "comment": "Startwerte für kurze ruhige/komplexere 24-fps-Szenen; keine Obergrenzen. Zielqualität hat Vorrang.",
+    "h264_720p": [
+      2,
+      3.2
+    ],
+    "h264_1080p": [
+      3.5,
+      6
+    ],
+    "h264_1080x1920": [
+      3.5,
+      6
+    ],
+    "aacStereoKbps": [
+      128,
+      160
+    ]
+  },
+  "qa": {
+    "startMiddleEndMotion": true,
+    "fullDecode": true,
+    "mobile": true,
+    "tvIfTargeted": true,
+    "appIfTargeted": true,
+    "checkArabicDiacritics": true,
+    "checkDarkGradients": true,
+    "requireLicenses": true,
+    "reportFileBytes": true,
+    "canReplacePriorVersionOnlyAfterNewVerified": true
+  },
+  "publishAutomatically": false
+}
