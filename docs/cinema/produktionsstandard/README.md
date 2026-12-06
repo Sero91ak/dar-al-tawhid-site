@@ -22,6 +22,8 @@ Titel, Signaturen und kompakte Quellenhinweise erhalten jeweils einen durchgehen
 Die bestehende kraftvolle, historisch-islamische Farb- und Bildwelt bleibt unverändert. Hierfür gelten die bisherigen Heritage-Einstellungen und Produktionsvorgaben.
 
 ### SARAH UMM DAWUD · ELEGANCE CINEMA
+
+**Verbindlich:** [Vollständiges Elegance-Produktionsprofil](ELEGANCE-CINEMA.md) mit Farbgewichtung, RTL-Titelhierarchie, Lora-Untertiteln, Voice-first, Intro, Sounddesign und eigenständigem Outro. Bei Detailunterschieden für Sarah gilt das neuere Profil. Heritage und der öffentliche Markenname bleiben unverändert.
 | Farbe | Hex | Rolle |
 | --- | --- | --- |
 | Gedämpftes Pflaumenrot | `#624651` | Schatten in neutralen Partien, fein abgesetzte Text- oder Belegflächen |
