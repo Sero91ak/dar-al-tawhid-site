@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 3,
+  "standard": "DĀR AL TAWḤĪD | CINEMA — IVORY & SAGE",
+  "scope": "App-Werbung und Filmabschluss; keine übrigen Regeln geändert",
+  "palette": {
+    "ivory": "#E7E1D2",
+    "sage": "#BFCFB9",
+    "gold": "#987744",
+    "forest": "#23382B",
+    "ink": "#384D3E",
+    "white": "#EAE5DA"
+  },
+  "targetAreaPercent": {
+    "light": 70,
+    "sage": 20,
+    "darkAndGold": 10
+  },
+  "formats": [
+    {
+      "name": "DAT_CINEMA_OUTRO_IVORY_SAGE_16x9",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "name": "DAT_CINEMA_OUTRO_IVORY_SAGE_9x16",
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "name": "DAT_CINEMA_OUTRO_IVORY_SAGE_1x1",
+      "width": 1080,
+      "height": 1080
+    }
+  ],
+  "timing": {
+    "fps": 24,
+    "defaultSeconds": 12,
+    "minSeconds": 10,
+    "maxSeconds": 15,
+    "startsAfterCompleteClosingGreeting": true,
+    "alignToActualVoice": true,
+    "requiresSocialUiPreview": true
+  },
+  "type": {
+    "brand": "Cinzel Bold",
+    "headline": "Cormorant Garamond Bold",
+    "appName": "Montserrat SemiBold",
+    "platform": "Montserrat SemiBold",
+    "download": "Montserrat SemiBold",
+    "url": "Montserrat SemiBold"
+  },
+  "copy": {
+    "headlineDefault": "Wissen, das dich begleitet.",
+    "website": "dar-al-tawhid.de/links",
+    "language": "de",
+    "href": "https://dar-al-tawhid.de/links/"
+  },
+  "apps": [
+    {
+      "id": "ios",
+      "name": "DĀR AL TAWḤĪD",
+      "platform": "iPhone & iPad",
+      "cta": "official_localized_app_store_badge",
+      "url": "https://apps.apple.com/de/app/id6805988753",
+      "badge": "single_badge_per_outro"
+    },
+    {
+      "id": "android",
+      "name": "DĀR AL TAWḤĪD",
+      "platform": "ANDROID",
+      "cta": "DOWNLOAD ÜBER UNSERE WEBSITE",
+      "url": "https://dar-al-tawhid.de/links/",
+      "platformMark": "official_google_android_robot_cc_by_3_0"
+    },
+    {
+      "id": "tvos",
+      "name": "DĀR AL TAWḤĪD TV",
+      "platform": "Apple TV",
+      "cta": "IM APP STORE",
+      "badge": "not_duplicated_when_ios_badge_present"
+    },
+    {
+      "id": "kids",
+      "name": "TAWḤĪD KIDS",
+      "enabledByDefault": false,
+      "showOnlyWithVerifiedPublicPlatformAndLink": true,
+      "promoteUnreleasedAndroidInstaller": false
+    }
+  ],
+  "audio": {
+    "music": false,
+    "reuseActualNarrator": true,
+    "optionalSerhatVoiceProfile": "approved_private_cinema_master",
+    "optionalModel": "eleven_v4",
+    "pronounceTVAsLetters": true,
+    "requiresPronunciationReview": true
+  },
+  "release": {
+    "requiresVerifiedIconMasks": true,
+    "requiresBadgeCompliance": true,
+    "requiresDesktopAeExportQA": true,
+    "autoPublishExistingFilms": false
+  },
+  "layout": {
+    "palette": {
+      "ivory": "#E7E1D2",
+      "sage": "#BFCFB9",
+      "gold": "#987744",
+      "forest": "#23382B",
+      "ink": "#384D3E",
+      "white": "#EAE5DA"
+    },
+    "layouts": [
+      {
+        "label": "16x9",
+        "width": 1920,
+        "height": 1080,
+        "direction": "cols",
+        "brand": [
+          960,
+          198,
+          48
+        ],
+        "logo": [
+          960,
+          103,
+          103
+        ],
+        "section": [
+          960,
+          244,
+          20
+        ],
+        "ornament": [
+          960,
+          282,
+          296
+        ],
+        "headline": [
+          960,
+          375,
+          94
+        ],
+        "iconY": 558,
+        "centers": [
+          400,
+          960,
+          1520
+        ],
+        "icons": [
+          178,
+          178,
+          225
+        ],
+        "appName": 35,
+        "platform": 25,
+        "labels": [
+          724,
+          778,
+          849
+        ],
+        "badges": [
+          193,
+          61
+        ],
+        "lower": [
+          960,
+          954,
+          39
+        ],
+        "partitions": [
+          [
+            680,
+            488,
+            350
+          ],
+          [
+            1240,
+            488,
+            350
+          ]
+        ],
+        "margins": [
+          140,
+          56
+        ],
+        "decor": [
+          [
+            1640,
+            180,
+            1670,
+            1090
+          ],
+          [
+            90,
+            155,
+            475,
+            590
+          ]
+        ],
+        "credit": [
+          960,
+          984,
+          18
+        ],
+        "robotWidth": 47
+      },
+      {
+        "label": "9x16",
+        "width": 1080,
+        "height": 1920,
+        "direction": "rows",
+        "brand": [
+          524,
+          346,
+          48
+        ],
+        "logo": [
+          524,
+          233,
+          126
+        ],
+        "section": [
+          524,
+          391,
+          21
+        ],
+        "ornament": [
+          524,
+          444,
+          250
+        ],
+        "headline": [
+          524,
+          557,
+          78
+        ],
+        "iconX": 224,
+        "centers": [
+          815,
+          1086,
+          1357
+        ],
+        "icons": [
+          148,
+          148,
+          174
+        ],
+        "appName": 39,
+        "platform": 27,
+        "right": 359,
+        "badges": [
+          193,
+          61
+        ],
+        "lower": [
+          524,
+          1590,
+          43
+        ],
+        "partitions": [
+          [
+            124,
+            951,
+            782
+          ],
+          [
+            124,
+            1222,
+            782
+          ]
+        ],
+        "margins": [
+          88,
+          158
+        ],
+        "decor": [
+          [
+            1055,
+            460,
+            1130,
+            1600
+          ],
+          [
+            70,
+            300,
+            415,
+            800
+          ]
+        ],
+        "credit": [
+          524,
+          1624,
+          16
+        ],
+        "robotWidth": 50
+      },
+      {
+        "label": "1x1",
+        "width": 1080,
+        "height": 1080,
+        "direction": "cols",
+        "brand": [
+          540,
+          194,
+          47
+        ],
+        "logo": [
+          540,
+          101,
+          103
+        ],
+        "section": [
+          540,
+          235,
+          20
+        ],
+        "ornament": [
+          540,
+          276,
+          242
+        ],
+        "headline": [
+          540,
+          378,
+          84
+        ],
+        "iconY": 553,
+        "centers": [
+          224,
+          540,
+          856
+        ],
+        "icons": [
+          146,
+          146,
+          170
+        ],
+        "appName": 23,
+        "platform": 22,
+        "labels": [
+          689,
+          740,
+          810
+        ],
+        "badges": [
+          166,
+          52
+        ],
+        "lower": [
+          540,
+          946,
+          35
+        ],
+        "partitions": [
+          [
+            382,
+            475,
+            335
+          ],
+          [
+            698,
+            475,
+            335
+          ]
+        ],
+        "margins": [
+          53,
+          57
+        ],
+        "decor": [
+          [
+            971,
+            160,
+            1030,
+            780
+          ],
+          [
+            104,
+            200,
+            415,
+            560
+          ]
+        ],
+        "credit": [
+          540,
+          976,
+          16
+        ],
+        "robotWidth": 37
+      }
+    ],
+    "credit": [
+      "Der Android-Roboter wird aus einem von Google erstellten und geteilten Werk reproduziert oder verändert",
+      "und gemäß den Bedingungen der Creative Commons 3.0 Attribution License verwendet."
+    ]
+  }
+}
