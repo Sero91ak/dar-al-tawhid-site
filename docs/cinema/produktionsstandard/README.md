@@ -19,6 +19,8 @@
 
 **Web-Workflow, wenn Desktop-Apps nicht lizenziert sind:** Photoshop im Web → Firefly Bild zu Video → [Firefly Timeline](https://helpx.adobe.com/firefly/web/firefly-video-editor/about-firefly-video-editor/about-firefly-video-editor.html) für Bild-, Sprach-, Geräusch- und Textspuren → Adobe Fonts und Express für Gestaltung/Cover. [Firefly-Soundeffekte](https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-audio/text-to-sound-effects.html) nur gezielt einsetzen und vorab Credits prüfen. Premiere Rush nicht als neuen Standard einplanen; [Adobe hat die App eingestellt](https://helpx.adobe.com/premiere-rush/premiere-rush-discontinuation.html).
 
+Für den Start gilt die separate [Intro- und Vorschaubild-Regel](intro-und-vorschaubild.md).
+
 ## 2. Echter Film, kein Standbild mit Zoom
 1. Erzähltext und Originalquellen vorab prüfen; fertige Stimme und echte Wort-/Satzzeiten bestimmen Schnitt und Handlungen. Authentische Scans verwenden; arabische Schrift und Quellen nie generativ ersetzen. Abgerundeter Rahmen lässt Text vollständig stehen; Quelle dicht am Scan, Übersetzung klar davon getrennt.
 2. Native Bildkomposition pro Format, bevorzugt mittlere oder weite Kamera bei Handlung. Bewegungsraum für Arme und Beine lassen, aber religiöse Darstellungsvorgaben und Kleidung respektieren: keine erkennbaren Gesichter/Augen, keine Darstellung ausgeschlossener religiöser Persönlichkeiten, keine unbelegten Szenen als authentisch ausgeben. Historische Kleidung, Orte, Architektur und Gegenstände plausibel halten.
