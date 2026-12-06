@@ -6,6 +6,12 @@
 
 Vom Auftraggeber bestätigte Verbesserungen und allgemeine Gestaltungsregeln direkt in diesem versionierten Cinema-Standard an der passenden Stelle ergänzen. Projektspezifische Aufträge, Änderungen und begründete Ausnahmen im jeweiligen Projektstand festhalten. Eine Einzelentscheidung nicht stillschweigend zur allgemeinen Regel machen. Wenn eine neue verbindliche Vorgabe einer alten widerspricht, die betroffene Regel bewusst ersetzen, statt beide parallel stehen zu lassen. Vor dem nächsten Schnitt und der Endabnahme die aktuelle Fassung anwenden.
 
+## Historische Personen und Kleidung
+
+- Historische Szenen dürfen Personen zeigen. Ṣaḥābah und Ṣaḥābiyyāt nur dort darstellen, wo der Projektauftrag es erlaubt; das Gesicht bleibt bis knapp unter die Augen bedeckt, einschließlich Nase und Mund. Die Augen können sichtbar bleiben.
+- Bei anderen zulässigen historischen Personen, ob bekannt oder namenlos, dürfen Gesichter grundsätzlich sichtbar sein. Die Bekleidungsregeln bleiben davon unberührt: Muslimische Männer mit langem, natürlich wirkendem Vollbart; muslimische Frauen stets mit Niqāb und weiter, blickdichter Kleidung.
+- Schnitt, Stoffe, Accessoires und Trageweise an Epoche, Region und Szene anpassen. Historisch inspirierte Rekonstruktion nicht als belegte Erscheinung einer Person ausgeben. Bestehende Ausschlüsse (insbesondere Propheten und Engel) und strengere Festlegungen eines Einzelprojekts bleiben bestehen.
+
 ## Zier- und Trennlinien
 
 Titel, Signaturen und kompakte Quellenhinweise erhalten jeweils einen durchgehenden, glatten Strich aus einem Pfad, keine zusammengesetzten Balken, Kanten oder sichtbaren Stufen. Unter der kleinen Signatur ist ein gleichmäßig feiner Strich vorzuziehen. Ein Auslaufen ist nur zulässig, wenn die Breite stufenlos reduziert wird und in der tatsächlichen Handy-Ausgabe sauber bleibt.
