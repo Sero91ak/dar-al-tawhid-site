@@ -6,6 +6,17 @@
 
 Vom Auftraggeber bestätigte Verbesserungen und allgemeine Gestaltungsregeln direkt in diesem versionierten Cinema-Standard an der passenden Stelle ergänzen. Projektspezifische Aufträge, Änderungen und begründete Ausnahmen im jeweiligen Projektstand festhalten. Eine Einzelentscheidung nicht stillschweigend zur allgemeinen Regel machen. Wenn eine neue verbindliche Vorgabe einer alten widerspricht, die betroffene Regel bewusst ersetzen, statt beide parallel stehen zu lassen. Vor dem nächsten Schnitt und der Endabnahme die aktuelle Fassung anwenden.
 
+## Automatisch weiterarbeiten nach Abbruch
+
+Verbindlich für **alle Cinema-Produktionen**, in beiden Gestaltungslinien: Ein technischer Abbruch beendet die Arbeit nicht. Nicht auf eine weitere Nachricht warten. Fertige Dateien sichern, ihren Zustand prüfen und am letzten bestätigten Stand fortsetzen, statt bei null zu beginnen.
+
+1. **Nach jeder Szene sichern.** Szenen-ID, tatsächliche Audiozeit, Startbild, Modell, Auftrag/Status, Datei und nächster Schritt festhalten. Geschnittenes, gerendertes und noch nicht angenommenes Material getrennt kennzeichnen.
+2. **Nach Abbruch zuerst prüfen.** In der Auftragsliste nach einer bereits laufenden oder abgeschlossenen Generierung suchen. Einen bestätigten Auftrag nicht doppelt starten. Ist kein Auftrag angekommen, einen gezielten neuen Versuch mit einer sinnvollen Korrektur machen, etwa einem frischen Startbild oder einer kürzeren Einstellung.
+3. **Vorgesehenen Adobe-Ersatz nehmen.** Runway ausschließlich innerhalb von Adobe Firefly verwenden. Scheitert es dort, Adobes eigenes Firefly Video im nachweislich inbegriffenen Modus einsetzen. Niemals eine separate Runway-Verbindung verlangen. Keine ungeprüften Kosten verursachen.
+4. **Parallel unabhängig weiterarbeiten.** Schnitt, Voice-first-Zeitmarken, Untertitel, Quellen, Tonmischung, Grafiken und Exportvorbereitung können fortgesetzt werden, während eine Szene rendert oder auf Wiederaufnahme wartet. Standbilder nur intern als Platzhalter kennzeichnen, nie als fertige Animation ausgeben.
+5. **Wiederaufnahme verbindlich einplanen.** Kann der Lauf nicht direkt weitergehen, eine Folgeprüfung mit Projektstand, Auftrags-IDs, nächster Szene und Stoppbedingung hinterlegen. Bei angenommenem Auftrag Ergebnis sichern, prüfen, einsetzen und die nächste fehlende Szene bearbeiten. Bei demselben Fehler nach begrenzten, sinnvollen Versuchen keine Dauerschleife: Fortschritt bewahren, übrige Arbeiten erledigen und den konkreten Blocker plus nächsten Schritt melden. Bei echtem Bedarf an Nutzeraktion nur das Notwendige abfragen.
+6. **Erst nach Prüfung als fertig melden.** Bewegung, gesprochenen Ton, Untertitel und den vollständigen Export pro Format prüfen. Fortschritt, anstehende Prüfung und fertige Auslieferung klar unterscheiden. Nichts ohne entsprechenden Auftrag veröffentlichen.
+
 ## Historische Personen und Kleidung
 
 - Historische Szenen dürfen Personen zeigen. Ṣaḥābah und Ṣaḥābiyyāt nur dort darstellen, wo der Projektauftrag es erlaubt; das Gesicht bleibt bis knapp unter die Augen bedeckt, einschließlich Nase und Mund. Die Augen können sichtbar bleiben.
