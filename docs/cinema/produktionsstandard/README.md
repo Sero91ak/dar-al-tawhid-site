@@ -130,6 +130,9 @@ Für historische Buchmotive, echte Ausgaben und redaktionelle Cover gilt zusätz
 - Für das Layout bleibt [IVORY & SAGE](../outro-ivory-sage/) maßgeblich; die obige Übergangsregel ersetzt ältere Timing- und Android-Roboter-Vorgaben; die private Zwei-Badge-Vorschau ist keine Freigabe zur öffentlichen Verwendung.
 
 ### Teaser und Eröffnung
+
+- **Vor dem Klick:** Für jede Cinema-Produktion pro Zielformat ein separates, fertig gesetztes Vorschaubild exportieren. Der Filmtitel muss bereits darauf lesbar sein, in Sarahs ELEGANCE CINEMA bei arabischer Erzählung mit arabischem Haupttitel und deutscher Titelzeile. Originales Branding und gegebenenfalls Sprecher-Signatur innerhalb der sicheren Bildbereiche platzieren. Kein leeres, schwarzes oder titelloses Bild als Cover verwenden. Das Cover erst bei einem beauftragten Upload auswählen und seine tatsächliche Anzeige prüfen, soweit die Plattform das unterstützt.
+- **Ab Wiedergabestart:** Der Titel muss schon auf dem ersten bewegten Bild (Frame 0) vollständig lesbar sein, in 16:9 wie in 9:16. Kein leerer Vorspann und keine vorgeschaltete unbewegte Covertafel. Die Szene bewegt sich ab dem ersten Bild; optionale Licht- oder Linienakzente dürfen folgen, ohne den Titel zu verzögern. Das separate Plattformcover bleibt davon unabhängig. Vor Freigabe sowohl das Cover als auch Frame 0 des exportierten Videos prüfen.
 - Wenn der Stoff einen Teaser trägt, die erste Frage, Aussage oder echte Quellenstelle in die ohnehin geplante Eröffnung integrieren. Richtwert 3–5 Sekunden, kein zusätzliches langes Intro. Begrüßung und Erzählfluss nicht abschneiden. Bei reinen Rezitationen oder wenn ein Teaser stören würde, weglassen.
 - Ein separater Social-Teaser ist optional (kurz nach Inhalt, etwa 15–30 Sekunden). Er verlängert den Hauptfilm nicht und ersetzt keine Quellenprüfung. Keine Aufnahme und kein Posting ohne entsprechenden Auftrag.
 
