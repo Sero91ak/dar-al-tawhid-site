@@ -2,6 +2,10 @@
 **V1 · Gilt projektübergreifend für Cinema, App/Apple TV, YouTube und Social, für Serhat Abu Malik und Sarah Umm Dawud.**
 
 
+## Zier- und Trennlinien
+
+Titel, Signaturen und kompakte Quellenhinweise erhalten jeweils einen durchgehenden, glatten Strich aus einem Pfad, keine zusammengesetzten Balken, Kanten oder sichtbaren Stufen. Unter der kleinen Signatur ist ein gleichmäßig feiner Strich vorzuziehen. Ein Auslaufen ist nur zulässig, wenn die Breite stufenlos reduziert wird und in der tatsächlichen Handy-Ausgabe sauber bleibt.
+
 ## Zwei visuelle Cinema-Linien
 
 ### SERHAT ABU MALIK · HERITAGE CINEMA
