@@ -48,7 +48,7 @@ Verbindlich für **Serhat und Sarah**, in jeder Produktionssprache. Die Sprechwe
 
 ## Zier- und Trennlinien
 
-Titel, Signaturen und kompakte Quellenhinweise erhalten jeweils einen durchgehenden, glatten Strich aus einem Pfad, keine zusammengesetzten Balken, Kanten oder sichtbaren Stufen. Unter der kleinen Signatur ist ein gleichmäßig feiner Strich vorzuziehen. Ein Auslaufen ist nur zulässig, wenn die Breite stufenlos reduziert wird und in der tatsächlichen Handy-Ausgabe sauber bleibt.
+Titel, Signaturen und kompakte Quellenhinweise erhalten jeweils einen durchgehenden, glatten Strich aus einem Pfad, keine zusammengesetzten Balken, Kanten oder sichtbaren Stufen. Verbindliches Referenzbild sind die korrigierten Linien unter Titel und Signatur in „Wir urteilen nach dem Offenkundigen“: **ein einziger gerader, durchgehender Pfad**, fein und mit kontinuierlicher Verjüngung zu den Enden, wenn die Gestaltung das vorsieht. Kein Stapeln oder Ansetzen mehrerer Streifen, keine Absätze, künstlichen Stufen, abrupten Dickenwechsel oder Pixelkanten. Die Signaturlinie bleibt feiner als die Titellinie, aber lesbar. In editierbaren Grafiken als Vektorpfad umsetzen und an der tatsächlichen Exportgröße mit sauberer Kantenglättung prüfen: einmal in Einzelbildansicht und einmal auf einem Smartphone, jeweils separat in 16:9 und 9:16. Für den Marken-Trennstrich gilt zusätzlich die [Intro-Regel](intro-und-vorschaubild.md).
 
 ### Motion Graphics: kurze Licht- und Linienakzente
 
@@ -123,6 +123,15 @@ Für den Start gilt die separate [Intro- und Vorschaubild-Regel](intro-und-vorsc
 6. Markenelemente, Signatur und Untertitel bei hellen Bildern mit weichem, gezieltem Kontrast lesbar halten. Keine Kästen, harten Umrisse oder doppelten Schatten. Arabische Buchstaben und Ḥ kontrollieren. Für den Wow-Moment lieber eine echte Quelle mit synchroner Hervorhebung oder eine sauber komponierte Bewegung als mehr Effekte.
 
 Für historische Buchmotive, echte Ausgaben und redaktionelle Cover gilt zusätzlich der [Buchcover- und Quellenstandard](buchmotive-und-originalcover.md).
+
+### Pflichtabnahme für Personenaufnahmen, noch vor dem Schnitt
+
+Gilt für Heritage und Elegance, Quer- und Hochformat. **Kein Clip mit sichtbarem Fehler gelangt in den finalen Schnitt.** Nicht erst den fertigen Export ansehen: Jede Personenaufnahme direkt nach der Generierung vollständig in Echtzeit abspielen, auffällige Übergänge und Kontakte zusätzlich verlangsamt oder Bild für Bild prüfen, und erst dann als geprüft markieren.
+
+- **Körper und Gesicht:** Arme, Hände, Beine, Füße und Finger bleiben anatomisch plausibel und ansatzrichtig. Kein Verschwinden, Zusammenwachsen, Umspringen oder sichtbares Verformen; Gewand und Gelenke dürfen nicht ineinanderlaufen. Gesicht, Kopf und Bedeckung bleiben in Bewegung stabil und regelkonform. Verdeckung durch Kleidung oder Bildwinkel darf nie wie ein fehlender Körperteil aussehen.
+- **Gang und Bodenkontakt:** Ferse, Ballen und Zehen müssen entsprechend der Bewegung plausibel aufsetzen, belasten, abrollen und sich lösen. Gewicht, Hüfte, Knie und Armschwung müssen zusammenpassen. Kein Gleiten, künstliches Wippen, eingefrorener Fuß oder sprunghaftes Tempo. Bei Treppen jeden sichtbaren Tritt prüfen. Hände müssen Gegenstände nachvollziehbar greifen und loslassen; Finger dürfen sich nicht auffächern, verbiegen oder in Flächen geraten.
+- **Fehler an der Quelle beheben:** Auffällige Einstellung nicht übernehmen. Neu animieren oder mit einer passenden geprüften Einstellung ersetzen; keine Fehler durch Schatten, Unschärfe, Musik oder schnelleren Schnitt kaschieren. Wiederverwendeten Clip und Varianten einmal im ganzen Schnitt suchen und an allen Stellen austauschen. Zum konkreten Befund Zeitcode bzw. Clip-ID, Korrektur und Prüfstatus notieren.
+- **Zweite Sperre vor der Freigabe:** Ersetzte Stellen samt Schnittanschlüssen in beiden Fassungen erneut in Bewegung abnehmen. Offene Fehler bei Anatomie, Gesichtern, Schritten oder Griffen sperren den Export als Endfassung. Die Qualitätsfreigabe darf nicht davon abhängen, dass der Auftraggeber Fehler meldet.
 
 ### Bildtext und Übergang zur App-Werbung
 - Quellenangabe als Teil des Belegs setzen, nicht frei am anderen Bildrand. Wenn die Übersetzung sichtbar ist, steht die Quelle nach ihr in derselben Spalte, mit kurzer feiner Trennlinie und einer kleineren Kennzeichnung „QUELLE“. Steht zunächst nur der Scan, gehört die Quellenzeile direkt an den Scan. Im Hochformat Textblöcke passend umbrechen, nicht aus der Lesefläche schieben.
