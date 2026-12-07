@@ -35,7 +35,7 @@
 
 | Baustein | Funktion und Grenze |
 | --- | --- |
-| **MARKEN-INTRO** | Ein vorhandener, einmaliger Lichtzug und gegebenenfalls das Ausschreiben von CINEMA mit leisem Papiergeräusch, ohne Chime; freigegebene Wortmarke, Originalzeichen, Layout und Schrift bleiben unverändert. |
+| **MARKEN-INTRO** | Einmaliger Lichtzug und Schreibzug von CINEMA, danach der vollständige Sprechername in Großschrift mit leisem synchronem Papiergeräusch. Erst nach dem letzten Namensstrich ist ein ausdrücklich ausgewählter kurzer Schlussakzent zulässig; bis zur Wahl ohne Klangakzent. Wortmarke, Originalzeichen, Layout und Schrift bleiben unverändert, oben wie unten bei fester Verankerung und Grundgröße. |
 | **SINNZEILE** | Nach Audio-Zeitmarke freilegen; Schlusszustand stabil. Nicht alle Texte gleichzeitig und keine Dauereffekte. Elegance-Untertitel bleiben grundsätzlich ruhiger als Heritage-Einordnungen. |
 | **QUELLE / LOKALER MARKER** | Ein Richtungszug auf der wirklich besprochenen Zeile; getrennte Ebenen für Original, Marker, Deutsch, Trennpfad und Quelle. |
 | **REAKTION / OBJEKTSCHNITT** | Wechsel auf Blick, Hand, Buchseite oder eine sichtbare Reaktion. Tonüberlappung stützt Anschluss. Nicht zum automatischen Hin- und Herschneiden verwenden. |
