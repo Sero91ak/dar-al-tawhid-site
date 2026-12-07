@@ -233,3 +233,7 @@ Pro Produktion und tatsächlich benötigtem Format nur einen aktuellen, geprüft
 ## Belegtafeln: verbindlicher Sichttest
 
 Eine eingebrannte Trennlinie zuerst vollständig aus dem Hintergrund entfernen, bevor genau ein Vektorpfad gesetzt wird. Keine Grundlinie mit aufgesetztem Mittelstück, keine Stufen und keine sichtbaren Retuschenkanten. Den deutschen Erklärungstext passend zum gesprochenen Abschnitt fortlaufend nach Sinnzeilen aufbauen, nicht als komplette Karte einblenden. Bei der Abnahme Desktop und Handy einzeln prüfen: Wortmarke und das hochauflösende Originalemblem direkt aus der Quelldatei einsetzen; kein aus einem komprimierten Film vergrößertes Logo. Die tatsächliche Darstellungsgröße zählt, nicht allein die Exportauflösung.
+
+## Verbindliche Filmabnahme: Lesbarkeit, Bewegung und Ton
+
+Die bisherige Anordnung oder ein technisch erfolgreicher Export zählen nicht als Abnahme. Intro, jede Belegtafel, Szenenwechsel und Outro im fertigen Film mit Ton prüfen. Das deutschsprachige Einblenden folgt Sinnabschnitten und tatsächlich hörbaren Einsätzen; nach dem Aufbau ausreichend Standzeit lassen. Quellen im selben Leseblock, Scan aus der Originalquelle in einem für Handys lesbaren Ausschnitt; bei Bedarf eine zweite Ansicht statt kleinerer Schrift. Übergänge motiviert aus Blickrichtung, Bildbewegung, Licht oder Geräusch setzen, keine wahllosen Effektpakete. Erkennbare Mängel blockieren die Freigabe. Keine 4K-Hochskalierung als Ersatz für scharfe Quellen und lesbare Schrift.
