@@ -225,3 +225,11 @@ Bei einer konkreten Handlung im Sprechertext vorab eine passende Einstellung ein
 - [Premiere: Masken verfolgen](https://helpx.adobe.com/premiere/desktop/add-video-effects/work-with-masks/mask-tracking-tools.html)
 - [After Effects: Motion Graphics Templates](https://www.adobe.com/learn/after-effects/web/create-motion-graphics)
 - [Premiere: Video-Encoding-Einstellungen](https://helpx.adobe.com/premiere/desktop/render-and-export/export-files/video-encoding-settings.html)
+
+## Drive-Ablage und Aufräumen nach der Abnahme
+
+Pro Produktion und tatsächlich benötigtem Format nur einen aktuellen, geprüften Veröffentlichungs-Export in Drive behalten. Keine zweite MP4 nur für eine andere Bitrate. Separat nur das wiederöffnungsfähige Adobe-Projekt mit erforderlichen Quellen sowie tatsächlich benötigtes Cover, Untertitel oder weitere eigene Formate aufbewahren. Alte Probe- und Zwischenexporte erst nach verifiziertem Upload, Wiedergabeprüfung und Abgleich mit den Quellenverknüpfungen entfernen. Auf MacBook und iMac danach nur die für diese Produktion erzeugten, entbehrlichen Arbeitskopien, Renderdateien und Projekt-Caches entfernen. Keine Originale, keine fremden Projekte und nichts aus einem mit Drive synchronisierten Ordner lokal löschen.
+
+## Belegtafeln: verbindlicher Sichttest
+
+Eine eingebrannte Trennlinie zuerst vollständig aus dem Hintergrund entfernen, bevor genau ein Vektorpfad gesetzt wird. Keine Grundlinie mit aufgesetztem Mittelstück, keine Stufen und keine sichtbaren Retuschenkanten. Den deutschen Erklärungstext passend zum gesprochenen Abschnitt fortlaufend nach Sinnzeilen aufbauen, nicht als komplette Karte einblenden. Bei der Abnahme Desktop und Handy einzeln prüfen: Wortmarke und das hochauflösende Originalemblem direkt aus der Quelldatei einsetzen; kein aus einem komprimierten Film vergrößertes Logo. Die tatsächliche Darstellungsgröße zählt, nicht allein die Exportauflösung.
