@@ -229,6 +229,37 @@ Text, Scan, Marker, Symbole, Partikel, Logo und Signatur auf eigenen Ebenen halt
 ### 12.15 | Endprüfung
 Gesamtexport auf harte Szenenschnitte, Ruckeln, abgeschnittene Texte, stabile Markenpositionen und jede unterlegte Tonspur prüfen. Stimme bleibt überall verständlich. Auf Handy und Fernseher ansehen; auf beiden Geräten mit Kopfhörern und über Lautsprecher gegenhören. Erst dann als fertig markieren.
 
+## 13 | Skriptgestützte Produktion · Ergänzung 10.12.2026
+
+**Geltung:** Alle DAR-Videos, einschließlich HERITAGE, ELEGANCE und DAR Motion Comic. Dieser Abschnitt ändert nur den Arbeitsablauf. Layout, Architektur, Typografie, Farben, Safe Areas, Quellenregeln, Intro, Poster vor dem Anklicken, Endkarte, Logo, Signatur und die bestehenden Freigaben bleiben unverändert.
+
+### 13.1 | Master schützen und nur Platzhalter befüllen
+
+Originalvorlage und Originalassets nicht überschreiben. Pro Video und beauftragtem Format eine Kopie der jüngsten freigegebenen Personen-/Formatvorlage anlegen; bei zwei Formaten zuerst Querformat abschließen. Skripte dürfen in der Kopie ausschließlich explizit freigegebene Platzhalter für Bilder, Texte, Untertitel, Quellen, Stimme und Klänge befüllen sowie die dafür freigegebenen Szenenparameter setzen. Keine Änderungen an Position, Größe, Schrift, Farbe oder Timing der geschützten Marken-, Intro-, Signatur- und Endkarten-Elemente. Vorlagenversion protokollieren und Unverändertheit der Originaldatei technisch prüfen. Bei fehlenden Platzhaltern, Assets, Schriften, nicht darstellbaren Ehrenformeln, fehlenden Zeitmarken oder Layoutkonflikten anhalten. Nicht eigenmächtig verkleinern, verschieben oder andere Schriften bzw. Assets einsetzen.
+
+### 13.2 | Ein Datenblatt je Video
+
+`video-daten.json` vor der Produktion anlegen und daraus die Szenenliste ableiten. Enthalten sind mindestens: Projekt, Linie, Ausgaben, Vorlagenversion, Haupttitel und Unterzeile für erstes Bild und separates Vorschaubild; je interne Seite Bildpfad, Zeitfenster/Dauer, Bewegung, Effekt, Klang, Sprechertext, Untertitel, Namen mit Ehrenformeln und Quellen; Masteraudio mit geprüften Wortzeitmarken; Ausgabedateien und Freigabestatus. Szenen und Dateipfade vor dem Bau prüfen. Seitenkennungen bleiben intern. Für Sarah keine Scans oder separaten Belegtafeln. Rechte und Freigaben bleiben Voraussetzung; keine zusätzlichen Credits allein durch den Workflow.
+
+Jedes Video erhält einen eigenen Projektordner mit `bilder/`, `ton/`, `video-daten.json`, der Projektkopie (`projekt.aep`, bei Bedarf eindeutig je Format benannt), `export/` und `pruefung/`. Quellen, Rechte, Sprechertext, Zeitmarken und SRT gemäß Abschnitt 09 im richtigen Drive-Projekt ablegen. Web-App-Assets vor dem Einsetzen herunterladen, prüfen und eindeutig lokal referenzieren. Keine unnötigen Duplikate oder Änderungen an der Mastervorlage.
+
+### 13.3 | Bauen und rendern: Skript zuerst
+
+1. Auftrag, Profil, Formate, Quellen und passende Vorlage abgleichen. Datenblatt beginnen. Szenenliste mit Bild, Perspektive, Bewegung, Effekt und Ton bei DAR Motion Comic sowie bei neuen oder unklaren Konzepten vor der Produktion zeigen und freigeben lassen. Bei einer bereits freigegebenen Fortsetzung keine erneute Freigabe für unveränderte Routinen verlangen.
+2. Stimme gemäß Auftrag fertigstellen, abhören und Laufzeit/Wortzeitmarken ermitteln. Erst dann Bilder, Animationen, Untertitel und Geräusche endgültig zuordnen. In einem ausdrücklich stummen oder sprecherlosen Stiltest keine Stimme erzeugen.
+3. Datenblatt und Medien prüfen. Die Vorlage kopieren, Platzhalter per Skript befüllen, geschützte Eigenschaften prüfen.
+4. Über den getesteten Weg rendern. Mit After Effects per ExtendScript/JSX bauen und mit `aerender` rendern; den Skriptstart auf dem Produktions-Mac einmal end-to-end testen. `osascript` nur dort einsetzen, wo die installierte App und der konkrete Aufruf dafür nachweislich funktionieren. Photoshop bei Bedarf über unterstütztes JSX/UXP, Premiere und Media Encoder über ihre für die installierte Version unterstützten Schnittstellen oder einen getesteten Exportweg. Kein universelles Media-Encoder-Kommando voraussetzen. Wo es keinen verlässlichen Skriptweg gibt (z. B. Anmeldung), einen erforderlichen manuellen Schritt dokumentieren und sein Ergebnis prüfen; keine simulierten Klickfolgen als Ersatz.
+5. Die Originalszene und Original-Endkarte in einer kurzen Pilotkopie auf dem Mac testen, bevor die Skriptkette eine Serienproduktion übernimmt. Installierte App-Version, verwendete Vorlage und tatsächlichen Ablauf im Prüfprotokoll festhalten. Keine Behauptung, die lokale Kette funktioniere, bevor der Pilot erfolgreich war.
+
+### 13.4 | Prüfpflicht am gerenderten Export und Übergabe
+
+- Für jede Ausgabe Standbilder mit Zeitmarken aus dem tatsächlichen Render ziehen: erstes Bild, Szenenwechsel, Branding bei Beginn und Ende der zugelassenen Animation, Endkarte und letztes Bild. Das separat erzeugte Vorschaubild zusätzlich prüfen. Erster Frame und Poster zeigen Titel und Aussage sofort lesbar und nach derselben Vorlage.
+- Markenanker und Signatur mit der jeweiligen Vorlage vergleichen: keine Verschiebung oder Größenänderung; genehmigte Animationen bleiben erhalten. Alle Safe Areas, volle Namen/Ehrenformeln und Quellen-/Untertitelzonen prüfen. Keine Überlappungen oder abgeschnittenen Zeilen.
+- Mit ffprobe/ffmpeg technische Eckdaten, Bildzeitstempel, Decodierbarkeit, auffällige Duplikate/Hänger und den tatsächlichen Endmix prüfen. Auffälligkeiten im Bild kontrollieren: eine gleichmäßige Bildrate allein belegt keine flüssige Bewegung, ein absichtlich ruhiger Halt ist kein Fehler. Cinema: −16 LUFS integriert, True Peak unter −1 dBTP, 48 kHz Stereo. Ca. −14 LUFS nur beim ausdrücklich so beauftragten DAR Motion Comic, nicht als Cinema-Standard.
+- Den vollständigen Export in normalem Tempo und anschließend wie in Abschnitt 10 prüfen. Übergänge, Timing, Motion, natürliches Klangbild und Aussprache vollständig sehen und hören. Auf dem Handy mit Kopfhörern und Lautsprecher gegenhören; weitere Profilanforderungen bleiben bestehen. Technische Messung und Standbilder ersetzen die Sicht- und Hörprüfung nicht.
+- Jeden Prüfpunkt mit bestanden/nicht bestanden, Version und bei Fehlern mit Seite/Zeitcode festhalten. Fehler in Datenblatt, Skript oder Quellasset beheben, neu rendern und nachprüfen; die gesperrte Mastervorlage bleibt unangetastet. Neuen, wiederkehrenden Fehler als festen Prüfpunkt ergänzen und möglichst automatisiert abfangen.
+- Erst nach bestandener Prüfung geprüfte Videodatei, Prüfliste und Standbilder samt separatem Poster übergeben. Offene Fehler oder Toolgrenzen eindeutig benennen und nicht „fertig“ melden. Eine Abgabe ist keine Veröffentlichungsfreigabe.
+
 Kopierbarer Startauftrag:
 
 ```text
