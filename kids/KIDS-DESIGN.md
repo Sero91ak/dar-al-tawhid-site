@@ -344,6 +344,7 @@ Verbindlich für `/kids/` und alle künftigen Kids-Erweiterungen.
 - Freigestellt heißt: nur das Objekt, echter Alpha-Kanal, kein weißes Quadrat, kein Checkerboard, kein Vorschaurahmen, kein eingebrannter Studio-Hintergrund.
 - CSS darf Kästen nicht „wegzaubern“, wenn das Quellbild einen Hintergrund eingebrannt hat – dann muss die Datei neu freigestellt werden.
 - Icons schweben wie Wasserzeichen (`background-size: contain`, transparenter Behälter, `drop-shadow`).
+- Ausnahme nur für Mitteilungstexte (`KIDS_PRAYER_COPY_V1` / `KIDS_PUSH_COPY_V1`, Stand 28.11.2026): In den lokalen Gebetszeiten-Erinnerungen, den Lernerinnerungen und den Inhalts-Pushes dürfen 1–2 passende kindgerechte Unicode-Emojis im Titel bzw. Text stehen. Die App-Oberfläche (HTML/CSS, Karten, Tabs, Buttons, Eltern-Einstellungen außer der reinen Textvorschau der Mitteilung) bleibt frei von System-Emojis.
 
 ## Karten & Antippen — `KIDS_WHOLE_CARD_TAP`
 

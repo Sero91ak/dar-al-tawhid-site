@@ -26,6 +26,8 @@ var RAW=[
 "Wuppertal|Deutschland|DE|Nordrhein-Westfalen|51.256|7.150|Europe/Berlin|",
 "Bielefeld|Deutschland|DE|Nordrhein-Westfalen|52.021|8.535|Europe/Berlin|",
 "Bonn|Deutschland|DE|Nordrhein-Westfalen|50.737|7.098|Europe/Berlin|",
+"Meckenheim|Deutschland|DE|Nordrhein-Westfalen|50.629|7.026|Europe/Berlin|",
+"Rheinbach|Deutschland|DE|Nordrhein-Westfalen|50.625|6.949|Europe/Berlin|",
 "Münster|Deutschland|DE|Nordrhein-Westfalen|51.962|7.626|Europe/Berlin|Muenster",
 "Mannheim|Deutschland|DE|Baden-Württemberg|49.488|8.466|Europe/Berlin|",
 "Karlsruhe|Deutschland|DE|Baden-Württemberg|49.007|8.404|Europe/Berlin|",

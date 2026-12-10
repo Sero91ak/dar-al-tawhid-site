@@ -463,7 +463,14 @@ function setPlace(p){
  try{localStorage.setItem(STORE,JSON.stringify(p));}catch(_){}
  if(changed){days={};lastFetch=0;lastAttempt=0;try{localStorage.removeItem(CACHE);}catch(_){}}
  draw();refresh();
+ /* KIDS_PRAYER_V1: let the native app keep its on-device reminders on the same place. */
+ try{window.dispatchEvent(new CustomEvent("dar-kids-prayer-place-changed",{detail:p}));}catch(_){}
 }
+/* KIDS_PRAYER_V1: the parent area can change the place; the home screen follows. */
+window.addEventListener("dar-kids-prayer-place-set",e=>{
+ const p=e&&e.detail;
+ if(p&&Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)&&p.tz&&placeKey(p)!==placeKey(place))setPlace(p);
+});
 function dateInZone(date,tz){
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
  const get=t=>parts.find(p=>p.type===t)?.value||"";
