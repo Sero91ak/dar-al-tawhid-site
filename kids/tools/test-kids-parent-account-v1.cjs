@@ -125,6 +125,36 @@ function server(){
   assert.equal(st.deleted, true); assert.equal(api.isLoggedIn(), false);
   assert.equal(storage.getItem("dar-kids-parent-session-v1"), null);
 
+  // Apple/Google (Overlay-Release 10.12.2026): Provider-Abfrage, PKCE, ID-Token
+  {
+    const calls = []; const store = mem();
+    const f = async (url, init) => {
+      const u = new URL(url); const body = init.body ? JSON.parse(init.body) : null; calls.push({ p: u.pathname + u.search, body });
+      const r = (status, json) => ({ status, json: async () => json });
+      if (u.pathname === "/auth/v1/settings") return r(200, { external: { apple: false, google: true } });
+      if (u.pathname === "/auth/v1/token") return r(200, { access_token: jwt("33333333-3333-4333-8333-333333333333"), refresh_token: "r", expires_in: 3600, user: { email: "g@x.de" } });
+      return r(404, {});
+    };
+    const api2 = M.create({ fetch: f, storage: store });
+    assert.deepEqual(await api2.providers(), { apple: false, google: true });
+    const st = await api2.oauthStart("google", { native: true });
+    assert.ok(st.ok && /provider=google&redirect_to=daraltawhidkids%3A%2F%2Fauth-callback&flow_type=pkce&code_challenge=[\w-]{43}&code_challenge_method=s256/.test(st.url));
+    assert.equal((await api2.oauthStart("github")).ok, false);
+    assert.equal((await api2.consumeCode("?error=access_denied")).error, "cancelled");
+    assert.equal((await api2.consumeCode("daraltawhidkids://auth-callback?code=abc")).ok, true);
+    const ex = calls.find(c => c.p.includes("grant_type=pkce"));
+    assert.equal(ex.body.auth_code, "abc"); assert.equal(ex.body.code_verifier, st.verifier);
+    assert.equal(api2.isLoggedIn(), true);
+    assert.equal((await api2.consumeCode("?code=again")).ok, false); // Verifier ist verbraucht
+    const n = await api2.newNonce(); assert.match(n.hashed, /^[0-9a-f]{64}$/);
+    await api2.signOut();
+    assert.equal((await api2.signInWithIdToken("apple", "tok", n.raw)).ok, true);
+    assert.deepEqual(calls.filter(c => c.p.includes("grant_type=id_token")).map(c => c.body), [{ provider: "apple", id_token: "tok", nonce: n.raw }]);
+  }
+  // Kein Serverzugriff in der Overlay-Datei der Hülle
+  const ov = fs.readFileSync("kids/kids-account-overlay-v1.js", "utf8");
+  assert.ok(!/fetch\(|XMLHttpRequest|supabase/i.test(ov));
+  for (const f of ["kids/start.html", "kids/index.html", "kids/shell.html"]) assert.ok(fs.readFileSync(f, "utf8").includes("kids-account-overlay-v1.js"));
   // Kein Passwort, keine Geheimnisse, kein Service-Role-Schlüssel im Client
   const src = fs.readFileSync(require.resolve("../kids-parent-account-v1.js"), "utf8");
   assert.ok(!/service_role|sb_secret|password/i.test(src));
