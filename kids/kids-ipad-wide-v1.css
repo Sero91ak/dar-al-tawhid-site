@@ -26,8 +26,11 @@
     padding-left: var(--kids-tablet-pad-l) !important;
     padding-right: var(--kids-tablet-pad-r) !important;
     padding-top: max(16px, calc(var(--kids-tablet-top) + 10px)) !important;
-    height: calc(100dvh - var(--kids-tablet-dock-space)) !important;
-    max-height: calc(100dvh - var(--kids-tablet-dock-space)) !important;
+    /* 2026-12-10: full height like phones. Shortening the scrollport by the dock space
+       cut the content off with a hard edge and left a dark band behind the floating dock
+       (iPad/Fold "app smaller than the window"). padding-bottom keeps the last card above the dock. */
+    height: 100dvh !important;
+    max-height: 100dvh !important;
     min-height: 0 !important;
     scroll-padding-bottom: var(--kids-dock-clearance) !important;
   }
@@ -239,7 +242,7 @@ html body .app .shell {
 @media (min-width:750px) and (min-height:620px) and (any-pointer:coarse) {
   html body .app .shell,
   html[data-view="today"] body .app .shell {
-    height:calc(var(--kids-viewport-height,100dvh) - var(--kids-tablet-dock-space))!important;
-    max-height:calc(var(--kids-viewport-height,100dvh) - var(--kids-tablet-dock-space))!important;
+    height:var(--kids-viewport-height,100dvh)!important;
+    max-height:var(--kids-viewport-height,100dvh)!important;
   }
 }
