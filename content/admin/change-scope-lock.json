@@ -10112,6 +10112,30 @@
         "assets/learning-quiz.js"
       ],
       "expiresAt": "2026-12-12T23:59:59+01:00"
+    },
+    {
+      "id": "fix-qroyal-insert-home-i18n-owner-20261210",
+      "at": "2026-12-10T10:15:00+01:00",
+      "approvedBy": "owner-serhat-explicit-fix-qroyal-home-i18n-t61u-20261210",
+      "reason": "Serhat (t61u) approved fixing two pre-existing live problems: the insertBefore error in q-royal-manuscript-v42.js on Q64+ cards, and the 'not available in the selected language' notices on the public home page (missing locale entries and id bridge in the adult translator). Also aligns the approved Q72 conclusion wording in the Q72 locale manifest. globalLock stays on. No post, no push, no push-system, prayer, location, Qibla or Kids change.",
+      "paths": [
+        "assets/q-royal-manuscript-v42.js",
+        "assets/i18n/adult-ui-translate.js",
+        "assets/i18n/adult-home-welcome-v1.js",
+        "assets/i18n/catalog/",
+        "assets/i18n/content/ar.json",
+        "assets/i18n/content/en.json",
+        "assets/i18n/content/tr.json",
+        "assets/i18n/content/ku.json",
+        "assets/i18n/content/ckb.json",
+        "assets/i18n/content/bs.json",
+        "assets/i18n/content/fr.json",
+        "assets/i18n/content/es.json",
+        "assets/i18n/visitor-leftover-strings-v1.json",
+        "assets/q72-locales.json",
+        "content/i18n/agent-posts-gap-20261125.json"
+      ],
+      "expiresAt": "2026-12-17T23:59:59+01:00"
     }
   ],
   "enabled": true

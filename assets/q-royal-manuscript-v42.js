@@ -201,9 +201,12 @@
       setTimeout(() => { copyState="normal";copy.textContent = labels().copy; }, 1900);
     });
     actions.append(address, copy);
-    const social = page.querySelector(".qsource-social");
-    const footer = page.querySelector(".qsource-footer");
-    page.insertBefore(actions, social || footer || null);
+    // Newer card layouts (Q64+, .q63-main) nest the social links inside a wrapper.
+    // Insert next to the anchor in its own parent; insertBefore on .qsource-page
+    // would throw for a non-child and stop the rest of this script.
+    const anchor = page.querySelector(".qsource-social") || page.querySelector(".qsource-footer");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(actions, anchor);
+    else page.appendChild(actions);
   }
   function refreshLocale(){
     const l=labels();
