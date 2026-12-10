@@ -36,7 +36,7 @@ jobs:
           assert pbx.count('INFOPLIST_FILE = DarAlTawhidKids/Info.plist;') == 2
           assert pbx.count('PRODUCT_BUNDLE_IDENTIFIER = de.daraltawhid.kids;') == 2
           assert pbx.count('PRODUCT_BUNDLE_IDENTIFIER = de.daraltawhid.kids.creator;') == 2
-          assert pbx.count('CURRENT_PROJECT_VERSION = 4;') == 2
+          assert pbx.count('CURRENT_PROJECT_VERSION = 5;') == 2
           assert 'KidsVisitorLaunchScreen' in visitor
           assert 'KidsVisitorLaunchScreen' not in creator
           assert 'KidsVisitorLaunchPoster' in storyboard

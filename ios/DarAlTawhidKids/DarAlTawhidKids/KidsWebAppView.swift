@@ -376,6 +376,9 @@ struct KidsWebAppView: UIViewRepresentable {
             center.skipBackwardCommand.isEnabled = true
             center.skipForwardCommand.isEnabled = true
             center.changePlaybackPositionCommand.isEnabled = true
+            // Lock screen / Control Center previous + next story (Hörwelt player queue in the web app).
+            center.nextTrackCommand.isEnabled = true
+            center.previousTrackCommand.isEnabled = true
             center.skipBackwardCommand.preferredIntervals = [15]
             center.skipForwardCommand.preferredIntervals = [15]
 
@@ -395,6 +398,14 @@ struct KidsWebAppView: UIViewRepresentable {
             center.skipForwardCommand.addTarget { [weak self] event in
                 let interval = (event as? MPSkipIntervalCommandEvent)?.interval ?? 15
                 self?.evaluateAudioJS("try{if(window.DARKidsAudioRemote)DARKidsAudioRemote.seekBy(\(interval))}catch(e){}")
+                return .success
+            }
+            center.nextTrackCommand.addTarget { [weak self] _ in
+                self?.evaluateAudioJS("try{DARKidsAudioRemote.next&&DARKidsAudioRemote.next()}catch(e){}")
+                return .success
+            }
+            center.previousTrackCommand.addTarget { [weak self] _ in
+                self?.evaluateAudioJS("try{DARKidsAudioRemote.previous&&DARKidsAudioRemote.previous()}catch(e){}")
                 return .success
             }
             center.changePlaybackPositionCommand.addTarget { [weak self] event in
