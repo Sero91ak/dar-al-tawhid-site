@@ -94,16 +94,30 @@ function loadCached() {
 function cache(items) {
   try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), items })); } catch (_) {}
 }
+const PUBLIC_INDEX_PATH = "/content/kids/content-index.json";
+function publicItems(data) {
+  const now = Date.now();
+  const items = Array.isArray(data?.items) ? data.items : [];
+  return items
+    .filter((item) => item && item.status === "published")
+    .filter((item) => item.appTarget === "both" || item.appTarget === "kids" || !item.appTarget)
+    .sort((a, b) => (Number(Boolean(b.featured)) - Number(Boolean(a.featured))) ||
+      (Date.parse(b.publishedAt || b.updatedAt || 0) - Date.parse(a.publishedAt || a.updatedAt || 0)))
+    .map((item) => ({ ...item, isNew: Boolean(item.newUntil && Date.parse(item.newUntil) > now) }));
+}
 async function refresh(force = false) {
   if (state.busy) return;
   if (!force && Date.now() - state.fetchedAt < 15000) return;
   state.busy = true;
   try {
-    const url = API_BASE + "/api/kids/content?staging=0&appTarget=kids&cb=" + Date.now();
+    // Public, already-published live index (same file the admin worker reads).
+    // Staging content is never part of this file.
+    const origin = /(^|\.)dar-al-tawhid\.de$/.test(location.hostname) ? location.origin : "https://dar-al-tawhid.de";
+    const url = origin + PUBLIC_INDEX_PATH + "?cb=" + Date.now();
     const res = await fetch(url, { cache: "no-store", credentials: "omit" });
     if (!res.ok) throw new Error("Kids-Content " + res.status);
     const data = await res.json();
-    state.items = Array.isArray(data?.items) ? data.items : [];
+    state.items = publicItems(data);
     state.fetchedAt = Date.now();
     cache(state.items);
     renderAll();
