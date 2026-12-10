@@ -55,8 +55,7 @@ html body .ms-modal,
 html body .ps-modal,
 html body #quizModal,
 html body #view-salaf > .salaf-wrap,
-body .lesson-topbar,
-body > .wrap{
+body .lesson-topbar{
   box-sizing:border-box;
   border-left:env(safe-area-inset-left,0px) solid transparent!important;
   border-right:env(safe-area-inset-right,0px) solid transparent!important;
@@ -86,4 +85,44 @@ html body #quizListen,
 html body #quizModal.quiz-round-mode #quizListen.quiz-listen{
   min-height:44px!important;
   box-sizing:border-box;
+}
+
+/* 7) Lernakademie in landscape with a side safe area (rotation fix 2026-12-10).
+   The header and the home/subject sections are full-bleed via
+   width:100vw + margin-left:calc(50% - 50vw). That is only exact when the
+   .wrap side insets are symmetric. With a notch/status area on ONE side the
+   wrap insets were asymmetric (plus the old transparent border), so the whole
+   page slid left (text cut off) or right, leaving an empty strip on the other
+   side. Symmetric wrap insets make the full-bleed maths exact; the sections
+   themselves keep the content clear of the safe area. Geometry only. */
+@media (orientation:landscape){
+  html body > .wrap{
+    border-left:0!important;
+    border-right:0!important;
+    padding-left:max(14px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))!important;
+    padding-right:max(14px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))!important;
+  }
+  html body .academy-header.kids-detail-appbar{
+    padding-left:max(16px,calc(env(safe-area-inset-left,0px) + 12px))!important;
+    padding-right:max(16px,calc(env(safe-area-inset-right,0px) + 12px))!important;
+  }
+  /* Symmetric section insets too: the hero/cover inside is centred with left:50% + translateX(-50%). */
+  html body:not([data-academy-view="lesson"]):not([data-embedded="true"]) > main.wrap > #academyHome.academy-home:not([hidden]){
+    --kx-home-side:max(var(--academy-scroll-inset-left,14px),var(--academy-scroll-inset-right,14px),calc((100vw - 1220px)/2 + var(--academy-scroll-inset-left,14px)),calc(env(safe-area-inset-left,0px) + 12px),calc(env(safe-area-inset-right,0px) + 12px));
+    padding-left:var(--kx-home-side)!important;
+    padding-right:var(--kx-home-side)!important;
+  }
+  html body:not([data-academy-view="lesson"]):not([data-embedded="true"]) > main.wrap > #academySubject.subject-detail:not([hidden]){
+    --kx-subject-side:max(var(--academy-scroll-inset-left,14px),var(--academy-scroll-inset-right,14px),calc((100vw - 980px)/2),calc(env(safe-area-inset-left,0px) + 12px),calc(env(safe-area-inset-right,0px) + 12px));
+    padding-left:var(--kx-subject-side)!important;
+    padding-right:var(--kx-subject-side)!important;
+  }
+  html body .academy-home > .overview-hero{
+    padding-left:max(22px,calc((100vw - 1160px)/2 + 28px),calc(env(safe-area-inset-left,0px) + 16px))!important;
+    padding-right:max(22px,calc((100vw - 1160px)/2 + 28px),calc(env(safe-area-inset-right,0px) + 16px))!important;
+  }
+  html body .subject-detail .subject-cover{
+    padding-left:max(22px,calc((100vw - 1100px)/2 + 22px),calc(env(safe-area-inset-left,0px) + 16px))!important;
+    padding-right:max(22px,calc((100vw - 1100px)/2 + 22px),calc(env(safe-area-inset-right,0px) + 16px))!important;
+  }
 }
