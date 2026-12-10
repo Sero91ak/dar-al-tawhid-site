@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1491";
+const CACHE_NAME="dar-al-tawhid-kids-v1492";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -124,16 +124,18 @@ const CORE_PRECACHE=[
   "/kids/sahabiyyat-stories.js?v=1415&outrofix=20261017",
   "/kids/story-follow-reader.css?v=11",
   "/kids/screen-awake.js?v=1",
-  "/kids/story-follow-reader.js?v=20-player-keep-audio",
+  "/kids/story-follow-reader.js?v=21-player-v2",
   "/kids/story-hub.css?v=12",
-  "/kids/story-album-player.css?v=2",
+  "/kids/kids-player-theme-v2.css?v=1",
+  "/kids/story-album-player.css?v=4",
   "/kids/kids-ipad-wide-v1.css?v=2",
   "/kids/kids-layout-fixes-v1488.css?v=1488",
   "/kids/kids-viewport-fit-v1.js?v=1",
   "/kids/stories-home-v1133.css?v=1152",
   "/kids/stories-home-v1138.css?v=1152",
   "/kids/story-hub.js?v=29",
-  "/kids/story-album-player.js?v=2",
+  "/kids/kids-player-theme-v2.js?v=1",
+  "/kids/story-album-player.js?v=4",
   "/kids/global-story-glow-v1216.css?v=1218-calm",
   "/kids/global-story-glow-v1216.js?v=1218-calm",
   "/kids/dua-hub-v1219.css?v=1278",
