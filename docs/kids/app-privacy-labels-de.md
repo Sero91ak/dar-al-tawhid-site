@@ -10,6 +10,9 @@ Stand 28.11.2026, nach Abschalten der Kinder-Konten (kein Supabase), Entfernen v
 | Veröffentlichte Inhalte (Feed) | eigener Dienst, nur GET, keine Nutzerdaten | nein |
 | Ortsfreigabe (optional) | auf 3 Dezimalstellen (~110 m) gerundete Koordinaten an eigenen Endpunkt `/api/prayer/times`; Antwort wird nur berechnet | nein, keine Speicherung, keine Verknüpfung |
 | Ortssuche | lokal auf dem Gerät (kein Dienst) | nein |
+| Lernerinnerung (optional, Eltern) | lokal auf dem Gerät geplant | nein |
+| Gebetszeiten-Erinnerung (optional, Eltern) | lokal auf dem Gerät berechnet (gleiche Formel wie die Haupt-App) und als lokale Mitteilungen geplant; Ort und Auswahl nur in UserDefaults; keine Übertragung | nein |
+| Mitteilungen „Neue Geschichten“ / „Neue Themen“ (optional, Eltern) | OneSignal (Auftragsverarbeiter): APNs-Token, OneSignal-Subscription-ID, Gerätetyp, iOS-/App-Version, Sprache, Zeitzone, Tags `kids_content`/`kids_topics`/`kids_env`/`kids_lang`; kein External-ID, keine E-Mail | bei OneSignal, bis Opt-out/App gelöscht |
 | Mikrofon, Kamera, Kontakte, Fotos | nicht verwendet | – |
 | Werbe-ID / Tracking | nicht verwendet | – |
 
@@ -20,7 +23,14 @@ Stand 28.11.2026, nach Abschalten der Kinder-Konten (kein Supabase), Entfernen v
   - Mit der Identität des Nutzers verknüpft: **Nein**
   - Zum Tracking verwendet: **Nein**
 
+- **Kennungen → Geräte-ID** (KIDS_PUSH_V1, OneSignal-Subscription/Push-Token)
+  - Zweck: **App-Funktionalität** (Mitteilungen)
+  - Mit der Identität des Nutzers verknüpft: **Nein**
+  - Zum Tracking verwendet: **Nein**
+
 Alle anderen Kategorien: nicht erhoben.
+
+Hinweis Kids-Kategorie (Richtlinie 1.3/5.1.4): OneSignal läuft mit `setConsentRequired(true)`; ohne Eltern-Opt-in startet das SDK nicht. Kein In-App-Messaging-, kein Location-Modul, kein `login`/External-ID. In App Review Notes erwähnen: „Push nur nach Elternfreigabe (Elterngate), nur Inhalts-Hinweise, keine Werbung, keine personenbezogenen Daten“.
 
 **Alternative:** „Daten werden nicht erhoben“ ist vertretbar, weil die Koordinaten nur in Echtzeit berechnet und nicht gespeichert werden und nur an den eigenen Server gehen. Da Apple „erheben“ als „Übertragung vom Gerät“ definiert, ist die konservative Variante sicherer. Das entspricht `PrivacyInfo.xcprivacy`.
 
@@ -28,7 +38,7 @@ Tracking: **Nein**. Tracking-Domains: keine.
 
 ## PrivacyInfo.xcprivacy (im Repo angepasst)
 - `NSPrivacyTracking` = false, keine Tracking-Domains
-- `NSPrivacyCollectedDataTypes`: PreciseLocation, nicht verknüpft, kein Tracking, Zweck AppFunctionality
+- `NSPrivacyCollectedDataTypes`: PreciseLocation und DeviceID (Push), jeweils nicht verknüpft, kein Tracking, Zweck AppFunctionality
 - `NSPrivacyAccessedAPITypes`: UserDefaults mit Grund `CA92.1` (unverändert)
 
 ## Datenschutz-URL

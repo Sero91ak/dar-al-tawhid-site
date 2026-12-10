@@ -26,7 +26,7 @@ jobs:
           visitor=(p/"DarAlTawhidKids/Info-Visitor.plist").read_text()
           creator=(p/"DarAlTawhidKids/Info.plist").read_text()
           storyboard=(p/"DarAlTawhidKids/KidsVisitorLaunchScreen.storyboard").read_text()
-          assert 'Image("KidsVisitorLaunchPoster")' in root
+          assert 'KidsVisitorLaunchSplash' in root
           assert 'DarKidsVisitorPageLoaded' in root and 'DarKidsVisitorLoadFailed' in root
           assert 'Int(value * 100)' in root and 'min(95,' in root
           assert 'webView.observe(\\.estimatedProgress' in web
@@ -36,11 +36,11 @@ jobs:
           assert pbx.count('INFOPLIST_FILE = DarAlTawhidKids/Info.plist;') == 2
           assert pbx.count('PRODUCT_BUNDLE_IDENTIFIER = de.daraltawhid.kids;') == 2
           assert pbx.count('PRODUCT_BUNDLE_IDENTIFIER = de.daraltawhid.kids.creator;') == 2
-          assert pbx.count('CURRENT_PROJECT_VERSION = 3;') == 2
+          assert pbx.count('CURRENT_PROJECT_VERSION = 4;') == 2
           assert 'KidsVisitorLaunchScreen' in visitor
           assert 'KidsVisitorLaunchScreen' not in creator
           assert 'KidsVisitorLaunchPoster' in storyboard
-          assert (p/"DarAlTawhidKids/Assets.xcassets/KidsVisitorLaunchPoster.imageset/kids-visitor-launch.jpg").stat().st_size > 100_000
+          assert (p/"DarAlTawhidKids/Assets.xcassets/KidsVisitorLaunchPoster.imageset/kids-launch-phone.jpg").stat().st_size > 100_000
           print("PASS: Visitor native 0-100 loading, Creator isolation, original poster.")
           PY
   simulator-build:

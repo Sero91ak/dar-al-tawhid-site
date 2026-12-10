@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1488";
+const CACHE_NAME="dar-al-tawhid-kids-v1489";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -12,7 +12,7 @@ const CORE_PRECACHE=[
   "/kids/assets/fonts/fredoka-latin.woff2",
   "/kids/assets/fonts/fredoka-latin-ext.woff2",
   "/kids/assets/fonts/noto-naskh-arabic-arabic.woff2",
-  "/kids/kids-local-geocode-v1.js?v=1482",
+  "/kids/kids-local-geocode-v1.js?v=1483",
   "/kids/kids-quran-audio-v1.js?v=1483",
   "/kids/kids-parent-gate-v1.js?v=1482",
   "/kids/datenschutz.html",
@@ -551,7 +551,7 @@ self.addEventListener("fetch",function(event){
     event.respondWith(networkFirst(request));return;
   }
   /* KIDS_PUSH_V1: parent reminder settings for the native app stay current. */
-  if(url.pathname==="/kids/kids-push-v1.js"){
+  if(url.pathname==="/kids/kids-push-v1.js"||url.pathname==="/kids/kids-prayer-push-v1.js"){
     event.respondWith(networkFirst(request));
     return;
   }

@@ -124,7 +124,11 @@ function runKidsDesignGuard() {
     if (/class="(?:ps|ms)-row-go/.test(body)) failed += fail(`${rel}: Vorschau-Pfeil verboten`);
     if (/class="(?:ps|ms)-row-meta/.test(body)) failed += fail(`${rel}: Laufzeit/Alter vor dem Öffnen verboten`);
   }
-  // Common UI emojis must not be used as symbols in the Kids shell.
+  // Common UI emojis must not be used as symbols in the Kids shell (HTML/CSS).
+  // Narrow exception (KIDS_PRAYER_COPY_V1 / KIDS_PUSH_COPY_V1): notification
+  // texts may use 1–2 child-friendly emojis. Those live in KidsPrayer.swift,
+  // KidsPush.swift, kids-prayer-push-v1.js (preview only), scripts/kids-push.cjs
+  // and cloudflare/kids-content-push.js — never in this HTML shell.
   const banned = ["🎧", "🌙", "☀️", "❤️", "📚", "👨‍👩‍👧", "🕌", "⭐️", "🌟", "🙏"];
   for (const e of banned) {
     if (html.includes(e)) failed += fail(`${KIDS_HTML}: System-Emoji als UI-Symbol verboten: ${e}`);
