@@ -2,6 +2,8 @@
  * Anmeldung der Eltern per E-Mail-Einmalcode über Supabase Auth (kein Passwort).
  * Kinder sind Profile unter dem Elternkonto. Läuft nur auf Test-Hosts (siehe isEnabledHost).
  * Dieses Modul ist absichtlich NICHT in kids/start.html eingebunden (App-Store-Vertrag: keine Server-Aufrufe).
+ * Optional (nur sichtbar, wenn der Provider in Supabase aktiv ist): Mit Apple / Mit Google anmelden.
+ *   Web: OAuth-Weiterleitung mit PKCE. iOS-App: Apple nativ (ID-Token), Google über ASWebAuthenticationSession.
  * Der Schlüssel unten ist der öffentliche Publishable/Anon-Key; Schutz erfolgt über RLS und RPCs. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -11,6 +13,9 @@
   var SUPABASE_URL = "https://djyfkttjbdraynuxrzno.supabase.co";
   var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqeWZrdHRqYmRyYXludXhyem5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4NjE1MTUsImV4cCI6MjA5NjQzNzUxNX0.PUzkuxpJVWeW64nSAVW61KqYDE5k1d4sAir2unXKjxw";
   var STORE_KEY = "dar-kids-parent-session-v1";
+  var PKCE_KEY = "dar-kids-parent-pkce-v1";
+  var NATIVE_REDIRECT_URL = "daraltawhidkids://auth-callback";
+  var PROVIDERS = ["apple", "google"];
   var REDIRECT_URL = "https://dar-al-tawhid.de/kids/eltern-konto.html";
   var AVATARS = ["star", "moon", "book", "palm", "lantern", "heart", "leaf", "sun"];
   var AGE_BANDS = ["4-6", "7-9", "10-12", "13+"];
@@ -28,6 +33,29 @@
   function normalizeCode(v) { return String(v || "").replace(/\s+/g, ""); }
   function validCode(c) { return /^[0-9]{6,10}$/.test(c); }
   function cleanName(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
+
+
+  function b64url(bytes) {
+    var bin = "", i;
+    for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    var b = typeof btoa === "function" ? btoa(bin) : Buffer.from(bin, "binary").toString("base64");
+    return b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function randomBytes(n) {
+    var a = new Uint8Array(n);
+    (globalThis.crypto || {}).getRandomValues ? globalThis.crypto.getRandomValues(a) : (function () { throw new Error("no_crypto"); })();
+    return a;
+  }
+  async function sha256(bytesOrString) {
+    var data = typeof bytesOrString === "string" ? new TextEncoder().encode(bytesOrString) : bytesOrString;
+    return new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", data));
+  }
+  function hex(bytes) { return Array.prototype.map.call(bytes, function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join(""); }
+  /* PKCE: verifier bleibt im Gerät, an Supabase geht nur der Hash. */
+  async function newPkce() {
+    var verifier = b64url(randomBytes(48));
+    return { verifier: verifier, challenge: b64url(await sha256(verifier)) };
+  }
 
   function create(opts) {
     opts = opts || {};
@@ -138,6 +166,60 @@
         save(s);
         return { ok: true };
       },
+      /* Welche Anmeldearten hat Supabase aktiv? (öffentlicher Endpunkt, keine Geheimnisse) */
+      providers: async function () {
+        var r = await http("GET", "/auth/v1/settings");
+        var ext = (r.status === 200 && r.json && r.json.external) || {};
+        return { apple: ext.apple === true, google: ext.google === true };
+      },
+      /* Startet OAuth (Apple/Google) per Weiterleitung. native=true: Rücksprung über das App-Schema. */
+      oauthStart: async function (provider, o) {
+        if (PROVIDERS.indexOf(provider) < 0) return { ok: false, error: "provider" };
+        o = o || {};
+        var pk;
+        try { pk = await newPkce(); } catch (e) { return { ok: false, error: "crypto" }; }
+        var redirect = o.native ? NATIVE_REDIRECT_URL : (opts.redirectTo || REDIRECT_URL);
+        if (store) { try { store.setItem(PKCE_KEY, JSON.stringify({ v: pk.verifier, p: provider, t: now() })); } catch (e) { return { ok: false, error: "storage" }; } }
+        var q = "provider=" + provider + "&redirect_to=" + encodeURIComponent(redirect)
+          + "&flow_type=pkce&code_challenge=" + pk.challenge + "&code_challenge_method=s256";
+        return { ok: true, url: url + "/auth/v1/authorize?" + q, verifier: pk.verifier };
+      },
+      /* Rückkehr mit ?code=... (PKCE) oder native Callback-URL */
+      consumeCode: async function (searchOrUrl) {
+        var raw = String(searchOrUrl || "");
+        var qs = raw.indexOf("?") >= 0 ? raw.slice(raw.indexOf("?") + 1) : raw.replace(/^\?/, "");
+        qs = qs.split("#")[0];
+        var q = {};
+        qs.split("&").forEach(function (kv) { if (!kv) return; var i = kv.indexOf("="); var k = i > 0 ? kv.slice(0, i) : kv; var v = i > 0 ? kv.slice(i + 1) : ""; try { q[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) { /* ignore */ } });
+        if (q.error || q.error_code) return { ok: false, error: q.error === "access_denied" ? "cancelled" : "oauth_failed" };
+        if (!q.code) return { ok: false, error: "none" };
+        var saved = null;
+        try { saved = JSON.parse((store && store.getItem(PKCE_KEY)) || "null"); } catch (e) { saved = null; }
+        if (!saved || !saved.v || now() - Number(saved.t || 0) > 15 * 60 * 1000) { if (store) { try { store.removeItem(PKCE_KEY); } catch (e) { /* ignore */ } } return { ok: false, error: "oauth_failed" }; }
+        var r = await http("POST", "/auth/v1/token?grant_type=pkce", { auth_code: q.code, code_verifier: saved.v });
+        if (store) { try { store.removeItem(PKCE_KEY); } catch (e) { /* ignore */ } }
+        if (r.status === 0) return { ok: false, error: "network" };
+        var s = r.status === 200 ? toSession(r.json) : null;
+        if (!s) return { ok: false, error: "oauth_failed" };
+        if (!s.email) s.email = emailFromToken(s.access_token);
+        save(s);
+        return { ok: true };
+      },
+      /* Apple nativ in der iOS-App: ID-Token + Roh-Nonce an Supabase übergeben. */
+      signInWithIdToken: async function (provider, idToken, nonce) {
+        if (PROVIDERS.indexOf(provider) < 0 || !idToken) return { ok: false, error: "provider" };
+        var r = await http("POST", "/auth/v1/token?grant_type=id_token", { provider: provider, id_token: String(idToken), nonce: String(nonce || "") });
+        if (r.status === 0) return { ok: false, error: "network" };
+        var s = r.status === 200 ? toSession(r.json) : null;
+        if (!s) return { ok: false, error: "oauth_failed" };
+        if (!s.email) s.email = emailFromToken(s.access_token);
+        save(s);
+        return { ok: true };
+      },
+      newNonce: async function () {
+        var raw = b64url(randomBytes(32));
+        return { raw: raw, hashed: hex(await sha256(raw)) };
+      },
       signOut: async function () {
         var s = load();
         if (s) await http("POST", "/auth/v1/logout", null, s.access_token);
@@ -191,5 +273,5 @@
   }
   function emailFromToken(t) { return String(tokenPayload(t).email || ""); }
   function userIdFromToken(t) { return tokenPayload(t).sub || null; }
-  return { REDIRECT_URL: REDIRECT_URL, create: create, isEnabledHost: isEnabledHost, normalizeEmail: normalizeEmail, AVATARS: AVATARS, AGE_BANDS: AGE_BANDS };
+  return { REDIRECT_URL: REDIRECT_URL, NATIVE_REDIRECT_URL: NATIVE_REDIRECT_URL, create: create, isEnabledHost: isEnabledHost, normalizeEmail: normalizeEmail, AVATARS: AVATARS, AGE_BANDS: AGE_BANDS };
 });
