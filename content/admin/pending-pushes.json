@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-11-28T12:11:55.000Z",
+  "generated": "2026-12-10T08:05:41.000Z",
   "pushes": {
     "wahrer-iman-zeigt-sich-in-den-taten-452": {
       "postId": "wahrer-iman-zeigt-sich-in-den-taten-452",
@@ -2175,6 +2175,50 @@
           "chrome_web_push": 5
         },
         "idempotencyKey": "06aa072e-836b-45d8-b56a-a3d38d628c75"
+      }
+    },
+    "ibn-masud-kabair-furcht-hoffnung-20261210-q74-503": {
+      "postId": "ibn-masud-kabair-furcht-hoffnung-20261210-q74-503",
+      "filename": "ibn-masud-kabair-furcht-hoffnung-20261210-q74.md",
+      "postTitle": "Weder sicher noch verzweifelt",
+      "postPath": "content/posts/ibn-masud-kabair-furcht-hoffnung-20261210-q74.md",
+      "publishedAt": "2026-12-10T09:00:00.000Z",
+      "status": "sent",
+      "pushApproved": true,
+      "pushApprovedAt": "2026-12-10T08:05:41.000Z",
+      "sentAt": "2026-12-10T08:05:41.000Z",
+      "updatedAt": "2026-12-10T08:05:41.000Z",
+      "lastError": "",
+      "mustNotResend": true,
+      "liveCheck": {
+        "ok": true,
+        "deploymentRun": 48500582641,
+        "sourceLive": true,
+        "postsIndexParity": true,
+        "qUrl": "https://dar-al-tawhid.de/q/74/",
+        "learnUrl": "https://dar-al-tawhid.de/lernen/ibn-masud-kabair-furcht-hoffnung/"
+      },
+      "pushResult": {
+        "target": "DAR_PUSH",
+        "notificationId": "744d9431-7399-4064-b987-c8ca08f8b190",
+        "successful": 129,
+        "failed": 2,
+        "remaining": 0,
+        "targetUrl": "https://dar-al-tawhid.de/?post=ibn-masud-kabair-furcht-hoffnung-20261210-q74-503#post/ibn-masud-kabair-furcht-hoffnung-20261210-q74-503",
+        "headings": {
+          "de": "Neuer Beitrag",
+          "en": "New post"
+        },
+        "contents": {
+          "de": "Weder sicher noch verzweifelt",
+          "en": "Neither Secure nor Despairing"
+        },
+        "platforms": {
+          "ios": 115,
+          "safari_web_push": 9,
+          "chrome_web_push": 5
+        },
+        "idempotencyKey": "5166659e-7f90-504c-88ed-07a3a2a7d05e"
       }
     }
   }
