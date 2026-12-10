@@ -2,7 +2,7 @@
 > **Gültig ab:** 10.12.2026
 > **Eigentümer:** Serhat Abu Malik
 > **Gilt für:** alle KI-Werkzeuge und Agenten (ChatGPT, Codex, Cursor, Grok, Xcode Coding Assistant u. a.) sowie alle Produktionswerkzeuge
-> **Verweis:** Bei jedem Video-/Cinema-Produktionsauftrag („Serhat-Video“, „Sarah-Video“, „DĀR AL TAWḤĪD | CINEMA“) diese Datei zuerst lesen. Der nachfolgende Text ist der unveränderte Originalwortlaut des Standards; nur die Abschnittsrahmen wurden in Markdown-Überschriften umgewandelt und der kopierbare Startauftrag als Block gesetzt.
+> **Verweis:** Bei jedem Video-/Cinema-Produktionsauftrag („Serhat-Video“, „Sarah-Video“, „DĀR AL TAWḤĪD | CINEMA“) diese Datei zuerst lesen. Der nachfolgende Text ist der unveränderte Originalwortlaut des Standards; nur die Abschnittsrahmen wurden in Markdown-Überschriften umgewandelt und der kopierbare Startauftrag als Block gesetzt. Am 10.12.2026 wurde auf ausdrücklichen Auftrag des Eigentümers der Abschnitt 11 „Sound Design & Motion“ als verbindliche Ergänzung angefügt; die Abschnitte 01–10 sind unverändert.
 > **Ältere Fassungen:** Im Repo wurde keine ältere CINEMA-Fassung gefunden. Die `docs/dar-ai-video-studio-*.md`-Dateien betreffen das Admin-KI-Video-Studio (bewegte Bildbeiträge), nicht diesen CINEMA-Filmproduktionsstandard.
 
 # DĀR AL TAWḤĪD | CINEMA
@@ -125,6 +125,43 @@ Drei Freigabestufen:
 3. Endprüfung: Erst vollständige Adobe-Schnittfassung in normalem Tempo und anschließend lückenlos Sekunde für Sekunde sichten, kritische Stellen bildweise. Danach den tatsächlichen Export je Format mit Ton vollständig sehen und zusätzlich am Handy prüfen: erster Frame/Thumbnail, jede Seite und Einblendung, Sync und Stille, alle Safe Areas, stabile Signatur vor/während/nach Motion, keine Altgeräusche, kein Ruckeln, korrekter Abspann. Technischer Decode ersetzt keine Sicht- und Hörprüfung. Fehlerprotokoll mit Version, Seite, Zeitcode, Änderung und bestandenem Nachtest führen. Bei erneutem Export geänderte Stelle und ihre Anschlüsse erneut prüfen; nichts als final ausgeben, solange Pflichtpunkte offen sind.
 
 Private Prüffassung ist keine öffentliche Veröffentlichung. Nur die genehmigte, geprüfte Version zu den freigegebenen Zeiten und auf den konkret freigegebenen Plattformen veröffentlichen. Querformat für das Hauptvideo, 9:16 für Shorts/Reels/TikTok nur sofern beauftragt. Für Sarah kein Instagram/TikTok ohne ausdrücklich erneute Freigabe. Upload, tatsächliches Vorschaubild, Plattformdarstellung, richtiger Ton und Sichtbarkeit verifizieren. Im Bericht sagen, welche Datei geprüft, womit gearbeitet und was konkret geändert wurde; offene Punkte eindeutig benennen.
+
+## 11 | Sound Design & Motion
+
+**Status:** verbindliche Ergänzung, eingetragen auf ausdrücklichen Auftrag des Eigentümers Serhat Abu Malik am 10.12.2026 („Ja, kannst du eintragen, bitte.“). Gilt zusammen mit den Abschnitten 01–10. Bestehende Regeln bleiben unverändert; dieser Abschnitt ersetzt eine bestehende Regel nur dort, wo das unten ausdrücklich steht (Shimmer/Chime, siehe „Erlaubte Klänge“).
+
+**Grundsatz:** Jeder Klang braucht einen sichtbaren Anlass im Bild. Ton ist dezent und edel, nie laut oder verspielt. Die Stimme hat immer Vorrang; alle Geräusche werden unter der Stimme automatisch leiser (Ducking).
+
+**Erlaubte Klänge:**
+• Foley: Bleistift auf Papier beim Schreiben (CINEMA-Schriftzug, Signatur); dafür gilt weiterhin die freigegebene Bleistiftaufnahme aus Abschnitt 08. Papier- und Seitengeräusche bei Pergament-Szenen.
+• Swish: kurzes, leises Wischen beim Einblenden von Text oder Bildelementen (einmal pro Element, nicht pro Zeile).
+• Whoosh: weicher Luftzug nur bei Szenenwechseln.
+• Riser: sanftes Anschwellen nur vor einem Höhepunkt (Kernaussage, Fazit).
+• Ambience / Room Tone: sehr leises Raum- oder Papierrauschen als Grundteppich.
+• Shimmer / Chime („Bling“): nur nach ausdrücklicher Freigabe, sehr leise, höchstens bei Titel, Kernaussage und Endkarte. Nur hier wird das Bling-Verbot aus Abschnitt 08 für diesen ausdrücklich freigegebenen Fall gelockert; ohne ausdrückliche Freigabe bleibt Bling verboten.
+
+**Verboten:** Harte Hits und Impacts, laute oder schnelle Whooshes, Comic- und Spielgeräusche, Musik ohne Freigabe, Geräusche ohne sichtbaren Anlass.
+
+**Motion:**
+• Easing: jede Bewegung beschleunigt und bremst sanft (ease-in-out), nichts springt.
+• Text-Reveals: 300–600 ms, gestaffelt, Lesezeit lang genug halten.
+• Übergänge: weiche Überblendungen oder passende Wischbewegungen, keine harten Schnitte.
+• Hintergründe: langsamer Zoom oder leichte Tiefenbewegung (Ken Burns / Parallax).
+• Jeder Text hat seine feste Zone in der Safe Area; nichts wird abgeschnitten, Namen mit Ehrenformel immer vollständig (automatische Layoutprüfung vor dem Rendern).
+
+**Quellen im Video:** Quellen werden erzählt (wer überliefert, wo es steht, welcher Gelehrte eingestuft hat) und nur in einem kompakten Quellenbereich eingeblendet; keine kompletten Fundstellen-Seiten. Das betrifft Auflistungen von Fundstellen, nicht die in Abschnitt 07 geregelten Originalbelege und Scans der zitierten Stelle. Für ELEGANCE gelten weiterhin die Profilregeln aus Abschnitt 02.
+
+**Endkarte:** iOS und Android nutzen dasselbe App-Icon; Apple TV hat sein eigenes Logo. Die übrigen Vorgaben zur Endkarte in Abschnitt 10 (Beschriftungen, Badges, Anordnung) bleiben bestehen.
+
+**Mischung:** Lautheit −16 LUFS integriert, True Peak unter −1 dBTP, 48 kHz Stereo. Stimme klar vorne, Geräusche deutlich darunter.
+
+**Werkzeuge:**
+• Kostenlos: selbst erzeugte Klänge per Skript (Python/ffmpeg).
+• Adobe: Firefly „Generate sound effects“ (Web) oder Adobe Express Stock-Soundeffekte.
+• Premiere: generierte Soundeffekte in der Zeitleiste (kostet generative Credits).
+• Stimme: Masterstimme (ElevenLabs) oder eigene Aufnahme; Bilder und Klänge werden auf die Wortzeitmarken der Stimme geschnitten.
+
+**Prüfung:** Vor jeder Freigabe einmal mit Kopfhörern und einmal mit dem Handylautsprecher anhören.
 
 Kopierbarer Startauftrag:
 
