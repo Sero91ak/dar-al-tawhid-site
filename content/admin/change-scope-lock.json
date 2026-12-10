@@ -155,6 +155,19 @@
   ],
   "unlockedScopes": [
     {
+      "id": "kids-push-release-owner-20261210",
+      "at": "2026-12-10T10:30:00.000Z",
+      "approvedBy": "owner-serhat-explicit-kids-push-freigabe-20261210",
+      "reason": "Kids-Push Freigabe Serhat 2026-12-10: Serhat released the TAWHID KIDS push files (OneSignal reminders, parent opt-in) that were merged with PR #2008. This unlock covers only these four files. globalLock stays on. No adult push-system code, prayer or Qibla change.",
+      "paths": [
+        ".github/workflows/kids-ios-visitor-native-boot.yml",
+        ".github/workflows/kids-push.yml",
+        ".github/workflows/set-kids-onesignal-worker-secret.yml",
+        "scripts/kids-push.cjs"
+      ],
+      "expiresAt": "2026-12-17T23:59:59.000Z"
+    },
+    {
       "id": "q74-ibn-masud-kabair-owner-20261210",
       "at": "2026-12-10T09:00:00.000Z",
       "approvedBy": "owner-serhat-explicit-quellenlink-push-20261210",
