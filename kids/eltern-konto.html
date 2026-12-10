@@ -34,7 +34,7 @@ small{color:var(--mute)}
 </head>
 <body>
 <main>
-<h1>Elternkonto <span class="badge">TEST</span></h1>
+<h1>Elternkonto <span class="badge">Vorschau</span></h1>
 
 <section id="blocked" hidden>
   <p>Das Elternkonto ist in dieser Version noch nicht verfügbar.</p>
@@ -53,9 +53,14 @@ small{color:var(--mute)}
     <label for="code">Code aus der E-Mail</label>
     <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
     <button type="submit" id="verify">Bestätigen</button>
+    <button type="button" class="ghost" id="resend">Neuen Code senden</button>
     <button type="button" class="ghost" id="back">Andere Adresse</button>
   </form>
   <p id="loginMsg" class="msg" role="status" aria-live="polite"></p>
+  <details style="margin:8px 0 12px"><summary>PIN oder Passwort vergessen?</summary>
+    <p style="margin-top:8px">Das Elternkonto hat kein Passwort. Du bekommst bei jeder Anmeldung einen neuen Code per E-Mail. Hast du keinen Zugriff mehr auf die E-Mail-Adresse, schreibe an <a href="mailto:dar.al.tauhid91@gmail.com">dar.al.tauhid91@gmail.com</a>.</p>
+    <p>Kinderprofile haben ebenfalls kein Passwort: Sie gehören zu deinem Elternkonto und sind nach deiner Anmeldung sofort wieder da.</p>
+  </details>
   <small>Mit der Anmeldung stimmst du der <a href="/kids/datenschutz.html">Datenschutzerklärung</a> zu. Die Adresse wird nur für die Anmeldung genutzt.</small>
 </section>
 
@@ -107,7 +112,9 @@ small{color:var(--mute)}
     invalid_name:"Bitte einen Spitznamen mit 1 bis 24 Zeichen eingeben.",
     limit:"Es sind höchstens 8 Kinderprofile möglich.",
     duplicate:"Dieser Spitzname ist schon vergeben.",
-    session:"Bitte erneut anmelden."
+    session:"Bitte erneut anmelden.",
+    send_failed:"Die E-Mail konnte gerade nicht verschickt werden. Bitte später erneut versuchen oder an dar.al.tauhid91@gmail.com schreiben.",
+    link_expired:"Der Anmeldelink ist abgelaufen oder wurde schon benutzt. Bitte einen neuen Code anfordern."
   };
   function say(id,text,err){var el=$(id);el.textContent=text||"";el.className="msg"+(err?" err":"")}
   function show(which){["blocked","login","home","account"].forEach(function(k){$(k).hidden=true});which.forEach(function(k){$(k).hidden=false})}
@@ -132,6 +139,11 @@ small{color:var(--mute)}
   }
   function start(){
     if(!P.isEnabledHost(location.hostname)){show(["blocked"]);return}
+    if(location.hash&&/access_token|error/.test(location.hash)){
+      var c=api.consumeRedirect(location.hash);
+      try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}
+      if(!c.ok){show(["login"]);say("loginMsg",TXT[c.error]||TXT.invalid_code,true);return}
+    }
     if(api.isLoggedIn()){show(["home","account"]);refreshHome()}else show(["login"]);
   }
   $("loginForm").addEventListener("submit",async function(e){
@@ -143,7 +155,7 @@ small{color:var(--mute)}
     if(!r.ok){say("loginMsg",TXT[r.error]||TXT.server,true);return}
     pendingEmail=email;
     $("loginForm").hidden=true;$("codeForm").hidden=false;$("code").focus();
-    say("loginMsg","Falls die Adresse stimmt, ist ein Code unterwegs. Bitte auch den Spam-Ordner prüfen.");
+    say("loginMsg","Falls die Adresse stimmt, ist eine E-Mail unterwegs. Gib den Code ein oder tippe in der E-Mail auf den Anmeldelink. Bitte auch den Spam-Ordner prüfen.");
   });
   $("codeForm").addEventListener("submit",async function(e){
     e.preventDefault();
@@ -153,6 +165,10 @@ small{color:var(--mute)}
     if(!r.ok){say("loginMsg",TXT[r.error]||TXT.invalid_code,true);return}
     $("code").value="";say("loginMsg","");
     show(["home","account"]);refreshHome();
+  });
+  $("resend").addEventListener("click",async function(){
+    var r=await api.requestCode(pendingEmail);
+    say("loginMsg",r.ok?"Ein neuer Code ist unterwegs.":(TXT[r.error]||TXT.server),!r.ok);
   });
   $("back").addEventListener("click",function(){$("codeForm").hidden=true;$("loginForm").hidden=false;say("loginMsg","")});
   $("childForm").addEventListener("submit",async function(e){

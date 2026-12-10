@@ -11,12 +11,14 @@
   var SUPABASE_URL = "https://djyfkttjbdraynuxrzno.supabase.co";
   var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRqeWZrdHRqYmRyYXludXhyem5vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4NjE1MTUsImV4cCI6MjA5NjQzNzUxNX0.PUzkuxpJVWeW64nSAVW61KqYDE5k1d4sAir2unXKjxw";
   var STORE_KEY = "dar-kids-parent-session-v1";
+  var REDIRECT_URL = "https://dar-al-tawhid.de/kids/eltern-konto.html";
   var AVATARS = ["star", "moon", "book", "palm", "lantern", "heart", "leaf", "sun"];
   var AGE_BANDS = ["4-6", "7-9", "10-12", "13+"];
 
   function isEnabledHost(hostname) {
     var h = String(hostname || "").toLowerCase();
-    return h === "localhost" || h === "127.0.0.1" || /\.workers\.dev$/.test(h);
+    return h === "localhost" || h === "127.0.0.1" || /\.workers\.dev$/.test(h)
+      || h === "dar-al-tawhid.de" || h === "www.dar-al-tawhid.de";
   }
   function normalizeEmail(v) {
     var e = String(v || "").trim().toLowerCase();
@@ -101,10 +103,13 @@
         if (!email) return { ok: false, error: "invalid_email" };
         if (now() - lastRequestAt < 45000) return { ok: false, error: "wait" };
         lastRequestAt = now();
-        var r = await http("POST", "/auth/v1/otp", { email: email, create_user: true });
+        var r = await http("POST", "/auth/v1/otp?redirect_to=" + encodeURIComponent(opts.redirectTo || REDIRECT_URL), { email: email, create_user: true });
+        var code = (r.json && (r.json.error_code || r.json.code)) || "";
         if (r.status === 0) return { ok: false, error: "network" };
-        if (r.status === 429) return { ok: false, error: "rate_limited" };
-        if (r.status >= 500) return { ok: false, error: "server" };
+        if (r.status === 429 || /rate_limit/.test(String(code))) return { ok: false, error: "rate_limited" };
+        if (code === "email_address_invalid") return { ok: false, error: "invalid_email" };
+        // Versand nicht möglich (z. B. Mailserver noch nicht eingerichtet): ehrlich melden, ohne Kontoexistenz zu verraten
+        if (r.status >= 500 || code === "email_address_not_authorized" || /smtp|email_send/i.test(String(code))) return { ok: false, error: "send_failed" };
         return { ok: true };
       },
       verifyCode: async function (emailRaw, codeRaw) {
@@ -116,6 +121,20 @@
         var s = r.status === 200 ? toSession(r.json) : null;
         if (!s) return { ok: false, error: "invalid_code" };
         if (!s.email) s.email = email;
+        save(s);
+        return { ok: true };
+      },
+      /* Rückkehr über den Anmeldelink aus der E-Mail: #access_token=...&refresh_token=... */
+      consumeRedirect: function (hash) {
+        var h = String(hash || "").replace(/^#/, "");
+        if (!h) return { ok: false, error: "none" };
+        var q = {};
+        h.split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); });
+        if (q.error || q.error_code) return { ok: false, error: q.error_code === "otp_expired" ? "link_expired" : "invalid_code" };
+        if (!q.access_token || !q.refresh_token) return { ok: false, error: "none" };
+        var s = toSession({ access_token: q.access_token, refresh_token: q.refresh_token, expires_in: q.expires_in });
+        if (!s) return { ok: false, error: "invalid_code" };
+        s.email = emailFromToken(q.access_token);
         save(s);
         return { ok: true };
       },
@@ -162,12 +181,15 @@
       }
     };
   }
-  function userIdFromToken(t) {
+  function tokenPayload(t) {
     try {
       var p = String(t).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-      var json = typeof atob === "function" ? atob(p) : Buffer.from(p, "base64").toString("utf8");
-      return JSON.parse(json).sub || null;
-    } catch (e) { return null; }
+      while (p.length % 4) p += "=";
+      var json = typeof atob === "function" ? decodeURIComponent(escape(atob(p))) : Buffer.from(p, "base64").toString("utf8");
+      return JSON.parse(json) || {};
+    } catch (e) { return {}; }
   }
-  return { create: create, isEnabledHost: isEnabledHost, normalizeEmail: normalizeEmail, AVATARS: AVATARS, AGE_BANDS: AGE_BANDS };
+  function emailFromToken(t) { return String(tokenPayload(t).email || ""); }
+  function userIdFromToken(t) { return tokenPayload(t).sub || null; }
+  return { REDIRECT_URL: REDIRECT_URL, create: create, isEnabledHost: isEnabledHost, normalizeEmail: normalizeEmail, AVATARS: AVATARS, AGE_BANDS: AGE_BANDS };
 });
