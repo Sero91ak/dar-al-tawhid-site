@@ -219,6 +219,20 @@ function applyTemplates(core){
   var todayWord=code==="ar"?"اليوم: ":code==="tr"?"Bugün: ":code==="ku"?"Îro: ":code==="ckb"?"ئەمڕۆ: ":code==="bs"?"Danas: ":code==="fr"?"Aujourd’hui : ":code==="es"?"Hoy: ":"Today: ";
   return todayWord+dateRest(m[1],code);
  }
+ // Transliterated surah option (e.g. "24 · An-Nur"): not German, keep as is.
+ m=core.match(/^\d{1,3} · (?:A[a-z]{0,2}|Ash|Adh)-[A-Z][A-Za-z'’ʿ-]*$/);
+ if(m)return core;
+ m=core.match(/^Beitrag (\d+) von (\d+)$/);
+ if(m){
+  if(code==="ar")return "المشاركة "+m[1]+" من "+m[2];
+  if(code==="tr")return "Yazı "+m[1]+" / "+m[2];
+  if(code==="ku")return "Nivîs "+m[1]+" ji "+m[2];
+  if(code==="ckb")return "بابەتی "+m[1]+" لە "+m[2];
+  if(code==="bs")return "Članak "+m[1]+" od "+m[2];
+  if(code==="fr")return "Publication "+m[1]+" sur "+m[2];
+  if(code==="es")return "Publicación "+m[1]+" de "+m[2];
+  return "Post "+m[1]+" of "+m[2];
+ }
  m=core.match(/^Sūrah (.+) öffnen$/);
  if(m&&OPEN_PREFIX[code])return OPEN_PREFIX[code]+m[1];
  m=core.match(/^(.+) öffnen$/);
@@ -305,7 +319,7 @@ function renderSource(source){
  if(!m)return source;
  var core=m[2];
  if(!core)return source;
- var exact=catalog.get(core);
+ var exact=catalog.get(core)||catalog.get(norm(core));
  if(exact)return m[1]+exact+m[3];
  var templ=applyTemplates(core);
  if(templ)return m[1]+templ+m[3];
@@ -315,6 +329,8 @@ function renderSource(source){
   if(flat===pair.de)return m[1]+pair.to+m[3];
   if(pair.de.length>40&&flat.indexOf(pair.de)>=0)return m[1]+core.split(pair.de).join(pair.to)+m[3];
  }
+ var bridged=bridgeLookup(flat);
+ if(bridged)return m[1]+bridged+m[3];
  var phrased=phraseReplace(core);
  if(phrased!==core&&!looksGerman(phrased)&&!residualGerman(phrased))return m[1]+phrased+m[3];
  if(looksGerman(core)||looksGerman(phrased)||residualGerman(core)||residualGerman(phrased)){
@@ -326,8 +342,10 @@ function renderSource(source){
 function textNode(node){
  var el=node.parentElement;if(!el||excluded(el))return;
  var actual=String(node.nodeValue||"");
- if(mostlyArabic(actual))return;
  var p=originalTexts.get(node);
+ // Arabic-script text is left alone, unless it is our own earlier output (ar/ckb notice or
+ // translation): then re-render from the German source once packs or the id bridge are ready.
+ if(mostlyArabic(actual)&&!(p&&p.last===actual&&p.source!==actual))return;
  if(p&&p.source!==actual&&p.last!==actual){p={source:actual,last:actual};originalTexts.set(node,p)}
  if(!p){p={source:actual,last:actual};originalTexts.set(node,p)}
  var next=renderSource(p.source);
@@ -340,7 +358,8 @@ function attributes(el){
  if(!p){p={};originalAttributes.set(el,p)}
  for(var i=0;i<attrs.length;i++){
   var a=attrs[i],current=el.getAttribute(a);
-  if(current==null||mostlyArabic(current))continue;
+  if(current==null)continue;
+  if(mostlyArabic(current)&&!(p[a]&&p[a].last===current&&p[a].source!==current))continue;
   if(p[a]&&p[a].source!==current&&p[a].last!==current)delete p[a];
   if(!p[a])p[a]={source:current,last:current};
   var next=locale()==="de"?p[a].source:renderSource(p[a].source);
@@ -608,6 +627,51 @@ function loadJson(url){
  });
 }
 var packToken=0;
+/* Id bridge: home cards (daily post, daily duʿāʾ, recent posts) render German text
+ * from JSON feeds without window.posts/DUAS. Map them by id to the approved locale
+ * pack so they are translated instead of replaced by the locale notice. Excerpts are
+ * cut by the feeds (220/310 chars), so they match by prefix and get a cut translation. */
+var bridgePairs=[];
+function plainText(s){return norm(String(s||"").replace(/^>\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/[*_`]/g,""))}
+function stripBook(s){return String(s||"").replace(/^📖\s*/,"")}
+function cutText(to,n){
+ if(to.length<=Math.round(n*1.35))return to;
+ var cut=to.slice(0,n),sp=cut.lastIndexOf(" ");
+ if(sp>n*0.6)cut=cut.slice(0,sp);
+ return cut.replace(/[\s,;:–-]+$/,"")+" …";
+}
+function bridgeSet(de,to){de=norm(stripBook(de));if(!de||!to||catalog.has(de))return;catalog.set(de,to)}
+function bridgePair(de,to){de=norm(de).replace(/\s*(?:…|\.\.\.)$/,"");if(de.length>=40&&to)bridgePairs.push({de:de,to:to})}
+function bridgePost(id,title,excerpt){
+ var hit=field(content&&content.posts,id);if(!hit)return;
+ if(title&&hit.title)bridgeSet(title,stripBook(hit.title));
+ if(excerpt&&hit.body){var to=plainText(hit.body);bridgeSet(excerpt,cutText(to,norm(excerpt).length));bridgePair(excerpt,to)}
+}
+function bridgeLookup(flat){
+ if(!bridgePairs.length)return null;
+ var f=String(flat||"").replace(/\s*(?:…|\.\.\.)$/,"");
+ if(f.length<40)return null;
+ for(var i=0;i<bridgePairs.length;i++){
+  var pr=bridgePairs[i];
+  if(pr.de===f||pr.de.indexOf(f)===0||f.indexOf(pr.de)===0)return cutText(pr.to,f.length);
+ }
+ return null;
+}
+function bridgeContent(token){
+ bridgePairs=[];
+ if(locale()==="de"||TEST||!content)return Promise.resolve();
+ var daily=loadJson("/content/updates/daily.json").then(function(d){
+  if(token!==packToken||!d)return;
+  var r=d.recommendation;if(r&&r.id)bridgePost(r.id,r.title,r.snippet);
+  var du=d.dua,h=du&&du.id?field(content.duas,du.id):null;
+  if(h){if(du.title&&h.title)bridgeSet(du.title,h.title);if(du.snippet&&h.meaning){bridgeSet(du.snippet,h.meaning);bridgePair(du.snippet,h.meaning)}}
+ });
+ var recent=loadJson("/data/recent-posts.json").then(function(d){
+  if(token!==packToken||!d||!Array.isArray(d.posts))return;
+  d.posts.forEach(function(p){if(p&&p.id)bridgePost(p.id,p.title,p.excerpt)});
+ });
+ return Promise.all([daily.catch(function(){}),recent.catch(function(){})]);
+}
 function loadPacks(){
  var code=locale();
  var token=++packToken;
@@ -635,7 +699,7 @@ function loadPacks(){
   if(token!==packToken)return;
   hadithPack=data&&data.items||{};
  }).catch(function(){hadithPack={}});
- return Promise.all([uiP,contentP,hadithP]);
+ return Promise.all([uiP,contentP,hadithP]).then(function(){if(token===packToken)return bridgeContent(token)});
 }
 function mountSettingsChooser(){
  if(TEST||!global.document.querySelector)return;

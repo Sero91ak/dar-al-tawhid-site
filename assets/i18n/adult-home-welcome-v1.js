@@ -105,6 +105,9 @@ function pyramidTokens(text,l){
 }
 function pyramidLines(el,text,l){
  if(!el)return;
+ // The welcome text is already localized here; keep the page translator out of it
+ // (single pyramid line fragments such as French "des" would look German to it).
+ el.setAttribute("data-dar-no-translate","welcome");
  // Fill actual content width (Fold/Stage Manager) but keep long desktop
  // paragraphs comfortably readable: never a narrow phone column on iPad.
  el.style.setProperty("width","100%","important");
