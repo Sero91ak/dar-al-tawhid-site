@@ -6,6 +6,8 @@
 	<array>
 		<string>kids.prayer.refresh</string>
 	</array>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>de</string>
 	<key>CFBundleDisplayName</key>
 	<string>$(KIDS_APP_DISPLAY_NAME)</string>
 	<key>CFBundleExecutable</key>
@@ -14,6 +16,10 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>de</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>DĀR AL TAWḤĪD KIDS</string>
 	<key>CFBundlePackageType</key>
@@ -42,8 +48,13 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
 	</dict>
+	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+	<dict>
+		<key>KidsPrayerAndQibla</key>
+		<string>Für die genauen Gebetszeiten und die richtige Qibla-Richtung braucht TAWḤĪD KIDS deinen genauen Standort.</string>
+	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Mit Zustimmung nutzt TAWḤĪD KIDS den Standort für Gebetszeiten und die Qibla-Richtung.</string>
+	<string>TAWḤĪD KIDS nutzt deinen Standort nur, wenn du zustimmst: für die genauen Gebetszeiten und die Qibla-Richtung an deinem Ort.</string>
 	<key>NSMotionUsageDescription</key>
 	<string>Mit Zustimmung nutzt TAWḤĪD KIDS die Gerätesensoren für den Live-Qibla-Kompass.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>

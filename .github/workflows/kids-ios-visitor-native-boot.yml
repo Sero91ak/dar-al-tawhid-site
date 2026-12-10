@@ -36,12 +36,20 @@ jobs:
           assert pbx.count('INFOPLIST_FILE = DarAlTawhidKids/Info.plist;') == 2
           assert pbx.count('PRODUCT_BUNDLE_IDENTIFIER = de.daraltawhid.kids;') == 2
           assert pbx.count('PRODUCT_BUNDLE_IDENTIFIER = de.daraltawhid.kids.creator;') == 2
-          assert pbx.count('CURRENT_PROJECT_VERSION = 5;') == 2
+          assert pbx.count('CURRENT_PROJECT_VERSION = 6;') == 2
+          auth=(p/"DarAlTawhidKids/KidsAuthBridge.swift").read_text()
+          ent=(p/"DarAlTawhidKids/DarAlTawhidKids-Visitor-Release.entitlements").read_text()
+          creator_ent=(p/"DarAlTawhidKids/DarAlTawhidKids.entitlements").read_text()
+          assert 'KidsAuthBridge.swift in Sources' in pbx
+          assert 'static let handlerName = "darKidsAuth"' in auth and '__darKidsAuthReply' in auth
+          assert 'pageURL.path.lowercased().hasPrefix("/kids/eltern-konto")' in auth
+          assert 'com.apple.developer.applesignin' in ent and 'applesignin' not in creator_ent
+          assert '#if !KIDS_CREATOR_TEST' in web and 'KidsAuthBridge.handlerName' in web
           assert 'KidsVisitorLaunchScreen' in visitor
           assert 'KidsVisitorLaunchScreen' not in creator
           assert 'KidsVisitorLaunchPoster' in storyboard
           assert (p/"DarAlTawhidKids/Assets.xcassets/KidsVisitorLaunchPoster.imageset/kids-launch-phone.jpg").stat().st_size > 100_000
-          print("PASS: Visitor native 0-100 loading, Creator isolation, original poster.")
+          print("PASS: Visitor native 0-100 loading, Creator isolation, original poster, parent sign-in bridge (build 6).")
           PY
   simulator-build:
     runs-on: macos-15

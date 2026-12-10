@@ -18,6 +18,15 @@ struct KidsWebAppView: UIViewRepresentable {
         configuration.userContentController.add(context.coordinator, name: "darKidsNowPlaying")
         configuration.userContentController.add(context.coordinator, name: "darKidsScreenAwake")
         configuration.userContentController.add(context.coordinator, name: "darKidsPush")
+#if !KIDS_CREATOR_TEST
+        // KIDS_AUTH_BRIDGE_V1: optional parent account, Sign in with Apple / Google (see KidsAuthBridge.swift).
+        configuration.userContentController.add(context.coordinator, name: KidsAuthBridge.handlerName)
+        // KIDS_GEO_BRIDGE_V1: one native German location prompt with precise location; no second WebKit prompt.
+        configuration.userContentController.add(context.coordinator, name: KidsGeoBridge.handlerName)
+        configuration.userContentController.addUserScript(
+            WKUserScript(source: KidsGeoBridge.polyfill, injectionTime: .atDocumentStart, forMainFrameOnly: false)
+        )
+#endif
 
 #if KIDS_CREATOR_TEST
         let officialMarker = ""
@@ -168,6 +177,10 @@ struct KidsWebAppView: UIViewRepresentable {
             webView?.configuration.userContentController.removeScriptMessageHandler(forName: "darKidsNowPlaying")
             webView?.configuration.userContentController.removeScriptMessageHandler(forName: "darKidsScreenAwake")
             webView?.configuration.userContentController.removeScriptMessageHandler(forName: "darKidsPush")
+#if !KIDS_CREATOR_TEST
+            webView?.configuration.userContentController.removeScriptMessageHandler(forName: KidsAuthBridge.handlerName)
+            webView?.configuration.userContentController.removeScriptMessageHandler(forName: KidsGeoBridge.handlerName)
+#endif
         }
 
         @objc private func appBecameActive() {
@@ -436,6 +449,12 @@ struct KidsWebAppView: UIViewRepresentable {
                       let url = message.frameInfo.request.url,
                       KidsAppShell.isOwnHost(url) else { return }
                 KidsPush.shared.handle(body)
+#if !KIDS_CREATOR_TEST
+            case KidsAuthBridge.handlerName:
+                KidsAuthBridge.shared.handle(message, in: webView)
+            case KidsGeoBridge.handlerName:
+                KidsGeoBridge.shared.handle(message, in: webView)
+#endif
             default:
                 break
             }
