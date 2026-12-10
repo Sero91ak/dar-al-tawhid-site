@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Elternkonto (Test) · DĀR AL TAWḤĪD Kids</title>
+<title>Eltern-Konto · DĀR AL TAWḤĪD Kids</title>
 <meta name="theme-color" content="#0c2636">
 <link rel="stylesheet" href="/kids/kids-fonts-v1.css?v=1480">
 <style>
@@ -34,7 +34,7 @@ small{color:var(--mute)}
 </head>
 <body>
 <main>
-<h1>Elternkonto <span class="badge">Vorschau</span></h1>
+<h1>Eltern-Konto</h1>
 
 <section id="blocked" hidden>
   <p>Das Elternkonto ist in dieser Version noch nicht verfügbar.</p>
@@ -57,6 +57,7 @@ small{color:var(--mute)}
     <button type="button" class="ghost" id="back">Andere Adresse</button>
   </form>
   <p id="loginMsg" class="msg" role="status" aria-live="polite"></p>
+  <p><small>Keine Mail? Bitte auch im Spam-Ordner nachsehen.</small></p>
   <details style="margin:8px 0 12px"><summary>PIN oder Passwort vergessen?</summary>
     <p style="margin-top:8px">Das Elternkonto hat kein Passwort. Du bekommst bei jeder Anmeldung einen neuen Code per E-Mail. Hast du keinen Zugriff mehr auf die E-Mail-Adresse, schreibe an <a href="mailto:dar.al.tauhid91@gmail.com">dar.al.tauhid91@gmail.com</a>.</p>
     <p>Kinderprofile haben ebenfalls kein Passwort: Sie gehören zu deinem Elternkonto und sind nach deiner Anmeldung sofort wieder da.</p>
@@ -155,7 +156,7 @@ small{color:var(--mute)}
     if(!r.ok){say("loginMsg",TXT[r.error]||TXT.server,true);return}
     pendingEmail=email;
     $("loginForm").hidden=true;$("codeForm").hidden=false;$("code").focus();
-    say("loginMsg","Falls die Adresse stimmt, ist eine E-Mail unterwegs. Gib den Code ein oder tippe in der E-Mail auf den Anmeldelink. Bitte auch den Spam-Ordner prüfen.");
+    say("loginMsg","Falls die Adresse stimmt, ist eine E-Mail unterwegs. Gib den Code ein oder tippe in der E-Mail auf den Anmeldelink. Keine Mail? Bitte auch im Spam-Ordner nachsehen.");
   });
   $("codeForm").addEventListener("submit",async function(e){
     e.preventDefault();
