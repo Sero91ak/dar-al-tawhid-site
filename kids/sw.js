@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1492";
+const CACHE_NAME="dar-al-tawhid-kids-v1493";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -130,7 +130,7 @@ const CORE_PRECACHE=[
   "/kids/story-album-player.css?v=4",
   "/kids/kids-ipad-wide-v1.css?v=2",
   "/kids/kids-layout-fixes-v1488.css?v=1488",
-  "/kids/kids-viewport-fit-v1.js?v=1",
+  "/kids/kids-viewport-fit-v1.js?v=2",
   "/kids/stories-home-v1133.css?v=1152",
   "/kids/stories-home-v1138.css?v=1152",
   "/kids/story-hub.js?v=29",
