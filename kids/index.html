@@ -7042,7 +7042,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
 })();
 </script>
 
-<script src="/kids/content-studio-feed.js?v=studio8"></script>
+<script src="/kids/content-studio-feed.js?v=studio9"></script>
 <script src="/kids/owner-voice.js?v=20261127-sidq-asidq"></script>
 <script src="/kids/dua-word-meanings-v1.js?v=2"></script>
 <script src="/kids/dua-phonetic-alignment-v1.js?v=1"></script>
@@ -7084,7 +7084,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1487",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1488",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -11774,11 +11774,7 @@ html[data-kids-age]:has(#view-stories.active) body .bottom-nav .nav-btn[data-tar
   white-space:nowrap!important;
   overflow:hidden!important;
   text-overflow:ellipsis!important;
-  font-family:"Fredoka","SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif!important;
-  font-size:clamp(9px,2.8vw,18px)!important;
-  font-weight:900!important;
   line-height:1.2!important;
-  letter-spacing:-.025em!important;
   text-align:center!important;
 }
 </style>
@@ -12017,5 +12013,6 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 <link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
 <link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
 <link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=2">
+<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1488">
 <script src="/kids/kids-viewport-fit-v1.js?v=1"></script>
 </html>

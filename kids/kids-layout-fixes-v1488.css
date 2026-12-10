@@ -1,0 +1,89 @@
+/* TAWḤĪD KIDS · layout fixes v1488 (responsive audit 2026-12-10)
+   Loaded last in the shell and the Lernakademie. Only geometry: no colours,
+   no artwork, no unlock logic. Safe-area side insets use transparent borders,
+   so nothing changes where env(safe-area-inset-*) is 0. */
+
+/* 1) Short landscape (phones, Fold cover): compact dock, smaller heroes. */
+@media (orientation:landscape) and (max-height:500px){
+  html body .bottom-nav{
+    min-height:0!important;
+    padding-top:3px!important;
+    padding-bottom:3px!important;
+  }
+  html body .bottom-nav .nav-btn{
+    min-height:48px!important;
+    padding-top:2px!important;
+    padding-bottom:2px!important;
+  }
+  html body .bottom-nav .nav-btn .ico{
+    width:24px!important;height:24px!important;
+    min-width:24px!important;min-height:24px!important;
+  }
+  html body #view-dua #duaHubDetail.open.duahub-detail .duahub-detail-hero,
+  html body #view-dua #duaHubDetail.open.duahub-detail.duahub-fit-compact .duahub-detail-hero,
+  html body #view-dua #duaHubDetail.open.duahub-detail.duahub-fit-tight .duahub-detail-hero{
+    min-height:118px!important;
+    height:118px!important;
+    aspect-ratio:auto!important;
+  }
+  /* Lernakademie lesson (inside the iframe): the step surface must not be
+     squeezed into a few pixels; the whole lesson scrolls instead. */
+  body #lessonMain.lesson-main:not([hidden]){
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  body #lessonMain.lesson-main:not([hidden]) .stage-surface{
+    flex:0 0 auto!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    padding-bottom:12px!important;
+  }
+}
+
+/* 2) Qibla dialog: last help line stays reachable above the dock. */
+html body #kidsQiblaFocus .kq-dialog{
+  padding-bottom:calc(var(--kids-dock-clearance,128px) + env(safe-area-inset-bottom,0px))!important;
+  scroll-padding-bottom:calc(var(--kids-dock-clearance,128px) + env(safe-area-inset-bottom,0px))!important;
+}
+
+/* 3) Landscape side safe areas (notch / Dynamic Island side). */
+html body .ms-library-page,
+html body .ps-library-page,
+html body .ms-modal,
+html body .ps-modal,
+html body #quizModal,
+html body #view-salaf > .salaf-wrap,
+body .lesson-topbar,
+body > .wrap{
+  box-sizing:border-box;
+  border-left:env(safe-area-inset-left,0px) solid transparent!important;
+  border-right:env(safe-area-inset-right,0px) solid transparent!important;
+}
+
+/* 5) Prayer card: names wrap instead of being cut with an ellipsis. */
+html body #view-today .kids-salah-home-world .kids-salah-now strong,
+html body #view-today .kids-salah-home-world .kids-salah-name,
+html body #view-today #kidsSalahCurrentName,
+html body #view-today #kidsSalahName{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+  line-height:1.15!important;
+}
+@media (max-width:360px){
+  html body #view-today .kids-salah-home-world .kids-salah-now strong,
+  html body #view-today .kids-salah-home-world .kids-salah-name{
+    font-size:clamp(16px,4.6vw,20px)!important;
+  }
+}
+
+/* 6) Quiz "Frage noch einmal hören": 44 px touch target. */
+html body #quizListen,
+html body #quizModal.quiz-round-mode #quizListen.quiz-listen{
+  min-height:44px!important;
+  box-sizing:border-box;
+}
