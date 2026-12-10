@@ -545,3 +545,20 @@ In allen Kinderansichten bleibt der **konkrete Quellenbeleg als reiner, gut lesb
 - Start/Pause/Fortsetzen, Stopp, Zurücksetzen sowie die minutenabhängige große Zahl verbleiben ausschließlich in der Eltern-Lernzeitkarte. Verlassen/Hintergrund pausiert immer; Kinderprofile bleiben getrennt.
 - Die Elternseite gliedert sich klar in Verwaltung, Lernstand/Lernzeit und echte App-Aktivität. App-Aktivität kommt vom vorhandenen Hörverlauf und wird nicht als profilbezogen behauptet.
 - Jungen- und Mädchenprofil übernehmen weiter ihre vorhandenen `--kp-*`-Farbwerte. Keine Übernahme fremder Demo-Designfarben, Änderungen an Bildern, PDF-/Quiz-/Audio-Katalogen oder Erwachsenen-App.
+
+## KIDS_STORY_PLAYER_V2 – Mitlese-Player und Theme-Tokens (10.12.2026; Mini-Player in V3 entfernt)
+
+- **Farben nur über Theme-Tokens** (`kids-player-theme-v2.css`, `--kp-*`). Die Tokens leiten sich aus den bestehenden App-Variablen ab (`--gold`, `--aqua`, `--night`, `--ink`, `--kg1427-*`). `kids-player-theme-v2.js` kopiert diese Variablen von der aktiven `.app` auf alle Player-Wurzeln (`.kids-story-player`, `.kids-story-mini`, `.kids-follow-reader`, `.kids-album-entry`) und zieht beim Profilwechsel (`data-gender`) live nach. Keine fest eingetragenen Farben in Player-CSS.
+- **Mitlese-Player** (`story-follow-reader.js`, Klasse `kfr-v2`): Vollbild auf dem Handy, zentrierte Karte ab 760 px; Steuer-Dock unten über der Safe Area; Fortschritt per Ziehen und Tastatur; im Modus „Hören“ großes Cover. Die letzte CSS-Schicht liegt in `kids-player-theme-v2.css` (als letztes Stylesheet geladen).
+- Engine, Audio-Elemente pro Bibliothek, Media Session / Sperrbildschirm und Lesezeichen bleiben unverändert.
+
+## KIDS_HOERWELT_V3 – Geschichten-Player als eigener Bereich (10.12.2026)
+
+- **Kein angehefteter Player.** Es gibt keinen Mini-Player und keinen „Geschichtenplayer öffnen“-Button in Propheten, Ṣaḥābah, Ṣaḥābiyyāt, Salaf. `DARKidsStoryAlbum.mount()` leert und versteckt die alten Hosts (`[data-kids-album-host]`); die Bibliotheks-Dateien bleiben unverändert (Versionen im Deploy-Check fixiert). Auf der Detailseite bleibt „Hören & Mitlesen“ / „Hören“ (Mitlese-Player, nicht angeheftet).
+- **Einstieg:** Kachel `#kidsHoerweltTile` („Hörwelt · Geschichten-Player“) auf der Startseite direkt unter der Lernakademie, Hintergrundbild aus dem Muḥammad-Hero. Sie wird per JS eingefügt (`story-album-player.js`).
+- **Player-Seite** `#kidsStoryPlayer` (Vollbild, eigener Kopf mit Zurück): zuerst Albumauswahl (Cover-Karten), dann Album-Ansicht mit großem Cover, Fortschritt (ziehbar), Vor/Zurück, ±15 s, Play/Pause, Timer, Wiederholen und Geschichtenliste. Am Ende einer Geschichte läuft nach 5 s Einblendung („Als nächstes“, „Jetzt hören“) automatisch die nächste – durch das ganze Album.
+- **Hintergrund** = Bild (`hero`) der laufenden Geschichte, unscharf und abgedunkelt, mit weicher Überblendung (zwei Ebenen `.ksp-bg-layer`). Ohne laufende Geschichte: Bild des Albums.
+- **Sperrbildschirm:** Media Session mit Titel, Album („DĀR AL TAWḤĪD Kids · <Album>“), Artwork = Bild der aktuellen Geschichte; Handler play, pause, previoustrack, nexttrack, seekbackward/-forward, seekto. `window.DARKidsMediaOwner="album"` verhindert, dass der Mitlese-Player die Now-Playing-Daten überschreibt.
+- **Lebenszyklus:** Sperren / App in den Hintergrund pausiert **nicht** (`visibilitychange`/`pagehide` speichern nur). Die Player-Seite verlassen (Zurück aus der Albumauswahl, Escape, Browser-/System-Zurück über `popstate`, Öffnen einer Geschichte außerhalb) stoppt das Audio und leert Media Session und Native-Now-Playing. Zurück aus der Album-Ansicht zur Albumauswahl läuft weiter (noch im Player).
+- **Farben** nur über `--kp-*`-Tokens; Live-Wechsel Junge/Mädchen über `kids-player-theme-v2.js`.
+- Versionen: `story-album-player.js/.css?v=4`, Service-Worker-Cache v1492.

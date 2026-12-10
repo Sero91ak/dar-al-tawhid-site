@@ -2893,7 +2893,7 @@ html:not([data-view="today"]) .view.active{
 <link rel="stylesheet" href="/kids/sahabiyyat-stories.css?v=7">
 <link rel="stylesheet" href="/kids/story-follow-reader.css?v=11">
 <link rel="stylesheet" href="/kids/story-hub.css?v=12">
-<link rel="stylesheet" href="/kids/story-album-player.css?v=2">
+<link rel="stylesheet" href="/kids/story-album-player.css?v=4">
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1152">
 <style id="kids-dua-learning-v1207">
@@ -7091,7 +7091,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1491",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1492",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8122,8 +8122,9 @@ html[data-view="stories"] #view-stories > :last-child{
 <link rel="stylesheet" href="/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027">
 <link rel="stylesheet" href="/kids/kids-age-typography.css?v=5">
 <script src="/kids/screen-awake.js?v=1"></script>
-<script src="/kids/story-follow-reader.js?v=20-player-keep-audio"></script>
-<script src="/kids/story-album-player.js?v=2"></script>
+<script src="/kids/kids-player-theme-v2.js?v=1"></script>
+<script src="/kids/story-follow-reader.js?v=21-player-v2"></script>
+<script src="/kids/story-album-player.js?v=4"></script>
 <script src="/kids/story-policy.js?v=2"></script>
 <script src="/kids/prophet-stories.js?v=44&outrofix=20261017"></script>
 <script src="/kids/mubashshirun-stories.js?v=1415&outrofix=20261017"></script>
@@ -12023,4 +12024,5 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 <link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=2">
 <link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1488">
 <script src="/kids/kids-viewport-fit-v1.js?v=1"></script>
+<link rel="stylesheet" href="/kids/kids-player-theme-v2.css?v=1">
 </html>
