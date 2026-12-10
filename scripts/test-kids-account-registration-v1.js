@@ -19,7 +19,7 @@ for(const file of shells){
   assert.equal(html.split('id="joinName"').length-1,1);
   assert.equal(html.split('id="joinSave"').length-1,1);
   assert.match(html,/function submitJoin\(\)\{/);
-  assert.match(html,/Es gibt keine Anmeldung und kein Konto/);
+  assert.match(html,/Für Kinder ist keine Anmeldung nötig\. Eltern können freiwillig ein Eltern-Konto nutzen/);
   // Parents area: one support link behind the gate, privacy link, no account wording.
   assert.equal((html.match(/mailto:dar\.al\.tauhid91@gmail\.com\?/g)||[]).length,1,file+" needs exactly the support link");
   assert.match(html,/data-parent-gate="support"/);

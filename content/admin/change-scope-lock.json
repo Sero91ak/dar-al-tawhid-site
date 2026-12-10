@@ -10164,6 +10164,17 @@
         "content/admin/change-scope-lock.json"
       ],
       "expiresAt": "2026-12-24T23:59:59+01:00"
+    },
+    {
+      "id": "kids-welcome-text-owner-20261210",
+      "at": "2026-12-10T22:25:00+01:00",
+      "approvedBy": "owner-serhat-explicit-pt129u-20261210",
+      "reason": "Serhat (owner, pt129u: 'Ja, mach das.') explicitly approved correcting the Kids welcome dialog sentence 'Es gibt keine Anmeldung und kein Konto.' to 'Für Kinder ist keine Anmeldung nötig. Eltern können freiwillig ein Eltern-Konto nutzen.' and unlocking the matching contract test. Scope: only scripts/test-kids-account-registration-v1.js (expired unlock kids-cross-device-login-regression-2026-10-11 renewed) and this lock file. globalLock stays on.",
+      "paths": [
+        "scripts/test-kids-account-registration-v1.js",
+        "content/admin/change-scope-lock.json"
+      ],
+      "expiresAt": "2026-12-17T23:59:59+01:00"
     }
   ],
   "enabled": true
