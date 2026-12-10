@@ -10112,6 +10112,17 @@
         "assets/learning-quiz.js"
       ],
       "expiresAt": "2026-12-12T23:59:59+01:00"
+    },
+    {
+      "id": "cinema-produktionsstandard-owner-20261210",
+      "at": "2026-12-10T10:30:00+01:00",
+      "approvedBy": "owner-serhat-explicit-cinema-standard-20261210",
+      "reason": "Serhat (owner) explicitly ordered storing the binding video production standard 'DĀR AL TAWḤĪD | CINEMA – Verbindlicher Produktionsstandard' (Stand 10.12.2026) in the repo as a binding rule and referencing it in AGENTS.md. Scope: only docs/dar-al-tawhid-cinema-produktionsstandard-20261210.md (new) and a short reference in AGENTS.md. globalLock stays on. No site content, app, push, OneSignal, Kids or workflow change.",
+      "paths": [
+        "AGENTS.md",
+        "docs/dar-al-tawhid-cinema-produktionsstandard-20261210.md"
+      ],
+      "expiresAt": "2027-12-31T23:59:59+01:00"
     }
   ],
   "enabled": true

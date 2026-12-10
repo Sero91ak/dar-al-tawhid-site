@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1487";
+const CACHE_NAME="dar-al-tawhid-kids-v1488";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -128,6 +128,7 @@ const CORE_PRECACHE=[
   "/kids/story-hub.css?v=12",
   "/kids/story-album-player.css?v=2",
   "/kids/kids-ipad-wide-v1.css?v=2",
+  "/kids/kids-layout-fixes-v1488.css?v=1488",
   "/kids/kids-viewport-fit-v1.js?v=1",
   "/kids/stories-home-v1133.css?v=1152",
   "/kids/stories-home-v1138.css?v=1152",
@@ -228,7 +229,7 @@ const CORE_PRECACHE=[
   "/kids/dua-smart-learn.js?v=1312",
   "/kids/dua-learn-trilingual-v1282.css?v=1291",
   "/kids/dua-learn-elastic-v1286.css?v=1286",
-  "/kids/content-studio-feed.js?v=studio8",
+  "/kids/content-studio-feed.js?v=studio9",
   "/kids/icons/icon-192.png?v=logo28",
   "/kids/icons/icon-512.png?v=logo28",
   "/kids/icons/apple-touch-icon.png?v=logo28",
