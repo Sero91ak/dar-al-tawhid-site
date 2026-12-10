@@ -8,7 +8,7 @@ nur im Dashboard: https://supabase.com/dashboard/project/djyfkttjbdraynuxrzno
 - Link führt auf `http://localhost:3000` (Site URL nicht gesetzt) → Anmeldung bricht ab,
 - höchstens **2 Mails pro Stunde** für das ganze Projekt, und laut Supabase nur an Adressen von Team-Mitgliedern.
 
-## A · Sofort (5 Minuten, ohne neues Konto)
+## A · Grundeinstellungen (erledigt am 10.12.2026, hier zum Nachlesen)
 1. **Authentication → URL Configuration**
    - Site URL: `https://dar-al-tawhid.de/kids/eltern-konto.html`
    - Redirect URLs hinzufügen: `https://dar-al-tawhid.de/kids/**` und `https://dar-al-tawhid-kids-creator.sero91ak.workers.dev/kids/**`
@@ -29,17 +29,19 @@ nur im Dashboard: https://supabase.com/dashboard/project/djyfkttjbdraynuxrzno
 ```
 3. **Authentication → Sign In / Providers → Email:** „Email OTP Expiration“ = `900` (15 Minuten).
 
-Danach funktioniert die Anmeldung auf `https://dar-al-tawhid.de/kids/eltern-konto.html` für deine eigenen Adressen (Team-Mitglieder).
+Mit dem eigenen Absender (Abschnitt B) funktioniert die Anmeldung für beliebige Eltern-Adressen.
 
-## B · Für echte Eltern (eigener Absender, nötig wegen 2 Mails/Stunde und Team-Beschränkung)
-Kurzfassung von `EMAIL-SETUP-SERHAT.md` (Schlüssel nur selbst in den Dashboards eintragen, nie im Chat):
-1. resend.com: Konto anlegen, Domain `dar-al-tawhid.de` (Region EU) hinzufügen.
-2. Cloudflare → dar-al-tawhid.de → DNS: die von Resend angezeigten Einträge (DKIM `resend._domainkey`, MX + SPF auf `send`) anlegen, Proxy aus. Zusätzlich TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:dar.al.tauhid91@gmail.com`.
-3. Resend: „Verify DNS Records“, API-Key mit „Sending access“ nur für diese Domain anlegen.
-4. Supabase → Authentication → Emails → SMTP Settings: Host `smtp.resend.com`, Port `465`, Benutzer `resend`, Passwort = der Resend-Key, Absender `noreply@dar-al-tawhid.de`, Name `DĀR AL TAWḤĪD KIDS`.
-5. Supabase → Authentication → Rate Limits: E-Mails pro Stunde auf `100`.
-6. Optional: Cloudflare Email Routing `noreply@dar-al-tawhid.de` → `dar.al.tauhid91@gmail.com` (damit Antworten ankommen; Supabase hat kein Reply-To-Feld).
+## B · Aktuelles Setup: Versand über Gmail-SMTP (umgesetzt am 10.12.2026)
+Eingestellt per Supabase-Management-API (`PATCH /v1/projects/djyfkttjbdraynuxrzno/config/auth`), keine Geheimnisse im Repo:
+- SMTP: Host `smtp.gmail.com`, Port `587`, Benutzer und Absender `dar.al.tauhid91@gmail.com`, Absendername `TAWḤĪD Kids`.
+- Das Passwort ist ein Google-App-Passwort (Konto `dar.al.tauhid91@gmail.com`, 2-Schritt-Bestätigung nötig). Es steht **nur** im Supabase-Dashboard (Authentication → Emails → SMTP) und in der Umgebungsvariable `KIDS_GMAIL_SMTP_APP_PASSWORD` der Agenten-Box. Nie in Chat oder Repo. Erneuern: https://myaccount.google.com/apppasswords.
+- Rate-Limit: 30 E-Mails pro Stunde (Gmail erlaubt etwa 500 pro Tag); pro Adresse mindestens 60 s Abstand.
+- Site URL `https://dar-al-tawhid.de/kids/eltern-konto.html`; Redirect-URLs `https://dar-al-tawhid.de/kids/**` und `https://dar-al-tawhid-kids-creator.sero91ak.workers.dev/kids/**`.
+- OTP-Ablauf 900 s, Code 8-stellig.
+- Deutsche Templates für Magic Link, Confirm signup, Recovery und Reauthentication, jeweils mit Hinweis: „Falls diese Mail im Spam-Ordner gelandet ist, markiere sie bitte als ‚Kein Spam‘ …“.
+- Vorherige Werte (Supabase-Standard: kein SMTP, Site URL `http://localhost:3000`, OTP 3600 s, 2 Mails pro Stunde, englische Templates) liegen in der Sicherung der Box unter `/workspace/kids-email-smtp/` (ohne Geheimnisse).
+
+Bekannte Einschränkung: Mails über Gmail-SMTP kommen bei manchen Empfängern im Spam-Ordner an (keine eigene Domain-Authentifizierung). Deshalb steht der Spam-Hinweis in den Mails und auf der Seite. Später besser: eigener Absender auf `dar-al-tawhid.de` (SPF/DKIM), zum Beispiel über IONOS-Postfach oder einen Mail-Dienst mit Domain-Verifizierung.
 
 ## Danach
-Kurz Bescheid geben: dann wird die Seite hinter dem Elterntor der Kids-App verlinkt (dafür müssen auch
-Datenschutzseite und App-Store-Datenschutzangaben angepasst werden: „E-Mail-Adresse der Eltern, nur für die Anmeldung“).
+Die Seite ist ab SW v1491 im Bereich „Eltern“ (hinter dem Elternschutz) verlinkt: „Eltern-Konto per E-Mail“. Datenschutzseite ergänzt. Noch offen für den App Store: In App Privacy zusätzlich „E-Mail-Adresse · App-Funktionalität · nicht mit Tracking verknüpft“ angeben.

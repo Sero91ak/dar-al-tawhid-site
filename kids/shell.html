@@ -3366,7 +3366,7 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority{
           <div class="parent-progress-stat"><strong id="parentQuizCorrect">0</strong><span>Quizfragen richtig</span></div>
           <div class="parent-progress-stat"><strong id="parentTodayDone">0/3</strong><span>Heute geschafft</span></div>
         </div>
-        <p class="parent-note">Der Lernstand bleibt auf diesem Gerät. Es gibt keine Konten und keine Übertragung.</p>
+        <p class="parent-note">Der Lernstand bleibt auf diesem Gerät. Ein Eltern-Konto per E-Mail ist freiwillig und überträgt keinen Lernstand.</p>
       </div>
 
 
@@ -3383,6 +3383,13 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority{
         <a class="kids-support-link kids-support-link-parent" href="mailto:dar.al.tauhid91@gmail.com?subject=DAR%20AL%20TAWHID%20KIDS%20-%20Support&amp;body=As-salamu%20alaykum%2C%0Ameine%20Frage%20zur%20App%3A%0A%0ABitte%20keine%20pers%C3%B6nlichen%20Daten%20von%20Kindern%20senden." aria-label="DĀR AL TAWḤĪD KIDS Support per E-Mail kontaktieren" data-parent-gate="support">Fragen oder Hilfe? Support kontaktieren</a>
         <a class="kids-support-link kids-support-link-parent" href="/kids/datenschutz.html" id="kidsPrivacyLink" aria-label="Datenschutzerklärung für Eltern öffnen">Datenschutzerklärung für Eltern</a>
         <p class="kids-support-privacy">Support: dar.al.tauhid91@gmail.com · Bitte keine sensiblen Daten von Kindern per E-Mail senden.</p>
+      </div>
+
+      <div class="parent-card" id="kidsParentEmail">
+        <div class="label-row"><strong>Eltern-Konto per E-Mail</strong><span style="color:var(--gold);font-size:12px">FREIWILLIG</span></div>
+        <p class="parent-note">Optional: Melde dich mit der E-Mail-Adresse der Eltern an, ohne Passwort, mit einem Code. Unter dem Konto lassen sich Kinderprofile anlegen. Die App funktioniert auch ohne Konto.</p>
+        <a class="kids-support-link kids-support-link-parent" href="/kids/eltern-konto.html" id="kidsParentEmailLink" aria-label="Eltern-Konto per E-Mail öffnen">Eltern-Konto per E-Mail</a>
+        <p class="parent-note">Keine Mail? Bitte auch im Spam-Ordner nachsehen.</p>
       </div>
 
     </section>
@@ -7084,7 +7091,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1490",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1491",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});

@@ -134,7 +134,12 @@ function server(){
   // Store-Vertrag: die Kids-Hüllen laden das Modul nicht und enthalten keine Server-Aufrufe
   for (const f of ["kids/start.html", "kids/index.html", "kids/shell.html"]) {
     const html = fs.readFileSync(f, "utf8");
-    assert.ok(!html.includes("kids-parent-account") && !html.includes("eltern-konto"), f + " darf das Elternkonto nicht einbinden");
+    assert.ok(!html.includes("kids-parent-account"), f + " darf das Elternkonto-Modul nicht laden");
+    // Freigabe Owner 10.12.2026: genau ein Link auf die Seite, nur im Bereich "Eltern" (Elternschutz), kein Aufruf aus der Hülle
+    const links = html.match(/eltern-konto/g) || [];
+    assert.equal(links.length, 1, f + ": genau ein Verweis auf eltern-konto");
+    const parents = html.slice(html.indexOf('id="view-parents"'), html.indexOf("</main>"));
+    assert.ok(parents.includes('href="/kids/eltern-konto.html"'), f + ": Link nur im Eltern-Bereich");
   }
   // Seite: Skripte parsen, Gate vorhanden, kein innerHTML mit Nutzerdaten
   const page = fs.readFileSync("kids/eltern-konto.html", "utf8");
