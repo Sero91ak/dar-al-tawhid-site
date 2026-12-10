@@ -10146,6 +10146,24 @@
         "docs/dar-al-tawhid-cinema-produktionsstandard-20261210.md"
       ],
       "expiresAt": "2026-12-17T23:59:59+01:00"
+    },
+    {
+      "id": "kids-email-connection-20261210",
+      "at": "2026-12-10T12:40:00+01:00",
+      "approvedBy": "owner-serhat-explicit-pt72u-20261210",
+      "reason": "Serhat (owner, pt72u: 'Geh alles durch, verbesser es, ich überlass dir alles.') delegated the TAWHID KIDS email connection. Scope: parent account page and client (email code or link login, resend, forgot-PIN help), its test, applied additive migration records and setup docs. Kids shells (start/index/shell), kids/data, push, OneSignal and workflows untouched.",
+      "paths": [
+        "kids/eltern-konto.html",
+        "kids/kids-parent-account-v1.js",
+        "kids/tools/test-kids-parent-account-v1.cjs",
+        "kids/recovery/db/20261210_parent_accounts_applied.sql",
+        "kids/recovery/db/20261210_acct_email_pin_reset_applied.sql",
+        "kids/recovery/EMAIL-SCHRITTE-SUPABASE.md",
+        "kids/recovery/EMAIL-SETUP-SERHAT.md",
+        "kids/recovery/PARENT-ACCOUNT-STAGING.md",
+        "content/admin/change-scope-lock.json"
+      ],
+      "expiresAt": "2026-12-24T23:59:59+01:00"
     }
   ],
   "enabled": true

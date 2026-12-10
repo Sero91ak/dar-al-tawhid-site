@@ -16,7 +16,9 @@ function server(){
     const auth = init.headers.Authorization;
     st.calls.push({ method: init.method, path: u.pathname + u.search, auth, body });
     if (u.pathname === "/auth/v1/otp") {
+      st.lastRedirect = u.searchParams.get("redirect_to");
       if (st.rateLimit) return res(429, { msg: "rate" });
+      if (st.notAuthorized) return res(400, { error_code: "email_address_not_authorized" });
       if (st.down) throw new Error("offline");
       st.codes[body.email] = "123456"; // neutral: gleiche Antwort für neue und bekannte Adressen
       return res(200, {});
@@ -50,7 +52,8 @@ function server(){
   // Host-Schalter: nur Test-Hosts
   assert.equal(M.isEnabledHost("dar-al-tawhid-kids-creator.sero91ak.workers.dev"), true);
   assert.equal(M.isEnabledHost("localhost"), true);
-  for (const h of ["dar-al-tawhid.de", "www.dar-al-tawhid.de", "evil.com", "workers.dev.evil.com", ""]) assert.equal(M.isEnabledHost(h), false, h);
+  assert.equal(M.isEnabledHost("dar-al-tawhid.de"), true);
+  for (const h of ["evil.com", "workers.dev.evil.com", "dar-al-tawhid.de.evil.com", ""]) assert.equal(M.isEnabledHost(h), false, h);
   assert.equal(M.normalizeEmail(" Eltern@Example.DE "), "eltern@example.de");
   for (const bad of ["", "a", "a@b", "a b@c.de", "<x>@c.de", "a@@c.de", "a@c"]) assert.equal(M.normalizeEmail(bad), "", bad);
 
@@ -64,9 +67,11 @@ function server(){
   // Code anfordern: neutral + Client-Abkühlzeit
   assert.deepEqual(await api.requestCode("Eltern@Example.de"), { ok: true });
   assert.equal(st.calls[0].body.email, "eltern@example.de");
+  assert.equal(st.lastRedirect, "https://dar-al-tawhid.de/kids/eltern-konto.html");
   assert.deepEqual(await api.requestCode("eltern@example.de"), { ok: false, error: "wait" });
   t += 46000;
   st.rateLimit = true; assert.deepEqual(await api.requestCode("eltern@example.de"), { ok: false, error: "rate_limited" }); st.rateLimit = false;
+  t += 46000; st.notAuthorized = true; assert.deepEqual(await api.requestCode("eltern@example.de"), { ok: false, error: "send_failed" }); st.notAuthorized = false;
   t += 46000; st.down = true; assert.deepEqual(await api.requestCode("eltern@example.de"), { ok: false, error: "network" }); st.down = false;
 
   // Falscher/ungültiger Code
@@ -104,6 +109,16 @@ function server(){
   assert.equal(storage.getItem("dar-kids-parent-session-v1"), null);
   assert.deepEqual(await api.listChildren(), { ok: false, error: "session" });
 
+  // Anmeldelink aus der E-Mail (#access_token=...)
+  const tok = "h." + Buffer.from(JSON.stringify({ sub: st.uid, email: "link@example.de" })).toString("base64url") + ".s";
+  assert.deepEqual(api.consumeRedirect(""), { ok: false, error: "none" });
+  assert.deepEqual(api.consumeRedirect("#error=access_denied&error_code=otp_expired&error_description=x"), { ok: false, error: "link_expired" });
+  assert.equal(api.isLoggedIn(), false);
+  assert.deepEqual(api.consumeRedirect("#access_token=" + tok + "&expires_in=3600&refresh_token=r9&token_type=bearer&type=magiclink"), { ok: true });
+  assert.equal(api.email(), "link@example.de");
+  assert.equal((await api.listChildren()).ok, true);
+  await api.signOut();
+
   // Konto löschen
   t += 46000; await api.requestCode("eltern@example.de"); await api.verifyCode("eltern@example.de", "123456");
   assert.deepEqual(await api.deleteAccount(), { ok: true });
@@ -126,6 +141,9 @@ function server(){
   for (const b of page.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) if (!/\bsrc=/.test(b[1])) new vm.Script(b[2]);
   assert.match(page, /isEnabledHost\(location\.hostname\)/);
   assert.ok(!/innerHTML/.test(page));
+  assert.match(page, /consumeRedirect\(location\.hash\)/);
+  assert.match(page, /PIN oder Passwort vergessen\?/);
+  assert.ok(!/Serhat/i.test(page), "kein Inhabername in der UI");
   assert.match(page, /noindex/);
   console.log("kids parent account v1: all tests passed");
 })().catch(e => { console.error(e); process.exit(1); });
