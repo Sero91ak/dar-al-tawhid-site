@@ -163,6 +163,72 @@ Private Prüffassung ist keine öffentliche Veröffentlichung. Nur die genehmigt
 
 **Prüfung:** Vor jeder Freigabe einmal mit Kopfhörern und einmal mit dem Handylautsprecher anhören.
 
+## 12 | Motion & Sound Regel (Serhat-Videos) · Ergänzung
+
+**Stand: Ergänzung 10.12.2026.** Ausschließlich für Serhat Abu Malik. Der bestehende Adobe-Workflow, der Scan-Bild-Stil, das Layout, Logo und Signatur werden weitergeführt. Abschnitte 01–11 und Sarahs Regeln bleiben unverändert. Die folgenden Werte präzisieren die Anwendung in Serhats Szenen; Glanz und Bling bleiben an Abschnitt 11 gebunden.
+
+### 12.0 | Grundsatz
+Die Regeln ergänzen den bestehenden Produktionsstandard; sie sind keine neue Farbwelt und kein Ersatz für die freigegebenen Vorlagen.
+
+### 12.1 | Grundprinzip
+Die Stimme trägt das Video. Bewegung dient der Aussage: jedes gezielt gesetzte Bildereignis erhält eine passende Bewegung, wichtige Ereignisse einen synchronen Klang. Etwa alle 4–8 Sekunden folgt eine sichtbare Änderung (Einblenden, Zeichnen, Wandern oder Szenenwechsel), ohne Lesezeit zu kürzen. Die ersten drei Sekunden zeigen die Kernaussage; kein langes Intro. Kein Ruckeln, Springen oder unbeabsichtigtes Hängenbleiben.
+
+### 12.2 | Markenzeichen (fest)
+In den laufenden Szenen bleiben Original-Logo/Icon und „by Serhat Abu Malik“ orts- und größenfest, ohne eigene Animation. Ihre eigenen gesperrten Safe Areas bleiben verbindlich; nur der allgemeine 10-%-Rand aus 12.12 gilt für diese beiden Blöcke nicht. Die freigegebene Intro-/Signaturanimation nach Abschnitt 06 bleibt davon unberührt.
+
+### 12.3 | Hereinkommen (IN)
+Text: 20–30 px von unten, Deckkraft 0 → 100 %, 400–600 ms, am Ende sanft abbremsen. In After Effects (AE) Easing im Kurveneditor einstellen; F9 setzt Easy Ease, nicht automatisch ein Überschwingen. Optional etwa 5 % kontrolliertes Nachfedern ohne sichtbaren Sprung. Lange Zitate satz- oder wortweise aufbauen, nie auf einmal. Symbole (Waage, Lampe, Sanduhr, Schlüssel, Rahmen) und Linien als Formebenen mit „Pfade trimmen“: Ende 0 → 100 %, 0,8–1,5 s, Easy Ease. Goldlinien weich leuchten lassen (Glow oder Schein nach außen). Bei abstrakten Belegmotiven Symbole und Lichtpunkte statt Strichmännchen.
+
+### 12.4 | Namen und Sprecher
+Kleine, gesperrte Kopfzeile in Großschrift (z. B. „DER PROPHET SAGTE“). Name und Ehrenformel bleiben vollständig und blenden weich ein. Ein dezenter goldener Schimmer kann 0,6–0,8 s über den Namen laufen. Ein leiser Glanzklang dazu ist nur nach ausdrücklicher Freigabe und an den in Abschnitt 11 erlaubten Stellen zulässig.
+
+### 12.5 | Untertitel Wort für Wort
+Bei Wort-Hervorhebung bleibt der lesbare Untertitel in seiner festen Zone stehen. Das gesprochene Wort hell (Weiß/Gold), die übrigen Wörter gedämpft grau, aber kontrastreich. Die Hervorhebung wechselt exakt nach geprüften Wortzeitmarken, ohne Springen oder hektische Karaoke-Optik. Premiere-Transkription als Ausgangspunkt; fortlaufende Hervorhebung in einem lesbaren Satzblock per Grafik-Keyframes oder geprüfter AE-Vorlage. Premières dokumentierte Einwort-Untertitel zeigen einzelne Wörter nacheinander und sind nicht derselbe Effekt. Arabischen Text bei Bedarf entlang der richtigen Leserichtung wortweise mit einem leuchtenden Stift führen.
+
+### 12.6 | Gehen (OUT)
+Text driftet 10–15 px nach oben und blendet über 300–400 ms aus (Ease In). Symbole weich auflösen oder durch Überblendung/Morph ins nächste Motiv führen. Kein hartes Verschwinden, außer als bewusst gesetzter Akzent innerhalb einer Szene.
+
+### 12.7 | Wechseln (Übergänge)
+Zwischen Szenen keine harten Schnitte. Standard ist eine weiche Überblendung von 1,0–1,5 s mit ausreichenden Clip-Reserven. Premiere: Cross Dissolve als Ausgangspunkt (etwa 1 s); in AE über Deckkraft-Keyframes mit Easy Ease kontrollieren. Ein eingesetzter kurzer Whoosh sitzt genau in der Mitte der Blende, nicht bei Textelementen oder unter statischen Bildern.
+
+### 12.8 | Bewegung mit Gewicht
+Die Waage kippt um einen physisch sinnvollen Drehpunkt, schwingt ein- bis zweimal abnehmend nach und kommt zur Ruhe. In AE Ankerpunkt auf den Drehpunkt legen und Drehung mit Keyframes und Easing animieren. Gold/Weiß betonen Wahrheit und Gutes; Rot markiert Negatives. Freigegebene rote Original-Siegel bleiben unverändert.
+
+### 12.9 | Scans und Hervorhebung
+Originalscan nach Abschnitt 07; keine Kapsel. Sanfter Annäherungsschub von 3–5 % über die Szene ist ein Richtwert und ersetzt weder den bei kleinem Druck notwendigen Lesefokus noch die weiche Rückkehr in die Scan-Zone. Warmes Papier und weiche Vignette nur in separaten Ebenen, ohne Wortlaut, Lesbarkeit oder Belegcharakter zu verändern. Nur behandelte Passage markieren: goldener Lichtstreifen (0,8–1,2 s), danach weicher Marker bei etwa 60 % Deckkraft im Modus „Multiplizieren“; alternativ Leselampen-Maske mit 20–25 % weicher Abdunklung außerhalb des Ausschnitts. Leiser Stiftklang nur bei sichtbarem Zeichnen, Papier nur bei sichtbarer Papierbewegung; beim reinen Scan-Ein-/Ausfahren der dezente Wind-Swish gemäß den bisherigen Scan-Regeln.
+
+### 12.10 | Atmosphäre
+Wenige langsame Goldstaub-Partikel, maximal 50 % Deckkraft, „Negativ multiplizieren“ (Screen); AE CC Particle World oder lizenzierter Stock-Loop. Partikel verdecken keinen Text. Kurze Einblendung aus Schwarz, damit die Kernaussage in den ersten drei Sekunden sichtbar ist; am Ende weich ins Schwarz ausblenden.
+
+### 12.11 | Klang (Sound Design)
+Keine Dauermusik; allenfalls ein sehr leiser Raumton. Whoosh nur an Szenenwechseln (0,3–0,6 s). Riser setzt 1–2 s vor dem Schlüsselsatz ein und endet auf dessen Beginn. Ein weicher, kurz verhallender tiefer Bassakzent ist höchstens einmal auf der Kernaussage möglich; kein harter Hit, Impact oder Knall. Glanz/Bling nur bei ausdrücklicher Freigabe nach Abschnitt 11 und dann höchstens 1–2 Mal pro Video, sehr leise. Papier/Stift nur bei passendem sichtbaren Ereignis nach 12.9. Alle Klänge bildgenau setzen und unter der Stimme per Ducking absenken. Endmix: −16 LUFS integriert, True Peak unter −1 dBTP (nicht Sample Peak in dBFS), 48 kHz Stereo.
+
+### 12.12 | Layout
+Texte und Scan in ihren eigenen Sicherheitszonen; mindestens 10 % Rand, bei Plattform-Bedienelementen nach Vorlage mehr. Logo und Signatur nach 12.2. Keine Überlappungen oder abgeschnittenen Inhalte. Quelle natürlich erzählen und genaue Fundstelle klein, ruhig und kompakt einblenden. Die Endkarte verwendet dasselbe Original-App-Icon für iOS und Android und das eigene Original-Logo für Apple TV; Badges und alle übrigen Vorgaben aus Abschnitt 10 bleiben bestehen.
+
+### 12.13 | Welche Adobe-App wofür
+- **After Effects (Desktop):** [Pfade trimmen](https://helpx.adobe.com/after-effects/desktop/drawing-painting-and-paths/shapes-and-shape-attributes/shape-attributes-paint-operations-path.html), [Easy Ease (F9)](https://helpx.adobe.com/after-effects/desktop/get-started/keyboard-shortcuts/keyboard-shortcuts-reference.html), Glow, [CC Particle World](https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/cycore-plugins.html), Ankerpunkt/Dreh-Keyframes.
+- **Premiere Pro (Desktop):** Schnitt, Überblendungen, Lumetri, [Auto-Ducking](https://helpx.adobe.com/premiere/desktop/add-audio-effects/adjust-volume-and-levels/automatically-duck-audio.html) und [Untertitel](https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-captions.html). [Einwort-Untertitel](https://helpx.adobe.com/premiere/desktop/add-text-images/insert-captions/create-single-word-captions.html) nicht mit der Wort-Hervorhebung aus 12.5 verwechseln. [Auto Reframe](https://helpx.adobe.com/premiere/desktop/add-video-effects/commonly-used-effects/add-auto-reframe-effect-to-a-clip.html) nur als Ausgangspunkt; Hochformat und Safe Areas eigenständig setzen und prüfen.
+- **Photoshop (Desktop/Web):** Freisteller, Papiertextur, Marker-Ebene und Leselampen-Maske; [Funktionsvergleich](https://helpx.adobe.com/photoshop/web/get-set-up/learn-the-basics/compare-photoshop-web-and-desktop-features.html) prüfen, Desktop nutzen, wenn etwas im Web fehlt.
+- **Illustrator (Desktop/Web-Beta):** originale Vektor-Symbole zeichnen; [Web-Version](https://helpx.adobe.com/illustrator/web/get-set-up/learn-the-basics/overview.html) nach Funktionsumfang und Verfügbarkeit; Desktop für den AE-Handoff bevorzugen.
+- **Adobe Express (Web/App):** kurze Social-Clips und [vorhandene Soundeffekte](https://helpx.adobe.com/express/web/audio-and-animation/sound-effects.html); Lizenz und Tarif des konkreten Assets prüfen.
+- **Firefly (Web):** [Generate Sound Effects](https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-audio/text-to-sound-effects.html) gezielt bei Bedarf. Adobes [Credit-Übersicht](https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html) nennt für 48 kHz 10 Credits pro Generierung; kein pauschal kostenloses Tageskontingent für diese Funktion voraussetzen. Zuerst eigene oder bereits lizenzierte Klänge nutzen; Tarif, tatsächlichen Verbrauch und Freigabe vor jeder Generierung prüfen.
+- **Adobe Podcast (Web):** [Enhance Speech](https://helpx.adobe.com/podcast/adobe-podcast-faq.html) bei Bedarf testen, Originalstimme erhalten und Ergebnis gegenhören. Limits und Funktionen nach [Tarif](https://podcast.adobe.com/de/plans) prüfen.
+- **Media Encoder (Desktop):** H.264, an Motiv und Zielgröße angepasste Bitrate, [Lautheitskorrektur mit True-Peak-Limit](https://helpx.adobe.com/media-encoder/desktop/encoding-and-exporting/automatic-loudness-correction.html). Endwerte am tatsächlichen Export nachmessen, nicht nur den Voreinstellungsnamen prüfen.
+
+### 12.14 | Arbeitsweise und Ablauf pro Video
+Text, Scan, Marker, Symbole, Partikel, Logo und Signatur auf eigenen Ebenen halten.
+1. Skript und Stimme abschließen.
+2. Scans in Photoshop vorbereiten; Freisteller, Textur und Marker getrennt.
+3. Symbole in Illustrator anlegen.
+4. Motion in After Effects: Hereinkommen, Gehen, Zeichnen, Goldstaub.
+5. In Premiere Pro schneiden, mischen und Untertitel setzen.
+6. Cue-Liste abgleichen: Zeit · Bildereignis · Bewegung · Klang.
+7. Exportieren und Endprüfung durchführen.
+
+### 12.15 | Endprüfung
+Gesamtexport auf harte Szenenschnitte, Ruckeln, abgeschnittene Texte, stabile Markenpositionen und jede unterlegte Tonspur prüfen. Stimme bleibt überall verständlich. Auf Handy und Fernseher ansehen; auf beiden Geräten mit Kopfhörern und über Lautsprecher gegenhören. Erst dann als fertig markieren.
+
 Kopierbarer Startauftrag:
 
 ```text
