@@ -121,3 +121,4 @@ Neue nummerierte Quellenlinks gehören immer in `q/<nummer>/`.
 
 | `q/73` | ʿAqīdah · Qurʾān und Muṣḥaf | Salām Abū al-Mundhir; ʿAmr ibn Dīnār; Ǧaʿfar aṣ-Ṣādiq; Ibn al-Mubārak; Isḥāq; Aḥmad; al-Buḫārī; aṭ-Ṭabarī | Unerschaffene Offenbarung, erschaffene Schreibmittel; getrennte Āṯār, neun Sprachen, vier Lernfragen je Sprache. |
 | `q/74` | ʿAqīdah · Weder sicher noch verzweifelt | `ʿAbdullāh ibn Masʿūd` | Āṯar mawqūf: die größten der großen Sünden sind Shirk, Sicherheit vor Allahs List, Verzweiflung an Seiner Barmherzigkeit und Aufgeben der Hoffnung auf Seine Erleichterung. ʿAbd ar-Razzāq 10/459–460 Nr. 19701; al-Haythamī 1/104: Isnād ṣaḥīḥ; Ibn Kathīr: ṣaḥīḥ bis zu ihm; aṭ-Ṭabarī-Wortlaute getrennt. |
+| `q/75` | Tazkiyah · Wenn das Herz rein wird | `Ibn al-Qayyim al-Jawziyyah` | Direkte Werksstelle in al-Fawāʾid, S. 149: Ikhlāṣ, Menschenlob und Gier kommen nur zusammen wie Wasser und Feuer. Kein Ḥadīṯ und kein Āṯar; neun Sprachen und vier Lernfragen je Sprache. |

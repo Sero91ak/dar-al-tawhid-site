@@ -155,6 +155,17 @@
   ],
   "unlockedScopes": [
     {
+      "id": "q75-ibn-qayyim-ikhlas-owner-20261211",
+      "at": "2026-12-11T21:50:00.000Z",
+      "approvedBy": "owner-serhat-explicit-q75-post-20261211",
+      "reason": "Serhat ordered the next free source card from Q75 for Ibn al-Qayyim on ikhlas, praise and greed, nine languages, the Tazkiyah learning page and the adult post in the repo. This unlock covers only the new locale manifest. globalLock stays on. No OneSignal send, no push-system code, Kids, prayer or Qibla change.",
+      "paths": [
+        "assets/q75-locales.json"
+      ],
+      "expiresAt": "2026-12-18T23:59:59.000Z"
+    },
+
+    {
       "id": "kids-public-install-unlock-20261211",
       "at": "2026-12-11T18:00:00.000Z",
       "approvedBy": "owner-explicit-kids-install-unlock-20261211",
