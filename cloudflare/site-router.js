@@ -222,24 +222,6 @@ async function kidsApkLocation() {
 }
 
 async function kidsApkDownload(request, env) {
-  try {
-    const fileUrl = new URL(request.url);
-    fileUrl.pathname = "/download/files/tawhid-kids-android.apk";
-    fileUrl.search = "";
-    const asset = await env.ASSETS.fetch(new Request(fileUrl.toString(), { method: "GET" }));
-    if (asset && asset.ok) {
-      const headers = new Headers();
-      headers.set("Content-Type", "application/vnd.android.package-archive");
-      headers.set("Content-Disposition", 'attachment; filename="tawhid-kids-android.apk"');
-      const len = asset.headers.get("Content-Length");
-      if (len) headers.set("Content-Length", len);
-      headers.set("Cache-Control", "public, max-age=300");
-      headers.set("X-Content-Type-Options", "nosniff");
-      headers.set("X-Dar-Surface", "official-tawhid-kids-apk");
-      if (request.method === "HEAD") return new Response(null, { status: 200, headers });
-      return new Response(asset.body, { status: 200, headers });
-    }
-  } catch (error) {}
   let location = "";
   try {
     location = await kidsApkLocation();
@@ -259,6 +241,24 @@ async function kidsApkDownload(request, env) {
       }
     });
   }
+  try {
+    const fileUrl = new URL(request.url);
+    fileUrl.pathname = "/download/files/tawhid-kids-android.apk";
+    fileUrl.search = "";
+    const asset = await env.ASSETS.fetch(new Request(fileUrl.toString(), { method: "GET" }));
+    if (asset && asset.ok) {
+      const headers = new Headers();
+      headers.set("Content-Type", "application/vnd.android.package-archive");
+      headers.set("Content-Disposition", 'attachment; filename="tawhid-kids-android.apk"');
+      const len = asset.headers.get("Content-Length");
+      if (len) headers.set("Content-Length", len);
+      headers.set("Cache-Control", "public, max-age=300");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("X-Dar-Surface", "official-tawhid-kids-apk");
+      if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+      return new Response(asset.body, { status: 200, headers });
+    }
+  } catch (error) {}
   const body = "TAWḤĪD KIDS Android-APK ist noch nicht veröffentlicht. Nach dem Merge muss der Workflow „DAR Android · TAWḤĪD KIDS Native Build“ auf main erfolgreich signieren. Danach veröffentlicht „DAR Android · TAWḤĪD KIDS öffentliche APK“ die Datei tawhid-kids-android.apk. Erst dann lädt /kids.apk diese Datei.\n";
   return new Response(request.method === "HEAD" ? null : body, {
     status: 404,
@@ -310,7 +310,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffe6a7;outline-offset:3p
 <p class="eyebrow">TAWḤĪD KIDS · ANDROID</p>
 <h1>Kinder-App installieren</h1>
 <p class="intro">Auf Android lädt dieser Button die signierte TAWḤĪD-KIDS-APK. Die App öffnet den Kinderbereich direkt. iPhone und iPad nutzen den App Store.</p>
-<a class="link" id="apk" href="/kids.apk" style="background:linear-gradient(120deg,#f3d7a0,#d7b36a);color:#1a140c;border:0">APK herunterladen</a>
+<a class="link" id="apk" href="/kids.apk" style="background:linear-gradient(120deg,#f3d7a0,#d7b36a);color:#1a140c;border:0">Installieren</a>
 <p id="status" role="status" aria-live="polite">Die Datei kommt aus dem offiziellen Release, sobald er veröffentlicht ist.</p>
 <a class="link" id="store" href="${store}">Im App Store laden</a>
 <a class="link" href="/?page=downloads">Zurück zu den Downloads</a>
@@ -320,7 +320,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffe6a7;outline-offset:3p
 "use strict";
 var status=document.getElementById("status");
 var android=/\\bAndroid\\b/i.test(String(navigator.userAgent||""));
-if(android)status.textContent="Tippe auf APK herunterladen. Android öffnet danach die Installationsdatei.";
+if(android)status.textContent="Tippe auf Installieren. Android fragt danach, ob dieser Browser Apps installieren darf, und öffnet die Installation.";
 })();
 </script>
 </body>
@@ -1018,7 +1018,7 @@ a,button,[role="button"],summary,[tabindex],label{-webkit-tap-highlight-color:tr
       root.innerHTML='<section class="dar-download-fallback"><div class="dar-download-fallback__intro"><small>DOWNLOADS</small><h1>DĀR AL TAWḤĪD als App nutzen.</h1><p>Android direkt als Web-App installieren.</p></div><div class="dar-download-fallback__grid">'+
         '<article class="dar-download-fallback__card"><div class="dar-download-fallback__head"><span class="dar-download-fallback__icon">'+androidLogoMarkup()+'</span><div><small>ANDROID · SMARTPHONE & TABLET</small><h2>Web-App installieren</h2></div></div><p>Die öffentliche DĀR AL TAWḤĪD Website lässt sich auf Android direkt wie eine App installieren. Keine APK nötig.</p><ol><li>In Chrome, Edge oder Samsung Internet öffnen.</li><li>Auf Web-App installieren tippen.</li><li>Der native Android-Installationsdialog erscheint direkt hier, sobald der Browser die Web-App freigegeben hat.</li></ol><button class="dar-download-fallback__btn" type="button" data-dar-pwa-install>Web-App installieren</button></article>'+
         '<article class="dar-download-fallback__card"><div class="dar-download-fallback__head"><span class="dar-download-fallback__icon">'+appleLogoMarkup()+'</span><div><small>APPLE · IPHONE & IPAD</small><h2>iOS-App</h2></div></div><p>Die offizielle iOS-App ist im Apple App Store erhältlich.</p><a class="dar-download-fallback__btn" href="https://apps.apple.com/de/app/id6805988753">Im App Store laden</a></article>'+
-        '<article class="dar-kids-dl" id="tawhid-kids-download" aria-label="TAWḤĪD KIDS"><img class="dar-kids-dl__art" src="/assets/promo/mehr-apps-reference-20261017.jpg?v=mehr-promo-crop-20261028" alt="" width="864" height="1536" decoding="async"><div class="dar-kids-dl__panel"><span class="dar-kids-dl__badge">Jetzt verfügbar</span><h2>TAWḤĪD KIDS</h2><p>Ein eigener Lernbereich für Kinder mit Qurʾān, Geschichten, Hören und Entdecken.</p><div class="dar-kids-dl__actions"><a class="dar-kids-dl__store" href="https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152" target="_blank" rel="noopener noreferrer">Im App Store</a><a class="dar-kids-dl__android" href="/kids.apk">APK herunterladen</a></div></div></article>'+
+        '<article class="dar-kids-dl" id="tawhid-kids-download" aria-label="TAWḤĪD KIDS"><img class="dar-kids-dl__art" src="/assets/promo/mehr-apps-reference-20261017.jpg?v=mehr-promo-crop-20261028" alt="" width="864" height="1536" decoding="async"><div class="dar-kids-dl__panel"><span class="dar-kids-dl__badge">Jetzt verfügbar</span><h2>TAWḤĪD KIDS</h2><p>Ein eigener Lernbereich für Kinder mit Qurʾān, Geschichten, Hören und Entdecken.</p><div class="dar-kids-dl__actions"><a class="dar-kids-dl__store" href="https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152" target="_blank" rel="noopener noreferrer">Im App Store</a><a class="dar-kids-dl__android" href="/kids.apk">Installieren</a></div></div></article>'+
         '</div></section>';
       applyPwaIcon(getPwaIconId(),false);
       if(typeof syncRouterInstallButtons==="function")syncRouterInstallButtons();
