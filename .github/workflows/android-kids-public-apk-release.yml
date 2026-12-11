@@ -1,0 +1,113 @@
+name: DAR Android · TAWḤĪD KIDS öffentliche APK
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful signed TAWḤĪD KIDS Android workflow run ID"
+        required: true
+        type: string
+      expected_commit:
+        description: "40 character SHA of the Kids Android native source build"
+        required: true
+        type: string
+      confirmation:
+        description: "Type KIDS-ANDROID-VEROEFFENTLICHEN"
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: dar-android-kids-public-releases
+  cancel-in-progress: false
+jobs:
+  public-kids-apk-release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Signierten Kids-Build und Freigabe prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(jq -r '.inputs.confirmation' "$GITHUB_EVENT_PATH")" == "KIDS-ANDROID-VEROEFFENTLICHEN" ]] || { echo "::error::Approval missing"; exit 1; }
+          run="$(jq -r '.inputs.source_run_id' "$GITHUB_EVENT_PATH")"
+          sha="$(jq -r '.inputs.expected_commit' "$GITHUB_EVENT_PATH")"
+          [[ "$run" =~ ^[0-9]{6,14}$ && "$sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Invalid source pin"; exit 1; }
+          info="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run")"
+          [[ "$(jq -r '.conclusion' <<< "$info")" == "success" ]] || { echo "::error::Native build failed"; exit 1; }
+          [[ "$(jq -r '.head_sha' <<< "$info")" == "$sha" ]] || { echo "::error::Build SHA mismatch"; exit 1; }
+          [[ "$(jq -r '.path' <<< "$info")" == ".github/workflows/android-kids-native-build.yml" ]] || { echo "::error::Wrong workflow"; exit 1; }
+          [[ "$(jq -r '.head_branch' <<< "$info")" == "main" ]] || { echo "::error::Build was not from main"; exit 1; }
+          number="$(jq -r '.run_number' <<< "$info")"
+          created="$(jq -r '.run_started_at' <<< "$info")"
+          [[ "$number" =~ ^[1-9][0-9]*$ && "$created" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*Z$ ]] || exit 1
+          echo "NATIVE_RUN=$run" >> "$GITHUB_ENV"
+          echo "NATIVE_SHA=$sha" >> "$GITHUB_ENV"
+          echo "NATIVE_VERSION_CODE=$number" >> "$GITHUB_ENV"
+          echo "NATIVE_BUILD_TIME=$created" >> "$GITHUB_ENV"
+
+      - name: Signierte Kids-APK holen
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/kids" "$RUNNER_TEMP/publish"
+          gh run download "$NATIVE_RUN" --repo "$GITHUB_REPOSITORY" --name tawhid-kids-android-signed-apk --dir "$RUNNER_TEMP/kids"
+          apk="$(find "$RUNNER_TEMP/kids" -type f -name app-release.apk -size +100000c -print -quit)"
+          [[ -n "$apk" ]] || { echo "::error::Signed Kids APK unavailable"; exit 1; }
+          cp "$apk" "$RUNNER_TEMP/publish/tawhid-kids-android.apk"
+          (cd "$RUNNER_TEMP/publish" && sha256sum tawhid-kids-android.apk > SHA256SUMS.txt)
+
+      - name: Signatur, Paket und Version prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          test -x "$sdk/apksigner" && test -x "$sdk/aapt"
+          apk="$RUNNER_TEMP/publish/tawhid-kids-android.apk"
+          "$sdk/apksigner" verify --verbose "$apk" > "$RUNNER_TEMP/apksigner.txt"
+          grep -q '^Verified' "$RUNNER_TEMP/apksigner.txt"
+          "$sdk/aapt" dump badging "$apk" > "$RUNNER_TEMP/aapt.txt"
+          read -r pkg code ver < <(python3 - "$RUNNER_TEMP/aapt.txt" <<'PY'
+          import re,sys
+          row=open(sys.argv[1],encoding="utf-8").readline()
+          def val(key):
+              match=re.search(r"\b"+key+r"='([^']+)'",row)
+              if match is None: raise SystemExit("Missing APK manifest field "+key)
+              return match.group(1)
+          print(val("name"),val("versionCode"),val("versionName"))
+          PY
+          )
+          [[ "$pkg" == "de.daraltawhid.kids" && "$ver" == "1.0.$NATIVE_VERSION_CODE" && "$code" == "$NATIVE_VERSION_CODE" ]] || exit 1
+          echo "KIDS_VERSION=$ver" >> "$GITHUB_ENV"
+          echo "Verified signed TAWḤĪD KIDS APK: $pkg $ver"
+
+      - name: Öffentlichen Kids-Release veröffentlichen
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="android-kids-website-v1.$NATIVE_VERSION_CODE"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Official tag already used: $tag"
+            exit 1
+          fi
+          {
+            printf 'TAWḤĪD KIDS – signierte Android-App\n\n'
+            printf 'KIDS_VERSION=%s\n' "$KIDS_VERSION"
+            printf 'BUILD_CREATED_AT=%s\n\n' "$NATIVE_BUILD_TIME"
+            printf '%s\n' 'Android-Smartphone und Tablet: tawhid-kids-android.apk'
+            printf '%s\n' 'Prüfsummen: SHA256SUMS.txt'
+            printf '\nOriginal Android Build: %s\n' "$NATIVE_RUN"
+            printf 'Original Native Commit: %s\n\n' "$NATIVE_SHA"
+            printf '%s\n' 'Die Website-Route /kids.apk leitet erst auf diese Datei, sobald dieser Release existiert.'
+            printf '%s\n' 'Play Protect aktiviert lassen. Die digitale Signatur ist keine absolute Virenfrei-Garantie.'
+          } > "$RUNNER_TEMP/release-notes.md"
+          gh release create "$tag" \
+            "$RUNNER_TEMP/publish/tawhid-kids-android.apk" \
+            "$RUNNER_TEMP/publish/SHA256SUMS.txt" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "TAWḤĪD KIDS Android $KIDS_VERSION" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"
+          echo "Official download: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"

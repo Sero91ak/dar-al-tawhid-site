@@ -10210,6 +10210,26 @@
         "content/admin/change-scope-lock.json"
       ],
       "expiresAt": "2026-12-17T23:59:59+01:00"
+    },
+    {
+      "id": "tawhid-kids-android-apk-20261211",
+      "at": "2026-12-11T19:00:00+01:00",
+      "approvedBy": "owner-explicit-tawhid-kids-android-apk-like-adult-app",
+      "reason": "Owner asked for a real TAWḤĪD KIDS Android APK and for the public Android download buttons to open that installer. Scope is the new android-kids project, its GitHub Actions release workflows, the public download route and the existing Kids promo buttons. Kids data, boy/girl colors, Lernakademie and push lanes stay untouched. globalLock stays on.",
+      "paths": [
+        "android-kids/",
+        ".github/workflows/android-kids-native-build.yml",
+        ".github/workflows/android-kids-public-apk-release.yml",
+        ".github/workflows/verify-android-marketing.yml",
+        "cloudflare/site-router.js",
+        "download/",
+        "assets/dar-more-final-v15.js",
+        "assets/dar-more-v15.js",
+        "desktop-preview/dar-public-app-promo-v1.js",
+        "desktop-preview/index.html",
+        "content/admin/change-scope-lock.json"
+      ],
+      "expiresAt": "2027-06-30T23:59:59+01:00"
     }
   ],
   "enabled": true
