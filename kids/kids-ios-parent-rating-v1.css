@@ -1,0 +1,319 @@
+/* KIDS_IOS_PARENT_RATING_V1 — boy/girl surfaces via data-kr-theme.
+   Does not redefine .app[data-gender] palettes. */
+#kidsIosRatingSheet,
+#kidsIosRatingGate,
+#kidsIosRatingCard,
+#kidsIosRatingNote{
+  --kr-accent:#e5c47d;
+  --kr-accent-rgb:229,196,125;
+  --kr-text:#f7efdc;
+  --kr-muted:rgba(247,239,220,.82);
+  --kr-panel:#0c2636;
+  --kr-panel-2:#123447;
+  --kr-on:#112536;
+  --kr-scrim:rgba(4,17,28,.78);
+  font-family:Fredoka,system-ui,-apple-system,sans-serif;
+}
+#kidsIosRatingSheet[data-kr-theme="girl"],
+#kidsIosRatingGate[data-kr-theme="girl"],
+#kidsIosRatingCard[data-kr-theme="girl"],
+#kidsIosRatingNote[data-kr-theme="girl"]{
+  --kr-accent:#f2b7c9;
+  --kr-accent-rgb:242,183,201;
+  --kr-text:#fff6f1;
+  --kr-muted:rgba(255,246,241,.84);
+  --kr-panel:#2d1c40;
+  --kr-panel-2:#482e58;
+  --kr-on:#2a1a3c;
+  --kr-scrim:rgba(26,12,40,.82);
+}
+#kidsIosRatingSheet,
+#kidsIosRatingGate{
+  position:fixed;
+  inset:0;
+  z-index:2147482400;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:
+    max(12px,env(safe-area-inset-top))
+    max(12px,env(safe-area-inset-right))
+    max(12px,env(safe-area-inset-bottom))
+    max(12px,env(safe-area-inset-left));
+  background:var(--kr-scrim);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+#kidsIosRatingGate{z-index:2147482600;align-items:center}
+#kidsIosRatingSheet[hidden],
+#kidsIosRatingGate[hidden],
+#kidsIosRatingNote[hidden]{display:none!important}
+#kidsIosRatingSheet .kr-panel,
+#kidsIosRatingGate .kr-panel{
+  box-sizing:border-box;
+  width:min(100%,520px);
+  max-height:min(92dvh,760px);
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  color:var(--kr-text);
+  background:
+    linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.03)),
+    var(--kr-panel);
+  border:1.5px solid rgba(var(--kr-accent-rgb),.62);
+  border-radius:28px;
+  padding:clamp(16px,3dvh,26px) clamp(16px,4vw,26px) clamp(14px,2.4dvh,22px);
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.45),
+    0 0 0 1px rgba(var(--kr-accent-rgb),.18),
+    0 0 42px rgba(var(--kr-accent-rgb),.28),
+    inset 0 1px rgba(255,255,255,.08);
+  animation:kr-rise .62s cubic-bezier(.16,1.2,.32,1) both;
+}
+@media(min-width:700px) and (orientation:landscape){
+  #kidsIosRatingSheet{align-items:center}
+  #kidsIosRatingSheet .kr-panel{width:min(100%,640px)}
+}
+.kr-eyebrow,
+.kr-card-eyebrow{
+  margin:0 0 6px;
+  font-size:11px;
+  letter-spacing:.14em;
+  font-weight:650;
+  color:var(--kr-accent);
+}
+#kidsIosRatingSheet .kr-title,
+#kidsIosRatingGate .kr-title{
+  margin:0 0 8px;
+  font-size:clamp(22px,4.2vw,30px);
+  line-height:1.2;
+  font-weight:650;
+  color:var(--kr-text);
+}
+#kidsIosRatingSheet .kr-body,
+#kidsIosRatingGate .kr-body,
+#kidsIosRatingCard p{
+  margin:0 0 14px;
+  color:var(--kr-muted);
+  font-size:clamp(15px,2.2vw,17px);
+  line-height:1.45;
+}
+.kr-actions,.kr-card-actions{display:flex;flex-direction:column;gap:10px}
+.kr-btn{
+  appearance:none;
+  font:inherit;
+  min-height:50px;
+  border-radius:16px;
+  border:1px solid rgba(var(--kr-accent-rgb),.55);
+  background:rgba(255,255,255,.08);
+  color:var(--kr-text);
+  font-size:16px;
+  font-weight:650;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.kr-btn.kr-primary{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.28),transparent 42%),
+    var(--kr-accent);
+  color:var(--kr-on);
+  border-color:transparent;
+  box-shadow:0 10px 24px rgba(var(--kr-accent-rgb),.28);
+}
+.kr-btn.kr-primary::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.62) 48%,transparent 64%);
+  transform:translateX(-130%);
+  animation:kr-sheen 3.4s ease-in-out infinite;
+  pointer-events:none;
+}
+.kr-store-badge{
+  width:26px;
+  height:26px;
+  flex:0 0 auto;
+  border-radius:7px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2364d2ff'/><stop offset='1' stop-color='%230a84ff'/></linearGradient></defs><rect width='48' height='48' rx='11' fill='url(%23g)'/><path fill='%23fff' d='M24.2 9.2 34.6 37h-5.1l-2-5.4h-8.9L16.6 37h-5L24.2 9.2zm0 10.2-2.7 7.4h5.4l-2.7-7.4z'/></svg>")
+    center/cover no-repeat;
+  box-shadow:0 4px 10px rgba(10,40,80,.28);
+}
+.kr-emblem{
+  position:relative;
+  width:58px;
+  height:58px;
+  margin:2px auto 10px;
+  display:grid;
+  place-items:center;
+}
+.kr-emblem::before{
+  content:"";
+  position:absolute;
+  inset:-22px;
+  background:radial-gradient(circle,rgba(var(--kr-accent-rgb),.62) 0%,rgba(var(--kr-accent-rgb),.16) 42%,transparent 70%);
+  animation:kr-aura 3.6s ease-in-out infinite;
+  pointer-events:none;
+}
+.kr-emblem .kr-store-badge{width:52px;height:52px;border-radius:14px}
+.kr-stars{
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  margin:-2px 0 12px;
+}
+.kr-star{
+  color:var(--kr-accent);
+  font-size:20px;
+  line-height:1;
+  text-shadow:0 0 12px rgba(var(--kr-accent-rgb),.75);
+  animation:kr-star 1.6s ease-in-out infinite;
+}
+@keyframes kr-rise{
+  from{opacity:0;transform:translateY(26px) scale(.96)}
+  to{opacity:1;transform:none}
+}
+@keyframes kr-sheen{
+  0%,55%{transform:translateX(-130%)}
+  100%{transform:translateX(130%)}
+}
+@keyframes kr-aura{
+  0%,100%{opacity:.72;transform:scale(.94)}
+  50%{opacity:1;transform:scale(1.05)}
+}
+@keyframes kr-star{
+  0%,100%{opacity:.55;transform:translateY(0) scale(.92)}
+  40%{opacity:1;transform:translateY(-2px) scale(1.08)}
+}
+.kr-mail{
+  appearance:none;
+  font:inherit;
+  align-self:center;
+  margin-top:2px;
+  min-height:44px;
+  padding:0 8px;
+  border:0;
+  background:transparent;
+  color:var(--kr-accent);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  font-size:14px;
+  cursor:pointer;
+}
+.kr-dismiss{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:8px}
+.kr-text{
+  appearance:none;
+  font:inherit;
+  min-height:44px;
+  padding:0 6px;
+  border:0;
+  background:transparent;
+  color:var(--kr-muted);
+  font-size:14px;
+  cursor:pointer;
+}
+.kr-btn:focus-visible,
+.kr-mail:focus-visible,
+.kr-text:focus-visible,
+.kr-key:focus-visible{outline:3px solid var(--kr-accent);outline-offset:2px}
+.kr-task{
+  margin:4px 0;
+  text-align:center;
+  font-size:clamp(26px,5vw,36px);
+  font-weight:700;
+  color:var(--kr-accent);
+}
+.kr-answer{
+  min-height:52px;
+  margin:0 auto 12px;
+  width:min(100%,180px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:16px;
+  background:var(--kr-panel-2);
+  border:1px solid rgba(var(--kr-accent-rgb),.4);
+  font-size:28px;
+  font-weight:700;
+}
+.kr-pad{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  width:min(100%,300px);
+  margin:0 auto 8px;
+}
+.kr-key{
+  font:inherit;
+  min-height:48px;
+  border-radius:14px;
+  border:1px solid rgba(var(--kr-accent-rgb),.45);
+  background:rgba(255,255,255,.08);
+  color:var(--kr-text);
+  font-size:20px;
+  font-weight:650;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.kr-key.kr-ok{background:var(--kr-accent);color:var(--kr-on)}
+.kr-msg{min-height:1.2em;margin:0 0 6px;text-align:center;color:var(--kr-accent);font-size:14px}
+#kidsIosRatingCard.kids-ios-rating-card{
+  position:relative;
+  margin:12px 0 16px;
+  padding:16px 16px 14px;
+  border-radius:24px;
+  color:var(--kr-text);
+  background:
+    radial-gradient(120% 80% at 12% 0%,rgba(var(--kr-accent-rgb),.22),transparent 46%),
+    linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.03)),
+    var(--kr-panel);
+  border:1px solid rgba(var(--kr-accent-rgb),.55);
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.06),
+    0 0 28px rgba(var(--kr-accent-rgb),.2);
+}
+.kr-card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.kr-card-head .kr-emblem{margin:0;width:48px;height:48px;flex:0 0 auto}
+.kr-card-head .kr-emblem .kr-store-badge{width:44px;height:44px;border-radius:12px}
+.kr-card-copy{min-width:0}
+.kr-card-copy .kr-card-eyebrow,#kidsIosRatingCard h3{margin:0}
+#kidsIosRatingCard h3{
+  margin:0 0 6px;
+  font-size:clamp(18px,3vw,22px);
+  font-weight:650;
+  color:var(--kr-text);
+}
+#kidsIosRatingNote{
+  position:fixed;
+  left:50%;
+  bottom:max(18px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:2147482700;
+  margin:0;
+  width:min(92vw,420px);
+  padding:12px 14px;
+  border-radius:16px;
+  background:var(--kr-panel);
+  color:var(--kr-text);
+  border:1px solid rgba(var(--kr-accent-rgb),.55);
+  text-align:center;
+}
+@media(max-height:480px){
+  .kr-pad{grid-template-columns:repeat(6,1fr);width:min(100%,460px)}
+  .kr-key{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  #kidsIosRatingSheet,#kidsIosRatingGate,#kidsIosRatingCard{scroll-behavior:auto}
+  #kidsIosRatingSheet .kr-panel,
+  #kidsIosRatingGate .kr-panel,
+  .kr-btn.kr-primary::after,
+  .kr-emblem::before,
+  .kr-star{animation:none}
+  .kr-star{opacity:1;transform:none}
+}
