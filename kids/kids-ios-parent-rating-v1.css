@@ -139,16 +139,18 @@
   width:26px;
   height:26px;
   flex:0 0 auto;
-  border-radius:7px;
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2364d2ff'/><stop offset='1' stop-color='%230a84ff'/></linearGradient></defs><rect width='48' height='48' rx='11' fill='url(%23g)'/><path fill='%23fff' d='M24.2 9.2 34.6 37h-5.1l-2-5.4h-8.9L16.6 37h-5L24.2 9.2zm0 10.2-2.7 7.4h5.4l-2.7-7.4z'/></svg>")
-    center/cover no-repeat;
-  box-shadow:0 4px 10px rgba(10,40,80,.28);
+  display:block;
+  object-fit:contain;
+  background:transparent;
+  border-radius:0;
+  filter:drop-shadow(0 2px 3px rgba(8,28,64,.34));
+  pointer-events:none;
 }
+.kr-btn.kr-primary .kr-store-badge{position:relative;z-index:1}
 .kr-emblem{
   position:relative;
-  width:58px;
-  height:58px;
+  width:62px;
+  height:62px;
   margin:2px auto 10px;
   display:grid;
   place-items:center;
@@ -161,7 +163,11 @@
   animation:kr-aura 3.6s ease-in-out infinite;
   pointer-events:none;
 }
-.kr-emblem .kr-store-badge{width:52px;height:52px;border-radius:14px}
+.kr-emblem .kr-store-badge{
+  width:56px;
+  height:56px;
+  filter:drop-shadow(0 8px 14px rgba(6,24,56,.42));
+}
 .kr-stars{
   display:flex;
   justify-content:center;
@@ -279,8 +285,12 @@
     0 0 28px rgba(var(--kr-accent-rgb),.2);
 }
 .kr-card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.kr-card-head .kr-emblem{margin:0;width:48px;height:48px;flex:0 0 auto}
-.kr-card-head .kr-emblem .kr-store-badge{width:44px;height:44px;border-radius:12px}
+.kr-card-head .kr-emblem{margin:0;width:52px;height:52px;flex:0 0 auto}
+.kr-card-head .kr-emblem .kr-store-badge{
+  width:46px;
+  height:46px;
+  filter:drop-shadow(0 6px 10px rgba(6,24,56,.4));
+}
 .kr-card-copy{min-width:0}
 .kr-card-copy .kr-card-eyebrow,#kidsIosRatingCard h3{margin:0}
 #kidsIosRatingCard h3{

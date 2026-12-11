@@ -59,6 +59,9 @@ for(const file of ["kids/index.html","kids/start.html","kids/shell.html"]){
 }
 assert(css.includes('[data-kr-theme="girl"]'),"girl theme");
 assert(css.includes("--kr-accent:#e5c47d"),"boy gold token");
+assert(src.includes("/kids/assets/app-store-icon-v1.png"),"official store icon");
+assert(!/data:image\/svg\+xml/.test(css),"synthetic store svg removed");
+assert(fs.existsSync(path.join(ROOT,"kids/assets/app-store-icon-v1.png")),"icon file");
 
 function boot(ua,search){
   const made=[];
