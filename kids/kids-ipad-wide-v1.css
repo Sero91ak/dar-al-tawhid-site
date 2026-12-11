@@ -1,7 +1,10 @@
-/* TAWḤĪD KIDS · touch tablets, including iPad (portrait and landscape).
+/* TAWḤĪD KIDS · tablets, including iPad (portrait and landscape).
    Full-bleed art, safe interactive surfaces, unchanged phone layout.
-   This layer is last in the Kids shells. It has no JS or prayer/push changes. */
-@media (min-width: 750px) and (min-height: 620px) and (any-pointer: coarse) {
+   Width and height decide the layout. iPadOS desktop-class and a trackpad
+   report a fine pointer, so any-pointer:coarse left those iPads on the
+   phone rules (58px top band, 100vw drift, crushed landscape hero, dock
+   over the prayer times). Phone landscape stays out via min-height:620px. */
+@media (min-width: 750px) and (min-height: 620px) {
   html {
     --kids-tablet-left: env(safe-area-inset-left, 0px);
     --kids-tablet-right: env(safe-area-inset-right, 0px);
@@ -154,7 +157,7 @@
   }
 }
 
-@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px) and (any-pointer: coarse) {
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 620px) {
   /* No vw-derived hero floor or negative height formula. Logo and salām
      participate in real flow while the existing art layers remain untouched. */
   html body .app #view-today.view > .kids-salah-home-world {
@@ -165,7 +168,7 @@
     padding-block: max(18px, calc(var(--kids-tablet-top) + 10px)) 18px !important;
   }
 }
-@media (min-width: 750px) and (min-height: 620px) and (any-pointer: coarse) {
+@media (min-width: 750px) and (min-height: 620px) {
   html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] {
     --kids-tablet-hero-min: clamp(280px, 37dvh, 365px);
     display: flex !important;
@@ -220,7 +223,7 @@
   }
 }
 
-@media (orientation: portrait) and (min-width: 750px) and (min-height: 620px) and (any-pointer: coarse) {
+@media (orientation: portrait) and (min-width: 750px) and (min-height: 620px) {
   html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world {
     padding-top: max(18px, calc(var(--kids-tablet-top) + 10px)) !important;
   }
@@ -239,7 +242,7 @@ html body .app .shell {
   height:var(--kids-viewport-height,100dvh)!important;
   max-height:var(--kids-viewport-height,100dvh)!important;
 }
-@media (min-width:750px) and (min-height:620px) and (any-pointer:coarse) {
+@media (min-width:750px) and (min-height:620px) {
   html body .app .shell,
   html[data-view="today"] body .app .shell {
     height:var(--kids-viewport-height,100dvh)!important;
