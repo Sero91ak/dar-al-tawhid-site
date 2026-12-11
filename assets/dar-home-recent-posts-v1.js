@@ -24,7 +24,11 @@ function dayKey(date){var pts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/
 function dayNumber(date){return Date.parse(dayKey(date)+"T00:00:00Z")/86400000}
 function recent(posts,days,now){var today=dayNumber(now||new Date());return (posts||[]).filter(function(p){var dt=new Date(p.date||"");if(!p.id||!p.title||!Number.isFinite(dt.getTime()))return false;var age=Math.round(today-dayNumber(dt));return age>=0&&age<days}).sort(function(a,b){return Date.parse(b.date)-Date.parse(a.date)||String(a.id).localeCompare(String(b.id))})}
 function isHome(){var qs=new URLSearchParams(location.search);if(d.body&&d.body.classList.contains("is-home-route"))return true;if(d.getElementById("pageRoot"))return (qs.get("page")||"start").toLowerCase()==="start";return false}
-function host(){if(!isHome())return null;var native=d.getElementById("darHomeHtmlParityV1");if(native){var q=native.querySelector(".dhp-quran-section");return {root:native,anchor:q||native.querySelector("#dhpLibrary"),after:!!q}}var basic=d.getElementById("dv3Latest");if(basic)return {root:basic.parentElement||basic,anchor:basic,after:true};var desktop=d.getElementById("pageRoot");if(desktop)return {root:desktop,anchor:desktop.querySelector(".dar-v8-discover")||desktop.querySelector(".site-footer")||null};return d.getElementById("appView")?{root:d.getElementById("appView"),anchor:null}:null}
+/* Public browser start already owns section.dar-v8-recent (light Aktuelle Beiträge).
+   Do not inject the dark #darRecentPublicationsV1 duplicate on that surface.
+   Native shells have no section.dar-v8-recent; #dhpPosts stays on the existing path. */
+function publicWebsiteRecentSurface(){return !!d.querySelector("section.dar-v8-recent")}
+function host(){if(!isHome()||publicWebsiteRecentSurface())return null;var native=d.getElementById("darHomeHtmlParityV1");if(native){var q=native.querySelector(".dhp-quran-section");return {root:native,anchor:q||native.querySelector("#dhpLibrary"),after:!!q}}var basic=d.getElementById("dv3Latest");if(basic)return {root:basic.parentElement||basic,anchor:basic,after:true};var desktop=d.getElementById("pageRoot");if(desktop)return {root:desktop,anchor:desktop.querySelector(".dar-v8-discover")||desktop.querySelector(".site-footer")||null};return d.getElementById("appView")?{root:d.getElementById("appView"),anchor:null}:null}
 function e(tag,cls,txt){var x=d.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=String(txt);return x}
 function dateLabel(p){var dt=new Date(p.date),today=dayNumber(new Date()),age=Math.round(today-dayNumber(dt));if(age===0)return t(12);if(age===1)return t(13);return new Intl.DateTimeFormat(locale()==="ckb"?"ckb-IQ":locale()==="ku"?"ku-TR":locale(),{day:"2-digit",month:"short",timeZone:"Europe/Berlin"}).format(dt)}
 function openLink(p){if(d.getElementById("pageRoot"))return "/?page=beitrag&id="+encodeURIComponent(p.id);return "/?post="+encodeURIComponent(p.id)+"#post/"+encodeURIComponent(p.id)}
@@ -157,7 +161,7 @@ function placeCompact(h,mount){
 }
 function render(){
  var mount=d.getElementById("darRecentPublicationsV1"),h=host();
- if(!h){if(mount)mount.hidden=true;return}
+ if(!h){if(mount){if(publicWebsiteRecentSurface())mount.remove();else mount.hidden=true}return}
  if(!mount){mount=e("section","dar-recent-publications");mount.id="darRecentPublicationsV1"}
  placeCompact(h,mount);
  if(h.root&&h.root.id==="darHomeHtmlParityV1")enforceCanonicalHomeOrder(h.root,mount);

@@ -155,6 +155,16 @@
   ],
   "unlockedScopes": [
     {
+      "id": "public-website-home-fixes-20261211",
+      "at": "2026-12-11T11:30:00.000Z",
+      "approvedBy": "owner-explicit-public-website-home-fixes-20261211",
+      "reason": "Eigentümerauftrag 2026-12-11: auf der öffentlichen Browser-Website die doppelte dunkle Beitragskachel nicht injizieren, wenn section.dar-v8-recent die aktive Fläche ist. Nur diese eine geschützte Datei. Die native App, index.html und religiöse Inhalte bleiben unverändert. globalLock bleibt aktiv.",
+      "paths": [
+        "assets/dar-home-recent-posts-v1.js"
+      ],
+      "expiresAt": "2026-12-18T23:59:59.000Z"
+    },
+    {
       "id": "website-quick-wins-20261211",
       "at": "2026-12-11T10:30:00.000Z",
       "approvedBy": "owner-explicit-website-architecture-quick-wins-20261211",
