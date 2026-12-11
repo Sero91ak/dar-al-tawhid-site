@@ -283,10 +283,23 @@
       ev.stopImmediatePropagation();
     }
   },true);
-  document.addEventListener("gesturestart",function(ev){ev.preventDefault()},{passive:false,capture:true});
-  document.addEventListener("gesturechange",function(ev){ev.preventDefault()},{passive:false,capture:true});
-  document.addEventListener("gestureend",function(ev){ev.preventDefault()},{passive:false,capture:true});
+  function nativeShellZoomLock(){
+    try{
+      var q=new URLSearchParams(location.search||"");
+      if(q.get("native_ios")==="1")return true;
+      var ua=String(navigator.userAgent||"");
+      if(/DarAlTawhid-iOS|DarAlTawhidOfficialIOS|DarAlTawhidAndroid/i.test(ua))return true;
+      if(window.DAR_IOS_NATIVE_APP||window.DAR_ANDROID_NATIVE_APP)return true;
+      var root=document.documentElement;
+      if(root&&(root.classList.contains("dar-ios-native-app")||root.classList.contains("dar-android-native-app")))return true;
+    }catch(e){}
+    return false;
+  }
+  document.addEventListener("gesturestart",function(ev){if(nativeShellZoomLock())ev.preventDefault()},{passive:false,capture:true});
+  document.addEventListener("gesturechange",function(ev){if(nativeShellZoomLock())ev.preventDefault()},{passive:false,capture:true});
+  document.addEventListener("gestureend",function(ev){if(nativeShellZoomLock())ev.preventDefault()},{passive:false,capture:true});
   document.addEventListener("touchmove",function(ev){
+    if(!nativeShellZoomLock())return;
     if(ev.touches&&ev.touches.length>1)ev.preventDefault();
   },{passive:false,capture:true});
   document.addEventListener("contextmenu",function(ev){
@@ -297,7 +310,9 @@
   },{capture:true});
   function lockViewport(){
     var meta=document.querySelector('meta[name="viewport"]');
-    var content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover";
+    var content=nativeShellZoomLock()
+      ?"width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"
+      :"width=device-width, initial-scale=1, viewport-fit=cover";
     if(!meta){
       meta=document.createElement("meta");
       meta.name="viewport";
