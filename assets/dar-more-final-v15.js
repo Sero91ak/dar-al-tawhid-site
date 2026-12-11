@@ -63,6 +63,7 @@ function renderOurApps(){
  const appleMobile=/(?:iPhone|iPad|iPod|DarAlTawhid-iOS|DarAlTawhidOfficialIOS)/i.test(appleUA)||(/Macintosh/i.test(appleUA)&&Number(navigator.maxTouchPoints||0)>1);
  // Same App Store product ID for iOS and tvOS: the direct product link may launch the installed iOS app.
  const tvStoreHref=appleMobile?"https://apps.apple.com/de/developer/serhat-akter/id6805988755":"https://apps.apple.com/de/app/d%C4%81r-al-taw%E1%B8%A5%C4%ABd/id6805988753?platform=tv";
+ const kidsStoreHref="https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152";
  const asset="/assets/promo/mehr-apps-reference-20261017.jpg?v=mehr-promo-crop-20261028";
  return `<section id="dm15AppsPromo" class="dm-app-showcase dm-exact-promo" data-promo-crop-lock="v20261028" style="box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;" data-dm-app-promo data-dm-search="apps apple tv fernseher kids tawhid kinder iphone ipad familie verfügbar bald entdecken" aria-label="Weitere DĀR AL TAWḤĪD Apps">
  <header class="dm-showcase-head"><span class="dm-showcase-kicker">DĀR AL TAWḤĪD · UNSERE APPS</span><h4>Wissen auf jedem Bildschirm.</h4><p>Entdecke unsere Angebote für das Wohnzimmer und die ganze Familie.</p></header>
@@ -72,10 +73,15 @@ function renderOurApps(){
   <p class="dm-exact-sr">DĀR AL TAWḤĪD für Apple TV – jetzt verfügbar. Qurʾān, Sunnah und Āṯār am großen Bildschirm.</p>
   <a href="${tvStoreHref}" class="dm-exact-action dm-exact-apple-action" style="position:absolute!important;z-index:10!important;display:block!important;left:0!important;top:0!important;width:100%!important;height:100%!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;cursor:pointer!important;touch-action:manipulation!important;-webkit-tap-highlight-color:rgba(249,224,178,.23)!important;" target="_blank" rel="noopener noreferrer" aria-label="DĀR AL TAWḤĪD auf Apple TV im App Store ansehen"><span class="dm-exact-sr">Im App Store ansehen</span></a>
  </article>
- <article class="dm-exact-card dm-exact-kids" style="box-sizing:border-box!important;position:relative!important;display:block!important;isolation:isolate!important;overflow:hidden!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:clamp(14px,3vw,30px)!important;box-shadow:0 8px 26px rgba(0,0,0,.14)!important;aspect-ratio:808/393!important;" aria-label="TAWḤĪD KIDS – iPhone-App in Vorbereitung">
+ <article class="dm-exact-card dm-exact-kids" style="box-sizing:border-box!important;position:relative!important;display:block!important;isolation:isolate!important;overflow:hidden!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:clamp(14px,3vw,30px)!important;box-shadow:0 8px 26px rgba(0,0,0,.14)!important;aspect-ratio:808/393!important;" aria-label="TAWḤĪD KIDS – jetzt im App Store">
   <img src="${asset}" style="position:absolute!important;display:block!important;left:-3.465347%!important;width:106.930693%!important;height:auto!important;max-width:none!important;max-height:none!important;min-width:0!important;border:0!important;border-radius:0!important;object-fit:unset!important;object-position:unset!important;pointer-events:none!important;top:-222.137405%!important;" alt="" aria-hidden="true" loading="lazy" decoding="async" width="864" height="1536">
-  <p class="dm-exact-sr">TAWḤĪD KIDS. Die iPhone-App ist noch nicht veröffentlicht. Demnächst verfügbar. Keine Verlinkung oder Installation.</p>
-  <button type="button" class="dm-exact-action dm-exact-kids-locked" disabled aria-label="TAWḤĪD KIDS ist noch nicht verfügbar"><span class="dm-exact-sr">Demnächst verfügbar</span></button>
+  <p class="dm-exact-sr">TAWḤĪD KIDS ist im Apple App Store veröffentlicht. Tippe auf Im App Store, um die Kinder-App zu installieren.</p>
+  <div class="dm-exact-kids-live">
+   <span class="dm-exact-kids-badge">Jetzt verfügbar</span>
+   <strong>TAWḤĪD KIDS</strong>
+   <a class="dm-exact-kids-store" href="${kidsStoreHref}" target="_blank" rel="noopener noreferrer" aria-label="TAWḤĪD KIDS im App Store laden">Im App Store</a>
+   <a class="dm-exact-kids-web" href="/kids/" aria-label="TAWḤĪD KIDS im Browser öffnen">Im Browser</a>
+  </div>
  </article>
  </div>
  <p class="dm-showcase-footnote">Gerätedarstellungen mit Werbemotiven aus unserer Vorschau. Keine App-Store-Screenshots.</p>

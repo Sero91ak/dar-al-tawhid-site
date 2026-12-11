@@ -86,17 +86,26 @@ jobs:
           assert.ok(html.includes('href="/install-manifest.json"'),'Root-scope Installationsmanifest erforderlich');
           console.log('LINKS_ANDROID_PWA_DIRECT_INSTALL OK');
           NODE
-      - name: "Nachweis: kein Kids Public APK"
+      - name: "Nachweis: Kids App Store ohne erfundene APK"
         run: |
           node <<'NODE'
           const f=require('node:fs');
           const manifest=JSON.parse(f.readFileSync('download/releases.json'));
-          if (manifest.apps.kids.public!==false || manifest.apps.kids.status!=='private-testing')
+          const kids=manifest.apps.kids;
+          if (kids.public!==true || kids.status!=='app-store' || kids.downloadPath!==null)
             process.exit(1);
+          if (kids.iosAppStoreId!=='6817062152') process.exit(1);
+          if (kids.iosAppStoreUrl!=='https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152')
+            process.exit(1);
+          const page=f.readFileSync('download/index.html','utf8');
+          if (!page.includes('id="ios-kids"') || !page.includes('id6817062152'))
+            throw Error('Kids App Store link missing');
+          if (page.includes('apk-kids') || /kids[^"'\s]*\.apk/i.test(page))
+            throw Error('Unverified Kids APK link');
           const c=f.readFileSync('links/index.html','utf8');
           if(!c.includes('id="installAndroidPwa"') || !c.includes('href="/install-manifest.json"')) throw Error('Direkter Android Web-App Installer fehlt');
           if(c.includes('id="openApp"') || c.includes('native-downloads')) throw Error('Doppelter oder iOS-Web-App Eintrag vorhanden');
           if(c.includes('id="direct-android-apk"') || c.includes('id="direct-android-tv-apk"')) throw Error('Alte Android APK-Karten unerwartet veröffentlicht');
           if(!c.includes('apps.apple.com/de/app/'))throw Error('Bestehender Apple App Store Link fehlt');
-          console.log('Apple Store erhalten, Android-PWA öffentlich, keine APK/TV-Werbung auf Links-Seite, Kids privat');
+          console.log('Apple Store erhalten, Android-PWA öffentlich, keine APK/TV-Werbung auf Links-Seite, Kids App Store ohne APK');
           NODE
