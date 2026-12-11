@@ -221,7 +221,25 @@ async function kidsApkLocation() {
   return href;
 }
 
-async function kidsApkDownload(request) {
+async function kidsApkDownload(request, env) {
+  try {
+    const fileUrl = new URL(request.url);
+    fileUrl.pathname = "/download/files/tawhid-kids-android.apk";
+    fileUrl.search = "";
+    const asset = await env.ASSETS.fetch(new Request(fileUrl.toString(), { method: "GET" }));
+    if (asset && asset.ok) {
+      const headers = new Headers();
+      headers.set("Content-Type", "application/vnd.android.package-archive");
+      headers.set("Content-Disposition", 'attachment; filename="tawhid-kids-android.apk"');
+      const len = asset.headers.get("Content-Length");
+      if (len) headers.set("Content-Length", len);
+      headers.set("Cache-Control", "public, max-age=300");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("X-Dar-Surface", "official-tawhid-kids-apk");
+      if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+      return new Response(asset.body, { status: 200, headers });
+    }
+  } catch (error) {}
   let location = "";
   try {
     location = await kidsApkLocation();
@@ -1658,7 +1676,7 @@ export default {
     // TV-only stable short URL, pinned to a verified signed public GitHub release.
     // Update the pinned version only after the next TV-APK signature/release audit.
     if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/kids.apk") {
-      return kidsApkDownload(request);
+      return kidsApkDownload(request, env);
     }
     if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/tv.apk") {
       const tvReleaseUrl = "https://github.com/Sero91ak/dar-al-tawhid-site/releases/download/android-website-v1.54/dar-al-tawhid-tv.apk";
