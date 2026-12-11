@@ -100,12 +100,14 @@ jobs:
           const page=f.readFileSync('download/index.html','utf8');
           if (!page.includes('id="ios-kids"') || !page.includes('id6817062152'))
             throw Error('Kids App Store link missing');
-          if (page.includes('apk-kids') || /kids[^"'\s]*\.apk/i.test(page))
-            throw Error('Unverified Kids APK link');
+          if (!page.includes('id="apk-kids"') || !page.includes('href="/kids.apk"'))
+            throw Error('Kids Android APK route missing');
+          if (/github\.com\/[^"']*tawhid-kids-android\.apk/i.test(page))
+            throw Error('Kids APK must not hardcode a GitHub asset URL');
           const c=f.readFileSync('links/index.html','utf8');
           if(!c.includes('id="installAndroidPwa"') || !c.includes('href="/install-manifest.json"')) throw Error('Direkter Android Web-App Installer fehlt');
           if(c.includes('id="openApp"') || c.includes('native-downloads')) throw Error('Doppelter oder iOS-Web-App Eintrag vorhanden');
           if(c.includes('id="direct-android-apk"') || c.includes('id="direct-android-tv-apk"')) throw Error('Alte Android APK-Karten unerwartet veröffentlicht');
           if(!c.includes('apps.apple.com/de/app/'))throw Error('Bestehender Apple App Store Link fehlt');
-          console.log('Apple Store erhalten, Android-PWA öffentlich, keine APK/TV-Werbung auf Links-Seite, Kids App Store ohne APK');
+          console.log('Apple Store erhalten, Android-PWA öffentlich, keine APK/TV-Werbung auf Links-Seite, Kids App Store und /kids.apk');
           NODE

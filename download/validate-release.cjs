@@ -90,14 +90,16 @@ assert.ok(pwaManifest.icons.some((icon) => String(icon.purpose || "").includes("
 
 assert.ok(links.includes('id6805988753') && links.includes('/assets/app-store-brand.svg'), "Published iOS App Store entry and icon must remain visible");
 assert.ok(links.includes('link.href="https://dar-al-tawhid.de/"'), "Android fallback should use existing website installer if Chrome does not offer a prompt");
-assert.ok(!html.includes("apk-kids"), "Kids must not get an unverified APK button");
-assert.ok(!/kids[^"'\s]*\.apk/i.test(html), "Kids APK URL must not be invented");
+assert.ok(html.includes('id="apk-kids"') && html.includes('href="/kids.apk"'), "Kids Android button must use the release route");
+assert.ok(!/github\.com\/[^"']*tawhid-kids-android\.apk/i.test(html), "Kids APK must not hardcode a GitHub asset URL");
 assert.ok(html.includes('id="ios-kids"'), "Kids App Store button missing");
 assert.ok(html.includes("id6817062152"), "Verified Kids App Store id missing");
 assert.ok(html.includes("de.daraltawhid.kids"), "Kids package name must identify the public app");
 assert.equal(manifest.apps.kids.public, true, "Kids App Store listing must be public");
 assert.equal(manifest.apps.kids.status, "app-store");
-assert.equal(manifest.apps.kids.downloadPath, null, "No Kids APK path without a verified file");
+assert.equal(manifest.apps.kids.downloadPath, null, "Kids binary stays off the static download folder");
+assert.equal(manifest.apps.kids.androidDownloadRoute, "/kids.apk");
+assert.equal(manifest.apps.kids.androidReleaseAsset, "tawhid-kids-android.apk");
 assert.equal(
   manifest.apps.kids.iosAppStoreUrl,
   "https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152"

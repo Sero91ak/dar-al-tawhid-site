@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TawhidKids" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/kids_bg</item>
+        <item name="android:navigationBarColor">@color/kids_bg</item>
+        <item name="android:windowBackground">@color/kids_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/kids_gold</item>
+    </style>
+</resources>
