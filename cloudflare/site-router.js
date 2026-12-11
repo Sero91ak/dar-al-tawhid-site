@@ -194,6 +194,152 @@ function mediaAssetResponse(assetResponse, request, url, extra = {}) {
   });
 }
 
+function kidsInstallDocument(request) {
+  const store = "https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152";
+  const html = `<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c2636">
+<meta name="description" content="TAWḤĪD KIDS als Android-Web-App installieren.">
+<title>TAWḤĪD KIDS · Android installieren</title>
+<link rel="manifest" href="/kids/manifest.webmanifest">
+<link rel="icon" href="/kids/icons/icon-192.png">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% -18%,#24324a 0%,#100c16 52%,#07060c 100%);color:#f6f1e6;display:flex;align-items:center;justify-content:center;padding:max(28px,env(safe-area-inset-top,0px)) 18px max(28px,env(safe-area-inset-bottom,0px))}
+main{width:min(100%,480px);padding:clamp(22px,5vw,36px);border:1px solid rgba(226,196,126,.35);background:rgba(12,14,24,.88);border-radius:26px;box-shadow:0 22px 70px rgba(0,0,0,.35);text-align:center}
+.logo{width:84px;height:84px;object-fit:cover;border-radius:21px;border:1px solid rgba(226,196,126,.45)}
+.eyebrow{margin:18px 0 8px;color:#f0d48a;letter-spacing:.14em;text-transform:uppercase;font-size:10px;font-weight:800}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,7vw,38px);font-weight:500;line-height:1.15;margin:0 0 12px}
+.intro{margin:0 auto 18px;color:#efe6d4;font-size:13px;line-height:1.6;max-width:380px}
+button,.link{display:flex;width:100%;align-items:center;justify-content:center;border-radius:13px;min-height:50px;padding:12px 18px;font:800 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+#install{border:0;background:linear-gradient(120deg,#f3d7a0,#d7b36a);color:#1a140c}
+.link{border:1px solid rgba(226,196,126,.45);color:#f6e7c4;background:transparent;margin-top:10px}
+#status{color:#f0d48a;font-size:12px;line-height:1.55;min-height:20px;margin:14px 0 0}
+.guide{margin-top:16px;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(226,196,126,.28);background:rgba(255,255,255,.04)}
+.guide strong{font-size:12px;color:#f0d48a}
+.guide ol{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.7;color:#efe6d4}
+.guide[hidden]{display:none}
+a:focus-visible,button:focus-visible{outline:3px solid #ffe6a7;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" alt="" src="/kids/icons/icon-512.png" width="84" height="84">
+<p class="eyebrow">TAWḤĪD KIDS · ANDROID</p>
+<h1>Kinder-App installieren</h1>
+<p class="intro">Dieselbe direkte Installation wie bei der DĀR-Web-App: ein Tipp öffnet den Android-Dialog. Es wird keine APK heruntergeladen. iPhone und iPad nutzen den App Store.</p>
+<button id="install" type="button">Web-App installieren</button>
+<p id="status" role="status" aria-live="polite">Auf „Web-App installieren“ tippen.</p>
+<section class="guide" id="manual" hidden>
+<strong>Installation über das Browser-Menü</strong>
+<ol>
+<li>Diese Seite in Chrome, Edge oder Samsung Internet öffnen.</li>
+<li>Das Browser-Menü öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.</li>
+<li>Installation bestätigen. TAWḤĪD KIDS erscheint mit eigenem Symbol.</li>
+</ol>
+</section>
+<a class="link" id="store" href="${store}">Im App Store laden</a>
+<a class="link" href="/?page=downloads">Zurück zu den Downloads</a>
+</main>
+<script>
+(function(){
+"use strict";
+var STORE=${JSON.stringify(store)};
+var button=document.getElementById("install");
+var status=document.getElementById("status");
+var manual=document.getElementById("manual");
+var promptEvent=null;
+var busy=false;
+var android=/\\bAndroid\\b/i.test(String(navigator.userAgent||""));
+function say(text){status.textContent=text}
+function showGuide(){manual.hidden=false}
+function promptNow(event){
+  if(!event||busy)return false;
+  busy=true;
+  button.disabled=true;
+  promptEvent=null;
+  try{event.prompt()}catch(error){
+    busy=false;
+    button.disabled=false;
+    promptEvent=event;
+    say("Android bereitet den direkten Installationsdialog vor. Bitte erneut auf „Web-App installieren“ tippen.");
+    return false;
+  }
+  Promise.resolve(event.userChoice).then(function(choice){
+    busy=false;
+    button.disabled=false;
+    if(choice&&choice.outcome==="accepted"){
+      button.textContent="Installation bestätigt";
+      say("Installation bestätigt.");
+    }else{
+      button.textContent="Web-App installieren";
+      say("Installation wurde nicht bestätigt.");
+      showGuide();
+    }
+  }).catch(function(){
+    busy=false;
+    button.disabled=false;
+    button.textContent="Web-App installieren";
+    showGuide();
+  });
+  return true;
+}
+if(!android){
+  button.textContent="Im App Store laden";
+  say("Auf iPhone und iPad öffnet der Button den App Store. Die Android-Web-App wird auf einem Android-Gerät installiert.");
+  button.addEventListener("click",function(){location.href=STORE});
+  return;
+}
+try{
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("/kids/sw.js",{scope:"/kids/",updateViaCache:"none"}).catch(function(){});
+  }
+}catch(error){}
+window.addEventListener("beforeinstallprompt",function(event){
+  event.preventDefault();
+  promptEvent=event;
+  button.textContent="Web-App installieren";
+  say("Bereit zur direkten Installation.");
+  if(document.prerendering)return;
+  if(navigator.userActivation&&navigator.userActivation.isActive)promptNow(event);
+});
+document.addEventListener("prerenderingchange",function(){
+  if(promptEvent&&navigator.userActivation&&navigator.userActivation.isActive)promptNow(promptEvent);
+});
+window.addEventListener("appinstalled",function(){
+  promptEvent=null;
+  busy=false;
+  button.disabled=false;
+  button.textContent="Bereits installiert";
+  say("TAWḤĪD KIDS wurde installiert. Bitte über das Startbildschirm-Symbol öffnen.");
+});
+button.addEventListener("click",function(){
+  if(busy)return;
+  if(!promptEvent){
+    showGuide();
+    say("Android bereitet den direkten Installationsdialog vor. Bitte erneut auf „Web-App installieren“ tippen.");
+    return;
+  }
+  promptNow(promptEvent);
+});
+setTimeout(function(){if(!promptEvent&&!busy)showGuide()},1800);
+})();
+</script>
+</body>
+</html>`;
+  const headers = kidsHeaders(new Response(""));
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  headers.set("X-Dar-Surface", "kids-android-install");
+  if (request.method === "HEAD") return new Response(null, { status: 200, headers });
+  return new Response(html, { status: 200, headers });
+}
+
 function kidsHeaders(assetResponse) {
   const headers = new Headers(assetResponse.headers);
   headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
@@ -879,6 +1025,7 @@ a,button,[role="button"],summary,[tabindex],label{-webkit-tap-highlight-color:tr
       root.innerHTML='<section class="dar-download-fallback"><div class="dar-download-fallback__intro"><small>DOWNLOADS</small><h1>DĀR AL TAWḤĪD als App nutzen.</h1><p>Android direkt als Web-App installieren.</p></div><div class="dar-download-fallback__grid">'+
         '<article class="dar-download-fallback__card"><div class="dar-download-fallback__head"><span class="dar-download-fallback__icon">'+androidLogoMarkup()+'</span><div><small>ANDROID · SMARTPHONE & TABLET</small><h2>Web-App installieren</h2></div></div><p>Die öffentliche DĀR AL TAWḤĪD Website lässt sich auf Android direkt wie eine App installieren. Keine APK nötig.</p><ol><li>In Chrome, Edge oder Samsung Internet öffnen.</li><li>Auf Web-App installieren tippen.</li><li>Der native Android-Installationsdialog erscheint direkt hier, sobald der Browser die Web-App freigegeben hat.</li></ol><button class="dar-download-fallback__btn" type="button" data-dar-pwa-install>Web-App installieren</button></article>'+
         '<article class="dar-download-fallback__card"><div class="dar-download-fallback__head"><span class="dar-download-fallback__icon">'+appleLogoMarkup()+'</span><div><small>APPLE · IPHONE & IPAD</small><h2>iOS-App</h2></div></div><p>Die offizielle iOS-App ist im Apple App Store erhältlich.</p><a class="dar-download-fallback__btn" href="https://apps.apple.com/de/app/id6805988753">Im App Store laden</a></article>'+
+        '<article class="dar-kids-dl" id="tawhid-kids-download" aria-label="TAWḤĪD KIDS"><img class="dar-kids-dl__art" src="/assets/promo/mehr-apps-reference-20261017.jpg?v=mehr-promo-crop-20261028" alt="" width="864" height="1536" decoding="async"><div class="dar-kids-dl__panel"><span class="dar-kids-dl__badge">Jetzt verfügbar</span><h2>TAWḤĪD KIDS</h2><p>Ein eigener Lernbereich für Kinder mit Qurʾān, Geschichten, Hören und Entdecken.</p><div class="dar-kids-dl__actions"><a class="dar-kids-dl__store" href="https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152" target="_blank" rel="noopener noreferrer">Im App Store</a><a class="dar-kids-dl__android" href="/kids/install/" data-dar-kids-pwa-install>Web-App installieren</a></div></div></article>'+
         '</div></section>';
       applyPwaIcon(getPwaIconId(),false);
       if(typeof syncRouterInstallButtons==="function")syncRouterInstallButtons();
@@ -1798,6 +1945,11 @@ export default {
           const target = new URL(request.url);
           target.pathname = toLiveKidsPath(url.pathname) || "/kids/";
           return Response.redirect(target.toString(), 301);
+        }
+        // DAR_KIDS_ANDROID_INSTALL_V1: same beforeinstallprompt contract as the
+        // adult downloads button, on a document inside the Kids manifest scope.
+        if (url.pathname === "/kids/install" || url.pathname === "/kids/install/") {
+          return kidsInstallDocument(request);
         }
         if (url.pathname === "/kids" || url.pathname === "/kids/") {
           const target = new URL(request.url);
