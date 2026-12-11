@@ -155,6 +155,20 @@
   ],
   "unlockedScopes": [
     {
+      "id": "kids-public-install-unlock-20261211",
+      "at": "2026-12-11T18:00:00.000Z",
+      "approvedBy": "owner-explicit-kids-install-unlock-20261211",
+      "reason": "Eigentümerauftrag 2026-12-11: TAWḤĪD KIDS Installationsflächen auf der öffentlichen Website und in der live geladenen iOS-Webansicht freischalten. Nur der verifizierte App-Store-Eintrag id6817062152. Keine erfundene Kids-APK. globalLock bleibt aktiv. Keine Änderung an kids/data, Push-Spuren oder release-state.",
+      "paths": [
+        "assets/dar-more-v15.js",
+        "assets/dar-more-v15.css",
+        "assets/dar-more-final-v15.js",
+        "assets/dar-more-final-v15.css",
+        ".github/workflows/verify-android-marketing.yml"
+      ],
+      "expiresAt": "2026-12-18T23:59:59.000Z"
+    },
+    {
       "id": "public-website-home-fixes-20261211",
       "at": "2026-12-11T11:30:00.000Z",
       "approvedBy": "owner-explicit-public-website-home-fixes-20261211",

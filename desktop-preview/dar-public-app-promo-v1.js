@@ -8,6 +8,7 @@
   // iPhone/iPad: show the official developer storefront with its Apple TV section.
   // Desktop/TV: request the tvOS variant of the verified shared App Store product.
   var tvStoreHref=appleMobile?"https://apps.apple.com/de/developer/serhat-akter/id6805988755":"https://apps.apple.com/de/app/d%C4%81r-al-taw%E1%B8%A5%C4%ABd/id6805988753?platform=tv";
+  var kidsStoreHref="https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152";
   var photo="/assets/promo/mehr-apps-reference-20261017.jpg?v=mehr-promo-crop-20261028";
   function isMore(){try{return (new URLSearchParams(location.search).get("page")||"start").toLowerCase()==="mehr"}catch(_){return false}}
   function mount(){
@@ -31,10 +32,10 @@
           '<span class="dar-promo-screenreader">Die DĀR AL TAWḤĪD App ist jetzt auf Apple TV verfügbar. Qurʾān, Sunnah und Āṯār auf dem großen Bildschirm.</span>'+
           '<a class="dar-promo-overlay-link" style="position:absolute!important;display:block!important;z-index:10!important;left:0!important;top:0!important;width:100%!important;height:100%!important;cursor:pointer!important;touch-action:manipulation!important" href="'+tvStoreHref+'" target="_blank" rel="noopener noreferrer" aria-label="DĀR AL TAWḤĪD für Apple TV im App Store ansehen"><span class="dar-promo-screenreader">Im App Store ansehen</span></a>'+
         '</article>'+
-        '<article class="dar-promo-card dar-promo-kids" style="box-sizing:border-box!important;position:relative!important;display:block!important;overflow:hidden!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;padding:0!important;margin:0!important;border-radius:clamp(14px,3vw,30px)!important;aspect-ratio:808/393!important" aria-label="TAWḤĪD KIDS, iPhone-App in Vorbereitung">'+
+        '<article class="dar-promo-card dar-promo-kids" style="box-sizing:border-box!important;position:relative!important;display:block!important;overflow:hidden!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;padding:0!important;margin:0!important;border-radius:clamp(14px,3vw,30px)!important;aspect-ratio:808/393!important" aria-label="TAWḤĪD KIDS, jetzt im App Store">'+
           '<img src="'+photo+'" style="position:absolute!important;display:block!important;left:-3.465347%!important;width:106.930693%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:unset!important;object-position:unset!important;border:0!important;border-radius:0!important;pointer-events:none!important;top:-222.137405%!important" alt="" aria-hidden="true" width="864" height="1536" loading="lazy" decoding="async">'+
-          '<span class="dar-promo-screenreader">TAWḤĪD KIDS mit iPhone und iPad. Die Kinder-App ist noch nicht offiziell veröffentlicht. Demnächst verfügbar.</span>'+
-          '<button class="dar-promo-locked" type="button" disabled aria-label="TAWḤĪD KIDS ist noch nicht erhältlich"><span class="dar-promo-screenreader">Demnächst verfügbar</span></button>'+
+          '<span class="dar-promo-screenreader">TAWḤĪD KIDS ist im Apple App Store veröffentlicht. Tippe auf Im App Store, um die Kinder-App zu installieren.</span>'+
+          '<div class="dar-promo-kids-live"><span class="dar-promo-kids-badge">Jetzt verfügbar</span><strong>TAWḤĪD KIDS</strong><a class="dar-promo-kids-store" href="'+kidsStoreHref+'" target="_blank" rel="noopener noreferrer" aria-label="TAWḤĪD KIDS im App Store laden">Im App Store</a><a class="dar-promo-kids-web" href="/kids/" aria-label="TAWḤĪD KIDS im Browser öffnen">Im Browser</a></div>'+
         '</article>'+
       '</div>'+
       '<p class="dar-promo-disclaimer">Gerätedarstellungen mit Werbemotiven aus dem Projekt. Keine App-Store-Screenshots.</p>';

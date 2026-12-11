@@ -90,9 +90,18 @@ assert.ok(pwaManifest.icons.some((icon) => String(icon.purpose || "").includes("
 
 assert.ok(links.includes('id6805988753') && links.includes('/assets/app-store-brand.svg'), "Published iOS App Store entry and icon must remain visible");
 assert.ok(links.includes('link.href="https://dar-al-tawhid.de/"'), "Android fallback should use existing website installer if Chrome does not offer a prompt");
-assert.ok(!html.includes("apk-kids"), "Kids must not have a public download button");
-assert.ok(!html.includes("de.daraltawhid.kids"), "Kids app must not be advertised publicly here");
-assert.equal(manifest.apps.kids.public, false, "Kids is private-testing only");
+assert.ok(!html.includes("apk-kids"), "Kids must not get an unverified APK button");
+assert.ok(!/kids[^"'\s]*\.apk/i.test(html), "Kids APK URL must not be invented");
+assert.ok(html.includes('id="ios-kids"'), "Kids App Store button missing");
+assert.ok(html.includes("id6817062152"), "Verified Kids App Store id missing");
+assert.ok(html.includes("de.daraltawhid.kids"), "Kids package name must identify the public app");
+assert.equal(manifest.apps.kids.public, true, "Kids App Store listing must be public");
+assert.equal(manifest.apps.kids.status, "app-store");
+assert.equal(manifest.apps.kids.downloadPath, null, "No Kids APK path without a verified file");
+assert.equal(
+  manifest.apps.kids.iosAppStoreUrl,
+  "https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152"
+);
 assert.ok(!links.includes('src="/download/icons/android-tv-icon.jpg"'), "Unpublished Android TV offer must not appear on public links page");
 assert.ok(links.includes('src="/assets/app-icons/type-creme-ar/icon-192.png"'), "Links install button must show canonical Android PWA icon");
 assert.ok(html.includes('src="/download/icons/android-phone-default.jpg"'), "Download page must use provided Android phone icon");
@@ -101,7 +110,7 @@ for (const art of ["download/icons/android-phone-default.jpg", "download/icons/a
   const data = fs.readFileSync(path.join(root, art));
   assert.ok(data.length > 10_000 && data[0] === 0xff && data[1] === 0xd8, "Official TV artwork missing: " + art);
 }
-assert.equal(manifest.apps.kids.status, "private-testing");
+assert.equal(manifest.apps.kids.iosAppStoreId, "6817062152");
 
 let published = 0;
 for (const [id, name, pkg, suffix] of [
@@ -137,7 +146,7 @@ for (const [id, name, pkg, suffix] of [
   assert.equal(sha.toLowerCase(), app.sha256.toLowerCase(), "APK fingerprint mismatch");
 }
 if (published > 0) assert.ok(typeof manifest.publishedAt === "string" && !Number.isNaN(Date.parse(manifest.publishedAt)));
-console.log("ANDROID_SITE_RELEASE_GUARD OK | public=" + published + " | Kids=private-testing");
+console.log("ANDROID_SITE_RELEASE_GUARD OK | public=" + published + " | Kids=app-store");
 
 // Direct install UI contract
 assert.ok(router.includes("syncRouterInstallButtons"), "Direct Android PWA install readiness gate missing");

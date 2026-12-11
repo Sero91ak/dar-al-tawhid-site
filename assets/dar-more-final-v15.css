@@ -94,7 +94,7 @@ body.is-more-route #appView .dm15-shell .dm-showcase-head h4{margin:0 0 5px;font
 body.is-more-route #appView .dm15-shell .dm-showcase-head p{margin:0;font-size:12.5px;line-height:1.5;color:var(--dm15-muted)}
 body.is-more-route #appView .dm15-shell .dm-showcase-footnote{font-size:10px;line-height:1.45;color:var(--dm15-muted);margin:11px 3px 0}
 
-/* DAR exact supplied artwork composition; real accessible store CTA / locked Kids. */
+/* DAR exact supplied artwork composition; real accessible store CTA / live Kids App Store. */
 body.is-more-route .dm15-shell .dm-exact-promo{min-width:0;overflow:visible}
 body.is-more-route .dm15-shell .dm-exact-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(9px,1.6vw,16px);width:100%;min-width:0}
 body.is-more-route .dm15-shell .dm-exact-card{position:relative;display:block;isolation:isolate;min-width:0;width:100%;overflow:hidden;border:0!important;border-radius:clamp(14px,3.2vw,35px);padding:0!important;margin:0;box-shadow:0 8px 26px rgba(0,0,0,.14);background:#1b1210}
@@ -104,7 +104,12 @@ body.is-more-route .dm15-shell .dm-exact-card>img{position:absolute!important;z-
 body.is-more-route .dm15-shell .dm-exact-kids>img{top:-222.137405%!important}
 body.is-more-route .dm15-shell .dm-exact-action{position:absolute;display:block;z-index:2;left:57.8%;width:40.4%;border:0;background:transparent;color:transparent;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:rgba(249,224,178,.23);border-radius:clamp(8px,1.6vw,28px)}
 body.is-more-route .dm15-shell .dm-exact-apple-action{top:73.8%;height:19.0%}
-body.is-more-route .dm15-shell .dm-exact-kids-locked{top:68.6%;height:19.3%;pointer-events:none!important;cursor:not-allowed!important;opacity:0}
+body.is-more-route .dm15-shell .dm-exact-kids-live{position:absolute;z-index:4;left:44%;top:8%;right:3.2%;bottom:8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:12px 12px 12px 14px;border-radius:16px;background:linear-gradient(180deg,#12182bf2,#0c1220f7);color:#f6f1e6;pointer-events:auto}
+body.is-more-route .dm15-shell .dm-exact-kids-badge{display:inline-flex;align-items:center;min-height:22px;padding:3px 8px;border-radius:999px;border:1px solid rgba(226,196,126,.55);color:#f0d48a;font:800 10px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.04em}
+body.is-more-route .dm15-shell .dm-exact-kids-live strong{margin:0;font:650 clamp(16px,2.4vw,22px)/1.15 Georgia,"Times New Roman",serif;color:#f7f3ea}
+body.is-more-route .dm15-shell .dm-exact-kids-store{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:2px;padding:8px 14px;border-radius:12px;background:linear-gradient(120deg,#f3d7a0,#d7b36a);color:#1a140c;font:800 13px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none}
+body.is-more-route .dm15-shell .dm-exact-kids-store:focus-visible,body.is-more-route .dm15-shell .dm-exact-kids-web:focus-visible{outline:3px solid #ffe6a7;outline-offset:2px}
+body.is-more-route .dm15-shell .dm-exact-kids-web{color:#f0d48a;font:700 12px/1.2 system-ui,-apple-system,sans-serif;text-underline-offset:3px}
 body.is-more-route .dm15-shell .dm-exact-apple-action:focus-visible{outline:3px solid #ffe6a7;outline-offset:-1px;box-shadow:0 0 0 4px #24160d;opacity:1}
 body.is-more-route .dm15-shell .dm-exact-sr{position:absolute!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;border:0!important}
 body.is-more-route .dm15-shell .dm-exact-promo .dm-showcase-footnote{margin:11px 4px 0;max-width:100%;font-size:clamp(10px,1.6vw,12px);line-height:1.5}

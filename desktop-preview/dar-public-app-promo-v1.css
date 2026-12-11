@@ -13,7 +13,12 @@
 #pageRoot .dar-public-apps-promo .dar-promo-kids>img{top:-222.137405%!important}
 #pageRoot .dar-public-apps-promo .dar-promo-overlay-link{display:block;position:absolute;z-index:2;left:57.8%;top:73.8%;width:40.4%;height:19%;border:0;border-radius:clamp(7px,1.6vw,24px);background:transparent;text-decoration:none;-webkit-tap-highlight-color:rgba(248,219,162,.2);touch-action:manipulation}
 #pageRoot .dar-public-apps-promo .dar-promo-overlay-link:focus-visible{outline:3px solid #ffe6a7;outline-offset:1px;background:rgba(255,234,183,.09)}
-#pageRoot .dar-public-apps-promo .dar-promo-locked{position:absolute;z-index:2;left:57.8%;top:68.6%;width:40.4%;height:19.3%;pointer-events:none;cursor:not-allowed;opacity:0}
+#pageRoot .dar-public-apps-promo .dar-promo-kids-live{position:absolute;z-index:4;left:44%;top:8%;right:3.2%;bottom:8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;padding:12px 12px 12px 14px;border-radius:16px;background:linear-gradient(180deg,#12182bf2,#0c1220f7);color:#f6f1e6;pointer-events:auto}
+#pageRoot .dar-public-apps-promo .dar-promo-kids-badge{display:inline-flex;align-items:center;min-height:22px;padding:3px 8px;border-radius:999px;border:1px solid rgba(226,196,126,.55);color:#f0d48a;font:800 10px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.04em}
+#pageRoot .dar-public-apps-promo .dar-promo-kids-live strong{margin:0;font:650 clamp(16px,2.4vw,22px)/1.15 Georgia,"Times New Roman",serif;color:#f7f3ea}
+#pageRoot .dar-public-apps-promo .dar-promo-kids-store{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:2px;padding:8px 14px;border-radius:12px;background:linear-gradient(120deg,#f3d7a0,#d7b36a);color:#1a140c;font:800 13px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none}
+#pageRoot .dar-public-apps-promo .dar-promo-kids-store:focus-visible,#pageRoot .dar-public-apps-promo .dar-promo-kids-web:focus-visible{outline:3px solid #ffe6a7;outline-offset:2px}
+#pageRoot .dar-public-apps-promo .dar-promo-kids-web{color:#f0d48a;font:700 12px/1.2 system-ui,-apple-system,sans-serif;text-underline-offset:3px}
 #pageRoot .dar-public-apps-promo .dar-promo-screenreader{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;border:0!important;white-space:nowrap!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important}
 #pageRoot .dar-public-apps-promo .dar-promo-disclaimer{margin:11px 3px 0;color:var(--muted,#696760);font-size:clamp(10px,1.6vw,12px);line-height:1.45}
 @media(max-width:600px){#pageRoot .dar-public-apps-promo{width:100%;margin-top:30px}#pageRoot .dar-public-apps-promo .dar-promo-card{border-radius:17px}}
