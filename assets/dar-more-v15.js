@@ -54,7 +54,7 @@ function renderOurApps(){
    <span class="dm-exact-kids-badge">Jetzt verfügbar</span>
    <strong>TAWḤĪD KIDS</strong>
    <a class="dm-exact-kids-store" href="${kidsStoreHref}" target="_blank" rel="noopener noreferrer" aria-label="TAWḤĪD KIDS im App Store laden">Im App Store</a>
-   <a class="dm-exact-kids-apk" href="/kids.apk" aria-label="TAWḤĪD KIDS Android-APK herunterladen">APK</a>
+   <a class="dm-exact-kids-apk" href="/kids.apk" aria-label="TAWḤĪD KIDS auf Android installieren" style="display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:2px;padding:8px 14px;border-radius:12px;background:linear-gradient(120deg,#f3d7a0,#d7b36a);color:#1a140c;font:800 13px/1.2 system-ui,-apple-system,sans-serif;text-decoration:none">Installieren</a>
    <a class="dm-exact-kids-web" href="/kids/" aria-label="TAWḤĪD KIDS im Browser öffnen">Im Browser</a>
   </div>
  </article>
