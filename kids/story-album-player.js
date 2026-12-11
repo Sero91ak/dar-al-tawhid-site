@@ -1,4 +1,4 @@
-/* DĀR TAWḤĪD KIDS · Hörwelt / Geschichten-Player v4
+/* DĀR TAWḤĪD KIDS · Hörwelt / Geschichten-Player v5
    Eigene Player-Seite, geöffnet über die Kachel auf der Startseite.
    - Albumauswahl (Propheten, Ṣaḥābah, Ṣaḥābiyyāt, Salaf …) → Album-Ansicht mit Liste und Wiedergabe.
    - Am Ende einer Geschichte startet automatisch die nächste (ganzes Album).
@@ -10,7 +10,7 @@
 (() => {
   "use strict";
   const KEY="kids.storyAlbum.v2.";
-  const NEXT_DELAY=5;
+  const NEXT_DELAY_MS=4000;
   const labels={prophets:"Die Propheten",sahaba:"Die Ṣaḥābah",sahabiyyat:"Die Ṣaḥābiyyāt",salaf:"Schätze der Salaf"};
   const blurbs={prophets:"Von Ādam an – eine Geschichte nach der anderen",sahaba:"Die Gefährten des Gesandten Allahs",sahabiyyat:"Starke Frauen der ersten Muslime",salaf:"Weise Geschichten der Gelehrten"};
   const adapters=new Map(),boundAdapters=new WeakSet();
@@ -29,20 +29,22 @@
     repeat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11V9.6A3.6 3.6 0 0 1 8.6 6H19m0 0l-3-3m3 3l-3 3M19 13v1.4a3.6 3.6 0 0 1-3.6 3.6H5m0 0l3 3m-3-3l3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     eq:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect class="b1" x="4" y="8" width="3.2" height="10" rx="1.4" fill="currentColor"/><rect class="b2" x="10.4" y="4" width="3.2" height="14" rx="1.4" fill="currentColor"/><rect class="b3" x="16.8" y="10" width="3.2" height="8" rx="1.4" fill="currentColor"/></svg>'
   };
-  let audio=null,session=null,player=null,tile=null,transitionTimer=0,tickTimer=0,lastPersist=0,viewOpen=false,view="albums",seeking=false,lastFocus=null,bgUrl="",historyPushed=false,nativeAt=0;
+  let audio=null,session=null,player=null,tile=null,advanceTimer=0,countdownTimer=0,advanceGen=0,playGen=0,tickTimer=0,lastPersist=0,viewOpen=false,view="albums",seeking=false,lastFocus=null,bgUrl="",historyPushed=false,nativeAt=0;
 
   /* ---------- Hilfen ---------- */
   function readSaved(id){try{const value=JSON.parse(localStorage.getItem(KEY+id)||"null");return value&&typeof value==="object"?value:null}catch(_){return null}}
   function title(item){return String(item?.title||item?.name||"Geschichte")}
   function formatTime(seconds){const n=Math.max(0,Math.floor(Number(seconds)||0));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
   function itemsFor(id){const adapter=adapters.get(id);let list=[];try{list=adapter?adapter.getItems():[]}catch(_){list=[]}return (list||[]).filter(item=>item&&item.id&&item.url).map(item=>({...item,id:String(item.id),title:title(item)}))}
-  function currentItem(){return session?itemsFor(session.category).find(item=>item.id===session.storyId)||null:null}
+  function pendingId(){return session&&session.transitioning&&session.pendingIndex!=null?session.playlist[session.pendingIndex]:""}
+  function displayId(){return pendingId()||session?.storyId||""}
+  function currentItem(){const id=displayId();return session&&id?itemsFor(session.category).find(item=>item.id===id)||null:null}
   function artOf(item){return item?(item.hero||item.image||""):""}
   function absoluteUrl(src){try{return new URL(String(src||""),location.href).href}catch(_){return String(src||"")}}
   function labelOf(id){const adapter=adapters.get(id);return adapter?.label||labels[id]||"Geschichten"}
   function remainingMs(){if(!session||session.remainingMs==null)return null;if(session.deadline&&(session.running||session.transitioning))return Math.max(0,session.deadline-Date.now());return Math.max(0,session.remainingMs)}
   function selectedCategory(){return player?.dataset.category||adapters.keys().next().value||"prophets"}
-  function save(force=false){if(!session)return;const now=Date.now();if(!force&&now-lastPersist<1600)return;lastPersist=now;if(audio&&audio===adapters.get(session.category)?.audio&&!session.transitioning)session.time=Math.max(0,Number(audio.currentTime)||0);session.remainingMs=remainingMs();try{localStorage.setItem(KEY+session.category,JSON.stringify({category:session.category,storyId:session.storyId,index:session.index,time:session.time,repeat:session.repeat,durationMinutes:session.durationMinutes,remainingMs:session.remainingMs,completed:!!session.completed,timerExpired:!!session.timerExpired,updatedAt:now}))}catch(_){}}
+  function save(force=false){if(!session)return;const now=Date.now();if(!force&&now-lastPersist<1600)return;lastPersist=now;if(audio&&audio===adapters.get(session.category)?.audio&&!session.transitioning&&!session.priming)session.time=Math.max(0,Number(audio.currentTime)||0);session.remainingMs=remainingMs();const index=session.transitioning&&session.pendingIndex!=null?session.pendingIndex:session.index;const storyId=session.playlist[index]||session.storyId;const time=session.transitioning?0:session.time;try{localStorage.setItem(KEY+session.category,JSON.stringify({category:session.category,storyId,index,time,repeat:session.repeat,durationMinutes:session.durationMinutes,remainingMs:session.remainingMs,completed:!!session.completed,timerExpired:!!session.timerExpired,updatedAt:now}))}catch(_){}}
   function setIcon(button,running){if(!button)return;const state=running?"pause":"play";if(button.dataset.icon!==state){button.innerHTML=running?ICON.pause:ICON.play;button.dataset.icon=state}}
   function status(text){const node=$("[data-ksp-status]",player);if(node)node.textContent=text||""}
 
@@ -103,7 +105,7 @@
     player.querySelector("[data-ksp-timer]").addEventListener("change",e=>{const minutes=Math.max(0,Math.min(30,Number(e.target.value)||0));if(session){session.durationMinutes=minutes;session.remainingMs=minutes?minutes*60000:null;session.deadline=session.running&&minutes?Date.now()+session.remainingMs:null;session.timerExpired=false;save(true)}renderPills()});
     player.querySelector("[data-ksp-repeat]").addEventListener("change",e=>{if(session){session.repeat=e.target.value==="repeat";save(true)}renderPills()});
     const seekBar=player.querySelector("[data-ksp-seek]");
-    seekBar.addEventListener("input",e=>{seeking=true;const d=Number(audio&&audio.duration);const r=Number(e.target.value)/1000;if(d)try{audio.currentTime=r*d}catch(_){}paintSeek(r);$("[data-ksp-current]",player).textContent=formatTime(r*(d||0))});
+    seekBar.addEventListener("input",e=>{if(session?.transitioning){cancelAdvance();openCurrent(0)}seeking=true;const d=Number(audio&&audio.duration);const r=Number(e.target.value)/1000;if(d)try{audio.currentTime=r*d}catch(_){}paintSeek(r);$("[data-ksp-current]",player).textContent=formatTime(r*(d||0))});
     seekBar.addEventListener("change",()=>{seeking=false;if(session){session.time=Number(audio?.currentTime)||0;save(true)}updateMedia(false)});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&viewOpen){e.preventDefault();e.stopPropagation();closeAndStop()}},true);
     /* Fremdes Audio (Duʿāʾ, Quiz …) beendet den Player nicht, pausiert ihn aber. */
@@ -139,7 +141,8 @@
   function renderStories(){
     const id=selectedCategory(),host=$("[data-ksp-stories]",player);if(!host)return;const list=itemsFor(id);
     $("[data-ksp-list-label]",player).textContent=list.length+" GESCHICHTEN · "+labelOf(id).toUpperCase();
-    host.innerHTML=list.length?list.map((item,index)=>{const on=session?.category===id&&session.storyId===item.id;return'<button type="button" class="ksp-story-option'+(on?" active":"")+'" data-ksp-story="'+esc(item.id)+'"'+(on?' aria-current="true"':'')+'><span class="ksp-story-num">'+(index+1)+'</span><span class="ksp-story-thumb" style="background-image:url(&quot;'+esc(absoluteUrl(item.image||item.hero||""))+'&quot;)"></span><span class="ksp-story-copy"><strong>'+esc(item.title)+'</strong><em>'+esc(item.summary||item.intro||"")+'</em></span><i class="ksp-story-state" aria-hidden="true">'+(on&&session.running?ICON.eq:ICON.play)+'</i></button>'}).join(""):'<p class="ksp-empty">Die Geschichten werden geladen. Bitte gleich noch einmal öffnen.</p>';
+    const activeId=session?.category===id?displayId():"";
+    host.innerHTML=list.length?list.map((item,index)=>{const on=item.id===activeId;return'<button type="button" class="ksp-story-option'+(on?" active":"")+'" data-ksp-story="'+esc(item.id)+'"'+(on?' aria-current="true"':'')+'><span class="ksp-story-num">'+(index+1)+'</span><span class="ksp-story-thumb" style="background-image:url(&quot;'+esc(absoluteUrl(item.image||item.hero||""))+'&quot;)"></span><span class="ksp-story-copy"><strong>'+esc(item.title)+'</strong><em>'+esc(item.summary||item.intro||"")+'</em></span><i class="ksp-story-state" aria-hidden="true">'+(on&&session.running?ICON.eq:ICON.play)+'</i></button>'}).join(""):'<p class="ksp-empty">Die Geschichten werden geladen. Bitte gleich noch einmal öffnen.</p>';
     host.querySelectorAll("[data-ksp-story]").forEach(button=>button.addEventListener("click",()=>playStory(id,button.dataset.kspStory)));
   }
   function renderPills(){
@@ -155,10 +158,14 @@
     if(view==="album")setBackground(art);
     $("[data-ksp-story-title]",player).textContent=item?item.title:(shown?labelOf(id):"Album");
     $("[data-ksp-summary]",player).textContent=item?(item.summary||item.intro||""):"Tippe auf Play – alle "+list.length+" Geschichten laufen nacheinander.";
-    $("[data-ksp-kicker]",player).textContent=item?(labelOf(id)+" · "+(session.index+1)+" von "+session.playlist.length):"BEREIT";
+    const shownIndex=mine?(session.transitioning&&session.pendingIndex!=null?session.pendingIndex:session.index):0;
+    $("[data-ksp-kicker]",player).textContent=item?(labelOf(id)+" · "+(shownIndex+1)+" von "+session.playlist.length):"BEREIT";
     player.classList.toggle("is-running",!!(mine&&session.running));
+    player.classList.toggle("is-transition",!!(mine&&session.transitioning));
     const playButton=$("[data-ksp-play]",player);setIcon(playButton,!!(mine&&session.running));playButton.setAttribute("aria-label",mine&&session.running?"Pause":(mine&&session.active?"Weiterhören":"Album abspielen"));playButton.disabled=!list.length;
-    const currentTime=mine?Number(audio?.currentTime)||0:0,duration=mine?Number(audio?.duration)||0:0;
+    const holdAtZero=!!(mine&&(session.transitioning||session.priming));
+    const currentTime=holdAtZero?0:(mine?Number(audio?.currentTime)||0:0);
+    const duration=holdAtZero?0:(mine?Number(audio?.duration)||0:0);
     $("[data-ksp-total]",player).textContent=formatTime(duration);
     const seekBar=$("[data-ksp-seek]",player);
     if(!seeking){$("[data-ksp-current]",player).textContent=formatTime(currentTime);seekBar.value=String(duration?Math.round(currentTime/duration*1000):0);paintSeek(duration?currentTime/duration:0)}
@@ -166,7 +173,7 @@
     ["prev","next","back15","forward15"].forEach(k=>{const b=$("[data-ksp-"+k+"]",player);if(b)b.disabled=!mine||!session.storyId});
     if(mine){const node=$("[data-ksp-status]",player);if(session.transitioning)node.textContent="Gleich geht es weiter.";else if(session.running)node.textContent="";else if(session.timerExpired)node.textContent="Deine Hörzeit ist um. Die Stelle ist gespeichert.";else if(session.completed)node.textContent="Das Album ist zu Ende.";else if(session.active)node.textContent="Pausiert · deine Hörposition ist gespeichert."}
     else status("");
-    const listButtons=player.querySelectorAll(".ksp-story-option");listButtons.forEach(button=>{const on=mine&&button.dataset.kspStory===session.storyId;button.classList.toggle("active",on);if(on)button.setAttribute("aria-current","true");else button.removeAttribute("aria-current");const state=button.querySelector(".ksp-story-state");const want=on&&session.running?"eq":"play";if(state&&state.dataset.icon!==want){state.innerHTML=ICON[want];state.dataset.icon=want}});
+    const listButtons=player.querySelectorAll(".ksp-story-option");listButtons.forEach(button=>{const on=mine&&button.dataset.kspStory===displayId();button.classList.toggle("active",on);if(on)button.setAttribute("aria-current","true");else button.removeAttribute("aria-current");const state=button.querySelector(".ksp-story-state");const want=on&&session.running?"eq":"play";if(state&&state.dataset.icon!==want){state.innerHTML=ICON[want];state.dataset.icon=want}});
     renderPills();
   }
   function renderAll(){if(!player)return;renderAlbums();if(view==="album"){renderStories();renderTrack()}}
@@ -222,52 +229,112 @@
   }
 
   /* ---------- Wiedergabe-Engine ---------- */
+  let seekGen=0;
   function dismissStory(adapter){try{adapter.dismissAlbumStory?.()}catch(error){console.warn("[DĀR Kids Player] Detailansicht konnte nicht geschlossen werden",error)}}
   function stopOtherAudio(category){adapters.forEach((adapter,id)=>{if(id!==category)try{adapter.stop()}catch(_){}})}
-  function playStory(category,id){const list=itemsFor(category),index=list.findIndex(item=>item.id===String(id));if(index<0)return false;return startAlbum(category,{index})}
+  function clearAdvanceTimers(){clearTimeout(advanceTimer);advanceTimer=0;clearInterval(countdownTimer);countdownTimer=0}
+  function cancelAdvance(){
+    advanceGen++;
+    clearAdvanceTimers();
+    if(audio)audio.muted=false;
+    if(session){session.priming=false;session.transitioning=false;session.pendingIndex=null}
+    hideIntro();
+    if(player)player.classList.remove("is-transition");
+  }
+  function playStory(category,id){const list=itemsFor(category),index=list.findIndex(item=>item.id===String(id));if(index<0)return false;cancelAdvance();return startAlbum(category,{index})}
   function startAlbum(category,options={}){
     const adapter=adapters.get(category),list=itemsFor(category);if(!adapter||!list.length)return false;
     if(session)stopSession(true,{keepMedia:true});stopOtherAudio(category);audio=adapter.audio;
     const saved=options.resume?readSaved(category):null;let index=Number.isInteger(options.index)?options.index:(saved?list.findIndex(item=>item.id===saved.storyId):0);if(index<0||index>=list.length)index=0;
     const minutes=Math.max(0,Math.min(30,Number($("[data-ksp-timer]",player)?.value)||0));
-    session={category,playlist:list.map(item=>item.id),index,storyId:list[index].id,time:saved?Math.max(0,Number(saved.time)||0):0,repeat:$("[data-ksp-repeat]",player)?.value==="repeat",durationMinutes:minutes,remainingMs:minutes?minutes*60000:null,deadline:null,running:false,transitioning:false,active:true,completed:false,timerExpired:false};
+    session={category,playlist:list.map(item=>item.id),index,storyId:list[index].id,time:saved?Math.max(0,Number(saved.time)||0):0,repeat:$("[data-ksp-repeat]",player)?.value==="repeat",durationMinutes:minutes,remainingMs:minutes?minutes*60000:null,deadline:null,running:false,transitioning:false,priming:false,pendingIndex:null,active:true,completed:false,timerExpired:false};
     player.dataset.category=category;installMedia();hideIntro();openCurrent(session.time);void play();save(true);startTick();renderAll();return true;
+  }
+  function armSeek(time){
+    const el=audio;if(!el)return;const gen=++seekGen;
+    if(el._kspSeek){el.removeEventListener("loadedmetadata",el._kspSeek);el._kspSeek=null}
+    const apply=()=>{if(gen!==seekGen||!session||audio!==el)return;try{el.currentTime=Math.max(0,Math.min(Number(el.duration)||time,time))}catch(_){}};
+    if(time>0){el._kspSeek=apply;el.addEventListener("loadedmetadata",apply);if(Number(el.readyState)>=1)apply()}
+    else try{el.currentTime=0}catch(_){}
   }
   function openCurrent(time=0){
     if(!session)return;const adapter=adapters.get(session.category),id=session.playlist[session.index];if(!adapter||!id)return;
-    audio=adapter.audio;session.storyId=id;session.time=Math.max(0,Number(time)||0);session.transitioning=false;session.running=false;session.active=true;
+    audio=adapter.audio;session.storyId=id;session.time=Math.max(0,Number(time)||0);session.transitioning=false;session.pendingIndex=null;session.running=false;session.active=true;
+    try{audio.setAttribute("playsinline","");audio.setAttribute("webkit-playsinline","")}catch(_){}
     let opened=false;try{const open=adapter.openAlbumStory||adapter.openStory||adapter.open;opened=open.call(adapter,id,{album:true})!==false;dismissStory(adapter)}catch(error){console.warn("[DĀR Kids Player] Geschichte konnte nicht geöffnet werden",error)}
     if(!opened){session.active=false;save(true);status("Diese Aufnahme ist gerade nicht verfügbar.");return}
-    const seekTo=()=>{try{audio.currentTime=Math.max(0,Math.min(Number(audio.duration)||session.time,session.time))}catch(_){}};
-    if(session.time>0){audio.addEventListener("loadedmetadata",seekTo,{once:true});if(Number(audio.readyState)>=1)seekTo()}else try{audio.currentTime=0}catch(_){}
-    save(true);updateMedia(true);
+    const item=itemsFor(session.category).find(entry=>entry.id===id);
+    if(item?.url){let next="";try{next=new URL(item.url,location.href).href}catch(_){next=item.url}if((audio.currentSrc||"")!==next){audio.preload="auto";audio.src=item.url}}
+    armSeek(session.time);save(true);updateMedia(true);
   }
-  async function play(){if(!session)return;const adapter=adapters.get(session.category);if(!adapter)return;if(session.timerExpired){session.timerExpired=false;const m=session.durationMinutes;session.remainingMs=m?m*60000:null}try{await adapter.play()}catch(_){session.running=false;status("Die Aufnahme konnte nicht gestartet werden. Tippe noch einmal auf Play.");save(true);renderTrack()}}
-  function pause(){if(audio&&!audio.paused)audio.pause();if(session){session.running=false;if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;save(true);updateMedia(false)}}
+  function unlockElement(el,gen){
+    if(!el||!session)return;
+    el.muted=true;session.priming=true;
+    let pending;try{pending=el.play()}catch(_){el.muted=false;session.priming=false;return}
+    const finish=()=>{const same=gen===advanceGen&&!!session?.transitioning;if(same){try{el.pause();el.currentTime=0}catch(_){}}el.muted=false;if(session)session.priming=false};
+    if(pending&&typeof pending.then==="function")pending.then(finish,()=>{el.muted=false;if(session)session.priming=false});
+    else finish();
+  }
+  async function play(){
+    if(!session)return;const adapter=adapters.get(session.category);if(!adapter)return;audio=adapter.audio;
+    if(session.timerExpired){session.timerExpired=false;const m=session.durationMinutes;session.remainingMs=m?m*60000:null}
+    const gen=++playGen;session.priming=false;audio.muted=false;
+    try{audio.setAttribute("playsinline","");audio.setAttribute("webkit-playsinline","")}catch(_){}
+    if(session.time===0){try{if(audio.ended||audio.currentTime>0.05)audio.currentTime=0}catch(_){}}
+    try{const pending=audio.play();if(pending&&typeof pending.then==="function")await pending;if(gen!==playGen||!session)return}
+    catch(_){if(gen!==playGen||!session)return;session.running=false;status("Die Aufnahme konnte nicht gestartet werden. Tippe noch einmal auf Play.");save(true);renderTrack()}
+  }
+  function pause(){cancelAdvance();if(audio&&!audio.paused)audio.pause();if(session){session.running=false;if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;save(true);updateMedia(false);if(viewOpen)renderTrack()}}
   function togglePlayback(){const id=selectedCategory();if(!session||session.category!==id){const saved=readSaved(id);startAlbum(id,{resume:!!(saved&&saved.storyId&&!saved.completed)});return}if(session.transitioning){beginNext();return}if(session.running)pause();else{session.active=true;void play()}}
   function closeAndStop(){if(session)stopSession(true);clearMedia();if(historyPushed&&history.state&&history.state.kidsHoerwelt){historyPushed=false;try{history.back()}catch(_){}}historyPushed=false;visible(false)}
   function stopSession(keepBookmark=true,options={}){
-    if(!session)return;session.time=Math.max(0,Number(audio?.currentTime)||session.time);if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;session.active=false;session.running=false;session.transitioning=false;clearInterval(transitionTimer);transitionTimer=0;stopTick();
+    if(!session)return;if(!session.transitioning)session.time=Math.max(0,Number(audio?.currentTime)||session.time);if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;session.active=false;session.running=false;
     const adapter=adapters.get(session.category);if(keepBookmark)save(true);else try{localStorage.removeItem(KEY+session.category)}catch(_){}
+    cancelAdvance();stopTick();
     try{audio.pause()}catch(_){}try{adapter?.stop()}catch(_){}
     session=null;hideIntro();if(!options.keepMedia)clearMedia();if(viewOpen)renderAll();
   }
-  function seek(delta){if(!audio||!Number(audio.duration))return;try{audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+delta));if(session){session.time=audio.currentTime;save(true)}}catch(_){}updateMedia(false)}
-  function step(delta){if(!session)return;let next=session.index+delta;if(next<0||next>=session.playlist.length){if(!session.repeat)return;next=(next+session.playlist.length)%session.playlist.length}clearInterval(transitionTimer);transitionTimer=0;hideIntro();session.index=next;session.storyId=session.playlist[next];session.time=0;session.completed=false;openCurrent(0);void play();renderAll()}
+  function seek(delta){if(session?.transitioning){cancelAdvance();openCurrent(session.time||0)}if(!audio||!Number(audio.duration))return;try{audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+delta));if(session){session.time=audio.currentTime;save(true)}}catch(_){}updateMedia(false)}
+  function step(delta){
+    if(!session)return;const wasTransition=!!session.transitioning;cancelAdvance();
+    let next=session.index+delta;if(next<0||next>=session.playlist.length){if(!session.repeat){if(wasTransition)openCurrent(0);return}next=(next+session.playlist.length)%session.playlist.length}
+    hideIntro();session.index=next;session.storyId=session.playlist[next];session.time=0;session.completed=false;openCurrent(0);void play();renderAll();
+  }
   function nextIndex(){if(!session)return-1;if(session.index+1<session.playlist.length)return session.index+1;return session.repeat?0:-1}
   function onEnded(){
-    if(!session)return;const left=remainingMs();session.running=false;session.time=0;session.remainingMs=left;session.deadline=left==null?null:Date.now()+left;
-    const next=nextIndex();if(next<0){session.completed=true;session.active=true;save(true);updateMedia(false);renderAll();return}
-    session.index=next;session.storyId=session.playlist[next];session.transitioning=true;save(true);showIntro();
-    let seconds=NEXT_DELAY;const countdown=$("[data-ksp-countdown]",player);if(countdown)countdown.textContent="Weiter in "+seconds+" Sekunden";
-    clearInterval(transitionTimer);transitionTimer=setInterval(()=>{if(!session?.transitioning){clearInterval(transitionTimer);transitionTimer=0;return}const l=remainingMs();if(l!=null&&l<=0){timerExpired();return}seconds=Math.max(0,seconds-1);if(countdown)countdown.textContent="Weiter in "+seconds+" Sekunden";if(seconds<=0)beginNext()},1000);
+    if(!session||session.transitioning||session.priming)return;
+    const left=remainingMs();session.running=false;session.time=0;session.remainingMs=left;session.deadline=left==null?null:Date.now()+left;
+    const next=nextIndex();if(next<0){session.completed=true;session.pendingIndex=null;session.active=true;save(true);updateMedia(false);renderAll();return}
+    session.transitioning=true;session.pendingIndex=next;session.completed=false;
+    const id=session.playlist[next];
+    const adapter=adapters.get(session.category);
+    audio=adapter?.audio||audio;
+    let opened=false;
+    try{const open=adapter?.openAlbumStory||adapter?.openStory||adapter?.open;if(open)opened=open.call(adapter,id,{album:true})!==false;dismissStory(adapter)}catch(error){console.warn("[DĀR Kids Player] Nächste Geschichte konnte nicht vorbereitet werden",error)}
+    const item=itemsFor(session.category).find(entry=>entry.id===id);
+    if(opened&&audio&&item?.url){let abs="";try{abs=new URL(item.url,location.href).href}catch(_){abs=item.url}if((audio.currentSrc||"")!==abs){try{audio.pause()}catch(_){}audio.preload="auto";audio.src=item.url}try{audio.currentTime=0}catch(_){}}
+    else opened=false;
+    if(!opened){session.transitioning=false;session.pendingIndex=null;status("Die nächste Aufnahme ist gerade nicht verfügbar.");save(true);renderAll();return}
+    const gen=++advanceGen;unlockElement(audio,gen);save(true);showIntro();
+    const started=Date.now();const countdown=$("[data-ksp-countdown]",player);
+    const paint=()=>{if(!countdown)return;const leftMs=Math.max(0,NEXT_DELAY_MS-(Date.now()-started));countdown.textContent="Weiter in "+Math.max(1,Math.ceil(leftMs/1000))+" Sekunden"};
+    paint();clearAdvanceTimers();
+    countdownTimer=setInterval(()=>{if(gen!==advanceGen||!session?.transitioning){clearInterval(countdownTimer);countdownTimer=0;return}const l=remainingMs();if(l!=null&&l<=0){timerExpired();return}paint()},200);
+    advanceTimer=setTimeout(()=>{if(gen!==advanceGen||!session?.transitioning)return;beginNext()},NEXT_DELAY_MS);
     renderAll();
   }
   function showIntro(){const next=currentItem(),intro=$("[data-ksp-intro]",player);if(!intro)return;intro.hidden=false;const img=$("[data-ksp-next-art]",player);img.style.backgroundImage=next?'url("'+absoluteUrl(next.image||next.hero||"").replace(/"/g,'%22')+'")':"none";$("[data-ksp-next-title]",player).textContent=next?.title||"Nächste Geschichte"}
   function hideIntro(){const intro=player&&$("[data-ksp-intro]",player);if(intro)intro.hidden=true}
-  function beginNext(){if(!session?.transitioning)return;if(session.remainingMs!=null&&remainingMs()<=0){timerExpired();return}session.remainingMs=remainingMs();clearInterval(transitionTimer);transitionTimer=0;session.transitioning=false;hideIntro();openCurrent(0);void play();renderAll()}
-  function timerExpired(){if(!session)return;session.time=Math.max(0,Number(audio?.currentTime)||session.time);session.remainingMs=0;session.deadline=null;session.transitioning=false;session.timerExpired=true;clearInterval(transitionTimer);transitionTimer=0;pause();hideIntro();save(true);renderAll()}
-  function startTick(){if(tickTimer)return;tickTimer=setInterval(()=>{if(!session)return;const l=remainingMs();if(l!=null&&l<=0&&(session.running||session.transitioning)){timerExpired();return}if(viewOpen&&session.remainingMs!=null)renderPills();save(false)},1000)}
+  function beginNext(){
+    if(!session?.transitioning||session.pendingIndex==null)return;
+    if(session.remainingMs!=null&&remainingMs()<=0){timerExpired();return}
+    const next=session.pendingIndex;session.remainingMs=remainingMs();advanceGen++;clearAdvanceTimers();
+    if(audio)audio.muted=false;session.priming=false;session.transitioning=false;session.pendingIndex=null;hideIntro();
+    session.index=next;session.storyId=session.playlist[next];session.time=0;session.completed=false;
+    openCurrent(0);void play();renderAll();
+  }
+  function timerExpired(){if(!session)return;session.time=session.transitioning?0:Math.max(0,Number(audio?.currentTime)||session.time);session.remainingMs=0;session.deadline=null;session.timerExpired=true;pause();save(true);renderAll()}
+  function startTick(){if(tickTimer)return;tickTimer=setInterval(()=>{if(!session)return;const l=remainingMs();if(l!=null&&l<=0&&(session.running||session.transitioning)){timerExpired();return}if(session.running&&audio&&!session.transitioning&&!session.priming){const d=Number(audio.duration)||0;if(d>1&&audio.currentTime>=d-0.2){onEnded();return}}if(viewOpen&&session.remainingMs!=null)renderPills();save(false)},1000)}
   function stopTick(){if(tickTimer){clearInterval(tickTimer);tickTimer=0}}
 
   /* ---------- Öffentliche Schnittstelle ---------- */
@@ -280,14 +347,19 @@
     if(!adapter||!adapter.id||!adapter.audio||typeof adapter.getItems!=="function")return;
     adapters.set(adapter.id,adapter);ensureUi();ensureTile();if(boundAdapters.has(adapter))return;boundAdapters.add(adapter);
     const isCurrent=()=>!!session&&session.category===adapter.id&&audio===adapter.audio;
-    adapter.audio.addEventListener("loadedmetadata",()=>{if(isCurrent()){renderTrack();updateMedia(false)}});
-    adapter.audio.addEventListener("timeupdate",()=>{if(!isCurrent())return;session.time=adapter.audio.currentTime;save(false);if(viewOpen)renderTrack();updateMedia(false)});
-    adapter.audio.addEventListener("play",()=>{if(session&&session.category!==adapter.id&&session.running)pause();if(!isCurrent())return;session.running=true;session.active=true;session.completed=false;if(session.remainingMs!=null)session.deadline=Date.now()+session.remainingMs;installMedia();updateMedia(true);setTimeout(()=>updateMedia(true),60);save(true);if(viewOpen)renderAll()});
-    adapter.audio.addEventListener("pause",()=>{if(!isCurrent()||session.transitioning)return;if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;session.running=false;save(true);updateMedia(false);if(viewOpen)renderAll()});
-    adapter.audio.addEventListener("ended",()=>{if(isCurrent())onEnded()});
+    adapter.audio.addEventListener("loadedmetadata",()=>{if(isCurrent()&&!session.transitioning&&!session.priming){renderTrack();updateMedia(false)}});
+    adapter.audio.addEventListener("timeupdate",()=>{
+      if(!isCurrent()||session.transitioning||session.priming)return;
+      const el=adapter.audio;const d=Number(el.duration)||0;
+      session.time=el.currentTime;save(false);if(viewOpen)renderTrack();updateMedia(false);
+      if(session.running&&d>1&&el.currentTime>=d-0.12)onEnded();
+    });
+    adapter.audio.addEventListener("play",()=>{if(session&&session.category!==adapter.id&&session.running)pause();if(!isCurrent()||session.transitioning||session.priming)return;session.running=true;session.active=true;session.completed=false;if(session.remainingMs!=null&&!session.deadline)session.deadline=Date.now()+session.remainingMs;installMedia();updateMedia(true);setTimeout(()=>{if(isCurrent()&&session.running)updateMedia(true)},60);save(true);if(viewOpen)renderAll()});
+    adapter.audio.addEventListener("pause",()=>{if(!isCurrent()||session.transitioning||session.priming)return;if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;session.running=false;save(true);updateMedia(false);if(viewOpen)renderAll()});
+    adapter.audio.addEventListener("ended",()=>{if(isCurrent()&&!session.transitioning&&!session.priming)onEnded()});
     adapter.audio.addEventListener("error",()=>{if(!isCurrent())return;session.running=false;status("Diese Aufnahme ist gerade nicht verfügbar. Deine Hörposition bleibt gespeichert.");save(true)});
   }
-  window.DARKidsStoryAlbum=Object.freeze({register,mount,open:openPlayer,openAlbum:id=>{openPlayer(id)},start:(id,o)=>{openPlayer(id);return startAlbum(id,o||{})},interrupt,refresh,close:closeAndStop,isActive:id=>!!session&&session.category===id&&session.active,isOpen:()=>viewOpen,pauseForOtherAudio:pause});
+  window.DARKidsStoryAlbum=Object.freeze({register,mount,open:openPlayer,openAlbum:id=>{openPlayer(id)},start:(id,o)=>{openPlayer(id);return startAlbum(id,o||{})},interrupt,refresh,close:closeAndStop,isActive:id=>!!session&&session.category===id&&session.active,isOpen:()=>viewOpen,pauseForOtherAudio:pause,nextDelayMs:NEXT_DELAY_MS});
   document.addEventListener("DOMContentLoaded",()=>{ensureUi();ensureTile()},{once:true});
   window.addEventListener("load",()=>setTimeout(ensureTile,400),{once:true});
   if(location.hash==="#hoerwelt")window.addEventListener("load",()=>setTimeout(()=>openPlayer(),600),{once:true});
