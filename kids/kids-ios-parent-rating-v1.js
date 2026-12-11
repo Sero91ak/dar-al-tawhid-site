@@ -184,8 +184,10 @@ function ensureSheet(){
   panel.setAttribute("role","dialog");
   panel.setAttribute("aria-modal","true");
   panel.setAttribute("aria-labelledby","kidsIosRatingTitle");
+  panel.appendChild(emblem());
   panel.appendChild(el("p","kr-eyebrow","HINWEIS FÜR ELTERN"));
   panel.appendChild(el("h2","kr-title","As-salāmu ʿalaikum, liebe Eltern"));
+  panel.appendChild(stars());
   panel.querySelector("h2").id="kidsIosRatingTitle";
   panel.appendChild(el("p","kr-body","TAWḤĪD KIDS wächst bi-idhnillāh weiter. Wir ergänzen laufend neue islamische Lernbereiche, Geschichten und Verbesserungen für die Kinder. Eine kurze Bewertung im App Store und eine Empfehlung an andere Familien helfen diesem Projekt sehr — möge Allah euch reichlich belohnen."));
   var actions=el("div","kr-actions");
@@ -203,10 +205,35 @@ function ensureSheet(){
   paintTheme(sheet);
   return sheet;
 }
+function storeBadge(){
+  var s=el("span","kr-store-badge");
+  s.setAttribute("aria-hidden","true");
+  return s;
+}
+function emblem(){
+  var wrap=el("div","kr-emblem");
+  wrap.setAttribute("aria-hidden","true");
+  wrap.appendChild(storeBadge());
+  return wrap;
+}
+function stars(){
+  var row=el("div","kr-stars");
+  row.setAttribute("aria-hidden","true");
+  for(var i=0;i<5;i++){
+    var star=el("span","kr-star","★");
+    star.style.animationDelay=(i*0.12)+"s";
+    row.appendChild(star);
+  }
+  return row;
+}
 function button(cls,label,action){
-  var b=el("button",cls,label);
+  var b=el("button",cls);
   b.type="button";
   b.setAttribute("data-kr",action);
+  if(cls.indexOf("kr-primary")>=0){
+    b.appendChild(storeBadge());
+    b.appendChild(el("span","kr-btn-label",label));
+  }else b.textContent=label;
   return b;
 }
 function linkish(label,action){
@@ -386,8 +413,14 @@ function ensureCard(){
   card=el("section","parent-card kids-ios-rating-card");
   card.id="kidsIosRatingCard";
   card.setAttribute("aria-label","App Store");
-  card.appendChild(el("p","kr-card-eyebrow","HINWEIS FÜR ELTERN"));
-  card.appendChild(el("h3","","TAWḤĪD KIDS weiterempfehlen"));
+  var head=el("div","kr-card-head");
+  head.appendChild(emblem());
+  var copy=el("div","kr-card-copy");
+  copy.appendChild(el("p","kr-card-eyebrow","HINWEIS FÜR ELTERN"));
+  copy.appendChild(el("h3","","TAWḤĪD KIDS weiterempfehlen"));
+  head.appendChild(copy);
+  card.appendChild(head);
+  card.appendChild(stars());
   card.appendChild(el("p","","Eine Bewertung im App Store oder eine Empfehlung an andere Familien unterstützt die islamischen Lernbereiche für Kinder."));
   var row=el("div","kr-card-actions");
   row.appendChild(button("kr-btn kr-primary","Im App Store bewerten","rate"));
