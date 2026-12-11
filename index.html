@@ -5,10 +5,10 @@
 <!-- pages-deploy-stamp:1786154200000 -->
 <!-- workers-deploy-stamp:1790436986119 -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="/assets/dar-app-chrome.css?v=1">
 <link rel="stylesheet" href="/assets/dar-global-share-v1225.css?v=1268">
-<script src="/assets/dar-app-chrome.js?v=1"></script>
+<script src="/assets/dar-app-chrome.js?v=20261211-zoom"></script>
 <link rel="stylesheet" href="/assets/dar-more-v15.css?v=1510">
 <script src="/assets/i18n/adult-language-picker-v1.js?v=20261125-nine1" defer></script>
 <script src="/assets/i18n/adult-ui-translate.js?v=20261126-locale4" defer></script>
@@ -154,6 +154,17 @@ html[data-theme="light"] #dar-soft-boot .dar-soft-boot__sub,html[data-theme="lig
 <meta property="og:description" content="Geordnete Wissens-App mit Beitraegen aus Qurʾan, Sunnah und Athar.">
 <meta property="og:image" content="/app-icon-512.png?v=source-under-statement-v12">
 <meta property="og:url" content="https://dar-al-tawhid.de/">
+<link rel="alternate" hreflang="de" href="https://dar-al-tawhid.de/?lang=de">
+<link rel="alternate" hreflang="ar" href="https://dar-al-tawhid.de/?lang=ar">
+<link rel="alternate" hreflang="en" href="https://dar-al-tawhid.de/?lang=en">
+<link rel="alternate" hreflang="tr" href="https://dar-al-tawhid.de/?lang=tr">
+<link rel="alternate" hreflang="ku" href="https://dar-al-tawhid.de/?lang=ku">
+<link rel="alternate" hreflang="ckb" href="https://dar-al-tawhid.de/?lang=ckb">
+<link rel="alternate" hreflang="bs" href="https://dar-al-tawhid.de/?lang=bs">
+<link rel="alternate" hreflang="fr" href="https://dar-al-tawhid.de/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://dar-al-tawhid.de/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://dar-al-tawhid.de/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://dar-al-tawhid.de/#website","name":"DĀR AL TAWḤĪD","url":"https://dar-al-tawhid.de/","inLanguage":["de","ar","en","tr","ku","ckb","bs","fr","es"],"publisher":{"@id":"https://dar-al-tawhid.de/#organization"}},{"@type":"Organization","@id":"https://dar-al-tawhid.de/#organization","name":"DĀR AL TAWḤĪD","url":"https://dar-al-tawhid.de/","logo":"https://dar-al-tawhid.de/app-icon-512.png"}]}</script>
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="DĀR AL TAWḤĪD">
 <meta name="twitter:description" content="Geordnete Wissens-App mit Beitraegen aus Qurʾan, Sunnah und Athar.">
@@ -10557,7 +10568,6 @@ window.DAR_ANALYTICS_CONFIG={
 <script src="/assets/global-update-banner.js?v=3"></script>
 <script src="/assets/fold-split.js?v=4" defer></script>
 <script src="/assets/scholars-index.js?v=589" defer></script>
-<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Elsie+Swash+Caps:wght@400;900&family=Inter:wght@400;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -29580,6 +29590,13 @@ function bindFloatActionButton(){}
 function initFloatTouchbar(){const bar=$("floatActions");if(bar){bar.hidden=true;bar.setAttribute("aria-hidden","true");bar.setAttribute("data-mode","disabled")}}
 function initAppZoomLock(){
   if(window.__appZoomLockBound)return;
+  var nativeZoomLock=false;
+  try{
+    var zoomQ=new URLSearchParams(location.search||"");
+    var zoomUa=String(navigator.userAgent||"");
+    nativeZoomLock=zoomQ.get("native_ios")==="1"||/DarAlTawhid-iOS|DarAlTawhidOfficialIOS|DarAlTawhidAndroid/i.test(zoomUa)||!!window.DAR_IOS_NATIVE_APP||!!window.DAR_ANDROID_NATIVE_APP||document.documentElement.classList.contains("dar-ios-native-app")||document.documentElement.classList.contains("dar-android-native-app");
+  }catch(e){}
+  if(!nativeZoomLock)return;
   window.__appZoomLockBound=true;
   ["gesturestart","gesturechange","gestureend"].forEach(type=>{document.addEventListener(type,e=>{if(e.target?.closest?.("#imageEditorTouchWrap,.ie-power-touch-wrap"))return;e.preventDefault()},{passive:false})});
   document.addEventListener("touchmove",e=>{
