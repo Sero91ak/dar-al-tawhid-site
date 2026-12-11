@@ -126,3 +126,120 @@ html body #quizModal.quiz-round-mode #quizListen.quiz-listen{
     padding-right:max(22px,calc((100vw - 1100px)/2 + 22px),calc(env(safe-area-inset-right,0px) + 16px))!important;
   }
 }
+
+/* 8) Widescreen edge-to-edge (2026-12-11).
+   Duʿāʾ (and the same full-bleed pattern on other sections) used
+   width:100vw with margin-left:calc(50% - 50vw). That is exact only when the
+   shell is the layout viewport and both side paddings match. A shell left at
+   a smaller width (the 780px cap, or a stale --kids-viewport-width) sits on
+   the left; the 100vw hero then shifts further left, clips the title, and
+   leaves the page background as a dark strip on the right. 100vw is also
+   wider than the shell whenever a scrollbar is counted. Bleed by the shell
+   padding instead, and keep the app/shell on the full width of the fixed body. */
+html body .app{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html body .app .shell{
+  --kids-edge-l:max(16px, env(safe-area-inset-left, 0px));
+  --kids-edge-r:max(16px, env(safe-area-inset-right, 0px));
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:var(--kids-edge-l)!important;
+  padding-right:var(--kids-edge-r)!important;
+  box-sizing:border-box!important;
+}
+@media (min-width:700px){
+  html body .app .shell{
+    --kids-edge-l:max(22px, env(safe-area-inset-left, 0px));
+    --kids-edge-r:max(22px, env(safe-area-inset-right, 0px));
+    padding-left:var(--kids-edge-l)!important;
+    padding-right:var(--kids-edge-r)!important;
+  }
+}
+@media (min-width:750px) and (min-height:620px) and (any-pointer:coarse){
+  html body .app .shell{
+    --kids-edge-l:var(--kids-tablet-pad-l, max(22px, env(safe-area-inset-left, 0px)));
+    --kids-edge-r:var(--kids-tablet-pad-r, max(22px, env(safe-area-inset-right, 0px)));
+    padding-left:var(--kids-edge-l)!important;
+    padding-right:var(--kids-edge-r)!important;
+  }
+}
+html body .app #view-dua .duahub-home{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html body .app #view-dua .duahub-head{
+  box-sizing:border-box!important;
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  width:calc(100% + var(--kids-edge-l, 16px) + var(--kids-edge-r, 16px))!important;
+  max-width:none!important;
+  margin-left:calc(-1 * var(--kids-edge-l, 16px))!important;
+  margin-right:calc(-1 * var(--kids-edge-r, 16px))!important;
+  border-radius:0!important;
+}
+html body .app #view-dua .duahub-head-copy{
+  left:max(18px, var(--kids-edge-l, 16px))!important;
+  right:max(18px, var(--kids-edge-r, 16px))!important;
+}
+/* Detail hero lives in the full-bleed scroll, so it fills that scroll
+   instead of applying a second 100vw shift. */
+html body .app #view-dua #duaHubDetail.open .duahub-detail-scroll{
+  box-sizing:border-box!important;
+  width:calc(100% + var(--kids-edge-l, 16px) + var(--kids-edge-r, 16px))!important;
+  max-width:none!important;
+  margin-left:calc(-1 * var(--kids-edge-l, 16px))!important;
+  margin-right:calc(-1 * var(--kids-edge-r, 16px))!important;
+}
+html body .app #view-dua #duaHubDetail.open .duahub-detail-hero{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+/* Landscape: keep the first Duʿāʾ actions above the floating dock. */
+@media (orientation:landscape) and (max-height:860px){
+  html body .app #view-dua .duahub-head{
+    min-height:min(240px, 42dvh)!important;
+    height:min(240px, 42dvh)!important;
+    max-height:min(240px, 42dvh)!important;
+  }
+  html body .app .bottom-nav{
+    max-width:min(560px, calc(100% - var(--kids-edge-l, 16px) - var(--kids-edge-r, 16px)))!important;
+  }
+}
+@media (orientation:landscape) and (max-height:500px){
+  html body .app #view-dua .duahub-head{
+    min-height:112px!important;
+    height:112px!important;
+    max-height:112px!important;
+  }
+  html body .app #view-dua .duahub-head-copy{
+    bottom:10px!important;
+  }
+  html body .app #view-dua .duahub-head-copy h2{
+    font-size:32px!important;
+  }
+  html body .app #view-dua .duahub-head-copy p{
+    margin-top:2px!important;
+    font-size:13px!important;
+  }
+  html body .app #view-dua .duahub-actions{
+    margin-top:8px!important;
+  }
+  html body .app #view-dua .duahub-action{
+    min-height:0!important;
+    height:auto!important;
+    padding-top:8px!important;
+    padding-bottom:8px!important;
+  }
+}
