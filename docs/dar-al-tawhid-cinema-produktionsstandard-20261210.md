@@ -9,7 +9,7 @@
 
 **VERBINDLICHER PRODUKTIONSSTANDARD · ÜBERGABE AN SCHNITT, DESIGN UND KI**
 
-Stand: 10. Dezember 2026
+Stand: 10. Dezember 2026 · Ergänzung 11.12.2026
 
 Authentizität. Aufrichtigkeit. Filmische Qualität.
 Gültig für Serhat Abu Malik und Sarah Umm Dawud, für Adobe Desktop, Adobe-Web-Apps, ChatGPT, ElevenLabs und alle später eingesetzten Produktionswerkzeuge.
@@ -269,6 +269,36 @@ Jedes Video erhält einen eigenen Projektordner mit `bilder/`, `ton/`, `video-da
 - Beim arabisch gesprochenen Qurʾān-Auszug in HERITAGE zuerst das vollständige arabische Schriftbild weich einblenden; die sinngemäße deutsche Fassung zeitgleich zur deutschen Stimme darunter ergänzen. Das Arabische dafür nicht aus dem Bild schieben, sondern gemeinsam lesbar halten. Keine Teilmasken, die arabische Buchstaben oder Vokalzeichen abschneiden. SARAH/ELEGANCE bleibt bei der vorhandenen Erzählung mit Untertiteln, ohne Scans, Quellenkarten oder neue Texteinblendungen während der Erzählung.
 - Echte Motivbewegung von Kamera-, Text- und Scanbewegung unterscheiden. Für jede handlungsgetragene Einstellung motivgenau planen und umsetzen, was sich tatsächlich bewegt, z. B. Person, Tier, Stoff, Zweige, Wasser oder Licht. Dafür freigegebenes bereits bewegtes Material, zugelassenes Bild-zu-Video oder lokal animierte und einzeln geprüfte Motivebenen einsetzen. Ein Pan, Zoom oder bewegter Text über einem sonst unveränderten Standbild erfüllt diese Anforderung nicht. Architektur und andere statische Elemente bleiben stabil. Ruhige Haltepunkte sind eine bewusste Regieentscheidung, kein Ersatz für fehlende Bewegung.
 - Endabnahme am Render: Gerätelesbarkeit, Text- und Versvollständigkeit, feste Safe Areas, Beginn jeder Einblendung zur Stimme, Scan-Ecken und Schatten, differenzierte Ton-Cues, lokale Motivbewegung und keine unbeabsichtigten Leerstellen im Schluss prüfen. Wenn eine dieser Prüfungen fehlt, nur als private Prüffassung bezeichnen und nicht automatisch veröffentlichen.
+
+## 15 | Motion-Sound und natürliche Außenatmosphäre · Ergänzung 11.12.2026
+
+**Geltung:** Für neue DĀR AL TAWḤĪD | CINEMA-Produktionen in 16:9 und 9:16. Die Klangwahl liegt bei der Produktion und richtet sich nach Aussage, Motiv und Stimme. Keine Pflicht, jeden Text oder jeden Übergang zu vertonen. Das freigegebene Markenlayout, Schrift, Animationen, Scan-Regeln und Safe Areas bleiben unverändert. HERITAGE nutzt die folgenden Text-Cues für die erlaubten Einblendungen. ELEGANCE bleibt Erzählung mit deutschen Untertiteln, ohne Scans, Quellenkarten, Stichwortlisten oder Sound auf einzelnen Untertitelwechseln. Freigegebene Intro-/Signatur-Cues bleiben in beiden Profilen erhalten.
+
+### 15.1 | Welche Bewegung welchen Klang bekommt
+
+| Bildereignis | Klangauswahl und Zeitpunkt |
+| --- | --- |
+| Titel oder Kernaussage kommt herein | Sanft und synchron zur gesprochenen Stelle. Nur wenn eine sichtbare Gleit-/Wischbewegung den Klang trägt: ein kurzer matter Swish ab Bewegungsbeginn. Bei reiner Überblendung oder einer ruhigen Nachdenkfrage bevorzugt Stille. |
+| Stichwort tritt hervor oder rastet ein | Ein trockener, matter Holz- oder Ledertipp im sichtbaren Akzent, nicht auf jedes Wort. Keinen zusätzlichen Klick auf eine bloße Wort-für-Wort-Hervorhebung. |
+| Punkte bauen sich nacheinander auf | In gesprochener Reihenfolge und in derselben Zone lesbar stehen lassen. Leiser, gleichartiger Tipp auf den ersten oder einen wichtigen neuen Punkt; bei dichtem Aufbau nur ein Akzent für die ganze Folge. |
+| Wort, Linie oder Signatur schreibt sich | Passender trockener Stift-/Strichklang vom ersten bis zum letzten sichtbaren Strich. Für CINEMA und Signatur bleibt die freigegebene Bleistiftaufnahme aus Abschnitt 08 maßgeblich; kein Klang auf stillstehender Schrift. |
+| Text geht hinaus, zieht sich zurück oder ordnet sich neu | Weich, ohne Sprung; meist lautlos. Nur bei absichtlicher sichtbarer Wischbewegung ein kurzer, auslaufender Swish; kein zweiter Ton, wenn Ein- und Ausbewegung direkt zusammenfallen. |
+| Scan, Blatt oder Beleg bewegt sich (HERITAGE) | Papiergleiten bei sichtbarer Papierbewegung, Blättern nur beim tatsächlichen Umblättern. Bei rein grafischer Vor-/Rückbewegung höchstens ein dezenter Swish. Originalbeleg nicht übertönen; Quelle nach dem Hervorholen lesbar halten. |
+| Szenenwechsel | Nur wenn passend ein kurzer weicher Whoosh (0,3–0,6 s) um die Mitte der Blende. Kein Whoosh bei einzelnen Wörtern. Musik, harte Hits und Comicgeräusche bleiben ausgeschlossen; Glanz nur gemäß Abschnitt 11. |
+
+Qurʾān-Wortlaut ohne Akzentklänge (kein Klick, Whoosh, Riser, Stift oder Glanz auf der Lesung). Bestehende Atmosphäre für die Lesung weit absenken oder ganz weglassen. Beispiel „Weder sicher noch verzweifelt“: „Was heißt das für uns?“ bleibt ruhig; ein matter Tipp erst beim sichtbaren Auftauchen von „Es macht nichts.“
+
+### 15.2 | Außenaufnahmen: Atmosphäre und Einzelgeräusche getrennt
+
+- **Atmo-Spur:** Ein leiser, zusammenhängender, zum sichtbaren Ort und Wetter passender Grundton: Wind in offener Landschaft, Blätter bei sichtbarer Vegetation, Wasser nahe einer sichtbaren Quelle oder Regen, wenn die Szene Regen zeigt. Kein dauerhaftes Windbett unabhängig vom Motiv; keine auffälligen Schleifen. Übergänge weich überblenden und die Perspektive beachten (Nähe/Ferne sowie Wechsel von innen nach außen).
+- **Foley-Spur:** Schritte nur beim Auftreten, Stoffrascheln nur bei sichtbarer Stoffbewegung, Wassertropfen beim Auftreffen. Atmo und Foley dürfen gemeinsam laufen, aber nicht mit einem dritten Bewegungsakzent um denselben Moment konkurrieren. Ruhige Außenbilder dürfen still bleiben.
+- **Stimme zuerst:** Atmo und Effekte getrennt mischen und unter Sprache absenken. Kein Musik- oder Nasheed-Bett als Ersatz für natürliche Atmo. Bestehende Endmix-Vorgabe: −16 LUFS integriert, True Peak unter −1 dBTP, 48 kHz Stereo.
+
+### 15.3 | Auswahl, Cue-Liste und Endprüfung
+
+Vor dem Schnitt pro Ereignis in `video-daten.json` festhalten: `Seite | Wort/Zeitmarke | sichtbare Aktion | Start/Halt/Ende | Ton-Cue oder Stille | konkrete Datei/Quelle und Nutzungsrecht | Einsatzzeit`. Getrennte Spuren für Stimme, Außenatmosphäre, Foley und Motion-Cues; Lautstärke nach Hörprüfung anpassen. Aus bereits freigegebenen Originalen und echten Aufnahmen wählen; danach Adobe Express **Medien → Audio → Soundeffekte** oder Adobe Audition **Foley** vorhören (z. B. `wood tap`, `pencil writing`, `paper slide`, `cloth rustle`, `gentle wind`). Nur wenn nichts passt einen selbst erzeugten Effekt oder Firefly/Premiere nach vorab geprüfter Credit-Freigabe nutzen. Suchbegriffe sind keine garantierten Clipnamen. Werbe- und Intro-Vorlagen nicht durch generische Effekte verändern.
+
+Den vollständigen Render mit Kopfhörern und Handylautsprecher gegenhören. Für jede betonte Einblendung prüfen: sichtbarer Anlass, zeitgenauer Einsatz, ausreichend Lesezeit, sauberes Ende und verständliche Stimme. Für Außenaufnahmen zusätzlich Tonperspektive, Übergänge und hörbare Wiederholungen prüfen. Keine Veröffentlichung oder nachträgliche Änderung bestehender Filme allein aufgrund dieser Regel.
 
 Kopierbarer Startauftrag:
 
