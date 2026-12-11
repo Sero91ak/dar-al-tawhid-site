@@ -75,7 +75,7 @@ assert(retiredHub.includes("The central Hörwelten route is retired")&&
  !retiredHub.includes("ensureEntry();ensureUi();"),
  "legacy deep links must redirect to current libraries without mounting old player");
 for(const asset of ["story-hub.js?v=29","story-follow-reader.js?v=21-player-v2",
- "salaf-library-v1.js?v=1442","parents-dashboard-v1432.js?v=1441"]){
+ "salaf-library-v1.js?v=1443","parents-dashboard-v1432.js?v=1441"]){
  assert(html.includes(asset)&&sw.includes(asset),"Kids app must ship a consistent fresh story route: "+asset);
 }
 assert(js.includes("window.addEventListener(\"dar-kids-story-resume\",renderLastStory)"),
