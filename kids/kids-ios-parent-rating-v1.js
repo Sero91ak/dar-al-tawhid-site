@@ -206,9 +206,14 @@ function ensureSheet(){
   return sheet;
 }
 function storeBadge(){
-  var s=el("span","kr-store-badge");
-  s.setAttribute("aria-hidden","true");
-  return s;
+  var img=el("img","kr-store-badge");
+  img.src="/kids/assets/app-store-icon-v1.png";
+  img.alt="";
+  img.width=512;
+  img.height=512;
+  img.decoding="async";
+  img.setAttribute("aria-hidden","true");
+  return img;
 }
 function emblem(){
   var wrap=el("div","kr-emblem");
