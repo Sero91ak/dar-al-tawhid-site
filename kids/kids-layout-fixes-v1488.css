@@ -243,3 +243,54 @@ html body .app #view-dua #duaHubDetail.open .duahub-detail-hero{
     padding-bottom:8px!important;
   }
 }
+
+/* 9) iPad / tablet, every pointer (2026-12-11).
+   The 100vw bleed and the 840px Duʿāʾ cap sit on the left when the shell
+   padding and the layout viewport disagree, which leaves a navy void on
+   the right and truncates card titles. Bleed with the shell padding, keep
+   search, chips and cards on that same width, and use two columns once
+   there is room. The last card must scroll clear of the floating dock. */
+@media (min-width:750px) and (min-height:620px){
+  html body .app .shell{
+    padding-bottom:calc(128px + env(safe-area-inset-bottom, 0px))!important;
+    scroll-padding-bottom:calc(128px + env(safe-area-inset-bottom, 0px))!important;
+  }
+  html body .app #view-today.view > .kids-salah-home-world{
+    width:auto!important;
+    max-width:none!important;
+    margin-left:calc(-1 * var(--kids-edge-l, 22px))!important;
+    margin-right:calc(-1 * var(--kids-edge-r, 22px))!important;
+    margin-top:0!important;
+  }
+  html body .app #view-today.view > :is(#kidsAcademyPriority,.big-choice-grid,.kids-salaf-feature,#knowledgeCard,.daily-journey){
+    width:100%!important;
+    max-width:none!important;
+    margin-inline:0!important;
+    box-sizing:border-box!important;
+  }
+  html body .app #view-dua :is(.duahub-home,.duahub-detail,.duahub-search,.duahub-chips,.duahub-actions,.duahub-grid,.duahub-library,.duahub-resume){
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body .app #view-dua .duahub-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2, minmax(0, 1fr))!important;
+  }
+  html body .app #view-dua .duahub-card-copy strong{
+    white-space:normal!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+  }
+}
+@media (orientation:landscape) and (min-width:1000px) and (min-height:620px){
+  html body .app #view-today.view .kids-salah-home-world > .hero,
+  html.kids-ios-app body .app #view-today.view .kids-salah-home-world > .hero,
+  html.dar-ios-native-app body .app #view-today.view .kids-salah-home-world > .hero{
+    height:auto!important;
+    min-height:clamp(260px, 36dvh, 360px)!important;
+    max-height:none!important;
+  }
+}

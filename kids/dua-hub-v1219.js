@@ -869,7 +869,7 @@
 
     const width = Math.max(320, Number(window.innerWidth) || 390);
     const size = width >= 700 ? 57 : (width <= 390 ? 51 : 53);
-    const gap = width >= 700 ? 12 : 9;
+    const gap = width >= 1000 ? 22 : (width >= 700 ? 16 : 9);
     const safe = width >= 700 ? 18 : 10;
 
     let left = Math.round((kr.left - mr.left) - size - gap);
