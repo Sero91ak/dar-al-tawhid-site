@@ -19,6 +19,21 @@ window.addEventListener("beforeinstallprompt",function(event){
   event.preventDefault();
   window.__darLinksEarlyInstallPrompt=event;
 });
+if(/Android/i.test(navigator.userAgent||"")&&"serviceWorker" in navigator){
+  navigator.serviceWorker.getRegistrations().then(function(regs){
+    return Promise.all((regs||[]).map(function(reg){
+      var worker=reg.active||reg.waiting||reg.installing;
+      if(!worker||!worker.scriptURL)return Promise.resolve();
+      try{
+        var sw=new URL(worker.scriptURL,location.href);
+        if(sw.origin===location.origin&&sw.pathname==="/service-worker.js")return reg.unregister();
+      }catch(e){}
+      return Promise.resolve();
+    }));
+  }).catch(function(){}).then(function(){
+    return navigator.serviceWorker.register("/public-pwa-install-sw.js",{scope:"/",updateViaCache:"none"});
+  }).catch(function(){});
+}
 </script>
 <style>
 :root{--bg:#010407;--ink:#f6eedf;--gold:#d8b260;--gold2:#f0d48a;--line:rgba(216,178,96,.34);--serif:Georgia,'Times New Roman',serif;--script:'Snell Roundhand','Brush Script MT','Segoe Script',cursive;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
@@ -80,9 +95,9 @@ window.addEventListener("beforeinstallprompt",function(event){
           <h2 class="value" id="kids-app-title">TAWḤĪD KIDS</h2>
           <div class="kids-platforms">
             <a class="kids-platform" href="https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152" target="_blank" rel="noopener noreferrer" aria-label="TAWḤĪD KIDS im App Store öffnen"><strong>App Store ↗</strong><small>iPhone &amp; iPad</small></a>
-            <a class="kids-platform" href="/kids.apk" aria-label="TAWḤĪD KIDS auf Android installieren" aria-describedby="kids-android-help"><strong>Android ↓</strong><small>Installieren</small></a>
+            <a class="kids-platform" href="/kids/install/?auto=1" aria-label="TAWḤĪD KIDS Android-Web-App installieren" aria-describedby="kids-android-help"><strong>Android ↓</strong><small>Web-App installieren</small></a>
           </div>
-          <p class="kids-help" id="kids-android-help">Auf Android: Nach dem Download im Browser direkt auf „Öffnen“ tippen. Falls der In-App-Browser den Download blockiert, diese Seite in Chrome öffnen.</p>
+          <p class="kids-help" id="kids-android-help">Auf Android öffnet der Button die Kinder-Web-App. Dort tippst du einmal auf „Installieren“, und Chrome, Edge oder Samsung Internet zeigt den Installationsdialog. In Telegram oder Instagram zuerst in Chrome öffnen.</p>
         </div>
       </section>
     </nav>
@@ -137,7 +152,7 @@ window.addEventListener("beforeinstallprompt",function(event){
     }
     const installEvent=window.__darLinksEarlyInstallPrompt||deferred;
     if(!installEvent){
-      showStatus("Chrome hat den Android-Installationsdialog hier noch nicht freigegeben. Öffne die Website im Android-Chrome-Browser und tippe dort auf „Web-App installieren“.",true);
+      showStatus("Der Installationsdialog ist noch nicht freigegeben. Bleib in Chrome, Edge oder Samsung Internet und tippe gleich erneut auf „Jetzt installieren“. In einem In-App-Browser (Telegram, Instagram, WhatsApp) diese Seite zuerst in Chrome öffnen. Danach im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.",false);
       return;
     }
     busy=true;
