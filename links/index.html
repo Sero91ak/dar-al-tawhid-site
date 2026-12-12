@@ -51,7 +51,7 @@ window.addEventListener("beforeinstallprompt",function(event){
 .kids-card .value{margin:4px 0 7px;white-space:normal}
 .kids-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .kids-platform{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 9px;border:1px solid var(--line);border-radius:13px;background:rgba(216,178,96,.07);font-size:clamp(12px,2.7vw,15px);line-height:1.2;color:var(--ink);text-decoration:none}
-.kids-platform small{color:var(--gold2);font-size:.84em;margin-top:3px}
+.kids-help{margin:7px 0 0;color:#eadfcb;font-size:clamp(11px,2.4vw,13px);line-height:1.35}.kids-platform small{color:var(--gold2);font-size:.84em;margin-top:3px}
 .kids-platform:hover,.kids-platform:focus-visible{background:rgba(216,178,96,.17);outline:2px solid var(--gold2);outline-offset:1px}
 @media(max-width:335px){.kids-platforms{grid-template-columns:1fr}}
 </style>
@@ -80,8 +80,9 @@ window.addEventListener("beforeinstallprompt",function(event){
           <h2 class="value" id="kids-app-title">TAWḤĪD KIDS</h2>
           <div class="kids-platforms">
             <a class="kids-platform" href="https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152" target="_blank" rel="noopener noreferrer" aria-label="TAWḤĪD KIDS im App Store öffnen"><strong>App Store ↗</strong><small>iPhone &amp; iPad</small></a>
-            <a class="kids-platform" href="/kids.apk" aria-label="TAWḤĪD KIDS APK für Android herunterladen"><strong>Android ↓</strong><small>APK herunterladen</small></a>
+            <a class="kids-platform" href="/kids.apk" aria-label="TAWḤĪD KIDS auf Android installieren" aria-describedby="kids-android-help"><strong>Android ↓</strong><small>Installieren</small></a>
           </div>
+          <p class="kids-help" id="kids-android-help">Auf Android: Nach dem Download im Browser direkt auf „Öffnen“ tippen. Falls der In-App-Browser den Download blockiert, diese Seite in Chrome öffnen.</p>
         </div>
       </section>
     </nav>
