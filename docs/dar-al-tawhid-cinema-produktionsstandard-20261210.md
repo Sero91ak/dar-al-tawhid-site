@@ -72,6 +72,17 @@ Sprechreihenfolge: zum Beleg hinführen → entscheidende Passage wiedergeben �
 
 Dezente HERITAGE-Rubriken in der jeweiligen Szene, nicht im Intro: الحديث النبوي (prophetischer Ḥadīṯ), الأثر (Überlieferung der Salaf), شرح الحديث (klassische Ḥadīṯ-Erklärung), تذكرة (abschließende Ermahnung); bei Bedarf القرآن الكريم. Zitat, Übersetzung, eigenständige Erklärung und Fundstelle nicht zusammenwerfen. Keine redundanten Labels wie „Versauszug“ oder „Übersetzung“. Sinngemäße Gelehrtenwiedergaben bei Bedarf klar zuordnen. Allah in deutschen religiösen Texten nach Vorgabe als الله; Qurʾān nicht als „Koran“. Namen, Umschrift und Ehrformeln prüfen, z. B. ﷺ und رضي الله عنه. DĀR AL TAWḤĪD auch in Fließtext, Untertiteln und SRT exakt so schreiben.
 
+### Verbindlich für Grok und alle Produktionswerkzeuge: Gelehrtenbenennung und Ehrformeln
+
+Vor jeder CINEMA-Produktion für Sarah Umm Dawud und Serhat Abu Malik lesen und anwenden. Gilt für Sprechertexte, Untertitel, Quellenanzeigen, Wissenseinblendungen, Adobe Desktop und Web, ElevenLabs sowie alle Produktionsvorlagen.
+
+- Ṣaḥābah und Ṣaḥābiyyāt mit der jeweils grammatikalisch richtigen Ehrformel nennen, z. B. رضي الله عنه (m.), رضي الله عنها (w.), رضي الله عنهما (zwei), رضي الله عنهم (gemischte oder männliche Gruppe) und رضي الله عنهن (weibliche Gruppe).
+- Für Salaf aṣ-Ṣāliḥ, Tābiʿūn und klassische Gelehrte die angemessene Barmherzigkeitsformel verwenden, z. B. رحمه الله oder رحمها الله. Die spezielle Ṣaḥābah-Regel bleibt vorrangig.
+- **Imām** ausschließlich gemäß freigegebener Gelehrtenbenennung setzen, nie pauschal. **An-Nawawī ausschließlich als „an-Nawawī رحمه الله“, ohne „Imām“**. Das gilt auch für arabische Skripte und Vorlagen: kein الإمام vor seinem Namen. Originalzitate und bibliografische Originaltitel nicht verfälschen.
+- Arabische Ehrformeln auch im deutschen Sprechertext vollständig und natürlich in Arabisch aussprechen. ElevenLabs-Ausgabe vor Freigabe abhören; künstliche oder fehlerhafte Aussprache korrigieren. Vorhandenes Audio nicht eigenmächtig neu erzeugen; bei notwendiger Korrektur nur die betroffene Stelle nach Credit-Freigabe.
+- Gelehrte und Werke natürlich einführen. Keine Todesjahre sprechen oder unnötig einblenden. Frühe zuverlässig belegte Quellen und Erklärungen bevorzugen. Bestehende Gelehrten-, Bücher- und Master-Aussprachebibliothek nutzen und erhalten.
+- Offene Produktionsaufträge vor der nächsten Aufnahme oder Ausgabe gegen diese Regel prüfen und korrigieren. Bereits freigegebene Endfassungen nicht ohne neuen Auftrag neu schneiden oder veröffentlichen. Alle übrigen Cinema-Masterregeln bleiben in Kraft.
+
 ## 04 | Stimme, Timing, Untertitel
 
 Voice-first: Richtige persönliche Masterstimme und freigegebenes Sprachprofil verwenden. Nur genehmigte Credits, Freigaben gelten pro Auftrag; kein neues Abo und keine unbestellte Ersatzstimme. Stimmungstags sparsam, passend zur Stelle, nicht hörbar aussprechen lassen. Keine künstlichen Schluchzer, Show-Effekte oder Hallraum-Stimme. Bei arabischen Namen, Ehrformeln und Begriffen im deutschen Text kurz in echte arabische Fuṣḥā-Aussprache wechseln und danach natürlich auf Deutsch weiterlesen. Den Sprechertext komplett abhören; Aussprache von Qurʾān, Ḥadīṯ und Namen besonders prüfen.
