@@ -10,6 +10,7 @@
 - Quellen auf der Box: `/workspace/cinema/zuhd/render9v2.py`, `v4_assets.py`, `v4/Zuhd-v4-AE.jsx`, `v5/Zuhd-v5-AE.jsx`, `v5/v5_layers.py`, `v5/audio_v5.py`, `v5/assets_v5/layers.json`, `v5/audio/Zuhd_v5_Wortzeitmarken_eleven-v4.json`, `v3/audio_v3.py`, `v3/ton/`; App-Promo-Motion: die Vorschau-Skripte `page.html`, `page.js`, `rend.mjs`, `timing.json`.
 - Bei Widerspruch gilt: (1) eine neuere ausdrückliche Anweisung von Serhat, (2) diese Datei und die globalen Regeln in Drive „Markenstandard und Mastervorlagen“ sowie GitHub `Sero91ak/dar-al-tawhid-site/docs/`, (3) ältere Stände.
 - **Abschnitt 7 ist Pflicht für ChatGPT / Abu Malik:** Buch-Scans und Manuskripte, Schriftmarkierung, die drei Beleg-Siegel (Gold, Schwarz, Rot) und die Motion-Sounds für Scans. Immer sehen und ausnahmslos einhalten.
+- **Abschnitt 8 ist Pflicht für ChatGPT / Abu Malik:** Globale Regel Gelehrtenbenennung und Ehrformeln. Immer sehen und ausnahmslos einhalten.
 - Nur Serhat gibt Freigaben, Credits und Veröffentlichungen.
 
 ## Pflicht · 9:16-Social-Safe-Area (TikTok, Instagram Reels, YouTube Shorts)
@@ -261,6 +262,25 @@ Präzisierung der Scan-Regel gegenüber dem älteren Adobe-Standard:
 - **Normales Zurückziehen:** kein Sound.
 - **Stift-/Schreibgeräusch** `CINEMA-Bleistift-auf-Papier-Referenz.wav`: nur wenn sichtbar geschrieben wird. Nicht für eine reine Textmarker-Hervorhebung.
 - Vorhandene echte SFX-Dateien: `Motion-Luft.wav`, `Feder-Papier.wav`, `Buch-auf-Leder.wav`, `CINEMA-Bleistift-auf-Papier-Referenz.wav`. Keine synthetischen Python-Töne als Ersatz.
+
+---
+
+## Abschnitt 8 · GLOBALE REGEL – GELEHRTENBENENNUNG UND EHRFORMELN
+
+**ChatGPT / Abu Malik muss diesen Abschnitt immer sehen und ausnahmslos einhalten.** Stand 2026-12-12. Dasselbe gilt für jedes andere KI-System. Alle bisherigen globalen Cinema-Regeln bleiben gültig.
+
+Gilt verbindlich für sämtliche Produktionen von Sarah Umm Dawud und Serhat Abu Malik sowie für alle eingesetzten Adobe-Desktop-Apps, Adobe-Web-Apps, ElevenLabs und Produktionsvorlagen. Gilt für Sprechertexte, Untertitel, Quellenanzeigen, Wissenseinblendungen und sämtliche zukünftigen Cinema-Produktionen. Bestehende Produktionsaufträge entsprechend korrigieren.
+
+- Die Ṣaḥābah und Ṣaḥābiyyāt mit den jeweils grammatikalisch korrekten arabischen Ehrformeln benennen.
+- Die Salaf aṣ-Ṣāliḥ, Tābiʿūn und klassischen Gelehrten mit der angemessenen arabischen Barmherzigkeitsformel würdigen.
+- Den Titel Imām ausschließlich entsprechend der freigegebenen Gelehrtenbenennung verwenden, nicht pauschal vor jedem Gelehrtennamen.
+- An-Nawawī ausschließlich als „an-Nawawī رحمه الله“ benennen, ohne den Titel Imām.
+- Arabische Ehrformeln auch innerhalb deutscher Sprechertexte vollständig und korrekt aussprechen.
+- Keine künstlichen oder fehlerhaften Aussprachen durch ElevenLabs zulassen.
+- Gelehrte und ihre Werke natürlich in die Erzählung integrieren.
+- Keine Todesjahre vorlesen oder unnötig einblenden.
+- Frühe, zuverlässig belegte Quellen und Erklärungen bevorzugen.
+- Die bestehende Gelehrten-, Bücher- und Master-Aussprachebibliothek berücksichtigen und erhalten.
 
 ---
 
