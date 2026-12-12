@@ -278,3 +278,14 @@ Kopierbarer Startauftrag:
 
 
 DĀR AL TAWḤĪD | CINEMA
+
+## 16 | Kinetische Typografie: Schlüsselwörter, Unterstreichung und gestaffelter Textaufbau · 12.12.2026
+
+**Geltung:** Global für DĀR AL TAWḤĪD | CINEMA (HERITAGE / ELEGANCE), MOTION CINEMA und TAWḤĪD KIDS, in 16:9 und 9:16. Jede Linie behält ihre freigegebene Gestaltung, Typografie, Marke, Signatur, Animationen und Safe Areas. Die Regel ergänzt die Textregie, nicht die festen Vorlagen.
+
+- **Wörter bewusst auswählen:** Nur Worte oder kurze Wendungen, die für das Verständnis wichtig sind, mit der freigegebenen Akzentfarbe, dezent stärkerem Schriftgewicht oder einer sich zeichnenden feinen Unterstreichung hervorheben. Nicht jede Zeile und nicht jedes Wort animieren. Keine hüpfenden Buchstaben, schweren Kästen oder hektischen Effekte.
+- **Zeilen und Listen nacheinander aufbauen:** Einblendungen erscheinen in der inhaltlichen Reihenfolge. Eine begonnene Zeile bleibt lange genug lesbar. Bei Aufzählungen kommen die Punkte einzeln hinzu und bleiben geordnet, statt an wechselnde Positionen zu springen. Text und seine dezente diffuse Schattierung kommen und gehen gemeinsam. Feste Markenzonen, Untertitel, Signatur und wichtige Bildmotive bleiben frei.
+- **Timing:** Bei Sprecherfassung richtet sich der Einsatz nach dem tatsächlich gesprochenen Schlüsselwort bzw. Satzabschnitt, anhand vorhandener Wortzeitmarken. Ohne Sprache richtet er sich nach Handlung, Schnitt und Lesetempo. Bei Kids-Abenteuerfilmen trägt die Handlung; Text unterstützt sie, ersetzt sie nicht.
+- **Schreibrichtung & Quellen:** Arabisch mit verbundenen Glyphen rechts nach links, Deutsch links nach rechts. Mehrzeiliger arabischer Text wird Zeile für Zeile aufgedeckt, nie mit einem gemeinsamen Wischer über alle Zeilen. Qurʾān-Wortlaut, Quellenkennzeichnung und sinngemäße Wiedergabe bleiben unverändert und klar getrennt. Verse werden vor dem Export geprüft.
+- **Ton:** Einzelne passende Motion-Sounds nur dort, wo sie den Effekt sinnvoll unterstützen. Im Qurʾān-Fenster keine Stift-, Motion- oder Atmosphäreneffekte; bei Sprachfassung nur die freigegebene Lesung, bei stummer Fassung Stille.
+- **Skript & Prüfung:** Text, Hervorhebungsbereiche, Einblendungsreihenfolge, Schreibrichtung, Haltezeit und ggf. SFX im Szenendatenblatt hinterlegen. Text bleibt editierbar und wird nicht in den KI-Bildern erzeugt. Am Export die Lesbarkeit auf dem Handy, Synchronität, Schreibrichtung und kollisionsfreie Position prüfen. Hochformat separat anpassen, erst nach Freigabe des Querformats.
