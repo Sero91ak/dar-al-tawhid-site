@@ -325,6 +325,58 @@ Den vollständigen Render mit Kopfhörern und Handylautsprecher gegenhören. Fü
 - **Wandgravur:** Bei einer großen, klar sichtbaren freien Wand die Fläche bereits in der Bildregie reservieren. Original-Icon aus der höchsten verfügbaren Qualitätsstufe (Vektor oder Originaldatei mit Transparenz), keine KI-Neuzeichnung. Als separate, perspektivisch eingebundene Ebene mit glaubwürdigem Materialkontakt setzen. Hell auf dunklem, dunkler auf hellem Baustoff; groß genug, scharf und lesbar, ohne mit Texten oder Figuren zu konkurrieren. Bei Kamerabewegung fest an der Wand verankern, nie als schwebendes Element. Separates Markenlogo oben links und Signatur unverändert.
 - **Adobe-Umsetzung und Prüfung:** In der Vorlagenkopie je Szene die konkrete Entscheidung (auch „bewusst still“) in Cue-Liste sowie Bild-/Bewegungsprompt festhalten. Motivbewegung lokal oder mit passendem Image-to-Video, Text, Leseschatten und Gravur getrennt editierbar; in After Effects perspektivisch ankern, in Premiere Wortmarken und Ton abgleichen. Im Export pro Format auf natürlichen Gestenbeginn, Textlesbarkeit, stabile Gravur und Stille an passenden Stellen prüfen.
 
+### 15.7 | Qurʾān-Zeilenreveal, Wandgravur und Motion-Sound
+
+- Qurʾān-Verse: Linear Wipe / Write-on Reveal mit einer eigenen weichen Maske pro gesetzter arabischer Zeile. Die oberste Zeile zuerst; innerhalb jeder Zeile von rechts nach links. Jede Zeile beginnt am ersten tatsächlich gesprochenen Wort dieser Zeile, bereits sichtbare Zeilen bleiben bis zum gemeinsamen ruhigen Abgang stehen. Arabische Buchstabenverbindungen und Vokalzeichen vor dem Maskieren vollständig setzen. Keine einzige Alpha-Maske über den ganzen Textblock, kein künstliches Stiftzeichnen einzelner Qurʾān-Buchstaben. Maskenweichheit relativ zur Zeilenbreite wählen, nicht pauschal 40 px. Quellenzeile und deutsche Untertitel getrennt setzen. Für 9:16 Zeilen neu setzen und die Wortmarken pro Zeile neu zuordnen.
+- Wandgravur: Originales hochauflösendes Icon mit Transparenz auf die geprüfte Wandebene setzen, z. B. in After Effects per Corner Pin und planarem Tracking. Bei feststehender Kamera genügt ein kontrollierter perspektivischer Vierpunkt-Anker. Bei Kamerabewegung mit der Wand mitführen und bei Bedarf Vordergrundobjekte ausmaskieren. Kontrast, Lichtkante und Schatten kommen vom Wandmaterial; kein festes 340-px-/x-y-Preset. Markenbereich oben links und Signatur bleiben eigene unveränderte Ebenen.
+- Ton: Qurʾān-Vortrag und Vers-Reveal ohne Stift, Whoosh, Klick oder sonstigen Effektakzent; vorhandene Stimme bleibt klar und unverändert. Dezente Motion-Sounds nur für passende sichtbare Ereignisse außerhalb des Verses: kurzer weicher Swish bei gesprochenen Stichwörtern oder Übergang, Stiftgeräusch ausschließlich bei sichtbarem Schreiben. Synchron zur Bewegung, leise unter der Stimme, keine Musik und kein neuer Credit-Verbrauch.
+- Prüfung im Export: Mindestens je ein Frame vor, während und nach jeder Zeilenaufdeckung ansehen; RTL-Verlauf, zeitliche Staffelung, Lesedauer, vollständige Zeichen und Safe Areas kontrollieren. Gravur über Anfang, Mitte und Ende der Einstellung auf Driften, Überdeckung und Verformung prüfen. Nach dem finalen Mix Stimme und Effekte getrennt auf Verständlichkeit und Synchronität kontrollieren.
+
+## 16 | Kinetische Typografie & Motion-Typografie · verbindliche Ergänzung 12.12.2026
+
+**Wortlaut Serhat (12.12.2026):** „In Zukunft auf kinetische Typografie und Motion-Typografie auch einbauen in unsere Videos.“
+
+- **Geltung:** Verbindlich für alle neuen DĀR AL TAWḤĪD | CINEMA-Videos ab 12.12.2026 – Serhat/HERITAGE und Sarah/ELEGANCE, 16:9 und 9:16. Kein Wechsel in die eigenständige Produktionslinie DĀR AL TAWḤĪD | MOTION CINEMA; deren eigenes Regelwerk bleibt getrennt.
+- **Grundsatz:** Jedes neue Cinema-Video setzt kinetische Typografie und Motion-Typografie gezielt ein. Kernaussagen, Stichworte, Titel, arabische Wandtexte und (wo vorgesehen) Beleg-/Qurʾān-Zeilen werden nicht nur statisch eingeblendet, sondern bewegen sich bedeutungsvoll: Die Schrift selbst trägt die Aussage (Bewegung, Rhythmus, Gewichtung, Staffelung) – immer **synchron zur Sprache**, an den echten Wortzeitmarken der Masteraufnahme ausgerichtet.
+- **Motion-Typografie (Schrift als Ganzes in Bewegung):** Texte treten motiviert ein, bewegen sich ruhig in ihre Lesezone, stehen dort lesbar still und ziehen sich passend zum Gesagten wieder zurück (Eintritt → lesbarer Halt → Austritt). Beispiele: sanftes Hereingleiten, gestaffelter Wort-/Zeilen-Reveal in gesprochener Reihenfolge, leichtes Nachrücken bei Aufzählungen, weiches Wegziehen am Szenenende (wie Abschnitt 15.6).
+- **Kinetische Typografie (Bewegung im Schriftbild):** Einzelne Wörter, Wortgruppen oder Zeilen werden zeitgleich zum gesprochenen Wort betont – z. B. durch dezentes Hervorheben (Gewicht, Größe minimal, Farbe/Goldakzent innerhalb der freigegebenen Farbwelt), kurze ruhige Skalierung, gestaffeltes Erscheinen von Buchstaben/Wörtern oder die freigegebene Schreib-/Write-on-Animation mit Stiftgeräusch. Arabisch bleibt korrekt RTL mit vollständigen Buchstabenverbindungen und Vokalzeichen.
+- **Grenzen (gesperrte Regeln bleiben unverändert):** Marke oben links, Signatur unten rechts, Intro-Choreografie, Endkarte/Werbebereich, Schriften, Farbwelten und alle Safe Areas bleiben gesperrt. Keine Überlappung oder Berührung von Texten, Marke, Signatur oder Untertiteln. Untertitel bleiben in ihrer eigenen Safe Area und werden nicht kinetisch animiert (keine Karaoke-Optik). Arabische Texte stehen auf freier Wand bzw. ruhiger offener Fläche, nie über Palmen, Pflanzen, Personen oder unruhigem Vordergrund; arabischer Wandtext-Glow bleibt erhalten. Im Qurʾān-Fenster gelten Abschnitt 15.7 und absolute akustische Ruhe (kein Stiftgeräusch, keine Akzentklänge).
+- **Maß und Würde:** Ruhige, filmische Bewegung mit weichem Easing; kein hektisches Social-Media-Flackern, kein Wackeln, Verzerren, Dauerzoom oder schrille Effekte. Nach jeder Bewegung steht die Schrift ruhig und gut lesbar. Die Stimme bleibt immer vorn; Motion-Sounds nur nach Abschnitt 15, leise und nur bei sichtbarer Ursache.
+- **Planung und Umsetzung:** In der `video-daten.json`/Cue-Liste je Szene festhalten: gesprochenes Wort/Wortzeitmarke, Textelement, Typografie-Bewegung (kinetisch oder Motion), Start/Halt/Ende, Zone, Schatten und Ton/Stille. Umsetzung in After Effects (bzw. per Skript/Code-Render) als separate, editierbare Textebenen in der Projektkopie; Schriften werden nie von der Bild-KI erzeugt.
+- **Prüfung im Export:** Pro Format prüfen, dass jedes Video kinetische Typografie und Motion-Typografie enthält, dass jede Textbewegung zeitgenau zur Sprache beginnt und endet, dass Lesbarkeit, Safe Areas, Marken- und Signaturanker sowie die Ruhe im Qurʾān-Fenster gewahrt sind.
+
+## 17 | Verbindliche Ergänzungen 10.–11.12.2026 (Serhat) · Nachtrag
+
+Diese von Serhat am 10. und 11.12.2026 festgelegten Regeln werden hier nachgetragen, soweit sie in dieser Datei noch nicht ausdrücklich standen. Bestehende Abschnitte bleiben unverändert; bei Widerspruch gilt die jüngste ausdrückliche Korrektur von Serhat.
+
+### 17.1 | Personen und Gesichter (10.–11.12.2026)
+- Den Gesandten ﷺ und alle Propheten nie darstellen, in keiner Form (auch nicht als Silhouette, von hinten, im Schatten oder als Lichtgestalt). Allah, Engel und das Jenseits nicht bildlich darstellen.
+- **Mütter der Gläubigen (Ehefrauen des Propheten ﷺ) und Ṣaḥābiyyāt:** dürfen überhaupt nicht dargestellt werden.
+- **Bekannte Ṣaḥāba** (z. B. die zehn, denen das Paradies verheißen wurde, Abū Bakr aṣ-Ṣiddīq): eng anliegende Stoff-Gesichtsbedeckung, die zur Kleidung gehört und wie eine Maske übergezogen ist (kein lose geknotetes Tuch), über die Nase bis knapp unter die Augen; auch die Form der Nase darf sich nicht abzeichnen.
+- **Andere Frauen:** ausschließlich im vollständigen Niqāb, weite blickdichte Kleidung.
+- **Gewöhnliche Männer (ohne hohen Rang):** dürfen mit Gesicht gezeigt werden; langer Vollbart etwa eine Faustlänge, Schnurrbart höchstens 4–5 mm und nie über die Oberlippe.
+
+### 17.2 | Textplatzierung (11.12.2026)
+- Arabische Texte im Bild immer auf einer freien Wandfläche platzieren. Hat eine Szene keine Wand, in eine ruhige, freie, ungestörte offene Fläche setzen. Niemals über Palmen, Pflanzen oder unruhige Vordergrund-Elemente. Bei Personen in der freien Fläche gegenüber der Person.
+
+### 17.3 | Untertitel und Lesbarkeit (11.12.2026)
+- Untertitel etwas größer für müheloses Lesen, in ihrer eigenen Safe Area, streng getrennt von der Safe Area der Signatur unten rechts, mit eigener dezenter Hintergrund-Schattierung (kein Kasten). Arabische Wandtexte behalten den weichen, randlosen Elfenbein-Außen-Glow.
+
+### 17.4 | Marken-Intro-Choreografie (11.12.2026)
+- Oben links bleibt DĀR AL TAWḤĪD von Anfang an sichtbar; dann fährt die Trennlinie mit Bewegungseffekt ein; dann schreibt sich CINEMA mit Stiftgeräusch; danach geht es weiter zur Signatur unten rechts, wo sich der Sprechername mit Stiftgeräusch einschreibt. Arabischer und deutscher Titeltext dürfen sich nie überlappen oder berühren.
+
+### 17.5 | Frame 0 und Vorschaubild (11.12.2026)
+- Jedes Cinema-Video beginnt bei Frame 0 (vor dem Klick auf Play) mit dem bereits sichtbaren Titel-Intro und erhält ein eigenes Vorschaubild (Thumbnail) nach den Cinema-Regeln.
+
+### 17.6 | Wand-Icon (10.12.2026)
+- Das Original-DĀR AL TAWḤĪD-Icon als Gravur auf einer freien, sonst leeren Wand: sehr groß, hoch im Blickfeld, scharf und erkennbar in höchster Auflösung; nie klein oder weich.
+
+### 17.7 | Endkarte (Werbebereich) und Farbwelten (11.12.2026)
+- Sarah (ELEGANCE CINEMA): 1 Farbwelt (ELEGANCE / IVORY & SAGE). Serhat (HERITAGE CINEMA): 2 Farbwelten (HERITAGE-Vorlagen aus „DĀR AL TAWḤĪD CINEMA – Verbindliche Werbe- und Untertitelvorlagen.zip“). IVORY & SAGE nie als einheitliche Endkarte für beide Sprecher verwenden.
+
+### 17.8 | Qualität und Werkzeuge (11.12.2026)
+- Videocode, Texte und Skripte exakt auf Richtigkeit ohne Bewegungs- oder Timingfehler prüfen. Wo reines Code-Rendering nicht ausreicht oder Adobe ein besseres Endergebnis liefert, die offenen Adobe-Apps auf Mac/iMac und die Adobe-Web-Werkzeuge nutzen.
+
 Kopierbarer Startauftrag:
 
 ```text
