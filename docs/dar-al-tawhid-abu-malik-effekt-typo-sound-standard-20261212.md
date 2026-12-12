@@ -6,10 +6,27 @@
 
 - Diese Datei gilt für **Abu Malik (ChatGPT)**, Grok Bot, Codex, Cursor, Xcode Coding Assistant und jedes andere KI-System, das an DĀR AL TAWḤĪD Videos arbeitet.
 - „Lesen“ heißt: **Du gehst nach dieser Regel.** Du weichst nicht ab, ersetzt keine Schrift, keinen Effekt und keinen Sound durch etwas „Ähnliches“ und baust keine Vorlagen nach.
-- Alle Zahlen unten sind direkt aus den echten Produktionsskripten und Exportdateien von **Zuhd v5** (Serhat, STONE HERITAGE, 9:16, Masterstimme `eleven_v4`) ausgelesen. Nichts ist geschätzt.
+- Alle Zahlen zu Schrift, Farbe, Timing und Ton unten sind direkt aus den echten Produktionsskripten und Exportdateien von **Zuhd v5** (Serhat, STONE HERITAGE, 9:16, Masterstimme `eleven_v4`) ausgelesen. Nichts davon ist geschätzt. Die **9:16-Social-Safe-Area** in dieser Datei ist die neuere ausdrückliche Vorgabe und ersetzt die dort gemessenen 9:16-Ränder.
 - Quellen auf der Box: `/workspace/cinema/zuhd/render9v2.py`, `v4_assets.py`, `v4/Zuhd-v4-AE.jsx`, `v5/Zuhd-v5-AE.jsx`, `v5/v5_layers.py`, `v5/audio_v5.py`, `v5/assets_v5/layers.json`, `v5/audio/Zuhd_v5_Wortzeitmarken_eleven-v4.json`, `v3/audio_v3.py`, `v3/ton/`; App-Promo-Motion: die Vorschau-Skripte `page.html`, `page.js`, `rend.mjs`, `timing.json`.
 - Bei Widerspruch gilt: (1) eine neuere ausdrückliche Anweisung von Serhat, (2) diese Datei und die globalen Regeln in Drive „Markenstandard und Mastervorlagen“ sowie GitHub `Sero91ak/dar-al-tawhid-site/docs/`, (3) ältere Stände.
 - Nur Serhat gibt Freigaben, Credits und Veröffentlichungen.
+
+## Pflicht · 9:16-Social-Safe-Area (TikTok, Instagram Reels, YouTube Shorts)
+
+**ChatGPT / Abu Malik muss diese Regel immer sehen und ausnahmslos einhalten.** Dasselbe gilt für jedes andere KI-System an DĀR AL TAWḤĪD Videos. Stand 2026-12-12. Gilt für alle 9:16-Hochkantvideos **1080×1920**. **16:9 (1920×1080) bleibt unverändert.**
+
+**Grundsatz:** Niemals beim Upload manuell „kleiner ziehen“. Die Social Safe Area wird immer direkt im Render eingehalten.
+
+- **Oben (Top Safe Margin):** `y >= 250 px`. Mindestens 250 px vom oberen Rand. Frei von iOS-Statusleiste und Dynamic Island sowie von der TikTok-Suchleiste „Finde ähnliche Inhalte“, dem Reels-Header und dem Shorts-Header.
+- **Markenkopf oben links** (`[Wappen] DĀR AL TAWḤĪD | CINEMA`) startet verbindlich bei **`x = 84 px, y = 250 px`**. Niemals höher als `y = 240 px`.
+- **Links (Left Safe Margin):** `x >= 84 px`. Das verhindert das Abschneiden des runden Wappens durch 19,5:9- und 20:9-Display-Crop.
+- **Rechts (Right Safe Margin):**
+  - Oberer Bereich (`y = 250..840 px`, über der rechten Icon-Spalte): `x <= 996 px` (84 px Rand rechts). Haupttitel bleiben breit und symmetrisch.
+  - Unterer Bereich (`y > 840 px`, Like-, Kommentar-, Speichern-, Teilen- und Audio-Spalte): **`x <= 880 px`**. Mindestens **200 px** Abstand vom rechten Rand.
+- **Unten (Bottom Safe Margin):** **`y <= 1460 px`**. Mindestens **460 px** Abstand vom unteren Rand. Frei von Username, zwei bis drei Zeilen Beschreibung, Audio-Ticker und der TikTok-, Reels- und Shorts-Leiste.
+- **Signatur unten rechts (9:16):** `Serhat Abu Malik` plus **eine** feine einzelne Linie darunter sitzt verbindlich innerhalb der Social Safe Area bei **`x_rechts <= 880 px`**, **`y_unten <= 1460 px`**. Vollständig lesbar, niemals abgeschnitten oder verdeckt.
+- Wappen, Glyphen, Glow und Schatten zählen mit. Ein Block, der über `y = 840 px` hinausreicht, hält für den gesamten Block `x <= 880 px`.
+- Gemessene Zuhd-v5-Ränder (Markenkopf bei y = 64, Signatur nahe dem unteren Rand, Promo-Ränder links 60 / rechts 140 / unten 400) sind für 9:16 aufgehoben.
 
 ---
 
@@ -39,7 +56,7 @@
 | **Light Sweep / Lichtschweif-Übergang** | Ein heller, schräger Lichtstreifen läuft über das Bild beim Szenenwechsel. | App-Promo: `sweep`. |
 | **Motion-Blur** | Bewegungsunschärfe bei Bewegung, wirkt filmisch. | Zuhd AE: an, Shutter 180°. |
 | **Easing (Ease-in-out / Ease-out)** | Bewegung startet und endet weich statt ruckartig. | Zuhd: alle AE-Keyframes mit Ease-Einfluss 66 %. |
-| **Safe Areas** | Randbereiche, in denen keine wichtigen Texte/Logos stehen dürfen (Plattform-Bedienelemente, Beschnitt). | Werte siehe Abschnitt 2. |
+| **Safe Areas / 9:16-Social-Safe-Area** | Randbereiche, in denen keine wichtigen Texte oder Logos stehen dürfen (Plattform-Bedienelemente, Beschnitt, Display-Crop). | Verbindlich der Pflichtblock oben: 9:16 `y >= 250`, `x >= 84`, oben `x <= 996`, ab `y > 840` `x <= 880`, `y <= 1460`. 16:9 unverändert. |
 | **Wortzeitmarken (Word Timestamps)** | Liste, wann jedes gesprochene Wort beginnt und endet. | `Zuhd_v5_Wortzeitmarken_eleven-v4.json` (330 Wörter). |
 | **LUFS / True Peak (dBTP)** | LUFS = empfundene Gesamtlautheit; True Peak = höchste echte Spitze in dB. | Zuhd v5 gemessen, siehe Abschnitt 4. |
 
@@ -60,22 +77,22 @@
 | Arabisch Qurʾān | Amiri Regular | 64 px, Zeilenabstand × 1,75, rechtsbündig | Anthrazit-Grün (40,55,47), Glow (240,236,224) |
 | Arabisch Ḥadīṯ | Amiri Regular | 76 px, Zeilenabstand × 1,75, rechtsbündig | Anthrazit-Grün (40,55,47), Glow (240,236,224) |
 | Marke oben links „DĀR AL TAWḤĪD \| CINEMA“ | Source Serif 4 | 43 px, Weight 700, Optical Size 20 (so skaliert, dass „DĀR AL TAWḤĪD“ 330 px breit ist) | Elfenbein (246,243,234), weicher Anthrazit-Schatten |
-| Trennstrich der Marke | – | 5 px breit, y 96–125, bei x = 506 | Gold hell (214,188,134) |
+| Trennstrich der Marke | – | 5 px breit, im Markenkopf; der Markenkopf beginnt bei x = 84, y = 250 | Gold hell (214,188,134) |
 | „SPRECHER“ | Source Sans 3 | 24 px, Weight 600 | Gold hell (214,188,134) |
 | Signatur „Serhat Abu Malik“ | Cormorant Garamond Italic | 42 px, Weight 560 | Elfenbein (246,243,234), weicher Anthrazit-Schatten |
-| Signaturlinie | – | **eine** feine Linie, 2 px, Länge = Namensbreite (Alpha-Bereich 269 px), y ≈ 1856 | Gold hell (214,188,134) |
+| Signaturlinie | – | **eine** feine Linie, 2 px, Länge = Namensbreite (Alpha-Bereich 269 px); 9:16 rechte Kante x <= 880, Unterkante y <= 1460 | Gold hell (214,188,134) |
 
 Farbpalette Zuhd (RGB): Salbei (189,191,175) · Kalk (209,204,187) · Taupe (170,161,141) · Antikgold (144,118,75) · Anthrazit-Grün (40,55,47) · Sand (183,165,139) · Oliv (70,81,68) · Glow-Elfenbein (240,236,224) · Gold hell (214,188,134) · Elfenbein (246,243,234) · Leseschatten (238,234,222).
 
 Textgrößen je Szene (Zuhd): Begrüßung 60 · Nachdenkfrage 1: 62 · Nachdenkfrage 2 (Salbei-Wand) 68 · „Zuhd“ 62 · Qurʾān-Bedeutung 48 · Tafsīr 58 · Ḥadīṯ 58 · Erklärung 56 · Überlieferung 56 · Ermahnung 62 · Duʿāʾ 46 px.
 
-**Schriftgrößen, Positionen und Safe Areas (px, 1080×1920):**
-- Logo oben links: (46, 64), 92×92 px, Deckkraft 70 %. Linker Rand 46 px, oberer Rand 64 px.
-- Signatur unten rechts: rechte Kante x = 1034 → **46 px** vom rechten Rand (= linker Logo-Rand). Linie y ≈ 1856 → **64 px** vom unteren Rand (= oberer Logo-Rand). Gespiegelter Rand.
-- Kinetische Wörter: linker Textbeginn x = 70; sichtbare Wort-Ebenen inkl. Glow reichen von x ≈ 30 bis x ≈ 1033 und von y ≈ 245 bis y ≈ 1238.
-- Qurʾān-Bedeutung: x = 175, ab y = 1060. Arabisch Qurʾān: rechtsbündig x = 940, ab y = 560. Arabisch Ḥadīṯ: rechtsbündig x = 1000, ab y = 470.
-- Duʿāʾ: Zone x = 520, ab y = 560, Breite 490, max. 5 Zeilen, 46 px.
-- Pergament, Karten und Textflächen enden klar oberhalb der Signatur und berühren sie nie.
+**Positionen in 9:16 (px, 1080×1920), nur innerhalb der Social Safe Area:**
+- Markenkopf oben links: Beginn **x = 84, y = 250** (niemals höher als y = 240). Wappen 92×92 px, Deckkraft 70 %.
+- Signatur unten rechts: „Serhat Abu Malik“ plus eine feine Linie. Rechte Kante **x <= 880**, Unterkante **y <= 1460**.
+- Kinetische Wörter inklusive Glow: linker Beginn x >= 84. Rechte Kante bei y = 250..840 x <= 996, bei y > 840 x <= 880. Untere Kante y <= 1460.
+- Qurʾān-Bedeutung: linker Beginn x >= 84, ab y = 1060; das liegt im unteren Band, rechte Kante x <= 880, Unterkante y <= 1460. Arabisch Qurʾān ab y = 560 und Arabisch Ḥadīṯ ab y = 470 bleiben rechtsbündig. Reicht der Block über y = 840, gilt für den gesamten Block x <= 880; bleibt er vollständig im oberen Band, gilt x <= 996. Unterkante y <= 1460.
+- Duʿāʾ: Beginn x = 520, ab y = 560, max. 5 Zeilen, 46 px. Die Zeilen reichen ins untere Band, deshalb rechte Kante x <= 880 und Unterkante y <= 1460.
+- Pergament, Karten und Textflächen enden klar oberhalb der Signatur, berühren sie nie und bleiben bei y <= 1460.
 
 ### 2.2 App-Promo · Motion-Typografie (Vorschau-Skripte, Größen in Design-Einheiten bei 1080 px Breite)
 
@@ -92,7 +109,7 @@ Textgrößen je Szene (Zuhd): Begrüßung 60 · Nachdenkfrage 1: 62 · Nachdenkf
 | Ballon-Wortmarke | Original-SVG `dar-title-reference-clean.svg` + „Kids“ Fredoka 700 | Wortmarke 900 / 820 breit (Schluss 820 / 680) | „Kids“: #ffd45e, #62d4ff, #ff7ab8, #74e08f; Drehung −8°, 6°, −4°, 8°; weiße Kontur 0,05 em |
 | Gezeichnete Unterstreichung | – | 6 px hoch, runde Enden | Verlauf #f0ca73 → #ffe7a8, Glow 0 0 18px rgba(240,202,115,.7); zieht sich per scaleX auf |
 
-**Safe Areas App-Promo (px):** 9:16 (1080×1920): oben 250, unten 400, links 60, rechts 140. 16:9 (1920×1080): links 96, rechts 96, oben 54, unten 108. Promo läuft mit 30 fps.
+**Safe Areas App-Promo (px):** 9:16 (1080×1920) folgt ausschließlich der Social Safe Area: y >= 250, x >= 84, bei y = 250..840 x <= 996, bei y > 840 x <= 880, y <= 1460. 16:9 (1920×1080) bleibt unverändert: links 96, rechts 96, oben 54, unten 108. Promo läuft mit 30 fps.
 
 ---
 
@@ -121,11 +138,11 @@ Textgrößen je Szene (Zuhd): Begrüßung 60 · Nachdenkfrage 1: 62 · Nachdenkf
 ### 3.4 Marken-Intro und Signatur (Zeiten in Sekunden)
 1. **0,15–1,05** Antikgold-**Light Sweep** über Logo + „DĀR AL TAWḤĪD“ (CC Light Sweep, Intensität 60, Lichtfarbe 0,84 / 0,74 / 0,52).
 2. **1,05–1,95** „CINEMA“ schreibt sich per Linear Wipe ein (−90°, Feather 20) – mit Bleistift-Klang.
-3. **1,15–1,80** **Lichtzug nach oben** am Trennstrich: Ellipse 7×26 px, Farbe (1; 0,93; 0,74), von y 125 nach y 96, Glow (Radius 18, Intensität 2,2).
+3. **1,15–1,80** **Lichtzug nach oben** am Trennstrich des Markenkopfs: Ellipse 7×26 px, Farbe (1; 0,93; 0,74), Glow (Radius 18, Intensität 2,2). Der Markenkopf steht bei x = 84, y = 250; der Lichtzug verlässt die Social Safe Area nicht.
 4. **1,80** **4-Zack-Stern** an der Strichspitze: Außenradius 22, Innenradius 3,2, Farbe (1; 0,95; 0,8), Scale 0 → 120 % → 0 bis +0,75 s, Drehung 0 → 45°, Glow (24 / 2,5) – mit **sanftem Bling**.
 5. **2,40–3,00** „SPRECHER“ blendet ein; **2,45–3,30** die Signaturlinie öffnet sich (Wipe 90°, Feather 30); **2,75–4,35** „Serhat Abu Malik“ schreibt sich in drei Zügen (2,75–3,20 · 3,30–3,60 · 3,70–4,35) mit Bleistift-Klang.
 6. Marke und Signatur blenden mit Beginn der Endkarte in 0,8 s aus.
-- **Signatur:** genau **EINE** feine Linie direkt unter „Serhat Abu Malik“ (keine Doppellinie), gleicher Randabstand wie das Logo oben links (46 px seitlich, 64 px unten). Die Datei `doppellinie.png` ist verworfen und wird nicht verwendet.
+- **Signatur (9:16):** genau **EINE** feine Linie direkt unter „Serhat Abu Malik“ (keine Doppellinie). Rechte Kante x <= 880 px, Unterkante y <= 1460 px, vollständig innerhalb der Social Safe Area. 16:9 bleibt unverändert. Die Datei `doppellinie.png` ist verworfen und wird nicht verwendet.
 
 ### 3.5 Kamerabewegungen (Hintergründe)
 - Szenen-Ebene beginnt 0,3 s vor und endet 0,3 s nach der Szene; Einblenden 0,6 s (außer erste Szene).
