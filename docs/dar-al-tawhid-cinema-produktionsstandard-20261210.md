@@ -416,6 +416,12 @@ Diese von Serhat am 12.12.2026 verbindlich beschlossene globale Regel-Umstellung
 ### 18.6 | Prüfung vor Freigabe
 ☐ Endkarte ohne Icon-Logo über `DĀR AL TAWḤĪD` · ☐ keine quadratische Schattierung hinter App-Icons · ☐ 3 Reihen iOS / Android / Apple TV inkl. TAWḤĪD KIDS mit originalem Icon · ☐ Serhat: keine Untertitel, kein Arabisch im Titel, Doppellinie unter der Signatur · ☐ Trennlinie dicker mit Lichtzug, Stern-Funken und echtem Bling-Klang · ☐ kurze Quellen-Labels · ☐ Qurʾān: Arabisch oben, sinngemäße deutsche Übersetzung darunter · ☐ historische Bilder epochentreu und nach Bartregel.
 
+### 18.7 | Kinetische Typografie · Schlüsselwort-Hervorhebung (Serhat, 12.12.2026)
+- Schlüsselwörter oder kurze Kernaussagen erscheinen synchron zum gesprochenen Wort.
+- Je nach Aussage zeichnet sich eine feine Unterstreichung, die Schrift wird etwas kräftiger oder das Wort nimmt eine passende Akzentfarbe an – ruhig, gezielt und gut lesbar, passend zur jeweils gewählten HERITAGE-Farbwelt von Serhat oder zur ELEGANCE-Farbwelt von Sarah.
+- Kein Effekt auf jedem Wort, keine Änderung der festen Safe Areas.
+- Bei Serhat sind das gezielte Texteinblendungen, keine Untertitel.
+
 Kopierbarer Startauftrag:
 
 ```text
