@@ -251,15 +251,26 @@ html body .app #view-dua #duaHubDetail.open .duahub-detail-hero{
    search, chips and cards on that same width, and use two columns once
    there is room. The last card must scroll clear of the floating dock. */
 @media (min-width:750px) and (min-height:620px){
-  html body .app .shell{
+  /* Desktop-class iPad reports a fine pointer, so the 22px shell inset and
+     the ~20px tablet bleed no longer match. Use one inset for padding and
+     for the home bleed, including the higher-specificity iPad selectors. */
+  html body .app .shell,
+  html[data-view="today"] body .app .shell{
+    --kids-edge-l:var(--kids-tablet-pad-l, max(22px, env(safe-area-inset-left, 0px)));
+    --kids-edge-r:var(--kids-tablet-pad-r, max(22px, env(safe-area-inset-right, 0px)));
+    padding-left:var(--kids-edge-l)!important;
+    padding-right:var(--kids-edge-r)!important;
     padding-bottom:calc(128px + env(safe-area-inset-bottom, 0px))!important;
     scroll-padding-bottom:calc(128px + env(safe-area-inset-bottom, 0px))!important;
   }
-  html body .app #view-today.view > .kids-salah-home-world{
+  html body .app #view-today.view > .kids-salah-home-world,
+  html.kids-ios-app body .app #view-today.view > .kids-salah-home-world,
+  html.dar-ios-native-app body .app #view-today.view > .kids-salah-home-world,
+  html:not(.kids-ios-app):not(.dar-ios-native-app) body .app #view-today.view > .kids-salah-home-world{
     width:auto!important;
     max-width:none!important;
-    margin-left:calc(-1 * var(--kids-edge-l, 22px))!important;
-    margin-right:calc(-1 * var(--kids-edge-r, 22px))!important;
+    margin-left:calc(-1 * var(--kids-tablet-pad-l, var(--kids-edge-l, 22px)))!important;
+    margin-right:calc(-1 * var(--kids-tablet-pad-r, var(--kids-edge-r, 22px)))!important;
     margin-top:0!important;
   }
   html body .app #view-today.view > :is(#kidsAcademyPriority,.big-choice-grid,.kids-salaf-feature,#knowledgeCard,.daily-journey){
