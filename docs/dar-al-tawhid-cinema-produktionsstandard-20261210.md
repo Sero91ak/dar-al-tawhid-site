@@ -44,6 +44,12 @@ Jede Szene intern stabil mit „Seite 1“, „Seite 2“ usw. bezeichnen. Numme
 
 Die Zusammenarbeit geschieht über die übergebenen Dateien und Links. Getrennte KI-Chats sind nicht automatisch gegenseitig sichtbar. Ein System behauptet nicht, dass ein anderes eine Übergabe gelesen oder eine Änderung ausgeführt hat, solange das nicht feststeht.
 
+### Verbindliche Reihenfolge: Skript, Übergabe, Adobe-Endfertigung
+
+- **Aufbau zuerst per Code und Skript, ohne Adobe-Oberfläche:** Grok, ChatGPT oder Abu Malik bauen nach dem freigegebenen Master die editierbare Produktionsstruktur, Bildfolge, Layouts, Typografie, Motion, Timing und die Vorschau. Originaldateien und Schriften mitliefern oder eindeutig im Projektordner verlinken. Finalen Schnitt und Ton nicht durch das Vorschau-Rendering ersetzen.
+- **Letzter Produktionsschritt immer Adobe am iMac, unabhängig vom vorbereitenden Werkzeug:** In **After Effects** die editierbare Projektkopie öffnen und Motion-Typografie, Licht, Kamerabewegung, Übergänge, Marken-/Signaturanimation und Endkarte fein abstimmen. In **Premiere Pro** Schnitt, Masterstimme, echte passende Studio-/Natur-SFX, Pegel, Synchronität, Ausklang und Export prüfen. Adobe-Endprüfung ist Pflicht, auch wenn der vorangehende Code-Export schon gut aussieht. Keine synthetisierten Skript-Töne als Ersatz.
+- **Masterstimme zuerst wiederverwenden:** Ist eine passende, freigegebene Aufnahme vorhanden, unverändert übernehmen und Schnitt sowie Effekte anhand der vorhandenen oder neu abgeleiteten Wortzeitmarken ausrichten. Ist noch keine passende Aufnahme da, erst den endgültigen Text und die Credits von Serhat freigeben lassen, dann ElevenLabs erzeugen und einbauen. Die Reihenfolge am Ende bleibt: vollständiger Abschiedsgruß, genau ein Folgehinweis, Apps visuell. Ein Code-Entwurf wird ohne nachgewiesenen Adobe-Feinschliff nicht als final bezeichnet.
+
 ## 02 | Produktionslinien und Farbwelten
 
 HERITAGE · Serhat Abu Malik: Deutsch mit seiner vorhandenen persönlichen Masterstimme. Erklär- und Widerlegungsvideos folgen einer klaren Frage: Kontext → stärkster Beleg → genaue Wiedergabe → getrennte Erklärung → Fazit. Originalbelege und passende Scans tragen die Argumentation. Keine pauschalen Urteile über heutige Personen. Historische Erzählungen folgen der Handlung, nicht einer Dauerfolge von Tafeln. Erdfarben, Pergament, gereiftes Gold; für die Ḥākimiyyah-Serie bleibt Archivbraun über alle Teile bestehen. Eine zweite Farbwelt gehört zu einem neuen Thema, nicht mitten in dieselbe Serie.
