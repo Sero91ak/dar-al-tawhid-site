@@ -2,17 +2,24 @@
 > **Gültig ab:** 10.12.2026
 > **Eigentümer:** Serhat Abu Malik
 > **Gilt für:** alle KI-Werkzeuge und Agenten (ChatGPT, Codex, Cursor, Grok, Xcode Coding Assistant u. a.) sowie alle Produktionswerkzeuge
-> **Verweis:** Bei jedem Video-/Cinema-Produktionsauftrag („Serhat-Video“, „Sarah-Video“, „DĀR AL TAWḤĪD | CINEMA“) diese Datei zuerst lesen. Der nachfolgende Text ist der unveränderte Originalwortlaut des Standards; nur die Abschnittsrahmen wurden in Markdown-Überschriften umgewandelt und der kopierbare Startauftrag als Block gesetzt. Am 10.12.2026 wurde auf ausdrücklichen Auftrag des Eigentümers der Abschnitt 11 „Sound Design & Motion“ als verbindliche Ergänzung angefügt; die Abschnitte 01–10 sind unverändert.
+> **Verweis:** Diese Fassung vor jedem Video-/Cinema-Produktionsauftrag zuerst lesen, auch in Grok. Maßgeblich sind die jüngsten freigegebenen Regeln; für die App-Endkarte gilt ausschließlich Abschnitt 10.
 > **Ältere Fassungen:** Im Repo wurde keine ältere CINEMA-Fassung gefunden. Die `docs/dar-ai-video-studio-*.md`-Dateien betreffen das Admin-KI-Video-Studio (bewegte Bildbeiträge), nicht diesen CINEMA-Filmproduktionsstandard.
 
 # DĀR AL TAWḤĪD | CINEMA
 
 **VERBINDLICHER PRODUKTIONSSTANDARD · ÜBERGABE AN SCHNITT, DESIGN UND KI**
 
-Stand: 10. Dezember 2026
+Stand: 12. Dezember 2026
 
 Authentizität. Aufrichtigkeit. Filmische Qualität.
 Gültig für Serhat Abu Malik und Sarah Umm Dawud, für Adobe Desktop, Adobe-Web-Apps, ChatGPT, ElevenLabs und alle später eingesetzten Produktionswerkzeuge.
+
+### Verbindliche Aktualisierung vom 12. Dezember 2026
+
+- **Code zuerst:** Auf Kopien der gesperrten Vorlagen arbeiten. Bei vorgezogener visueller Freigabe zuerst Vorschauclip, separates Titelbild und Kontaktbogen, dann freigegebene Stimme und exakte Wortzeitmarken. Historische Bilder zunächst einzeln in ChatGPT erstellen und im Projektordner bereitstellen. Epoche 1.000–1.400 Jahre, Vollbart etwa Faustlänge, Schnurrbart max. 4–5 mm.
+- **Titel und Signatur:** Serhat mit deutschem Titel, bei Sarah nach ELEGANCE-Vorlage. DĀR AL TAWḤĪD immer in Großbuchstaben. Serhat-Signatur 10 % kleiner mit der originalen Doppellinie. Im Markenintro gerader Goldtrenner mit Lichtzug nach oben und feinem Sternfunken; dezentes Bling und passendes Stiftgeräusch nur dafür, anschließend Schreib-Effekt bei der Signatur. Ausschließlich hochwertige natürliche oder Studio-Klänge, keine synthetisierten Skript-Töne.
+- **Kinetische Typografie für beide Sprachen:** Wichtige Wörter in der gesprochenen Sprache zeitgenau per Unterstreichung, kräftigerem Schriftschnitt oder Akzentfarbe hervorheben. Bei Arabisch RTL und Hervorhebung auf dem arabischen Wort. Arabische Erzählfassungen haben getrennte, ruhige deutsche Untertitel; deutsche Erzählfassungen keine mitlaufenden Untertitel. Bei Serhats deutschem Video lösen einzelne arabische Verse keine Untertitelspur aus. Der verifizierte Vers erscheint im Qurʾān-Fenster auf Arabisch mit RTL-Zeilen-Reveal in Stille (Regel 15.7), direkt darunter Deutsch sinngemäß. Gesprochene Qurʾān-Reihenfolge bleibt erhalten. Labels kurz: Qurʾān, Ḥadīṯ, Aṯar, Tafsīr.
+- **App-Endkarte in beiden Formaten:** Ausschließlich Abschnitt 10. Die aktualisierten Regeln dieses Blocks und Abschnitt 10 gehen älteren widersprechenden Details vor.
 
 ## 01 | Auftrag starten und Vorlage laden
 
@@ -30,7 +37,7 @@ Jede Szene intern stabil mit „Seite 1“, „Seite 2“ usw. bezeichnen. Numme
 
 HERITAGE · Serhat Abu Malik: Deutsch mit seiner vorhandenen persönlichen Masterstimme. Erklär- und Widerlegungsvideos folgen einer klaren Frage: Kontext → stärkster Beleg → genaue Wiedergabe → getrennte Erklärung → Fazit. Originalbelege und passende Scans tragen die Argumentation. Keine pauschalen Urteile über heutige Personen. Historische Erzählungen folgen der Handlung, nicht einer Dauerfolge von Tafeln. Erdfarben, Pergament, gereiftes Gold; für die Ḥākimiyyah-Serie bleibt Archivbraun über alle Teile bestehen. Eine zweite Farbwelt gehört zu einem neuen Thema, nicht mitten in dieselbe Serie.
 
-ELEGANCE · Sarah Umm Dawud: Vorhandene persönliche Masterstimme in natürlicher arabischer Fuṣḥā, ruhige filmische Erzählung mit deutschen Untertiteln. Arabischer Haupttitel zuerst, deutsche Deutung direkt darunter, gleich im Vorschaubild und am Filmstart. Für den erzählten Inhalt ausschließlich deutsche Untertitel: keine Scans, eingeblendeten Buchseiten, Belegkarten, arabischen Originaltexttafeln oder Kategorienmarker. Quellen intern vollständig prüfen und bei Bedarf in der Beschreibung angeben. Marke, Titel, Signatur und genehmigter Abspann bleiben sichtbar wie vorgesehen. Warme, würdige ELEGANCE-Farbwelt; für „Du bist nur ein Reisender“: Elfenbein #F2E8DF, Pflaumenrot #624651, Altrosé #BA9298, Champagnergold #B59A76, Salbei #939B89. Keine HERITAGE-Farben übernehmen. Keine Kids-Werbung ohne Auftrag.
+ELEGANCE · Sarah Umm Dawud: Vorhandene persönliche Masterstimme in natürlicher arabischer Fuṣḥā, ruhige filmische Erzählung mit deutschen Untertiteln. Arabischer Haupttitel zuerst, deutsche Deutung direkt darunter, gleich im Vorschaubild und am Filmstart. Für den erzählten Inhalt ausschließlich deutsche Untertitel: keine Scans, eingeblendeten Buchseiten, Belegkarten, arabischen Originaltexttafeln oder Kategorienmarker. Quellen intern vollständig prüfen und bei Bedarf in der Beschreibung angeben. Marke, Titel, Signatur und genehmigter Abspann bleiben sichtbar wie vorgesehen. Warme, würdige ELEGANCE-Farbwelt; für „Du bist nur ein Reisender“: Elfenbein #F2E8DF, Pflaumenrot #624651, Altrosé #BA9298, Champagnergold #B59A76, Salbei #939B89. Keine HERITAGE-Farben übernehmen. TAWḤĪD KIDS gehört zur global freigegebenen App-Endkarte nach Abschnitt 10.
 
 Erklärung = die Frage führt. Erzählung = die Handlung führt. Gedicht = der Vortrag führt; keine Erklärblöcke mitten im Vortrag. Mischformen klar führen. Keine unnötige Streckung; Ziellänge aus dem Einzelauftrag.
 
@@ -112,10 +119,11 @@ Drive: Videoproduktion DĀR AL TAWḤĪD → Serhat Abu Malik oder Sarah → Pro
 
 ## 10 | Schluss, Export und Veröffentlichung
 
-Serhat: „Folgt DĀR AL TAWḤĪD für mehr Wissen. Wa as-salāmu ʿalaykum wa raḥmatullāhi wa barakātuh.“
-Sarah: «تَابِعُوا دَارَ التَّوْحِيدِ لِمَزِيدٍ مِنَ الْعِلْمِ. وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.»
-Deutscher Untertitel dazu: „Folgt DĀR AL TAWḤĪD für mehr Wissen. Wa as-salāmu ʿalaykum wa raḥmatullāhi wa barakātuh.“
-Folgehinweis gehört ans Ende, nicht in den Titelbereich. Beim vollständigen Abschiedsgruß genehmigte Endkarte sanft einblenden. Apps nur zeigen, nicht vorlesen. Original-Icons und Label in Großschrift; iOS App Store, Android Download über die offizielle Website (kein Google-Play-Badge), Apple TV mit DĀR AL TAWḤĪD TV gemäß freigegebener Vorlage. Drei Felder im Querformat nebeneinander, im Hochformat untereinander. iOS und Apple TV erhalten neben dem eigenen Icon das schwarze „Laden im App Store“-Badge. Android erhält die freigegebenen Originalelemente der Endkarte, keine eigenmächtigen Zusätze. App-Icons behalten die vorgesehene abgerundete Form. Offizieller zentraler Link: https://dar-al-tawhid.de/links/.
+**Verbindlich seit 12.12.2026 für alle neuen regulären CINEMA-Produktionen von Serhat und Sarah.** Die freigegebene Endkarte aus ZUHD V2, Prüfbild 4, ersetzt sämtliche widersprechenden älteren Endkarten-Vorgaben, auch Anweisungen aus Grok oder anderen Werkzeugen. Im Drive-Ordner „DĀR AL TAWḤĪD | CINEMA – Markenstandard und Mastervorlagen“ ausschließlich das Paket `DAR-CINEMA-App-Endkarte-Master-2026-12-12.zip` verwenden. Das Paket enthält je drei Karten in **16:9 (1920 × 1080)** und **9:16 (1080 × 1920)**. Hochformat nicht aus Querformat beschneiden oder strecken.
+
+- **Farbwelt wählen:** Serhat: STONE HERITAGE oder klassisches HERITAGE. Sarah: ELEGANCE / IVORY & SAGE. Nur Hintergrund-, Schrift- und Linienfarbe ändern sich zwischen den freigegebenen Varianten.
+- **Layout gesperrt:** DĀR AL TAWḤĪD und CINEMA mit gerader, gleichmäßig dicker Goldlinie auf Schrifthöhe; darüber kein Icon. Feine Goldlinie mit Raute, „Wissen, das dich begleitet.“ Drei feste Reihen: iPhone & iPad mit DĀR AL TAWḤĪD links und TAWḤĪD KIDS rechts (jeweils Original-Icon und App-Store-Badge); Android mit denselben beiden Apps und gemeinsamem Website-Download-Hinweis (kein Google-Play-Badge); Apple TV zentriert mit dem Original-Icon von DĀR AL TAWḤĪD TV und App-Store-Badge. Unten Goldlinie mit Raute und dar-al-tawhid.de/links. Keine quadratischen Schatten hinter abgerundeten Icons. Schriftform, Icons, Badges, Größen und Abstände nicht verändern.
+- **Sprechertext:** Vollständiger Abschiedsgruß zuerst, direkt danach genau ein Folgehinweis im selben ElevenLabs-Text und Audiotake. Deutsch: „Folgt uns bei DĀR AL TAWḤĪD für mehr Wissen, In shāʾ الله.“ Arabisch: „تَابِعُوا دَارَ التَّوْحِيدِ لِلْمَزِيدِ مِنَ الْعِلْمِ، إِنْ شَاءَ اللَّهُ.“ Keine lange Pause, kein angehängter zweiter Hinweis. Apps und Plattformen nur zeigen, nicht vorlesen. Bei bewusst stummen Produktionen Folgehinweis regulär einmal visuell setzen. Vor Sprachgenerierung geltende Credit-Freigabe beachten.
 
 Mindestens 1920 × 1080 bzw. 1080 × 1920, 24 fps. 4K nur bei echtem Quellengewinn. Master verlustarm getrennt halten; kompatibler MP4/H.264-Export, Größe optimieren ohne sichtbaren Verlust bei Schrift, Scans, Logo, feinen Schatten und Bewegung. Kein mehrfaches verlustbehaftetes Umcodieren. Auflösung, Bildrate, Laufzeit, Bild-/Tonintegrität und korrekte Version prüfen.
 
@@ -151,7 +159,7 @@ Private Prüffassung ist keine öffentliche Veröffentlichung. Nur die genehmigt
 
 **Quellen im Video:** Quellen werden erzählt (wer überliefert, wo es steht, welcher Gelehrte eingestuft hat) und nur in einem kompakten Quellenbereich eingeblendet; keine kompletten Fundstellen-Seiten. Das betrifft Auflistungen von Fundstellen, nicht die in Abschnitt 07 geregelten Originalbelege und Scans der zitierten Stelle. Für ELEGANCE gelten weiterhin die Profilregeln aus Abschnitt 02.
 
-**Endkarte:** iOS und Android nutzen dasselbe App-Icon; Apple TV hat sein eigenes Logo. Die übrigen Vorgaben zur Endkarte in Abschnitt 10 (Beschriftungen, Badges, Anordnung) bleiben bestehen.
+**Endkarte:** Ausschließlich die gesperrte Masterkarte nach Abschnitt 10 einsetzen.
 
 **Mischung:** Lautheit −16 LUFS integriert, True Peak unter −1 dBTP, 48 kHz Stereo. Stimme klar vorne, Geräusche deutlich darunter.
 
@@ -182,8 +190,8 @@ Text: 20–30 px von unten, Deckkraft 0 → 100 %, 400–600 ms, am Ende sanft a
 ### 12.4 | Namen und Sprecher
 Kleine, gesperrte Kopfzeile in Großschrift (z. B. „DER PROPHET SAGTE“). Name und Ehrenformel bleiben vollständig und blenden weich ein. Ein dezenter goldener Schimmer kann 0,6–0,8 s über den Namen laufen. Ein leiser Glanzklang dazu ist nur nach ausdrücklicher Freigabe und an den in Abschnitt 11 erlaubten Stellen zulässig.
 
-### 12.5 | Untertitel Wort für Wort
-Bei Wort-Hervorhebung bleibt der lesbare Untertitel in seiner festen Zone stehen. Das gesprochene Wort hell (Weiß/Gold), die übrigen Wörter gedämpft grau, aber kontrastreich. Die Hervorhebung wechselt exakt nach geprüften Wortzeitmarken, ohne Springen oder hektische Karaoke-Optik. Premiere-Transkription als Ausgangspunkt; fortlaufende Hervorhebung in einem lesbaren Satzblock per Grafik-Keyframes oder geprüfter AE-Vorlage. Premières dokumentierte Einwort-Untertitel zeigen einzelne Wörter nacheinander und sind nicht derselbe Effekt. Arabischen Text bei Bedarf entlang der richtigen Leserichtung wortweise mit einem leuchtenden Stift führen.
+### 12.5 | Wortgenaue Hervorhebungen, getrennt von Untertiteln
+Schlüsselwörter in der gesprochenen Sprache mit Wortzeitmarken auf einer eigenen Textebene betonen. Übersetzungsuntertitel, wo erforderlich, bleiben ruhig. Die aktuelle Sprachregel steht im Aktualisierungsblock am Dokumentanfang.
 
 ### 12.6 | Gehen (OUT)
 Text driftet 10–15 px nach oben und blendet über 300–400 ms aus (Ease In). Symbole weich auflösen oder durch Überblendung/Morph ins nächste Motiv führen. Kein hartes Verschwinden, außer als bewusst gesetzter Akzent innerhalb einer Szene.
@@ -204,7 +212,7 @@ Wenige langsame Goldstaub-Partikel, maximal 50 % Deckkraft, „Negativ multipliz
 Keine Dauermusik; allenfalls ein sehr leiser Raumton. Whoosh nur an Szenenwechseln (0,3–0,6 s). Riser setzt 1–2 s vor dem Schlüsselsatz ein und endet auf dessen Beginn. Ein weicher, kurz verhallender tiefer Bassakzent ist höchstens einmal auf der Kernaussage möglich; kein harter Hit, Impact oder Knall. Glanz/Bling nur bei ausdrücklicher Freigabe nach Abschnitt 11 und dann höchstens 1–2 Mal pro Video, sehr leise. Papier/Stift nur bei passendem sichtbaren Ereignis nach 12.9. Alle Klänge bildgenau setzen und unter der Stimme per Ducking absenken. Endmix: −16 LUFS integriert, True Peak unter −1 dBTP (nicht Sample Peak in dBFS), 48 kHz Stereo.
 
 ### 12.12 | Layout
-Texte und Scan in ihren eigenen Sicherheitszonen; mindestens 10 % Rand, bei Plattform-Bedienelementen nach Vorlage mehr. Logo und Signatur nach 12.2. Keine Überlappungen oder abgeschnittenen Inhalte. Quelle natürlich erzählen und genaue Fundstelle klein, ruhig und kompakt einblenden. Die Endkarte verwendet dasselbe Original-App-Icon für iOS und Android und das eigene Original-Logo für Apple TV; Badges und alle übrigen Vorgaben aus Abschnitt 10 bleiben bestehen.
+Texte und Scan in ihren eigenen Sicherheitszonen; mindestens 10 % Rand, bei Plattform-Bedienelementen nach Vorlage mehr. Logo und Signatur nach 12.2. Keine Überlappungen oder abgeschnittenen Inhalte. Quelle natürlich erzählen und genaue Fundstelle klein, ruhig und kompakt einblenden. Für die Endkarte ausschließlich Abschnitt 10 anwenden.
 
 ### 12.13 | Welche Adobe-App wofür
 - **After Effects (Desktop):** [Pfade trimmen](https://helpx.adobe.com/after-effects/desktop/drawing-painting-and-paths/shapes-and-shape-attributes/shape-attributes-paint-operations-path.html), [Easy Ease (F9)](https://helpx.adobe.com/after-effects/desktop/get-started/keyboard-shortcuts/keyboard-shortcuts-reference.html), Glow, [CC Particle World](https://helpx.adobe.com/after-effects/desktop/apply-effects-and-animation-presets/list-of-effects/cycore-plugins.html), Ankerpunkt/Dreh-Keyframes.
