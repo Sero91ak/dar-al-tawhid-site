@@ -853,3 +853,227 @@ body:has(.app[data-gender="girl"]) #quizModal .quiz-topic-card:after{background:
     transition:none!important;animation:none!important;
   }
 }
+
+/* KIDS QUIZ JOYFUL LAYOUT V1485 — only quiz presentation.
+   One viewport, one scroll owner; top/bottom insets each counted once.
+   Natural original artwork; profile colors; no content/voice/progress changes. */
+html body #quizModal.modal.open{
+ --ql-gap:clamp(12px,2.1vw,25px);--ql-side:clamp(14px,3vw,40px);
+ position:fixed!important;inset:0!important;margin:0!important;padding:0!important;
+ width:100%!important;height:100dvh!important;max-height:100dvh!important;min-height:0!important;
+ overflow:hidden!important;background:var(--kqp-bg)!important;color:var(--kqp-bright)!important;
+ touch-action:pan-x pan-y!important;
+}
+html body:has(#quizModal.open) .app > .bottom-nav{
+ visibility:hidden!important;pointer-events:none!important;
+}
+html body #quizModal.modal.open > .modal-shell{
+ box-sizing:border-box!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;
+ width:100%!important;height:100%!important;max-height:100%!important;max-width:none!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border:0!important;border-radius:0!important;background:var(--kqp-bg)!important;
+}
+html body #quizModal.modal.open > .modal-shell > .modal-top{
+ box-sizing:border-box!important;position:relative!important;inset:auto!important;
+ width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+ margin:0!important;gap:clamp(7px,1.3vw,14px)!important;
+ padding:calc(env(safe-area-inset-top,0px) + 7px) max(var(--ql-side),env(safe-area-inset-right,0px)) 9px max(var(--ql-side),env(safe-area-inset-left,0px))!important;
+ background:linear-gradient(115deg,var(--kqp-surface),var(--kqp-bg))!important;
+ border:0!important;border-bottom:1px solid var(--kqp-border)!important;
+ border-radius:0!important;box-shadow:0 6px 16px rgba(0,0,0,.12)!important;
+}
+html body #quizModal.modal.open .modal-top .modal-title{
+ border:0!important;padding:0!important;text-align:left!important;gap:3px!important;
+}
+html body #quizModal.modal.open .modal-title > strong{
+ color:var(--kqp-bright)!important;font-family:"Fredoka",system-ui,sans-serif!important;
+ font-size:clamp(19px,4.6vw,27px)!important;font-weight:650!important;line-height:1.18!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html body #quizModal.modal.open .modal-title > small{
+ color:var(--kqp-muted)!important;font-size:clamp(11px,2.7vw,15px)!important;
+ white-space:normal!important;line-height:1.25!important;
+}
+html body #quizModal.modal.open .modal-top :is(.close-btn,.quiz-global-back){
+ min-width:44px!important;min-height:44px!important;border-radius:15px!important;
+ background:var(--kqp-surface)!important;color:var(--kqp-accent)!important;
+ border:1px solid var(--kqp-border)!important;box-shadow:none!important;
+}
+html body #quizModal.modal.open .modal-top .top-spacer{display:none!important}
+/* The stage alone owns scrolling. Do not introduce nested height clamps. */
+html body #quizModal.modal.open > .modal-shell > #quizStage{
+ box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+ width:100%!important;max-width:1480px!important;height:100%!important;
+ min-height:0!important;max-height:none!important;margin:0 auto!important;
+ padding:var(--ql-gap) max(var(--ql-side),env(safe-area-inset-right,0px)) calc(var(--ql-gap) + env(safe-area-inset-bottom,0px)) max(var(--ql-side),env(safe-area-inset-left,0px))!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;
+ -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y!important;
+ scroll-padding-bottom:calc(var(--ql-gap) + env(safe-area-inset-bottom,0px))!important;
+ scrollbar-gutter:auto!important;align-items:stretch!important;
+}
+html body #quizModal.modal.open #quizStage > *{
+ flex:0 0 auto!important;min-width:0!important;max-width:100%!important;
+}
+html body #quizModal.modal.open #quizStage :is(#quizBody,.quiz-learning-dashboard,.quiz-library-panel,.quiz-local-learning){
+ min-height:0!important;height:auto!important;max-height:none!important;
+ overflow:visible!important;padding-bottom:0!important;scroll-padding:0!important;flex:0 0 auto!important;
+}
+html body #quizModal.modal.open #quizStage .quiz-library-tools{
+ position:static!important;padding-top:0!important;background:none!important;
+}
+html body #quizModal.modal.open.quiz-round-mode :is(#quizNext,#quizLocalNext,.quiz-next){
+ position:static!important;inset:auto!important;width:100%!important;
+ max-width:none!important;min-height:56px!important;
+ margin:12px 0 0!important;scroll-margin-bottom:12px!important;border-radius:19px!important;
+}
+html body #quizModal.modal.open.quiz-round-mode :is(.quiz-scene,.quiz-listen,.quiz-progress){
+ position:relative!important;inset:auto!important;
+}
+html body #quizModal.modal.open :is(.quiz-library-toolbar,.quiz-library-back){margin-bottom:var(--ql-gap)!important}
+html body #quizModal.modal.open .quiz-library-toolbar{
+ border-radius:18px!important;padding:5px!important;
+ background:color-mix(in srgb,var(--kqp-surface) 85%,transparent)!important;
+ border:1px solid var(--kqp-border)!important;
+}
+html body #quizModal.modal.open .quiz-library-modes{
+ width:100%!important;max-width:460px!important;margin:0!important;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;
+}
+html body #quizModal.modal.open .quiz-library-modes button{
+ min-height:46px!important;font-size:clamp(13px,1.5vw,16px)!important;white-space:normal!important;
+}
+/* Adventure welcome: existing illustrated courtyard, profile tint on UI only. */
+html body #quizModal.modal.open .quiz-premium-welcome{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(86px,26%)!important;
+ align-items:center!important;gap:clamp(10px,2vw,24px)!important;
+ min-height:0!important;margin:0!important;padding:clamp(17px,3vw,36px)!important;
+ border-radius:clamp(23px,3.8vw,36px)!important;
+ background:linear-gradient(110deg,var(--kqp-surface) 10%,color-mix(in srgb,var(--kqp-surface2) 85%,transparent) 58%,color-mix(in srgb,var(--kqp-bg) 34%,transparent)),url("/kids/assets/kids-art/quiz-courtyard-v11.jpg?v=11-creative1") center 48%/cover no-repeat!important;
+ box-shadow:0 9px 26px rgba(0,0,0,.16)!important;
+}
+html body #quizModal.modal.open .quiz-premium-title{
+ font-family:"Fredoka",system-ui,sans-serif!important;font-weight:650!important;
+ font-size:clamp(25px,4.6vw,48px)!important;line-height:1.1!important;
+ text-wrap:balance;letter-spacing:-.02em!important;
+}
+html body #quizModal.modal.open .quiz-premium-description{
+ font-size:clamp(13px,2vw,17px)!important;line-height:1.5!important;margin-top:8px!important;
+}
+html body #quizModal.modal.open .quiz-premium-kicker{margin-bottom:7px!important}
+html body #quizModal.modal.open .quiz-premium-mark{display:grid!important;min-height:0!important;max-width:100%!important}
+html body #quizModal.modal.open .quiz-premium-geometry{
+ width:clamp(60px,12vw,144px)!important;font-size:clamp(34px,7vw,85px)!important;
+ animation:none!important;box-shadow:0 0 0 7px var(--kqp-glow)!important;
+}
+html body #quizModal.modal.open .quiz-premium-actions{
+ display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin-top:15px!important;
+}
+html body #quizModal.modal.open .quiz-premium-actions > button{
+ min-height:50px!important;white-space:normal!important;min-width:0!important;
+ padding:11px 15px!important;border-radius:16px!important;
+}
+html body #quizModal.modal.open.quiz-dashboard-mode .quiz-learning-dashboard.show{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-auto-rows:auto!important;gap:var(--ql-gap)!important;align-items:start!important;
+}
+html body #quizModal.modal.open.quiz-dashboard-mode .quiz-learning-dashboard.show > *{
+ grid-column:1/-1!important;grid-row:auto!important;margin:0!important;min-width:0!important;
+}
+html body #quizModal.modal.open .quiz-topic-section{background:transparent!important;border:0!important;padding:0!important}
+html body #quizModal.modal.open .quiz-topic-head{align-items:center!important;gap:10px!important;margin-bottom:12px!important}
+html body #quizModal.modal.open .quiz-topic-head h3{
+ font-family:"Fredoka",system-ui,sans-serif!important;font-weight:650!important;
+ font-size:clamp(22px,3vw,32px)!important;line-height:1.15!important;
+}
+html body #quizModal.modal.open .quiz-topic-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(9px,1.6vw,18px)!important;
+}
+html body #quizModal.modal.open .quiz-topic-card{
+ min-height:clamp(126px,19vw,210px)!important;
+ padding:clamp(12px,2vw,22px)!important;gap:7px!important;isolation:isolate;
+ border-radius:clamp(19px,2.6vw,27px)!important;
+ background:linear-gradient(155deg,var(--kqp-surface2),var(--kqp-surface))!important;
+ text-align:left!important;justify-content:flex-end!important;
+}
+html body #quizModal.modal.open .quiz-topic-card.has-art{
+ background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--kqp-bg) 56%,transparent) 40%,var(--kqp-bg) 100%),var(--quiz-topic-art) var(--quiz-topic-art-pos,50% 50%)/cover no-repeat!important;
+}
+html body #quizModal.modal.open .quiz-topic-card.has-art:before{content:none!important}
+html body #quizModal.modal.open .quiz-topic-card.has-art .quiz-topic-symbol{display:none!important}
+html body #quizModal.modal.open .quiz-topic-name{
+ font-family:"Fredoka",system-ui,sans-serif!important;font-weight:620!important;
+ color:var(--kqp-bright)!important;font-size:clamp(16px,2.6vw,23px)!important;
+ white-space:normal!important;overflow:visible!important;line-height:1.18!important;overflow-wrap:anywhere!important;
+}
+html body #quizModal.modal.open .quiz-topic-meta{
+ font-size:clamp(11px,1.7vw,14px)!important;line-height:1.3!important;margin-top:0!important;
+}
+html body #quizModal.modal.open .quiz-topic-progress{margin-top:5px!important;height:5px!important}
+html body #quizModal.modal.open .quiz-dash-head{padding:clamp(14px,2vw,22px)!important;border-radius:22px!important}
+html body #quizModal.modal.open .quiz-dash-title h2{
+ font-family:"Fredoka",system-ui,sans-serif!important;font-size:clamp(21px,3.1vw,30px)!important;font-weight:650!important;
+}
+html body #quizModal.modal.open .quiz-dash-progress{width:clamp(60px,10vw,90px)!important;height:clamp(60px,10vw,90px)!important}
+html body #quizModal.modal.open .quiz-stat-grid{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(7px,1vw,12px)!important;
+}
+html body #quizModal.modal.open .quiz-stat-grid div{
+ min-height:70px!important;padding:10px 6px!important;border-radius:16px!important;background:var(--kqp-surface)!important;
+}
+html body #quizModal.modal.open .quiz-stat-grid strong{font-size:clamp(21px,4vw,30px)!important}
+html body #quizModal.modal.open .quiz-stat-grid span{font-size:clamp(11px,1.6vw,14px)!important;margin-top:4px!important;overflow-wrap:anywhere}
+html body #quizModal.modal.open :is(.quiz-resume-card,.quiz-review-card){padding:clamp(15px,2vw,24px)!important;gap:12px!important;border-radius:22px!important}
+html body #quizModal.modal.open .quiz-library-hero{height:clamp(130px,24vw,240px)!important;margin:0 0 14px!important}
+html body #quizModal.modal.open .quiz-library-categories{padding:8px 2px 6px!important;gap:8px!important;touch-action:pan-x pan-y!important}
+html body #quizModal.modal.open .quiz-library-categories button{min-width:clamp(112px,19vw,164px)!important;height:clamp(64px,11vw,95px)!important;font-size:clamp(12px,1.6vw,15px)!important}
+html body #quizModal.modal.open .quiz-library-row{min-height:86px!important;border-radius:20px!important;background:var(--kqp-surface)!important;border-color:var(--kqp-border)!important}
+html body #quizModal.modal.open .quiz-library-question{font-size:clamp(15px,2vw,19px)!important;line-height:1.35!important;color:var(--kqp-bright)!important}
+html body #quizModal.modal.open .quiz-library-meta{margin:12px 2px!important}
+html body #quizModal.modal.open .quiz-library-more{min-height:50px!important;font-size:15px!important}
+html body #quizModal.modal.open .quiz-library-search{min-height:48px!important}
+html body #quizModal.modal.open.quiz-round-mode #quizBody{padding:0!important;align-items:start!important}
+html body #quizModal.modal.open.quiz-round-mode .quiz-scene{height:clamp(128px,23dvh,250px)!important;max-height:none!important;border-radius:24px!important}
+html body #quizModal.modal.open.quiz-round-mode .quiz-question{
+ font-family:"Fredoka",system-ui,sans-serif!important;font-weight:650!important;
+ font-size:clamp(22px,4.1vw,36px)!important;line-height:1.25!important;overflow-wrap:anywhere!important;
+}
+html body #quizModal.modal.open.quiz-round-mode .quiz-answers{gap:10px!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important}
+html body #quizModal.modal.open.quiz-round-mode .quiz-answer{min-height:66px!important;height:auto!important;padding:14px!important;border-radius:20px!important;white-space:normal!important}
+html body #quizModal.modal.open.quiz-round-mode .quiz-answer strong{font-size:clamp(16px,2.8vw,22px)!important;line-height:1.35!important}
+html body #quizModal.modal.open.quiz-round-mode .quiz-lesson-card.show{scroll-margin-bottom:12px!important}
+html body #quizModal.modal.open.quiz-round-mode #quizBody > .quiz-finish{grid-column:1/-1!important;width:min(100%,660px)!important;margin:12px auto!important}
+html body #quizModal.modal.open :is(button,input):focus-visible{outline:3px solid var(--kqp-accent)!important;outline-offset:2px!important}
+@media(min-width:650px){html body #quizModal.modal.open .quiz-topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1000px){
+ html body #quizModal.modal.open .quiz-topic-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html body #quizModal.modal.open .quiz-stat-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+@media(max-width:759px){
+ html body #quizModal.modal.open.quiz-round-mode #quizBody:not(:has(>.quiz-local-learning)){display:block!important}
+ html body #quizModal.modal.open.quiz-round-mode .quiz-local-learning{display:flex!important;flex-direction:column!important;gap:10px!important}
+ html body #quizModal.modal.open.quiz-round-mode .quiz-local-learning > *{width:100%!important}
+ html body #quizModal.modal.open .quiz-premium-welcome{grid-template-columns:minmax(0,1fr)!important}
+ html body #quizModal.modal.open .quiz-premium-mark{display:none!important}
+ html body #quizModal.modal.open .quiz-premium-actions > button{flex:1 1 124px!important}
+}
+@media(max-width:380px){
+ html body #quizModal.modal.open{--ql-side:11px;--ql-gap:11px}
+ html body #quizModal.modal.open .modal-title > strong{font-size:18px!important}
+ html body #quizModal.modal.open .quiz-topic-card{min-height:124px!important;padding:11px!important}
+ html body #quizModal.modal.open .quiz-topic-name{font-size:16px!important}
+ html body #quizModal.modal.open .quiz-review-actions button{width:100%!important}
+}
+@media(orientation:landscape) and (max-height:550px){
+ html body #quizModal.modal.open.quiz-round-mode .quiz-scene{height:clamp(100px,28dvh,160px)!important}
+ html body #quizModal.modal.open .quiz-premium-welcome{padding-block:15px!important}
+}
+@media(horizontal-viewport-segments:2){
+ html body #quizModal.modal.open .quiz-topic-grid,html body #quizModal.modal.open .quiz-library-list{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  column-gap:max(24px,calc(env(viewport-segment-left 1 0,52vw) - env(viewport-segment-right 0 0,48vw) + 18px))!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html body #quizModal.modal.open :is(.quiz-premium-geometry,.quiz-topic-card,.quiz-answer,.quiz-next){animation:none!important;transition:none!important}
+}
