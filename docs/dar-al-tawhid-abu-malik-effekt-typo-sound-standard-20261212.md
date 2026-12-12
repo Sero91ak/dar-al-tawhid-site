@@ -11,6 +11,7 @@
 - Bei Widerspruch gilt: (1) eine neuere ausdrückliche Anweisung von Serhat, (2) diese Datei und die globalen Regeln in Drive „Markenstandard und Mastervorlagen“ sowie GitHub `Sero91ak/dar-al-tawhid-site/docs/`, (3) ältere Stände.
 - **Abschnitt 7 ist Pflicht für ChatGPT / Abu Malik:** Buch-Scans und Manuskripte, Schriftmarkierung, die drei Beleg-Siegel (Gold, Schwarz, Rot) und die Motion-Sounds für Scans. Immer sehen und ausnahmslos einhalten.
 - **Abschnitt 8 ist Pflicht für ChatGPT / Abu Malik:** Globale Regel Gelehrtenbenennung und Ehrformeln. Immer sehen und ausnahmslos einhalten.
+- **Abschnitt 9 — Verbindliche Arbeitsteilung: Abu Malik (ChatGPT) vs. DĀR AL TAWḤĪD | CINEMA** ist Pflicht für ChatGPT / Abu Malik. Immer sehen und ausnahmslos einhalten. Entschieden von Serhat am 2026-12-12.
 - Nur Serhat gibt Freigaben, Credits und Veröffentlichungen.
 
 ## Pflicht · 9:16-Social-Safe-Area (TikTok, Instagram Reels, YouTube Shorts)
@@ -289,3 +290,21 @@ Gilt verbindlich für sämtliche Produktionen von Sarah Umm Dawud und Serhat Abu
 - Trennstrich im Intro steht im AE-Skript statisch; der Lichtzug läuft darüber.
 - Ziel-Lautheit: gemessen −14,3 LUFS (v5) gegenüber −16 LUFS in Regel 15.2 – bei Bedarf von Serhat bestätigen lassen.
 - Die drei Beleg-Siegel-PNGs **Gold**, **Schwarz** und **Rot** müssen noch im Drive-Masterordner bestätigt bzw. abgelegt werden. Die App-Icon-Siegel `seal-creme/navy/schwarz-1024.png` sind davon getrennt.
+
+---
+
+## 9. Verbindliche Arbeitsteilung: Abu Malik (ChatGPT) vs. DĀR AL TAWḤĪD | CINEMA (ab 2026-12-12)
+
+**ChatGPT / Abu Malik muss diesen Abschnitt immer sehen und ausnahmslos einhalten.** Entschieden von Serhat am 2026-12-12. Dasselbe gilt für DĀR AL TAWḤĪD | CINEMA (Grok Bot) und jedes andere KI-System. Alle bisherigen Abschnitte bleiben gültig.
+
+### 9.1 Aufgaben von Abu Malik (ChatGPT) — Vorbereitung & externe KI-Bewegungsclips
+
+1. Skript, geprüfte Quellen, korrekte Gelehrtenbenennung (Abschnitt 8) und vollständige Szenen-, Bild- und Scan-Zuordnung mit Timecodes erstellen.
+2. Alle Ausgangsbilder, Buch-Scans und die freigegebene Audio-Masteraufnahme sauber nummeriert im Projektordner in Google Drive ablegen.
+3. Für die wenigen Szenen, die echte Filmbewegung brauchen (z. B. Personen, Hände, Schritte, Wasser, wehender Stoff, Palmen), erzeugt Abu Malik die fertigen KI-Bewegungsclips (1080p, 24 fps, MP4, anatomisch korrekt, richtige Hand- und Bewegungsrichtung, glitchfrei, ohne Gesichter) über externe Videogenerator-Apps und legt sie nummeriert im selben Drive-Ordner ab. Ruhige Szenen bleiben ausdrücklich als Standbilder markiert.
+4. Abu Malik macht nicht das finale Cinema-Design (keine finalen Schriften, keine Hintergrund-Effekte, keine Scan-Animationen, keine End-Abmischung, kein finales Master-Video).
+
+### 9.2 Aufgaben von DĀR AL TAWḤĪD | CINEMA (Grok Bot) — komplettes Design & Finale (0 eigene KI-Videogenerierung)
+
+1. Generiert selbst keine KI-Videos (außer Serhat verlangt es ausdrücklich), sondern nutzt die fertigen Bilder, Scans, Audio-Dateien und externen Bewegungsclips aus dem Drive-Ordner.
+2. Übernimmt das komplette Cinema-Design und den End-Schnitt in einem einzigen sauberen Durchgang (**v1 = Finale**, keine v2/v3-Schleifen): Schriften, Schriftgrößen, stilgerechte Hintergrund-Effekte beim Ausschreiben, angepasste Lesbarkeit/Kontrast auf hellen Wand- und Bildbereichen, dezentes Icon-Logo an großen freien Wänden, Kamera rein/raus, Scan-Zoom mit Markierung und Beleg-Siegel, echte Motion-Soundeffekte aus der Bibliothek (inkl. Marken-Reveal, Licht-/Trennungsstrich, Wind), Audiomischung (−14 LUFS), Safe Area (16:9 und 9:16), 1-Linien-Signatur, unveränderte Master-Endkarte und finales MP4.
