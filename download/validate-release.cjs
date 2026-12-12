@@ -90,7 +90,8 @@ assert.ok(pwaManifest.icons.some((icon) => String(icon.purpose || "").includes("
 
 assert.ok(links.includes('id6805988753') && links.includes('/assets/app-store-brand.svg'), "Published iOS App Store entry and icon must remain visible");
 assert.ok(links.includes('link.href="https://dar-al-tawhid.de/"'), "Android fallback should use existing website installer if Chrome does not offer a prompt");
-assert.ok(html.includes('id="apk-kids"') && html.includes('href="/kids.apk"'), "Kids Android button must use the release route");
+assert.ok(html.includes('id="apk-kids"') && html.includes('href="/kids/install/?auto=1"'), "Kids Android button must open the Kids Web-App install page");
+assert.ok(links.includes('href="/kids/install/?auto=1"'), "Links page Kids Android button must open the Kids Web-App install page");
 assert.ok(!/github\.com\/[^"']*tawhid-kids-android\.apk/i.test(html), "Kids APK must not hardcode a GitHub asset URL");
 assert.ok(html.includes('id="ios-kids"'), "Kids App Store button missing");
 assert.ok(html.includes("id6817062152"), "Verified Kids App Store id missing");
