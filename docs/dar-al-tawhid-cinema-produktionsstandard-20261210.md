@@ -422,6 +422,11 @@ Diese von Serhat am 12.12.2026 verbindlich beschlossene globale Regel-Umstellung
 - Kein Effekt auf jedem Wort, keine Änderung der festen Safe Areas.
 - Bei Serhat sind das gezielte Texteinblendungen, keine Untertitel.
 
+### 18.8 | Präzisierung Signatur-Linie, Safe Area & Endkarten-Master-Vorlage (Serhat, 12.12.2026)
+- **Signatur unten rechts (ersetzt die Doppellinien-Angabe aus 18.2):** Eine einzige feine Linie direkt unter `Serhat Abu Malik` (keine Doppellinie). Die Signatur sitzt unten rechts spiegelbildlich mit demselben Randabstand wie das Marken-Logo oben links innerhalb der Safe Area. Pergamentblätter, Karten oder Textrahmen müssen klar oberhalb der Signatur-Zone enden und dürfen sie niemals berühren oder schneiden.
+- **Dauerhafte Endkarten-Master-Vorlage (Bild 3):** Der edle 3-Reihen-Aufbau (`DĀR AL TAWḤĪD | CINEMA` einzeilig ohne oberes Icon-Logo, Goldlinie mit Raute, `Wissen, das dich begleitet.`, zentrierte Blöcke `IPHONE & IPAD`, `ANDROID` mit `ANDROID · DOWNLOAD ÜBER UNSERE WEBSITE`, `APPLE TV`, Goldlinie mit Raute, `dar-al-tawhid.de/links`) gilt dauerhaft als feste Master-Vorlage – nur die Farbwelt wechselt je nach Sprecherlinie (Serhat HERITAGE / Sarah ELEGANCE).
+- **Apple-TV-Icon niemals beschneiden:** Das originale `DĀR AL TAWḤĪD TV`-Icon bleibt zwingend im vollen, breiten, abgerundeten Querformat und darf niemals quadratisch abgeschnitten werden.
+
 Kopierbarer Startauftrag:
 
 ```text
