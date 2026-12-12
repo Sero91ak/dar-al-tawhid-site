@@ -9,6 +9,7 @@
 - Alle Zahlen zu Schrift, Farbe, Timing und Ton unten sind direkt aus den echten Produktionsskripten und Exportdateien von **Zuhd v5** (Serhat, STONE HERITAGE, 9:16, Masterstimme `eleven_v4`) ausgelesen. Nichts davon ist geschätzt. Die **9:16-Social-Safe-Area** in dieser Datei ist die neuere ausdrückliche Vorgabe und ersetzt die dort gemessenen 9:16-Ränder.
 - Quellen auf der Box: `/workspace/cinema/zuhd/render9v2.py`, `v4_assets.py`, `v4/Zuhd-v4-AE.jsx`, `v5/Zuhd-v5-AE.jsx`, `v5/v5_layers.py`, `v5/audio_v5.py`, `v5/assets_v5/layers.json`, `v5/audio/Zuhd_v5_Wortzeitmarken_eleven-v4.json`, `v3/audio_v3.py`, `v3/ton/`; App-Promo-Motion: die Vorschau-Skripte `page.html`, `page.js`, `rend.mjs`, `timing.json`.
 - Bei Widerspruch gilt: (1) eine neuere ausdrückliche Anweisung von Serhat, (2) diese Datei und die globalen Regeln in Drive „Markenstandard und Mastervorlagen“ sowie GitHub `Sero91ak/dar-al-tawhid-site/docs/`, (3) ältere Stände.
+- **Abschnitt 7 ist Pflicht für ChatGPT / Abu Malik:** Buch-Scans und Manuskripte, Schriftmarkierung, die drei Beleg-Siegel (Gold, Schwarz, Rot) und die Motion-Sounds für Scans. Immer sehen und ausnahmslos einhalten.
 - Nur Serhat gibt Freigaben, Credits und Veröffentlichungen.
 
 ## Pflicht · 9:16-Social-Safe-Area (TikTok, Instagram Reels, YouTube Shorts)
@@ -224,7 +225,47 @@ Textgrößen je Szene (Zuhd): Begrüßung 60 · Nachdenkfrage 1: 62 · Nachdenkf
 
 ---
 
+## Abschnitt 7 · Buch-Scans, Manuskripte, Schriftmarkierung, Beleg-Siegel und Motion-Sounds
+
+**ChatGPT / Abu Malik muss diesen Abschnitt immer sehen und ausnahmslos einhalten.** Dasselbe gilt für jedes andere KI-System. Die Werte stammen aus den echten Projekten: `Ḥākimiyyah Teil 3`, `01-Originalbelege-in-After-Effects.jsx`; `Offenkundigen - Cinema Motion und Textmarker Projekt.zip`; Produktionsstandard Abschnitt 07; Belegtafeln-Dokument „Globales Beleg-Siegel“; Regel 12.9. Nichts davon ist geschätzt. Die Schreibzüge von „CINEMA“, Signatur und arabischen Ḥadīṯ-Zeilen in Abschnitt 4 bleiben; dieser Abschnitt regelt nur Scans und Manuskripte.
+
+### 7.1 Freistehender Scan / Manuskript (ohne Kastenbau)
+- Nur die echte Papierkante mit feinem Schatten. **Kein Kasten, kein Rahmen, keine Kapsel.**
+- Leicht abgerundete Ecken: ca. `14–20 px` bei `1920×1080`, in 9:16 proportional.
+- **Verbindlicher Bewegungsablauf, 24 echte fps, weicher Start und Stopp:**
+  1. Vollständige Seite mit Quellenangabe zeigen. Referenz `Ḥākimiyyah Teil 3`: Halt bis `0,9 s`.
+  2. Ruhig nach vorn ziehen (Hervorholen).
+  3. Sauber auf die gesprochene Textstelle reinzoomen. Referenz `0,9–1,7 s`. Ausschnitt `800×770` in 16:9, `850×720` in 9:16.
+  4. Nur die zitierten Zeilen direkt auf der Schrift markieren.
+  5. Genug Lesezeit lassen.
+  6. Butterweich nach hinten in den reservierten Ruheplatz zurückziehen. 16:9: oben rechts neben der Lesezone. 9:16: oben rechts auf Titelgruppen-Höhe, strikt innerhalb der Social Safe Area (`y >= 250`, `x >= 84`, `x <= 996` im oberen Band, `x <= 880` ab `y > 840`, `y <= 1460`).
+- Scan, Beleg-Siegel, Markierung und Schatten bewegen sich immer gemeinsam als **ein Block**.
+
+### 7.2 Schriftmarkierung (Textmarker / Highlight)
+- Transluzente Marker-Flächen direkt auf den zitierten Zeilen. **Keine Rahmen, keine Kästen.** Eigene Ebene.
+- Gemessene Marker-Farbe, Referenz `Offenkundigen - Cinema Motion und Textmarker Projekt.zip`: ca. `RGB(250, 237, 194)`.
+- Regel 12.9: goldener Lichtstreifen `0,8–1,2 s`, danach weicher Marker bei ca. `60 %` im Modus `Multiply`. Alternativ Leselampen-Maske `20–25 %`.
+
+### 7.3 Die drei globalen Beleg-Siegel (Wasserzeichen): Gold, Schwarz, Rot
+- Quelle: Belegtafeln-Dokument „Globales Beleg-Siegel“ und Produktionsstandard Abschnitt 07.
+- Drei Varianten: **Gold**, **Schwarz**, **Rot**.
+- Genau **eine** Variante pro Ansicht. **Kein Farbwechsel** während des Zooms.
+- Dezent innerhalb des Scans. **Niemals** über Zitat, Markierung oder Quellenangabe.
+- Eigene Ebene. Das Siegel bewegt sich im Block mit dem Scan.
+- Die drei konkreten PNG-Dateien sind noch nicht als abgelegt bestätigt. Siehe Offene Punkte. Die App-Icon-Siegel `seal-creme/navy/schwarz-1024.png` sind davon getrennt und ersetzen diese Beleg-Siegel nicht.
+
+### 7.4 Motion-Sounds für Scans und Manuskripte
+Präzisierung der Scan-Regel gegenüber dem älteren Adobe-Standard:
+- **Hervorziehen:** optional ein kurzer, sehr weicher Luftzug, zum Beispiel `Motion-Luft.wav`.
+- **Reiner Scan-Zoom:** kein Papiergeräusch.
+- **Normales Zurückziehen:** kein Sound.
+- **Stift-/Schreibgeräusch** `CINEMA-Bleistift-auf-Papier-Referenz.wav`: nur wenn sichtbar geschrieben wird. Nicht für eine reine Textmarker-Hervorhebung.
+- Vorhandene echte SFX-Dateien: `Motion-Luft.wav`, `Feder-Papier.wav`, `Buch-auf-Leder.wav`, `CINEMA-Bleistift-auf-Papier-Referenz.wav`. Keine synthetischen Python-Töne als Ersatz.
+
+---
+
 ## Offene Punkte (ehrlich vermerkt)
 - Gezeichnete Unterstreichung pro Schlüsselwort (Regel 16): in Zuhd v5 noch nicht umgesetzt; Schlüsselwörter sind dort Gold + Scale-Pop.
 - Trennstrich im Intro steht im AE-Skript statisch; der Lichtzug läuft darüber.
 - Ziel-Lautheit: gemessen −14,3 LUFS (v5) gegenüber −16 LUFS in Regel 15.2 – bei Bedarf von Serhat bestätigen lassen.
+- Die drei Beleg-Siegel-PNGs **Gold**, **Schwarz** und **Rot** müssen noch im Drive-Masterordner bestätigt bzw. abgelegt werden. Die App-Icon-Siegel `seal-creme/navy/schwarz-1024.png` sind davon getrennt.
