@@ -377,6 +377,45 @@ Diese von Serhat am 10. und 11.12.2026 festgelegten Regeln werden hier nachgetra
 ### 17.8 | Qualität und Werkzeuge (11.12.2026)
 - Videocode, Texte und Skripte exakt auf Richtigkeit ohne Bewegungs- oder Timingfehler prüfen. Wo reines Code-Rendering nicht ausreicht oder Adobe ein besseres Endergebnis liefert, die offenen Adobe-Apps auf Mac/iMac und die Adobe-Web-Werkzeuge nutzen.
 
+⸻
+
+## 18 | Globale Regel-Umstellung · verbindlich (Serhat, 12.12.2026)
+
+Diese von Serhat am 12.12.2026 verbindlich beschlossene globale Regel-Umstellung gilt für alle neuen DĀR AL TAWḤĪD | CINEMA-Videos (Serhat/HERITAGE und Sarah/ELEGANCE, 16:9 und 9:16), soweit nicht ausdrücklich einer Sprecherlinie zugeordnet. Sie gilt global und wird Abu Malik zur Übernahme weitergegeben. Bestehende Abschnitte bleiben erhalten; wo diese Umstellung eine ältere Vorgabe ändert (insbesondere den Endkarten-/Werbebereich aus Abschnitt 3.1 bzw. 17.7 und die Intro-Choreografie aus 5.2 bzw. 17.4), gilt ab 12.12.2026 die jüngste ausdrückliche Festlegung von Serhat. Farbwelten der Endkarte bleiben unverändert: Sarah 1 Farbwelt (ELEGANCE / IVORY & SAGE), Serhat 2 Farbwelten (HERITAGE).
+
+### 18.1 | Neue globale Endkarte (Werbebereich am Ende – inkl. TAWḤĪD KIDS)
+- **Kein Icon-Logo mehr über `DĀR AL TAWḤĪD`:** Das bisherige Icon-Logo oben auf der Endkarte entfällt. Oben stehen nur `DĀR AL TAWḤĪD` / `CINEMA`, darunter die feine Goldlinie mit Raute und `Wissen, das dich begleitet.`
+- **Keine quadratische Schattierung/Schattenbox hinter abgerundeten App-Icons:** Alle App-Icons werden exakt konturtreu abgerundet freigestellt – nie als Quadrat eingesetzt, nie mit quadratischem Schatten oder quadratischer Schattierung dahinter. Original-Icons niemals umzeichnen oder umfärben.
+- **Neue symmetrische 3-Reihen-Struktur inkl. 4. App (TAWḤĪD KIDS, originales App-Icon):**
+  - **Reihe 1 – iPhone & iPad (nebeneinander):** Links `DĀR AL TAWḤĪD` · Rechts `TAWḤĪD KIDS` (jeweils mit originalem App-Icon und App-Store-Badge).
+  - **Reihe 2 – Android (nebeneinander):** Links `DĀR AL TAWḤĪD` · Rechts `TAWḤĪD KIDS` · darunter gemeinsam `ANDROID · DOWNLOAD ÜBER UNSERE WEBSITE` (kein Google-Play-Badge).
+  - **Reihe 3 – Apple TV (zentriert):** `DĀR AL TAWḤĪD TV` mit originalem Icon und App-Store-Badge.
+  - **Abschluss:** feine Goldlinie mit Raute und `dar-al-tawhid.de/links`.
+- Für TAWḤĪD KIDS immer das originale TAWḤĪD-KIDS-App-Icon verwenden (kein KI-Icon).
+
+### 18.2 | Serhat (HERITAGE CINEMA) – feste Abgrenzung
+- **Keine Untertitel** bei Serhat-Videos.
+- **Kein Arabisch im Titel** bei Serhat: rein deutscher Titel (Frame 0 und Vorschaubild). Der arabische Titel gehört zu Sarah/ELEGANCE.
+- `DĀR AL TAWḤĪD` wird überall – in jedem Text und jedem Untertitel – komplett GROSSGESCHRIEBEN.
+- Die Signatur `Serhat Abu Malik` unten rechts (10 % kleiner) steht zwingend mit der **originalen Doppellinie** gemäß Originalvorlage – nie mit einer Einzellinie.
+
+### 18.3 | Marken-Intro und Klang
+- Die Trennlinie zwischen `DĀR AL TAWḤĪD` und `CINEMA` ist leicht dicker und animiert mit einem **Lichtzug nach oben**, der am oberen Ende in einen feinen **Stern-Funken** mündet, begleitet von einem weichen, edlen **Bling-Geräusch**, während sich `CINEMA` mit Stiftgeräusch ausschreibt.
+- Danach Übergang zur Signatur unten rechts, wo sich der Sprechername mit Stiftgeräusch einschreibt.
+- Finale Motion, Licht und Klänge werden in After Effects auf Serhats Mac mini mit hochwertigen, echten Klängen gebaut – keine künstlichen/synthetischen Skript-Töne (keine Python-Pieptöne).
+
+### 18.4 | Quellen-Labels und Qurʾān-Darstellung
+- Quellen-Labels schlicht und kurz: `Qurʾān`, `Ḥadīṯ`, `Aṯar`, `Tafsīr` – nie „Qurʾān Original“ oder „Prophetischer Ḥadīṯ“.
+- Bei Qurʾān-Passagen: verifizierter arabischer Text oben (RTL-Zeilen-Reveal in völliger Stille nach Abschnitt 15.7), direkt darunter die sinngemäße deutsche Übersetzung (bei Serhat gekennzeichnet mit „Sinngemäß:“).
+
+### 18.5 | Historische Bilder und Workflow
+- Historische Szenen strikt epochentreu (1.000–1.400 Jahre her); Männer streng nach Bartregel (faustlanger Vollbart, Schnurrbart höchstens 4–5 mm, nie über die Oberlippe).
+- Historische Bilder werden künftig vorab von Serhat in ChatGPT erstellt und im Projektordner bereitgestellt; sie werden direkt aus dem Ordner für Animation und Schnitt übernommen.
+- Bei Nachdenk-Frage-Videos genügen auch 1–2 ruhige, starke Hintergründe mit Fokus auf kinetischer Typografie und Motion-Typografie (Abschnitt 16).
+
+### 18.6 | Prüfung vor Freigabe
+☐ Endkarte ohne Icon-Logo über `DĀR AL TAWḤĪD` · ☐ keine quadratische Schattierung hinter App-Icons · ☐ 3 Reihen iOS / Android / Apple TV inkl. TAWḤĪD KIDS mit originalem Icon · ☐ Serhat: keine Untertitel, kein Arabisch im Titel, Doppellinie unter der Signatur · ☐ Trennlinie dicker mit Lichtzug, Stern-Funken und echtem Bling-Klang · ☐ kurze Quellen-Labels · ☐ Qurʾān: Arabisch oben, sinngemäße deutsche Übersetzung darunter · ☐ historische Bilder epochentreu und nach Bartregel.
+
 Kopierbarer Startauftrag:
 
 ```text
