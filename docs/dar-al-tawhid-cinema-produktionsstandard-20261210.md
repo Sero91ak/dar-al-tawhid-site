@@ -9,7 +9,7 @@
 
 **VERBINDLICHER PRODUKTIONSSTANDARD · ÜBERGABE AN SCHNITT, DESIGN UND KI**
 
-Stand: 10. Dezember 2026
+Stand: 10. Dezember 2026 · Ergänzung 11.12.2026
 
 Authentizität. Aufrichtigkeit. Filmische Qualität.
 Gültig für Serhat Abu Malik und Sarah Umm Dawud, für Adobe Desktop, Adobe-Web-Apps, ChatGPT, ElevenLabs und alle später eingesetzten Produktionswerkzeuge.
@@ -30,7 +30,7 @@ Jede Szene intern stabil mit „Seite 1“, „Seite 2“ usw. bezeichnen. Numme
 
 HERITAGE · Serhat Abu Malik: Deutsch mit seiner vorhandenen persönlichen Masterstimme. Erklär- und Widerlegungsvideos folgen einer klaren Frage: Kontext → stärkster Beleg → genaue Wiedergabe → getrennte Erklärung → Fazit. Originalbelege und passende Scans tragen die Argumentation. Keine pauschalen Urteile über heutige Personen. Historische Erzählungen folgen der Handlung, nicht einer Dauerfolge von Tafeln. Erdfarben, Pergament, gereiftes Gold; für die Ḥākimiyyah-Serie bleibt Archivbraun über alle Teile bestehen. Eine zweite Farbwelt gehört zu einem neuen Thema, nicht mitten in dieselbe Serie.
 
-ELEGANCE · Sarah Umm Dawud: Vorhandene persönliche Masterstimme in natürlicher arabischer Fuṣḥā, ruhige filmische Erzählung mit deutschen Untertiteln. Arabischer Haupttitel zuerst, deutsche Deutung direkt darunter, gleich im Vorschaubild und am Filmstart. Für den erzählten Inhalt ausschließlich deutsche Untertitel: keine Scans, eingeblendeten Buchseiten, Belegkarten, arabischen Originaltexttafeln oder Kategorienmarker. Quellen intern vollständig prüfen und bei Bedarf in der Beschreibung angeben. Marke, Titel, Signatur und genehmigter Abspann bleiben sichtbar wie vorgesehen. Warme, würdige ELEGANCE-Farbwelt; für „Du bist nur ein Reisender“: Elfenbein #F2E8DF, Pflaumenrot #624651, Altrosé #BA9298, Champagnergold #B59A76, Salbei #939B89. Keine HERITAGE-Farben übernehmen. Keine Kids-Werbung ohne Auftrag.
+ELEGANCE · Sarah Umm Dawud: Vorhandene persönliche Masterstimme in natürlicher arabischer Fuṣḥā, ruhige filmische Erzählung mit deutschen Untertiteln. Arabischer Haupttitel zuerst, deutsche Deutung direkt darunter, gleich im Vorschaubild und am Filmstart. Für den erzählten Inhalt deutsche Untertitel; die einzige zusätzliche Texteinblendung sind kurze arabische Nachdenkfragen und echte Aufzählungen nach Abschnitt 15.4. Keine Scans, eingeblendeten Buchseiten, Belegkarten, arabischen Originaltexttafeln oder Kategorienmarker. Quellen intern vollständig prüfen und bei Bedarf in der Beschreibung angeben. Marke, Titel, Signatur und genehmigter Abspann bleiben sichtbar wie vorgesehen. Warme, würdige ELEGANCE-Farbwelt; für „Du bist nur ein Reisender“: Elfenbein #F2E8DF, Pflaumenrot #624651, Altrosé #BA9298, Champagnergold #B59A76, Salbei #939B89. Keine HERITAGE-Farben übernehmen. Keine Kids-Werbung ohne Auftrag.
 
 Erklärung = die Frage führt. Erzählung = die Handlung führt. Gedicht = der Vortrag führt; keine Erklärblöcke mitten im Vortrag. Mischformen klar führen. Keine unnötige Streckung; Ziellänge aus dem Einzelauftrag.
 
@@ -64,7 +64,7 @@ Verbindliche Rollen, ältere Font-Vorschläge nicht mehr verwenden:
 
 Intro und Vorschaubild: Haupttitel ab Frame 0 und als eigenständiges Thumbnail vollständig lesbar. Linke Satzkante für Titel, Unterzeile und Linie; kein mittig zentrierter Text. Auch bei Sarah bleibt der Titelblock am linken Layoutanker; Arabisch behält innerhalb seines Blocks RTL. Markant, edel und größer als der Aussagebereich; optisch wie „Neun zerbrochene Schwerter“ in der Titelarchitektur, mit festgelegter Qurʾān-Typografie. Freie Motivfläche statt über Personen, Händen oder Handlung. Bei Serien „TEIL 1“, nicht „TEIL 01“; Zahl in gleicher Größe, Stärke und Schrift. Gruß und Begrüßung gemäß Profil; Stimme in der Regel nach etwa 1–1,5 s, ohne unnötige Intro-Wartezeit.
 
-Satzspiegel: Rubrik → Titel → durchgehende Trennlinie → Aussage → Quellenbereich mit eigener feinerer Linie. Einheitlicher kompakter Abstand zwischen den Elementen. Linie beginnt an der Textkante und endet an der sichtbaren Breite des zugehörigen Blocks, bei Mehrzeilern an der längsten sichtbaren Zeile. Keine willkürlichen Kurzstriche, gestückelten Linien oder großen Lücken. Texte stehen frei ohne Kapseln; falls nötig nur eine dezente diffuse Schattierung. Kapsel nur als ausdrücklich passender separater Hinweis, nicht als Hülle für Texte oder Scans.
+Satzspiegel: Rubrik → Titel → durchgehende Trennlinie → Aussage → Quellenbereich mit eigener feinerer Linie. Einheitlicher kompakter Abstand zwischen den Elementen. Linie beginnt an der Textkante und endet an der sichtbaren Breite des zugehörigen Blocks, bei Mehrzeilern an der längsten sichtbaren Zeile. Keine willkürlichen Kurzstriche, gestückelten Linien oder großen Lücken. Texte stehen frei ohne Kapseln; falls nötig nur eine dezente diffuse Schattierung; bei bewegten Texten gilt §15.5. Kapsel nur als ausdrücklich passender separater Hinweis, nicht als Hülle für Texte oder Scans.
 
 Eigene gesperrte Safe Area für Marke oben links, Titel, Lesetext, Beleg samt Zoom/Rückkehr, Fundstelle, Untertitel, Signatur und Schlusskarte. Position, Grundlinie und Maßstab wiederkehrender Elemente bleiben vom ersten bis zum letzten Bild stabil. Kurze Aussagen in ihrer Lesezone größer, lange gut lesbar und sinnvoll umbrechen oder an Sinnpausen teilen. 16:9 erlaubt ein seitliches Nebeneinander; im Beleglayout ist die Textkante bündig unter dem „D“ der Wortmarke, nicht unter dem Icon. 9:16 nativ stapeln, unter der Kopfzeile links Platz zum Lesen halten. Signatur bleibt unten rechts, aber innerhalb der sichtbaren Zone; 1080 × 1920-Referenz: rechte Kante etwa x=894, Unterkante etwa y=1627. Rechts und unten die Plattformbedienung freihalten. Je Plattform am Handy prüfen; kein automatisch beschnittenes 16:9.
 
@@ -266,9 +266,166 @@ Jedes Video erhält einen eigenen Projektordner mit `bilder/`, `ton/`, `video-da
 - In der `video-daten.json` vor dem Bau je interner Seite eine Regie-/Cue-Zeile abnehmen: gesprochener Wortlaut bzw. echte Sprechmarke; Titel, Aussage, Name und Quelle getrennt; Bildmotiv und freigegebene Zone; sichtbares Ereignis; Start, Halt und Ende; Bewegungsart; Ton mit Ursprung und Zeitpunkt. Dateinamen, Quellen, Modell und Format prüfen. In Adobe zuerst diese Liste und Vorlage anwenden, dann Bilder, Motion und Texte anlegen. Fehlende echte Wortzeitmarken als solche kennzeichnen; keine geschätzte Wort-für-Wort-Synchronität als geprüft ausgeben.
 - Bei HERITAGE Erklärungen, Nachdenkfragen und konkrete Handlungsimpulse auch vor dem Abspann sichtbar führen. Nur tatsächlich Gesagtes oder klar gekennzeichnete redaktionelle Deutung zeigen. Ein Stichwort, eine passende Figur/Symbolik oder eine ruhige nummerierte Folge verwenden, wenn sie das Gesagte verständlicher macht. Nummern folgen der gesprochenen Reihenfolge und sind keine internen Seitennummern. Kurz motiviert einblenden, in der freien Zone ruhig stehen lassen und gemeinsam lesbar halten. Bewegung und Geräusch enden nach dem sichtbaren Vorgang; kein Dauerfeuer. Stille ist bewusst zulässig.
 - Freie Texte auf ruhigen Motivflächen innerhalb der freigegebenen Zonen platzieren, zum Beispiel auf einer freien Wand statt vor einem Fenster, über einer Person oder auf der Signatur. Bei Bedarf örtlich weich auslaufend abdunkeln, niemals als klar begrenzten Kasten. Name und Fundstelle sind keine Aussageüberschrift. HERITAGE-Belege auf passende ruhige Fläche einpassen, nicht aus Gewohnheit ins Fenster rechts setzen. Reicht die vorgesehene Zone nicht aus, zuerst die Bildkomposition ändern; keine eigenmächtige Verschiebung der Marken- oder Signaturanker. Originalscan als eigene Ebene mit nur leicht gerundeten, unauffälligen Ecken; keine Veränderung am Quellentext. Weich vorholen, lesbar halten und auf die vorbereitete Fläche zurückführen. Sanfter Luftzug nur auf einer klar sichtbaren Vor-/Rückbewegung, kein Effekt auf statischer Schrift. Die Quellendatei bleibt unverändert.
-- Beim arabisch gesprochenen Qurʾān-Auszug in HERITAGE zuerst das vollständige arabische Schriftbild weich einblenden; die sinngemäße deutsche Fassung zeitgleich zur deutschen Stimme darunter ergänzen. Das Arabische dafür nicht aus dem Bild schieben, sondern gemeinsam lesbar halten. Keine Teilmasken, die arabische Buchstaben oder Vokalzeichen abschneiden. SARAH/ELEGANCE bleibt bei der vorhandenen Erzählung mit Untertiteln, ohne Scans, Quellenkarten oder neue Texteinblendungen während der Erzählung.
+- Beim arabisch gesprochenen Qurʾān-Auszug in HERITAGE zuerst das vollständige arabische Schriftbild weich einblenden; die sinngemäße deutsche Fassung zeitgleich zur deutschen Stimme darunter ergänzen. Das Arabische dafür nicht aus dem Bild schieben, sondern gemeinsam lesbar halten. Keine Teilmasken, die arabische Buchstaben oder Vokalzeichen abschneiden. SARAH/ELEGANCE bleibt bei Erzählung mit deutschen Untertiteln, ohne Scans oder Quellenkarten. Die gezielte Ausnahme für arabische redaktionelle Nachdenkfragen und Listen nach Abschnitt 15.4 gilt nicht für Qurʾān-Originaltexttafeln.
 - Echte Motivbewegung von Kamera-, Text- und Scanbewegung unterscheiden. Für jede handlungsgetragene Einstellung motivgenau planen und umsetzen, was sich tatsächlich bewegt, z. B. Person, Tier, Stoff, Zweige, Wasser oder Licht. Dafür freigegebenes bereits bewegtes Material, zugelassenes Bild-zu-Video oder lokal animierte und einzeln geprüfte Motivebenen einsetzen. Ein Pan, Zoom oder bewegter Text über einem sonst unveränderten Standbild erfüllt diese Anforderung nicht. Architektur und andere statische Elemente bleiben stabil. Ruhige Haltepunkte sind eine bewusste Regieentscheidung, kein Ersatz für fehlende Bewegung.
 - Endabnahme am Render: Gerätelesbarkeit, Text- und Versvollständigkeit, feste Safe Areas, Beginn jeder Einblendung zur Stimme, Scan-Ecken und Schatten, differenzierte Ton-Cues, lokale Motivbewegung und keine unbeabsichtigten Leerstellen im Schluss prüfen. Wenn eine dieser Prüfungen fehlt, nur als private Prüffassung bezeichnen und nicht automatisch veröffentlichen.
+
+## 15 | Motion-Sound und natürliche Außenatmosphäre · Ergänzung 11.12.2026
+
+**Geltung:** Für neue DĀR AL TAWḤĪD | CINEMA-Produktionen in 16:9 und 9:16. Die Klangwahl liegt bei der Produktion und richtet sich nach Aussage, Motiv und Stimme. Keine Pflicht, jeden Text oder jeden Übergang zu vertonen. Das freigegebene Markenlayout, Schrift, Animationen, Scan-Regeln und Safe Areas bleiben unverändert. HERITAGE nutzt die folgenden Text-Cues für die erlaubten Einblendungen. ELEGANCE bleibt Erzählung mit deutschen Untertiteln, ohne Scans, Quellenkarten oder Sound auf einzelnen Untertitelwechseln. Kurze arabische Nachdenkfragen und echte Aufzählungen sind ausschließlich nach Abschnitt 15.4 zulässig. Freigegebene Intro-/Signatur-Cues bleiben in beiden Profilen erhalten.
+
+### 15.1 | Welche Bewegung welchen Klang bekommt
+
+| Bildereignis | Klangauswahl und Zeitpunkt |
+| --- | --- |
+| Titel oder Kernaussage kommt herein | Sanft und synchron zur gesprochenen Stelle. Nur wenn eine sichtbare Gleit-/Wischbewegung den Klang trägt: ein kurzer matter Swish ab Bewegungsbeginn. Bei reiner Überblendung oder einer ruhigen Nachdenkfrage bevorzugt Stille. |
+| Stichwort tritt hervor oder rastet ein | Ein trockener, matter Holz- oder Ledertipp im sichtbaren Akzent, nicht auf jedes Wort. Keinen zusätzlichen Klick auf eine bloße Wort-für-Wort-Hervorhebung. |
+| Punkte bauen sich nacheinander auf | In gesprochener Reihenfolge und in derselben Zone lesbar stehen lassen. Leiser, gleichartiger Tipp auf den ersten oder einen wichtigen neuen Punkt; bei dichtem Aufbau nur ein Akzent für die ganze Folge. |
+| Wort, Linie oder Signatur schreibt sich | Passender trockener Stift-/Strichklang vom ersten bis zum letzten sichtbaren Strich. Für CINEMA und Signatur bleibt die freigegebene Bleistiftaufnahme aus Abschnitt 08 maßgeblich; kein Klang auf stillstehender Schrift. |
+| Text geht hinaus, zieht sich zurück oder ordnet sich neu | Weich, ohne Sprung; meist lautlos. Nur bei absichtlicher sichtbarer Wischbewegung ein kurzer, auslaufender Swish; kein zweiter Ton, wenn Ein- und Ausbewegung direkt zusammenfallen. |
+| Scan, Blatt oder Beleg bewegt sich (HERITAGE) | Papiergleiten bei sichtbarer Papierbewegung, Blättern nur beim tatsächlichen Umblättern. Bei rein grafischer Vor-/Rückbewegung höchstens ein dezenter Swish. Originalbeleg nicht übertönen; Quelle nach dem Hervorholen lesbar halten. |
+| Szenenwechsel | Nur wenn passend ein kurzer weicher Whoosh (0,3–0,6 s) um die Mitte der Blende. Kein Whoosh bei einzelnen Wörtern. Musik, harte Hits und Comicgeräusche bleiben ausgeschlossen; Glanz nur gemäß Abschnitt 11. |
+
+Qurʾān-Wortlaut ohne Akzentklänge (kein Klick, Whoosh, Riser, Stift oder Glanz auf der Lesung). Bestehende Atmosphäre für die Lesung weit absenken oder ganz weglassen. Beispiel „Weder sicher noch verzweifelt“: „Was heißt das für uns?“ bleibt ruhig; ein matter Tipp erst beim sichtbaren Auftauchen von „Es macht nichts.“
+
+### 15.2 | Außenaufnahmen: Atmosphäre und Einzelgeräusche getrennt
+
+- **Atmo-Spur:** Ein leiser, zusammenhängender, zum sichtbaren Ort und Wetter passender Grundton: Wind in offener Landschaft, Blätter bei sichtbarer Vegetation, Wasser nahe einer sichtbaren Quelle oder Regen, wenn die Szene Regen zeigt. Kein dauerhaftes Windbett unabhängig vom Motiv; keine auffälligen Schleifen. Übergänge weich überblenden und die Perspektive beachten (Nähe/Ferne sowie Wechsel von innen nach außen).
+- **Foley-Spur:** Schritte nur beim Auftreten, Stoffrascheln nur bei sichtbarer Stoffbewegung, Wassertropfen beim Auftreffen. Atmo und Foley dürfen gemeinsam laufen, aber nicht mit einem dritten Bewegungsakzent um denselben Moment konkurrieren. Ruhige Außenbilder dürfen still bleiben.
+- **Stimme zuerst:** Atmo und Effekte getrennt mischen und unter Sprache absenken. Kein Musik- oder Nasheed-Bett als Ersatz für natürliche Atmo. Bestehende Endmix-Vorgabe: −16 LUFS integriert, True Peak unter −1 dBTP, 48 kHz Stereo.
+
+### 15.3 | Auswahl, Cue-Liste und Endprüfung
+
+Vor dem Schnitt pro Ereignis in `video-daten.json` festhalten: `Seite | Wort/Zeitmarke | sichtbare Aktion | Start/Halt/Ende | Ton-Cue oder Stille | konkrete Datei/Quelle und Nutzungsrecht | Einsatzzeit`. Getrennte Spuren für Stimme, Außenatmosphäre, Foley und Motion-Cues; Lautstärke nach Hörprüfung anpassen. Aus bereits freigegebenen Originalen und echten Aufnahmen wählen; danach Adobe Express **Medien → Audio → Soundeffekte** oder Adobe Audition **Foley** vorhören (z. B. `wood tap`, `pencil writing`, `paper slide`, `cloth rustle`, `gentle wind`). Nur wenn nichts passt einen selbst erzeugten Effekt oder Firefly/Premiere nach vorab geprüfter Credit-Freigabe nutzen. Suchbegriffe sind keine garantierten Clipnamen. Werbe- und Intro-Vorlagen nicht durch generische Effekte verändern.
+
+Den vollständigen Render mit Kopfhörern und Handylautsprecher gegenhören. Für jede betonte Einblendung prüfen: sichtbarer Anlass, zeitgenauer Einsatz, ausreichend Lesezeit, sauberes Ende und verständliche Stimme. Für Außenaufnahmen zusätzlich Tonperspektive, Übergänge und hörbare Wiederholungen prüfen. Keine Veröffentlichung oder nachträgliche Änderung bestehender Filme allein aufgrund dieser Regel.
+
+### 15.4 | Sarah Umm Dawud · Arabische Nachdenkfragen und Listen (ELEGANCE)
+
+- **Gezielte Ausnahme, kein neues Grundlayout:** In arabisch erzählten Nachdenk- und Erklärpassagen dürfen kurze, tatsächlich gesprochene Fragen und Stichpunkte zusätzlich auf Arabisch erscheinen. Keine Scans, Quellenkarten, Vers- oder Belegtafeln, keine Musik. Die vollständigen deutschen Untertitel bleiben synchron in ihrer eigenen festen Safe Area. Keine zusätzlichen Effekte auf den einzelnen Untertitelwechseln.
+- **Eintritt → Halt → Rückzug:** Wortgenau zur Stimme weich erscheinen lassen, in ruhiger Motivfläche außerhalb von Marke, Signatur und Untertiteln. Punkte nacheinander in derselben Zone aufbauen; nur nummerieren, wenn Sarah tatsächlich aufzählt. Kurz gemeinsam lesbar stehen lassen; anschließend weich ausblenden oder sich leicht zurückziehen, meist lautlos. Rechts-nach-links, Schriftverbindungen, Satzzeichen und gegebenenfalls Vokalzeichen prüfen.
+- **Dezente diffuse Schattierung (weicher Leseschatten):** Lokal hinter der Schrift, ohne sichtbare Kante, Kasten, Balken oder Verdunklung des ganzen Bildes. Sie baut sich sanft mit dem Text auf und verschwindet mit ihm. Nur so stark wie für den Kontrast nötig; das Motiv bleibt sichtbar und die Schattierung bewegt nicht das Bild.
+- **Motion-Sound:** Ein sehr leiser, matter Tipp auf den ersten oder einen wichtigen sichtbaren Punkt. Stiftklang nur beim tatsächlich sichtbaren Schreiben. Weicher Swish nur bei sichtbarem Wischen/Gleiten, nicht bei jeder Ein- oder Ausblendung. Keine Akzentklänge während der Qurʾān-Lesung. Stimme bleibt vorn; Geräusche leise und separat unter der Sprache absenken.
+- **Adobe und alle weiteren Workflows:** In After Effects arabischen Text und Leseschatten als getrennt editierbare Ebenen in der projektspezifischen Vorlagenkopie führen und gemeinsam weich animieren. In Premiere Pro deutsche Untertitel separat führen und Motion-Sounds nach Wortzeitmarke auf eigener Spur setzen. Web-Apps und alternative Workflows übernehmen dieselbe Cue-Liste; fehlende Funktionen über eine vorbereitete Komposition abdecken. In `video-daten.json` Arabisch, deutschen Untertitel, Wortzeitmarke, sichere Motivzone, Start/Halt/Ende, Schatten und Ton/Stille erfassen. Im tatsächlichen Export pro Format Lesbarkeit, Synchronität, Schatten ohne Kasten und klare Stimme prüfen.
+
+### 15.5 | Dynamischer Leseschatten · globale Cinema-Regel
+
+- **Geltung:** HERITAGE, ELEGANCE und DAR Motion Comic; 16:9 und 9:16. Für alle freigegebenen Texte, deren Lesbarkeit Schattierung benötigt (z. B. Titel, Aussagen, Listen, Quellen, Untertitel oder Signatur nach Vorlage). Keine neuen Einblendungen, keine geänderten Safe Areas oder Markenanimationen; kein Schattenzwang bei gutem Kontrast.
+- **Eintritt / Halt / Austritt:** Text und dezente diffuse Schattierung sind eine Motion-Einheit. Der Schatten beginnt im selben Frame wie die Schrift, folgt bei einer Gleitbewegung ihrem Ankerpunkt und der sanften Beschleunigung und bremst mit ihr ab. Beim lesbaren Halt bleibt er ruhig. Beim Rückzug folgt er derselben Bewegung und blendet mit der Schrift aus. Kein Vorblitzen, Nachhängen oder sichtbarer Schattenrest. Bei feststehenden Untertiteln ist der Wechsel synchron, aber ohne zusätzliches Gleiten.
+- **Gestaltung:** Nur lokal hinter der Schrift, mit weich auslaufenden Rändern und so hell bzw. dezent wie für den Kontrast nötig. Keine Kapsel, kein Balken, keine harte Maskenkante oder globale Verdunklung des Motivs. Kein eigener Ton für den Schatten; Motion-Sound nur für ausgewählte sichtbare Textereignisse gemäß §15.
+- **Umsetzung:** In After Effects Text und Schattierung in der Projektkopie ankern und Position/Deckkraft gemeinsam animieren; bei einer Maske auch deren Sichtbarkeit koppeln. In Premiere Pro den Schatten im Textstil führen oder die vorbereitete Komposition übernehmen. Dasselbe Timing in Web-, Skript- und anderen Produktionswegen über die Cue-Liste weitergeben; in Standbildern nur die ruhige Endfassung zeigen. Keine Änderung an gesperrten Masterdateien.
+- **Pflichtprüfung im Export:** Ersten sichtbaren Frame, lesbaren Halt und letzten sichtbaren Frame kontrollieren. Auf hellen und dunklen Motiven und separat je Format prüfen: Schrift lesbar, Bild intakt, nichts springt oder bleibt nach dem Text stehen.
+
+### 15.6 | Aussagegeführte Motivbewegung, Text-Reveal und Wandgravur
+
+- **Regie entscheidet pro Aussage, nicht pro Bild.** Vor Bildgenerierung und in Adobe pro Szene festlegen: Was sagt die Stimme? Welches Detail hilft beim Verstehen? Braucht es eine gezielte Motivbewegung, einen ruhigen Halt, eine Texteinblendung oder keines davon? Nur ausdrücklich passende Motive animieren. Eine ruhige Einstellung ist zulässig und erhält keine künstliche Bewegung, keinen Pflicht-Zoom und keinen Effektton.
+- **Subtile Motivbewegung mit Easing:** Beginn und Ende weich gestalten. Für Lernen, Nachdenken oder einen sichtbaren Hinweis nur die passende Geste ruhig führen (z. B. Hand zur Buchzeile, kurzer Blick, eine Seite umblättern). Das gefühlte Tempo kann etwa 0,5–0,6 des normalen Gestentempos sein; keine pauschale Zeitlupe oder Geschwindigkeitsänderung des gesamten Clips. Architektur, Körperbedeckung und standfeste Objekte bleiben stabil. Bewegungsbeginn zur tatsächlichen Aussage planen, ohne späten Anlauf.
+- **Gestaffelter Text-Reveal (Motion-Typografie):** Nur für tatsächlich gesprochene Stichworte, kurze Nachdenkfragen oder Aufzählungen. Text erscheint wortnah, gleitet sanft in seine sichere Zone, ordnet Punkte in gesprochener Reihenfolge, bleibt ausreichend lesbar und geht ruhig wieder. Das Motiv bleibt im Hintergrund ruhig statt gegen die Schrift zu arbeiten. Leseschatten erscheint und verschwindet mit der Schrift (§15.5). Nummern nur bei echter Aufzählung. Motion-Sound nur für ausgewählte sichtbare Ereignisse nach §15.1, leise unter der Stimme und nie als Akzent während der Qurʾān-Lesung. Kein Wechsel in die eigenständige Produktionslinie MOTION CINEMA.
+- **Profile:** Sarah/ELEGANCE: kurze arabische Nachdenkfragen und Listen nach §15.4, vollständige deutsche Untertitel getrennt, keine Scans, keine automatisch hinzugefügten Quellenkarten. Serhat/HERITAGE: Stichworte, Aussagen und Gliederungen in der tatsächlichen Sprechsprache; bestehende Vers-, Scan- und Quellenregeln bleiben. Beide Profile in 16:9 und 9:16.
+- **Wandgravur:** Bei einer großen, klar sichtbaren freien Wand die Fläche bereits in der Bildregie reservieren. Original-Icon aus der höchsten verfügbaren Qualitätsstufe (Vektor oder Originaldatei mit Transparenz), keine KI-Neuzeichnung. Als separate, perspektivisch eingebundene Ebene mit glaubwürdigem Materialkontakt setzen. Hell auf dunklem, dunkler auf hellem Baustoff; groß genug, scharf und lesbar, ohne mit Texten oder Figuren zu konkurrieren. Bei Kamerabewegung fest an der Wand verankern, nie als schwebendes Element. Separates Markenlogo oben links und Signatur unverändert.
+- **Adobe-Umsetzung und Prüfung:** In der Vorlagenkopie je Szene die konkrete Entscheidung (auch „bewusst still“) in Cue-Liste sowie Bild-/Bewegungsprompt festhalten. Motivbewegung lokal oder mit passendem Image-to-Video, Text, Leseschatten und Gravur getrennt editierbar; in After Effects perspektivisch ankern, in Premiere Wortmarken und Ton abgleichen. Im Export pro Format auf natürlichen Gestenbeginn, Textlesbarkeit, stabile Gravur und Stille an passenden Stellen prüfen.
+
+### 15.7 | Qurʾān-Zeilenreveal, Wandgravur und Motion-Sound
+
+- Qurʾān-Verse: Linear Wipe / Write-on Reveal mit einer eigenen weichen Maske pro gesetzter arabischer Zeile. Die oberste Zeile zuerst; innerhalb jeder Zeile von rechts nach links. Jede Zeile beginnt am ersten tatsächlich gesprochenen Wort dieser Zeile, bereits sichtbare Zeilen bleiben bis zum gemeinsamen ruhigen Abgang stehen. Arabische Buchstabenverbindungen und Vokalzeichen vor dem Maskieren vollständig setzen. Keine einzige Alpha-Maske über den ganzen Textblock, kein künstliches Stiftzeichnen einzelner Qurʾān-Buchstaben. Maskenweichheit relativ zur Zeilenbreite wählen, nicht pauschal 40 px. Quellenzeile und deutsche Untertitel getrennt setzen. Für 9:16 Zeilen neu setzen und die Wortmarken pro Zeile neu zuordnen.
+- Wandgravur: Originales hochauflösendes Icon mit Transparenz auf die geprüfte Wandebene setzen, z. B. in After Effects per Corner Pin und planarem Tracking. Bei feststehender Kamera genügt ein kontrollierter perspektivischer Vierpunkt-Anker. Bei Kamerabewegung mit der Wand mitführen und bei Bedarf Vordergrundobjekte ausmaskieren. Kontrast, Lichtkante und Schatten kommen vom Wandmaterial; kein festes 340-px-/x-y-Preset. Markenbereich oben links und Signatur bleiben eigene unveränderte Ebenen.
+- Ton: Qurʾān-Vortrag und Vers-Reveal ohne Stift, Whoosh, Klick oder sonstigen Effektakzent; vorhandene Stimme bleibt klar und unverändert. Dezente Motion-Sounds nur für passende sichtbare Ereignisse außerhalb des Verses: kurzer weicher Swish bei gesprochenen Stichwörtern oder Übergang, Stiftgeräusch ausschließlich bei sichtbarem Schreiben. Synchron zur Bewegung, leise unter der Stimme, keine Musik und kein neuer Credit-Verbrauch.
+- Prüfung im Export: Mindestens je ein Frame vor, während und nach jeder Zeilenaufdeckung ansehen; RTL-Verlauf, zeitliche Staffelung, Lesedauer, vollständige Zeichen und Safe Areas kontrollieren. Gravur über Anfang, Mitte und Ende der Einstellung auf Driften, Überdeckung und Verformung prüfen. Nach dem finalen Mix Stimme und Effekte getrennt auf Verständlichkeit und Synchronität kontrollieren.
+
+## 16 | Kinetische Typografie & Motion-Typografie · verbindliche Ergänzung 12.12.2026
+
+**Wortlaut Serhat (12.12.2026):** „In Zukunft auf kinetische Typografie und Motion-Typografie auch einbauen in unsere Videos.“
+
+- **Geltung:** Verbindlich für alle neuen DĀR AL TAWḤĪD | CINEMA-Videos ab 12.12.2026 – Serhat/HERITAGE und Sarah/ELEGANCE, 16:9 und 9:16. Kein Wechsel in die eigenständige Produktionslinie DĀR AL TAWḤĪD | MOTION CINEMA; deren eigenes Regelwerk bleibt getrennt.
+- **Grundsatz:** Jedes neue Cinema-Video setzt kinetische Typografie und Motion-Typografie gezielt ein. Kernaussagen, Stichworte, Titel, arabische Wandtexte und (wo vorgesehen) Beleg-/Qurʾān-Zeilen werden nicht nur statisch eingeblendet, sondern bewegen sich bedeutungsvoll: Die Schrift selbst trägt die Aussage (Bewegung, Rhythmus, Gewichtung, Staffelung) – immer **synchron zur Sprache**, an den echten Wortzeitmarken der Masteraufnahme ausgerichtet.
+- **Motion-Typografie (Schrift als Ganzes in Bewegung):** Texte treten motiviert ein, bewegen sich ruhig in ihre Lesezone, stehen dort lesbar still und ziehen sich passend zum Gesagten wieder zurück (Eintritt → lesbarer Halt → Austritt). Beispiele: sanftes Hereingleiten, gestaffelter Wort-/Zeilen-Reveal in gesprochener Reihenfolge, leichtes Nachrücken bei Aufzählungen, weiches Wegziehen am Szenenende (wie Abschnitt 15.6).
+- **Kinetische Typografie (Bewegung im Schriftbild):** Einzelne Wörter, Wortgruppen oder Zeilen werden zeitgleich zum gesprochenen Wort betont – z. B. durch dezentes Hervorheben (Gewicht, Größe minimal, Farbe/Goldakzent innerhalb der freigegebenen Farbwelt), kurze ruhige Skalierung, gestaffeltes Erscheinen von Buchstaben/Wörtern oder die freigegebene Schreib-/Write-on-Animation mit Stiftgeräusch. Arabisch bleibt korrekt RTL mit vollständigen Buchstabenverbindungen und Vokalzeichen.
+- **Grenzen (gesperrte Regeln bleiben unverändert):** Marke oben links, Signatur unten rechts, Intro-Choreografie, Endkarte/Werbebereich, Schriften, Farbwelten und alle Safe Areas bleiben gesperrt. Keine Überlappung oder Berührung von Texten, Marke, Signatur oder Untertiteln. Untertitel bleiben in ihrer eigenen Safe Area und werden nicht kinetisch animiert (keine Karaoke-Optik). Arabische Texte stehen auf freier Wand bzw. ruhiger offener Fläche, nie über Palmen, Pflanzen, Personen oder unruhigem Vordergrund; arabischer Wandtext-Glow bleibt erhalten. Im Qurʾān-Fenster gelten Abschnitt 15.7 und absolute akustische Ruhe (kein Stiftgeräusch, keine Akzentklänge).
+- **Maß und Würde:** Ruhige, filmische Bewegung mit weichem Easing; kein hektisches Social-Media-Flackern, kein Wackeln, Verzerren, Dauerzoom oder schrille Effekte. Nach jeder Bewegung steht die Schrift ruhig und gut lesbar. Die Stimme bleibt immer vorn; Motion-Sounds nur nach Abschnitt 15, leise und nur bei sichtbarer Ursache.
+- **Planung und Umsetzung:** In der `video-daten.json`/Cue-Liste je Szene festhalten: gesprochenes Wort/Wortzeitmarke, Textelement, Typografie-Bewegung (kinetisch oder Motion), Start/Halt/Ende, Zone, Schatten und Ton/Stille. Umsetzung in After Effects (bzw. per Skript/Code-Render) als separate, editierbare Textebenen in der Projektkopie; Schriften werden nie von der Bild-KI erzeugt.
+- **Prüfung im Export:** Pro Format prüfen, dass jedes Video kinetische Typografie und Motion-Typografie enthält, dass jede Textbewegung zeitgenau zur Sprache beginnt und endet, dass Lesbarkeit, Safe Areas, Marken- und Signaturanker sowie die Ruhe im Qurʾān-Fenster gewahrt sind.
+
+## 17 | Verbindliche Ergänzungen 10.–11.12.2026 (Serhat) · Nachtrag
+
+Diese von Serhat am 10. und 11.12.2026 festgelegten Regeln werden hier nachgetragen, soweit sie in dieser Datei noch nicht ausdrücklich standen. Bestehende Abschnitte bleiben unverändert; bei Widerspruch gilt die jüngste ausdrückliche Korrektur von Serhat.
+
+### 17.1 | Personen und Gesichter (10.–11.12.2026)
+- Den Gesandten ﷺ und alle Propheten nie darstellen, in keiner Form (auch nicht als Silhouette, von hinten, im Schatten oder als Lichtgestalt). Allah, Engel und das Jenseits nicht bildlich darstellen.
+- **Mütter der Gläubigen (Ehefrauen des Propheten ﷺ) und Ṣaḥābiyyāt:** dürfen überhaupt nicht dargestellt werden.
+- **Bekannte Ṣaḥāba** (z. B. die zehn, denen das Paradies verheißen wurde, Abū Bakr aṣ-Ṣiddīq): eng anliegende Stoff-Gesichtsbedeckung, die zur Kleidung gehört und wie eine Maske übergezogen ist (kein lose geknotetes Tuch), über die Nase bis knapp unter die Augen; auch die Form der Nase darf sich nicht abzeichnen.
+- **Andere Frauen:** ausschließlich im vollständigen Niqāb, weite blickdichte Kleidung.
+- **Gewöhnliche Männer (ohne hohen Rang):** dürfen mit Gesicht gezeigt werden; langer Vollbart etwa eine Faustlänge, Schnurrbart höchstens 4–5 mm und nie über die Oberlippe.
+
+### 17.2 | Textplatzierung (11.12.2026)
+- Arabische Texte im Bild immer auf einer freien Wandfläche platzieren. Hat eine Szene keine Wand, in eine ruhige, freie, ungestörte offene Fläche setzen. Niemals über Palmen, Pflanzen oder unruhige Vordergrund-Elemente. Bei Personen in der freien Fläche gegenüber der Person.
+
+### 17.3 | Untertitel und Lesbarkeit (11.12.2026)
+- Untertitel etwas größer für müheloses Lesen, in ihrer eigenen Safe Area, streng getrennt von der Safe Area der Signatur unten rechts, mit eigener dezenter Hintergrund-Schattierung (kein Kasten). Arabische Wandtexte behalten den weichen, randlosen Elfenbein-Außen-Glow.
+
+### 17.4 | Marken-Intro-Choreografie (11.12.2026)
+- Oben links bleibt DĀR AL TAWḤĪD von Anfang an sichtbar; dann fährt die Trennlinie mit Bewegungseffekt ein; dann schreibt sich CINEMA mit Stiftgeräusch; danach geht es weiter zur Signatur unten rechts, wo sich der Sprechername mit Stiftgeräusch einschreibt. Arabischer und deutscher Titeltext dürfen sich nie überlappen oder berühren.
+
+### 17.5 | Frame 0 und Vorschaubild (11.12.2026)
+- Jedes Cinema-Video beginnt bei Frame 0 (vor dem Klick auf Play) mit dem bereits sichtbaren Titel-Intro und erhält ein eigenes Vorschaubild (Thumbnail) nach den Cinema-Regeln.
+
+### 17.6 | Wand-Icon (10.12.2026)
+- Das Original-DĀR AL TAWḤĪD-Icon als Gravur auf einer freien, sonst leeren Wand: sehr groß, hoch im Blickfeld, scharf und erkennbar in höchster Auflösung; nie klein oder weich.
+
+### 17.7 | Endkarte (Werbebereich) und Farbwelten (11.12.2026)
+- Sarah (ELEGANCE CINEMA): 1 Farbwelt (ELEGANCE / IVORY & SAGE). Serhat (HERITAGE CINEMA): 2 Farbwelten (HERITAGE-Vorlagen aus „DĀR AL TAWḤĪD CINEMA – Verbindliche Werbe- und Untertitelvorlagen.zip“). IVORY & SAGE nie als einheitliche Endkarte für beide Sprecher verwenden.
+
+### 17.8 | Qualität und Werkzeuge (11.12.2026)
+- Videocode, Texte und Skripte exakt auf Richtigkeit ohne Bewegungs- oder Timingfehler prüfen. Wo reines Code-Rendering nicht ausreicht oder Adobe ein besseres Endergebnis liefert, die offenen Adobe-Apps auf Mac/iMac und die Adobe-Web-Werkzeuge nutzen.
+
+⸻
+
+## 18 | Globale Regel-Umstellung · verbindlich (Serhat, 12.12.2026)
+
+Diese von Serhat am 12.12.2026 verbindlich beschlossene globale Regel-Umstellung gilt für alle neuen DĀR AL TAWḤĪD | CINEMA-Videos (Serhat/HERITAGE und Sarah/ELEGANCE, 16:9 und 9:16), soweit nicht ausdrücklich einer Sprecherlinie zugeordnet. Sie gilt global und wird Abu Malik zur Übernahme weitergegeben. Bestehende Abschnitte bleiben erhalten; wo diese Umstellung eine ältere Vorgabe ändert (insbesondere den Endkarten-/Werbebereich aus Abschnitt 3.1 bzw. 17.7 und die Intro-Choreografie aus 5.2 bzw. 17.4), gilt ab 12.12.2026 die jüngste ausdrückliche Festlegung von Serhat. Farbwelten der Endkarte bleiben unverändert: Sarah 1 Farbwelt (ELEGANCE / IVORY & SAGE), Serhat 2 Farbwelten (HERITAGE).
+
+### 18.1 | Neue globale Endkarte (Werbebereich am Ende – inkl. TAWḤĪD KIDS)
+- **Kein Icon-Logo mehr über `DĀR AL TAWḤĪD`:** Das bisherige Icon-Logo oben auf der Endkarte entfällt. Oben stehen nur `DĀR AL TAWḤĪD` / `CINEMA`, darunter die feine Goldlinie mit Raute und `Wissen, das dich begleitet.`
+- **Keine quadratische Schattierung/Schattenbox hinter abgerundeten App-Icons:** Alle App-Icons werden exakt konturtreu abgerundet freigestellt – nie als Quadrat eingesetzt, nie mit quadratischem Schatten oder quadratischer Schattierung dahinter. Original-Icons niemals umzeichnen oder umfärben.
+- **Neue symmetrische 3-Reihen-Struktur inkl. 4. App (TAWḤĪD KIDS, originales App-Icon):**
+  - **Reihe 1 – iPhone & iPad (nebeneinander):** Links `DĀR AL TAWḤĪD` · Rechts `TAWḤĪD KIDS` (jeweils mit originalem App-Icon und App-Store-Badge).
+  - **Reihe 2 – Android (nebeneinander):** Links `DĀR AL TAWḤĪD` · Rechts `TAWḤĪD KIDS` · darunter gemeinsam `ANDROID · DOWNLOAD ÜBER UNSERE WEBSITE` (kein Google-Play-Badge).
+  - **Reihe 3 – Apple TV (zentriert):** `DĀR AL TAWḤĪD TV` mit originalem Icon und App-Store-Badge.
+  - **Abschluss:** feine Goldlinie mit Raute und `dar-al-tawhid.de/links`.
+- Für TAWḤĪD KIDS immer das originale TAWḤĪD-KIDS-App-Icon verwenden (kein KI-Icon).
+
+### 18.2 | Serhat (HERITAGE CINEMA) – feste Abgrenzung
+- **Keine Untertitel** bei Serhat-Videos.
+- **Kein Arabisch im Titel** bei Serhat: rein deutscher Titel (Frame 0 und Vorschaubild). Der arabische Titel gehört zu Sarah/ELEGANCE.
+- `DĀR AL TAWḤĪD` wird überall – in jedem Text und jedem Untertitel – komplett GROSSGESCHRIEBEN.
+- Die Signatur `Serhat Abu Malik` unten rechts (10 % kleiner) steht zwingend mit der **originalen Doppellinie** gemäß Originalvorlage – nie mit einer Einzellinie.
+
+### 18.3 | Marken-Intro und Klang
+- Die Trennlinie zwischen `DĀR AL TAWḤĪD` und `CINEMA` ist leicht dicker und animiert mit einem **Lichtzug nach oben**, der am oberen Ende in einen feinen **Stern-Funken** mündet, begleitet von einem weichen, edlen **Bling-Geräusch**, während sich `CINEMA` mit Stiftgeräusch ausschreibt.
+- Danach Übergang zur Signatur unten rechts, wo sich der Sprechername mit Stiftgeräusch einschreibt.
+- Finale Motion, Licht und Klänge werden in After Effects auf Serhats Mac mini mit hochwertigen, echten Klängen gebaut – keine künstlichen/synthetischen Skript-Töne (keine Python-Pieptöne).
+
+### 18.4 | Quellen-Labels und Qurʾān-Darstellung
+- Quellen-Labels schlicht und kurz: `Qurʾān`, `Ḥadīṯ`, `Aṯar`, `Tafsīr` – nie „Qurʾān Original“ oder „Prophetischer Ḥadīṯ“.
+- Bei Qurʾān-Passagen: verifizierter arabischer Text oben (RTL-Zeilen-Reveal in völliger Stille nach Abschnitt 15.7), direkt darunter die sinngemäße deutsche Übersetzung (bei Serhat gekennzeichnet mit „Sinngemäß:“).
+
+### 18.5 | Historische Bilder und Workflow
+- Historische Szenen strikt epochentreu (1.000–1.400 Jahre her); Männer streng nach Bartregel (faustlanger Vollbart, Schnurrbart höchstens 4–5 mm, nie über die Oberlippe).
+- Historische Bilder werden künftig vorab von Serhat in ChatGPT erstellt und im Projektordner bereitgestellt; sie werden direkt aus dem Ordner für Animation und Schnitt übernommen.
+- Bei Nachdenk-Frage-Videos genügen auch 1–2 ruhige, starke Hintergründe mit Fokus auf kinetischer Typografie und Motion-Typografie (Abschnitt 16).
+
+### 18.6 | Prüfung vor Freigabe
+☐ Endkarte ohne Icon-Logo über `DĀR AL TAWḤĪD` · ☐ keine quadratische Schattierung hinter App-Icons · ☐ 3 Reihen iOS / Android / Apple TV inkl. TAWḤĪD KIDS mit originalem Icon · ☐ Serhat: keine Untertitel, kein Arabisch im Titel, Doppellinie unter der Signatur · ☐ Trennlinie dicker mit Lichtzug, Stern-Funken und echtem Bling-Klang · ☐ kurze Quellen-Labels · ☐ Qurʾān: Arabisch oben, sinngemäße deutsche Übersetzung darunter · ☐ historische Bilder epochentreu und nach Bartregel.
+
+### 18.7 | Kinetische Typografie · Schlüsselwort-Hervorhebung (Serhat, 12.12.2026)
+- Schlüsselwörter oder kurze Kernaussagen erscheinen synchron zum gesprochenen Wort.
+- Je nach Aussage zeichnet sich eine feine Unterstreichung, die Schrift wird etwas kräftiger oder das Wort nimmt eine passende Akzentfarbe an – ruhig, gezielt und gut lesbar, passend zur jeweils gewählten HERITAGE-Farbwelt von Serhat oder zur ELEGANCE-Farbwelt von Sarah.
+- Kein Effekt auf jedem Wort, keine Änderung der festen Safe Areas.
+- Bei Serhat sind das gezielte Texteinblendungen, keine Untertitel.
+
+### 18.8 | Präzisierung Signatur-Linie, Safe Area & Endkarten-Master-Vorlage (Serhat, 12.12.2026)
+- **Signatur unten rechts (ersetzt die Doppellinien-Angabe aus 18.2):** Eine einzige feine Linie direkt unter `Serhat Abu Malik` (keine Doppellinie). Die Signatur sitzt unten rechts spiegelbildlich mit demselben Randabstand wie das Marken-Logo oben links innerhalb der Safe Area. Pergamentblätter, Karten oder Textrahmen müssen klar oberhalb der Signatur-Zone enden und dürfen sie niemals berühren oder schneiden.
+- **Dauerhafte Endkarten-Master-Vorlage (Bild 3):** Der edle 3-Reihen-Aufbau (`DĀR AL TAWḤĪD | CINEMA` einzeilig ohne oberes Icon-Logo, Goldlinie mit Raute, `Wissen, das dich begleitet.`, zentrierte Blöcke `IPHONE & IPAD`, `ANDROID` mit `ANDROID · DOWNLOAD ÜBER UNSERE WEBSITE`, `APPLE TV`, Goldlinie mit Raute, `dar-al-tawhid.de/links`) gilt dauerhaft als feste Master-Vorlage – nur die Farbwelt wechselt je nach Sprecherlinie (Serhat HERITAGE / Sarah ELEGANCE).
+- **Apple-TV-Icon niemals beschneiden:** Das originale `DĀR AL TAWḤĪD TV`-Icon bleibt zwingend im vollen, breiten, abgerundeten Querformat und darf niemals quadratisch abgeschnitten werden.
 
 Kopierbarer Startauftrag:
 
