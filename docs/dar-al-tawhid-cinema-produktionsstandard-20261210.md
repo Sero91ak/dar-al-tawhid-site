@@ -5,6 +5,8 @@
 > **Verweis:** Diese Fassung vor jedem Video-/Cinema-Produktionsauftrag zuerst lesen, auch in Grok. Maßgeblich sind die jüngsten freigegebenen Regeln; für die App-Endkarte gilt ausschließlich Abschnitt 10.
 > **Ältere Fassungen:** Im Repo wurde keine ältere CINEMA-Fassung gefunden. Die `docs/dar-ai-video-studio-*.md`-Dateien betreffen das Admin-KI-Video-Studio (bewegte Bildbeiträge), nicht diesen CINEMA-Filmproduktionsstandard.
 
+> **Pflichtlektüre für Abu Malik (ChatGPT) und alle KI-Systeme:** Exakte Schriften, Größen, kinetische Typografie, Effekte, Motion-Sounds und die globalen Sync-Regeln sind verbindlich in [docs/dar-al-tawhid-abu-malik-effekt-typo-sound-standard-20261212.md](dar-al-tawhid-abu-malik-effekt-typo-sound-standard-20261212.md).
+
 # DĀR AL TAWḤĪD | CINEMA
 
 **VERBINDLICHER PRODUKTIONSSTANDARD · ÜBERGABE AN SCHNITT, DESIGN UND KI**
