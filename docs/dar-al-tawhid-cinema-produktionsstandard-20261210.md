@@ -330,4 +330,23 @@ Kopierbarer Startauftrag:
 ```
 
 
+
+## Verbindlicher Farbstandard: CLASSIC HERITAGE
+
+### CLASSIC HERITAGE · Variante 9 „Antikes Salbeigrau“ (verbindlich ab 13.12.2026)
+
+Diese Palette gilt **für alle CLASSIC-HERITAGE-Produktionen**, in **16:9 und separat 9:16**, für Beleg-, Quellen-, Vergleichs- und Einordnungstafeln sowie passende Intro-/Vorschaulayouts. Sie ersetzt alle älteren CLASSIC-HERITAGE-Farbangaben auf diesen Layouts. STONE HERITAGE und Sarahs ELEGANCE behalten ihre Paletten. Die gesperrte App-Endkarte bleibt in beiden Formaten unverändert; bereits veröffentlichte Videos werden nicht verändert.
+
+| Element | Verbindliche Farbe und Anwendung |
+|---|---|
+| Hintergrund / Tafelfläche | `#9D9881` Antikes Salbeigrau, flächig, höchstens feinste Papierkörnung; kein Verlauf und keine Vignette. |
+| Titel und Hauptüberschriften | `#171713` warmes Tiefschwarz, Cormorant Garamond SemiBold mit klassischem W. |
+| Aussagen, Zitate und Einordnung | `#211C16` dunkles warmes Sepia, Cormorant Garamond; sinngemäße Wiedergaben eindeutig kennzeichnen. |
+| Quellen, Fundstellen und Rubriken | `#382A17` dunkle antike Bronze; kleine Schrift nicht in hellem Gold setzen. |
+| Markenkopf oben links | Wortmarke `DĀR AL TAWḤĪD | CINEMA` in `#171713`; Cinzel nur hier. Original-Icon nicht umfärben; bisherige Deckkraft, Größe und Safe Area beibehalten. Der Trennstrich darf in `#695739` stehen. |
+| Sprecher-Signierung unten rechts | „Sprecher“ und „Serhat Abu Malik“ in `#171713`. Funktionsbezeichnung klein über dem Namen; Name Cormorant Garamond Italic 400–500, schlank, nicht fett. Genau eine feine Linie darunter. |
+| Linien, Rauten ohne Informationsfunktion und dezente dekorative Akzente | `#695739` mattes Antikgold. Nicht für kleine Texte nutzen. Markierung im Originalscan separat gemäß bestehender Scanregel, nicht in diesen Tafelfarbwert umfärben. |
+
+Originalscans, Siegel und Logos nicht umfärben, vier Scan-Ecken auch im Zoom vollständig im Bild lassen. Für Text auf Intro-Motiven den lokalen Kontrast mit einer dezenten Schattierung oder anderer Platzierung sichern; kein Kapselkasten. Auf der Vollfläche erreichen Titel/Marke/Name rund 6,2:1, Aussagen 5,8:1 und Quellen 4,8:1. Vor dem Export am Handy und im finalen Frame prüfen.
+
 DĀR AL TAWḤĪD | CINEMA
