@@ -2,6 +2,14 @@
 
 ## Aktiver Cinema-Master · Nr. 17, Signaturen und Animation · 13.12.2026
 
+### Globale Regel: Arabische Requisitenschrift und Lichtakzent · 13.12.2026
+
+**Für Sarah und Serhat, 16:9 und 9:16:** Bei absichtlich gezeigten Papieren, Pergamenten, Buchseiten und Schriftstücken im Motiv keine leeren Flächen und keine erfundene Pseudoschrift. Für jede solche Einstellung bereits im Szenenplan den passenden, geprüften arabischen Wortlaut zum konkreten Beitrag festlegen. Text und Position schon beim Entwurf bzw. bei der Bildgenerierung berücksichtigen. Nimmt das Modell den Wortlaut nicht fehlerfrei an, die Oberfläche für den Satz freihalten und den geprüften Text als eigene, perspektivisch und bei Bewegung mitgeführte Ebene setzen. Kein endgültiges Bild und kein Export mit falschen Buchstaben, falscher Schreibrichtung, fehlenden Punkten oder abgeschnittenem Text.
+
+**Illustration bleibt Illustration:** Inszenierte Schrift darf nicht als Originalbeleg ausgegeben werden. Echte Belegscans, Handschriften und Buchseiten unverändert lassen; nie mit generiertem Text ergänzen. Sarahs bestehende Regel ohne Buchscan-Sequenzen bleibt bestehen. Bei Requisiten vorzugsweise eine passende redaktionelle arabische Überschrift wählen. Qurʾān-, Ḥadīṯ- oder Gelehrtenwortlaut nur exakt geprüft und in geeignetem, respektvollem Kontext abbilden. Schriftrichtung, verbundene Zeichen, Lesbarkeit, Material, Perspektive und Zeitbezug auch im fertigen 9:16- und 16:9-Bild prüfen.
+
+**Wortakzent und Licht getrennt:** Redaktionelle Schlüsselwörter sparsam mit mattem Akzentton der jeweiligen Farbwelt, einem passenden Schriftschnitt oder einer feinen mitlaufenden Linie hervorheben, ohne Originalzitate oder Belegscans zu verändern. Ein weicher motivbezogener Lichtakzent darf kurz auf ein relevantes Detail lenken, z. B. auf die beschriftete Papierfläche, wenn sie in der Erzählung wichtig wird. Licht wirkt wie Teil der Szene und läuft sanft aus; kein LED-/Neonlook, Glitzern, Vollbildaufhellen oder Licht über dem Text. Die Schreibgrund-Varianten Nr. 3 und Nr. 10 bleiben unverändert.
+
 ### Globale Regel: Mitlaufender Schreibgrund mit adaptivem Kontrast · 13.12.2026
 
 **Für Sarah Umm Dawud und Serhat Abu Malik, 16:9 und 9:16:** Bei vorgesehenem Schreib-/Zeilen-Reveal wächst eine weich auslaufende, getönte Kontrastfläche synchron direkt hinter dem sichtbar werdenden Schreibzug mit: Arabisch von rechts nach links, Deutsch von links nach rechts, jeweils Zeile für Zeile. Der Grund setzt mit dem ersten sichtbaren Strich ein, wächst weder vor dem Schriftzug voraus noch läuft er als eigener Effekt hinterher. Die freigelegte Fläche bleibt dezent hinter der fertigen Zeile und geht mit ihr aus dem Bild. Keine statische Schattierung, kein harter Balken, kein Kapselkasten, kein Vollbild-Schleier und kein Untertitel-Effekt. Freigegebenes Original-Schriftbild inklusive arabischer Zeichen und Diakritika bleibt unverändert.
