@@ -1,6 +1,12 @@
 # DĀR AL TAWḤĪD | CINEMA · Adobe-Regelbereich
 Stand: 13.12.2026 · Für Serhat Abu Malik und Sarah Umm Dawud · 16:9 und 9:16
 
+### Erklärpassagen: Fokuswechsel und gezielter Wendepunkt (Kombination Nr. 2 + Nr. 3)
+
+**Global für Serhat Abu Malik und Sarah Umm Dawud, 16:9 und separat komponiertes 9:16.** Wenn aufeinanderfolgende Sätze einen gemeinsamen Gedanken erklären, von der ersten inhaltlichen Aussage an ein passendes Motiv oder eine verständliche Einblendung zeigen. Keine unbeabsichtigten Leerstrecken, während die Stimme bereits erklärt. Nicht jeden Satz einzeln auf einer neuen Tafel austauschen: Zusammengehörige Kernaussagen bleiben kurz in einer gemeinsamen, ruhigen Anordnung. Synchron zur freigegebenen Stimme wird die gerade gesprochene Zeile in der aktiven Projektfarbwelt stärker gesetzt; vorherige Zeilen treten optisch zurück, bleiben aber lesbar. Nicht endlos Zeilen stapeln; bei Gedankengrenzen bewusst Platz schaffen.
+
+**Nur am inhaltlichen Wendepunkt** den Fokus freistellen und das Schlüsselwort bzw. die Schlüsselzeile mit kräftigerem Schnitt und einer einzelnen feinen mitlaufenden Linie im freigegebenen Projektgold hervorheben. Kein Glitzer, keine Kapsel, keine doppelte Linie, kein Dauer-Effekt. Bearbeitbare Ebenen und echte Wortzeitmarken verwenden; auf Mobilansicht, Text-/Logo-/Signatur-Safe-Area und verständlichen Rhythmus prüfen. Kein Zwang zu Texteinblendungen über ruhigen erzählerischen oder bewusst stillen Momenten. Authentische Rezitation, Originalscans mit Belegmarkierungen, Untertitel, Signatur und gesperrte App-Endkarte behalten ihre eigenen Regeln.
+
 ### Hochformat: Produzentensiegel Nr. 17 höher positioniert
 
 **Verbindlich für Serhat und Sarah, nur für 9:16 (1080 × 1920):** Oberer linker Anker des Original-Rundsiegels Nr. 17: **x = 84 px, y = 204 px**, Durchmesser unverändert **152 px**, Originalfarben und Deckkraft unverändert. Die eigene Siegel-Schutzzone wandert mit (x = 68 bis 252, y = 188 bis 372). Lichtzug und Austrittskante bleiben in dieser Zone. Frühere Höhenangaben für diesen Markenkopf sind ersetzt. Signatur (rechte Kante x = 996, Unterkante y = 1692), Text-/Scan-Zonen, Querformat und gesperrte App-Endkarte bleiben unverändert. Keine automatische Plattform-Garantie: Bedienelemente in TikTok, Reels und Shorts vor Veröffentlichung prüfen.
