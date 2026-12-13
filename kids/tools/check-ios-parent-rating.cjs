@@ -95,7 +95,7 @@ function boot(ua,search){
   vm.runInNewContext(src,box,{filename:"kids-ios-parent-rating-v1.js"});
   return made.some(n=>n.id==="kidsIosRatingSheet"||n.id==="kidsIosRatingCard");
 }
-assert(boot("Mozilla/5.0 (Linux; Android 14) TawhidKidsAndroid/1.0","?kidsRatingPreview=prompt")===false,"android preview does not mount");
+assert(boot("Mozilla/5.0 (Linux; Android 14) TawhidKidsAndroid/1.0","?kidsRatingPreview=card")===true,"android mounts the parent card");
 assert(boot("Mozilla/5.0 (Windows NT 10.0) Chrome/120","","")===false,"desktop does not mount");
 assert(boot("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) DarAlTawhidKids-iOS","?kidsRatingPreview=card")===true,"ios preview mounts");
 

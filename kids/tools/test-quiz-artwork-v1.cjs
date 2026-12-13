@@ -11,7 +11,7 @@ assert.equal(bank.items.length,450);
 const shells=['kids/index.html','kids/start.html','kids/shell.html'].map(file=>fs.readFileSync(file,'utf8'));
 assert.equal(shells[0],shells[1],'Kids entry shells differ');
 assert.equal(shells[1],shells[2],'Kids entry shells differ');
-assert.ok(shells[0].includes('var active=window.DAR_KIDS_IOS_APP===true;'),'native Kids app must activate the 0–100% startup screen');
+assert.ok(shells[0].includes('var active=window.DAR_KIDS_IOS_APP===true||android;'),'native Kids and Android must activate the 0–100% startup screen');
 assert.ok(!shells[0].includes('window.DAR_KIDS_NATIVE_START;'),'native start flag must not suppress the startup screen');
 assert.ok(shells[0].includes('id="kids-visitor-boot"'),'Kids startup screen markup missing');
 assert.ok(shells[0].includes('/kids/splash-visitor-v1.js'),'Kids startup progress controller missing');

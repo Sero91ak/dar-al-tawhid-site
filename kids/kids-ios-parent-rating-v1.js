@@ -1,6 +1,7 @@
 /* KIDS_IOS_PARENT_RATING_V1
    iOS-only parent App Store rating and recommendation.
-   Hidden on Android APK (TawhidKidsAndroid), Android WebView and desktop/non-iOS web.
+   Shown on iOS, iPad, Android browser/PWA and the native shells.
+   Hidden on desktop browsers that are not a touch kids surface.
    No review gating: rate, share and feedback stay visible together.
    External actions pass a short parent arithmetic gate first. */
 (function(root){
@@ -132,8 +133,9 @@ function liveEnv(){
 var env=liveEnv();
 var android=isAndroidSurface(env);
 var ios=isIosKidsSurface(env);
-var preview=android?"":previewMode(win.location&&win.location.search);
-if(!ios&&!preview)return;
+var preview=previewMode(win.location&&win.location.search);
+var touchKids=ios||android||preview;
+if(!touchKids)return;
 
 function storage(){try{return win.localStorage}catch(e){return null}}
 function state(){return storage()?readState(storage()):blank()}
@@ -349,8 +351,8 @@ function pressGate(k){
     if(!gateTyped){msg.textContent="Bitte eine Zahl eingeben.";return}
     if(Number(gateTyped)===gateTask.answer){
       var action=gatePending;
-      closeGate();
       runExternal(action);
+      closeGate();
       return;
     }
     gateTask=makeTask();
@@ -362,23 +364,39 @@ function pressGate(k){
   }
   if(gateTyped.length<3){gateTyped+=k;box.textContent=gateTyped}
 }
+function clickLeave(url,blank){
+  var a=doc.createElement("a");
+  a.href=url;
+  a.setAttribute("data-parent-gate-ok","1");
+  if(blank){a.target="_blank";a.rel="noopener"}
+  a.style.position="fixed";a.style.left="-9999px";
+  doc.body.appendChild(a);
+  a.click();
+  a.remove();
+}
 function runExternal(action){
   if(action==="rate"){
     suppress();
     closeSheet();
-    try{win.location.assign(REVIEW_URL)}catch(e){}
+    clickLeave(REVIEW_URL,true);
     return;
   }
   if(action==="share"){
     var payload={title:"TAWḤĪD KIDS",text:SHARE_TEXT,url:STORE_URL};
     var share=navigator.share;
     if(typeof share==="function"){
-      share.call(navigator,payload).catch(function(){copyShare()});
-    }else copyShare();
+      var pending=share.call(navigator,payload);
+      if(pending&&typeof pending.catch==="function")pending.catch(function(err){
+        if(err&&err.name==="AbortError")return;
+        copyShare();
+      });
+      return;
+    }
+    copyShare();
     return;
   }
   if(action==="mail"){
-    try{win.location.assign(MAILTO)}catch(e){}
+    clickLeave(MAILTO,false);
   }
 }
 function copyShare(){
@@ -524,7 +542,7 @@ function start(){
     else if(mode==="card")return;
     else openSheet();
   };
-  api.surface=ios?"ios":"preview";
+  api.surface=ios?"ios":android?"android":"preview";
 }
 if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",start);
 else start();

@@ -85,7 +85,12 @@ function press(k){
     if(!typed){setMsg("Bitte eine Zahl eingeben.");return}
     if(Number(typed)===task.answer){
       var cb=pendingPass;memUntil=now()+GRACE_MS;writeNum(sessionStorage,UNTIL_KEY,memUntil);tries=0;
-      close(true);if(cb)cb();return;
+      /* Run the destination in this same tap, before the dialog unmounts.
+         iOS WKWebView and Android Chrome drop window.open/location once the
+         gesture target is gone or the call is deferred. */
+      bypass=true;
+      try{if(cb)cb()}finally{bypass=false}
+      close(true);return;
     }
     tries++;
     if(tries>=MAX_TRIES){tries=0;writeNum(localStorage,LOCK_KEY,now()+LOCK_MS);task=makeTask();typed="";
@@ -122,6 +127,7 @@ document.addEventListener("click",function(e){
     return;
   }
   var a=t.closest("a[href]");if(!a)return;
+  if(a.getAttribute("data-parent-gate-ok")==="1")return;
   var kind=a.getAttribute("data-parent-gate");
   var priv=kind==="privacy"||/\/kids\/datenschutz\.html/.test(a.getAttribute("href")||"");
   if(priv){
@@ -132,15 +138,32 @@ document.addEventListener("click",function(e){
   if(kind==="support"||isExternal(a)){
     e.preventDefault();e.stopImmediatePropagation();
     var target=a.href,blank=a.target==="_blank";
-    require("external",function(){if(blank&&/^https?:/i.test(target))window.open(target,"_blank","noopener");else location.href=target});
+    require("external",function(){openLeave(target,blank)});
   }
 },true);
+function openLeave(target,blank){
+  var https=/^https?:/i.test(target);
+  if(blank&&https){
+    var opened=null;
+    try{opened=nativeOpen.call(window,target,"_blank","noopener")}catch(e){opened=null}
+    if(opened)return;
+    var a=document.createElement("a");
+    a.href=target;a.target="_blank";a.rel="noopener";a.setAttribute("data-parent-gate-ok","1");
+    a.style.position="fixed";a.style.left="-9999px";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    return;
+  }
+  try{location.href=target}catch(e){}
+}
 var nativeOpen=window.open;
 window.open=function(url){
   var args=arguments;
+  if(bypass)return nativeOpen.apply(window,args);
   var abs="";try{abs=new URL(String(url||""),location.href)}catch(e){}
   if(abs&&(abs.protocol!=="http:"&&abs.protocol!=="https:"||(!own[abs.hostname]&&abs.hostname!==location.hostname))){
-    require("external",function(){nativeOpen.apply(window,args)});return null;
+    require("external",function(){openLeave(String(url||""),true)});return null;
   }
   return nativeOpen.apply(window,args);
 };
