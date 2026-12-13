@@ -1,6 +1,10 @@
 # DĀR AL TAWḤĪD | CINEMA · Adobe-Regelbereich
 Stand: 13.12.2026 · Für Serhat Abu Malik und Sarah Umm Dawud · 16:9 und 9:16
 
+### Hochformat: Produzentensiegel Nr. 17 höher positioniert
+
+**Verbindlich für Serhat und Sarah, nur für 9:16 (1080 × 1920):** Oberer linker Anker des Original-Rundsiegels Nr. 17: **x = 84 px, y = 204 px**, Durchmesser unverändert **152 px**, Originalfarben und Deckkraft unverändert. Die eigene Siegel-Schutzzone wandert mit (x = 68 bis 252, y = 188 bis 372). Lichtzug und Austrittskante bleiben in dieser Zone. Frühere Höhenangaben für diesen Markenkopf sind ersetzt. Signatur (rechte Kante x = 996, Unterkante y = 1692), Text-/Scan-Zonen, Querformat und gesperrte App-Endkarte bleiben unverändert. Keine automatische Plattform-Garantie: Bedienelemente in TikTok, Reels und Shorts vor Veröffentlichung prüfen.
+
 ### Originales CINEMA-Icon als Wandgravur
 
 **Global für Serhat Abu Malik und Sarah Umm Dawud, in 16:9 und separat komponiertem 9:16.** Wenn ein illustratives Motiv eine geeignete große, freie Wand hat, diese Fläche bewusst schon bei Bildentwurf und Generierung als Platz für das große, klar erkennbare **freigegebene Original-Rundsiegel Nr. 17 (DĀR AL TAWḤĪD | CINEMA)** einplanen. Auf hellem Material dunkler; auf dunklem Material hell oder dunkel Ton in Ton, solange Form und Details gut erkennbar sind. Das Icon materialgerecht eingraviert oder reliefartig mit Perspektive, Oberflächenstruktur und vorhandener Lichtrichtung gestalten. Kein aufgeklebtes Logo, Glitzern, Kasten oder zusätzlicher Schriftzug. Freie Textfläche und Signaturzone wahren; keine Überlagerung mit Personen oder wichtigen Requisiten. Ohne geeignete Wand keine Gravur erzwingen.
