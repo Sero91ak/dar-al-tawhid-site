@@ -166,7 +166,7 @@ Drive: Videoproduktion DĀR AL TAWḤĪD → Serhat Abu Malik oder Sarah → Pro
 
 **Verbindlich seit 12.12.2026 für alle neuen regulären CINEMA-Produktionen von Serhat und Sarah.** Die freigegebene Endkarte aus ZUHD V2, Prüfbild 4, ersetzt sämtliche widersprechenden älteren Endkarten-Vorgaben, auch Anweisungen aus Grok oder anderen Werkzeugen. Im Drive-Ordner „DĀR AL TAWḤĪD | CINEMA – Markenstandard und Mastervorlagen“ ausschließlich das Paket `DAR-CINEMA-App-Endkarte-Master-2026-12-12.zip` verwenden. Das Paket enthält je drei Karten in **16:9 (1920 × 1080)** und **9:16 (1080 × 1920)**. Hochformat nicht aus Querformat beschneiden oder strecken.
 
-- **Farbwelt wählen:** Serhat: STONE HERITAGE oder klassisches HERITAGE. Sarah: ELEGANCE / IVORY & SAGE. Nur Hintergrund-, Schrift- und Linienfarbe ändern sich zwischen den freigegebenen Varianten.
+- **Farbwelt wählen:** Serhat: ausschließlich CLASSIC HERITAGE · Antikes Elfenbein. Sarah: ELEGANCE / IVORY & SAGE. Nur Hintergrund-, Schrift- und Linienfarbe ändern sich zwischen den freigegebenen Varianten.
 - **Layout gesperrt:** DĀR AL TAWḤĪD und CINEMA mit gerader, gleichmäßig dicker Goldlinie auf Schrifthöhe; darüber kein Icon. Feine Goldlinie mit Raute, „Wissen, das dich begleitet.“ Drei feste Reihen: iPhone & iPad mit DĀR AL TAWḤĪD links und TAWḤĪD KIDS rechts (jeweils Original-Icon und App-Store-Badge); Android mit denselben beiden Apps und gemeinsamem Website-Download-Hinweis (kein Google-Play-Badge); Apple TV zentriert mit dem Original-Icon von DĀR AL TAWḤĪD TV und App-Store-Badge. Unten Goldlinie mit Raute und dar-al-tawhid.de/links. Keine quadratischen Schatten hinter abgerundeten Icons. Schriftform, Icons, Badges, Größen und Abstände nicht verändern.
 - **Sprechertext:** Vollständiger Abschiedsgruß zuerst, direkt danach genau ein Folgehinweis im selben ElevenLabs-Text und Audiotake. Deutsch: „Folgt uns bei DĀR AL TAWḤĪD für mehr Wissen, In shāʾ الله.“ Arabisch: „تَابِعُوا دَارَ التَّوْحِيدِ لِلْمَزِيدِ مِنَ الْعِلْمِ، إِنْ شَاءَ اللَّهُ.“ Keine lange Pause, kein angehängter zweiter Hinweis. Apps und Plattformen nur zeigen, nicht vorlesen. Bei bewusst stummen Produktionen Folgehinweis regulär einmal visuell setzen. Vor Sprachgenerierung geltende Credit-Freigabe beachten.
 
@@ -333,30 +333,21 @@ Kopierbarer Startauftrag:
 
 ## Verbindlicher Farbstandard: CLASSIC HERITAGE
 
-### CLASSIC HERITAGE · Variante 9 „Antikes Salbeigrau“ (verbindlich ab 13.12.2026)
+### Einzige Serhat-Farbwelt: CLASSIC HERITAGE · Antikes Elfenbein
 
-Diese Palette gilt **für alle CLASSIC-HERITAGE-Produktionen**, in **16:9 und separat 9:16**, für Beleg-, Quellen-, Vergleichs- und Einordnungstafeln sowie passende Intro-/Vorschaulayouts. Sie ersetzt alle älteren CLASSIC-HERITAGE-Farbangaben auf diesen Layouts. STONE HERITAGE und Sarahs ELEGANCE behalten ihre Paletten. Die CLASSIC-Endkarte verwendet ab 13.12.2026 die farblich aktualisierten Variante-9-PNGs; ihre Geometrie und Assets bleiben gesperrt. Bereits veröffentlichte Videos werden nicht verändert.
+Freigabe Serhat, 13.12.2026: Hintergrund Nr. 6 „Antikes Elfenbein“ auf oberflächlich mattem Buchpapier Nr. 1. Dies ist die **einzige aktive Serhat-Cinema-Vorlage**, in 16:9 und separat 9:16. STONE HERITAGE, Salbeigrau und frühere Serhat-Farbvarianten sind für neue und laufende Schnitte nicht mehr zulässig. Keine rückwirkende Änderung bereits veröffentlichter Filme. Sarahs ELEGANCE bleibt unverändert.
 
-| Element | Verbindliche Farbe und Anwendung |
+| Element | Verbindliche Ausführung |
 |---|---|
-| Hintergrund / Tafelfläche | `#9D9881` Antikes Salbeigrau, flächig, höchstens feinste Papierkörnung; kein Verlauf und keine Vignette. |
-| Titel und Hauptüberschriften | `#171713` warmes Tiefschwarz, Cormorant Garamond SemiBold mit klassischem W. |
-| Aussagen, Zitate und Einordnung | `#211C16` dunkles warmes Sepia, Cormorant Garamond; sinngemäße Wiedergaben eindeutig kennzeichnen. |
-| Quellen, Fundstellen und Rubriken | `#382A17` dunkle antike Bronze; kleine Schrift nicht in hellem Gold setzen. |
-| Markenkopf oben links | Wortmarke `DĀR AL TAWḤĪD | CINEMA` in `#171713`; Cinzel nur hier. Original-Icon nicht umfärben; bisherige Deckkraft, Größe und Safe Area beibehalten. Der Trennstrich darf in `#695739` stehen. |
-| Sprecher-Signierung unten rechts | „Sprecher“ und „Serhat Abu Malik“ in `#171713`. Funktionsbezeichnung klein über dem Namen; Name Cormorant Garamond Italic 400–500, schlank, nicht fett. Genau eine feine Linie darunter. |
-| Linien, Rauten ohne Informationsfunktion und dezente dekorative Akzente | `#695739` mattes Antikgold. Nicht für kleine Texte nutzen. Markierung im Originalscan separat gemäß bestehender Scanregel, nicht in diesen Tafelfarbwert umfärben. |
+| Fester Grundton | `#DCD0BC` Antikes Elfenbein, mit statischer, sehr feiner matter Buchpapierkörnung Nr. 1. Keine Flecken, Fasern, Verläufe oder abgedunkelten Ränder. Dieselbe Fläche für Titel-, Quellen-, Beleg-, Vergleichs- und Einordnungstafeln und App-Endkarte. Rein filmische Bildmotive und Originalscans nicht pauschal umfärben. |
+| Titel, Wortmarke, Signatur | `#171713` Tiefschwarz. Cormorant Garamond für Titel und Texte; Cinzel nur in der Wortmarke. Den Namen unter „Sprecher“ schlank kursiv setzen, darunter eine feine Goldlinie. Original-Icon nicht umfärben. |
+| Aussagen, Erklärungen, Unterzeilen | `#211C16` warmes Dunkelsepia. |
+| Quellen, Fundstellen und Rubriken | `#322517` dunkle Bronze. Kein cremefarbener Kleintext. |
+| Dekorative Linien, Raute, Wortmarken-Trenner | `#D6C29B` helles Antikgold. Wortmarken-Trenner exakt 5 px im jeweiligen finalen Format. |
 
-Originalscans, Siegel und Logos nicht umfärben, vier Scan-Ecken auch im Zoom vollständig im Bild lassen. Für Text auf Intro-Motiven den lokalen Kontrast mit einer dezenten Schattierung oder anderer Platzierung sichern; kein Kapselkasten. Auf der Vollfläche erreichen Titel/Marke/Name rund 6,2:1, Aussagen 5,8:1 und Quellen 4,8:1. Vor dem Export am Handy und im finalen Frame prüfen.
+Die beiden fertigen Endkarten und beide neutralen Papierflächen stehen im [Master-ZIP](https://drive.google.com/file/d/18HKfqlAoBQoLjl6-ycCdeFer7ek9Ze82/view). Endkarten: `Serhat-HERITAGE-KLASSISCH-Endkarte-16x9.png` und `Serhat-HERITAGE-KLASSISCH-Endkarte-9x16.png`. Papierflächen: `Serhat-CLASSIC-Buchpapier-16x9.png` und `Serhat-CLASSIC-Buchpapier-9x16.png`. Layout, Proportionen, Original-Icons, Store-Badges und Apple-TV-Icon unverändert. Keine eigenen Endkarten nachbauen. Die jeweils richtige Datei verwenden, nie ein Format in das andere strecken oder beschneiden.
+
+
 
 DĀR AL TAWḤĪD | CINEMA
 
-### CLASSIC HERITAGE · App-Endkarte · Variante 9 (13.12.2026)
-
-Ab 13.12.2026 werden ausschließlich die aktualisierten CLASSIC-PNGs im Master-ZIP eingesetzt: `Serhat-HERITAGE-KLASSISCH-Endkarte-16x9.png` (1920 × 1080) und `Serhat-HERITAGE-KLASSISCH-Endkarte-9x16.png` (1080 × 1920). Die bisherige helle Fläche `#F0E1D0` entfällt für CLASSIC. Der Aufbau bleibt gesperrt: identische Proportionen, Platzierung, Original-Icons, Store-Badges und Apple-TV-Icon in voller Breite. Keine Umfärbung der Assets, keine neuen Schatten. STONE und ELEGANCE bleiben unverändert.
-
-- Fläche flächig `#9D9881` ohne Verlauf, Vignette oder Randabdunklung.
-- Wortmarke und Haupttitel `#171713`; Aussagen und Hauptzeilen `#211C16`.
-- Rubriken, Labels und Quellenhinweise `#F5EFE4` (warmes Creme-Elfenbein).
-- Linien, Rauten und Wortmarken-Trenner `#D6C29B` (helles Antikgold); senkrechter Trenner exakt **5 px** im jeweiligen finalen PNG.
-- Dieselben Creme- und Goldwerte sind für die entsprechenden Elemente in der aktuellen Produktion „Wenn andere Gesetze über Qurʾān und Sunnah gestellt werden“ vereinbart. Auf Salbeigrau hat Creme rechnerisch nur etwa 2,53:1 Kontrast; kleine Quellenzeilen im Handy-Export prüfen, nicht stillschweigend Color- oder Layoutwerte der Endkarte abändern. Für andere CLASSIC-Tafeln bleibt dunkle Bronze der kontrastreiche Standard.
