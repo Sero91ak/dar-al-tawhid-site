@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c2636">
+<meta name="description" content="TAWḤĪD KIDS als eigenständige Android-Web-App installieren.">
+<link rel="manifest" href="/kids/manifest.webmanifest">
+<link rel="icon" href="/kids/icons/icon-192.png">
+<title>TAWḤĪD KIDS · Android-Web-App installieren</title>
+<script>
+window.__kidsInstallEvent=null;
+window.addEventListener("beforeinstallprompt",function(event){
+  if(!/Android/i.test(navigator.userAgent||""))return;
+  event.preventDefault();
+  window.__kidsInstallEvent=event;
+});
+</script>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#224b50,#091b23 60%,#071014);color:#f5eedf;display:grid;place-items:center;padding:24px}main{width:min(100%,460px);padding:30px 24px;text-align:center;border:1px solid #d8b26066;border-radius:22px;background:#0a1a22}img{width:88px;height:88px;border-radius:22px;object-fit:cover}small{display:block;color:#e5c986;font-weight:700;letter-spacing:.15em;margin-top:16px}h1{font-family:Georgia,serif;font-size:clamp(25px,7vw,34px);line-height:1.15}p{font-size:14px;line-height:1.6}button,a{font:inherit}button{width:100%;min-height:48px;background:#e5c986;color:#152729;border:0;border-radius:12px;font-weight:750;cursor:pointer}button:disabled{opacity:.65}a{color:#e5c986;text-underline-offset:3px}#status{color:#f2d89f;min-height:24px}#manual{text-align:left;padding:12px 15px;border:1px solid #d8b26055;border-radius:12px}#manual ol{padding-left:20px;line-height:1.7;font-size:14px}[hidden]{display:none!important}a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<img src="/kids/icons/icon-512.png" width="88" height="88" alt="">
+<small>ANDROID · WEB-APP</small>
+<h1>TAWḤĪD KIDS</h1>
+<p>Die eigenständige Kinder-Web-App direkt auf dem Android-Startbildschirm installieren. Kein APK-Download.</p>
+<button type="button" id="install">Web-App installieren</button>
+<p role="status" aria-live="polite" id="status">Bitte auf „Web-App installieren“ tippen.</p>
+<section id="manual" hidden><strong>Installation über das Browser-Menü</strong><ol><li>Diese Seite in Chrome auf Android öffnen.</li><li>Browser-Menü (⋮) öffnen und „App installieren“ oder „Zum Startbildschirm hinzufügen“ auswählen.</li><li>Installation bestätigen. Kontrolliere, dass TAWḤĪD KIDS angezeigt wird.</li></ol></section>
+<p><a href="/links">Zurück zur Linkzentrale</a></p>
+<p id="ios" hidden><a href="https://apps.apple.com/de/app/id6817062152">TAWḤĪD KIDS im App Store</a></p>
+</main>
+<script>
+(function(){
+"use strict";
+const button=document.getElementById("install"),status=document.getElementById("status"),manual=document.getElementById("manual");
+const android=/Android/i.test(navigator.userAgent||"");
+let busy=false,installed=false;
+function say(message){status.textContent=message;}
+function guide(message){say(message);manual.hidden=false;}
+function ready(){if(!busy&&!installed){manual.hidden=true;button.textContent="Jetzt installieren";say("Der Browser ist bereit. Jetzt installieren.");}}
+if(!android){button.hidden=true;document.getElementById("ios").hidden=false;say("Die Android-Web-App bitte auf einem Android-Gerät installieren.");return;}
+window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__kidsInstallEvent=event;ready();});
+window.addEventListener("appinstalled",function(){installed=true;window.__kidsInstallEvent=null;button.disabled=true;manual.hidden=true;say("TAWḤĪD KIDS wurde installiert. Über das eigene App-Symbol öffnen.");});
+if(window.__kidsInstallEvent)ready();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/kids/sw.js?v=1494",{scope:"/kids/",updateViaCache:"none"}).catch(function(){});
+button.addEventListener("click",function(){
+  if(busy||installed)return;
+  const event=window.__kidsInstallEvent;
+  if(!event&&typeof navigator.install!=="function"){guide("Noch kein direkter Installationsdialog verfügbar. Nutze das Browser-Menü oder tippe erneut, sobald der Dialog bereit ist.");return;}
+  busy=true;button.disabled=true;manual.hidden=true;
+  window.__kidsInstallEvent=null;
+  try{
+    let result;
+    if(event){event.prompt();result=Promise.resolve(event.userChoice).then(function(choice){return choice&&choice.outcome==="accepted";});}
+    else{result=Promise.resolve(navigator.install()).then(function(){return true;});}
+    result.then(function(accepted){if(installed)return;if(accepted){say("Installation bzw. Öffnen bestätigt. Bitte das Kids-App-Symbol auf dem Startbildschirm prüfen.");}else{guide("Installation nicht bestätigt.");}}).catch(function(){if(!installed)guide("Der Installationsdialog ist nicht verfügbar oder wurde abgebrochen.");}).finally(function(){busy=false;if(!installed)button.disabled=false;});
+  }catch(error){busy=false;button.disabled=false;guide("Installation konnte nicht gestartet werden. Verwende das Browser-Menü.");}
+});
+})();
+</script>
+</body>
+</html>
