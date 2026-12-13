@@ -12002,33 +12002,6 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 }
 </style>
 <!-- KIDS_GIRL_PALETTE_AUTHORITY_V1427: LAST color layer, girl profile only; 3-ID Du'a audio selector guard -->
-<link rel="stylesheet" href="/kids/kids-girl-palette-authority-v1427.css?v=1428" data-kids-girl-palette="1427">
-<!-- KIDS_PARENTS_DASHBOARD_V1432: isolated parent administration, FINAL color layer -->
-<link rel="stylesheet" href="/kids/parents-dashboard-v1432.css?v=1435" data-kids-parents="1432">
-<script src="/kids/parents-dashboard-v1432.js?v=1441" defer></script>
-<!-- KIDS_PARENT_COMPACT_TIMER_V1436: inherits existing art, theme and five-tab navigation -->
-<link rel="stylesheet" href="/kids/parents-compact-timer-v1436.css?v=1440">
-<script src="/kids/parents-compact-timer-v1436.js?v=1440" defer></script>
-<!-- TAWḤĪD KIDS Visitor Settings v1: Parent notifications + Quick Qibla -->
-<link rel="stylesheet" href="/kids/parent-notifications-visitor-v1.css?v=1">
-<script src="/kids/parent-notifications-visitor-v1.js?v=1" defer></script>
-<script src="/kids/kids-push-v1.js?v=1" defer></script>
-<link rel="stylesheet" href="/kids/kids-ios-parent-rating-v1.css?v=3">
-<script src="/kids/kids-ios-parent-rating-v1.js?v=4" defer></script>
-<script src="/kids/kids-account-overlay-v1.js?v=1" defer></script>
-<script src="/kids/kids-prayer-push-v1.js?v=1" defer></script>
-<!-- KIDS_QIBLA_FOCUS_V1442: kids-only compact home CTA, real GPS and sensor-based compass, profile color authority -->
-<link rel="stylesheet" href="/kids/kids-qibla-focus-v1442.css?v=1448">
-<script src="/kids/kids-qibla-focus-v1442.js?v=1448" defer></script>
-<!-- KIDS_PROFILE_LAYOUT_CONTRACT_V1447: automatic parent card width and boy/girl colour inheritance -->
-<link rel="stylesheet" href="/kids/kids-profile-layout-contract-v1447.css?v=1447">
-<link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
-<link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
-<link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=4">
-<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1505-cover">
-<script src="/kids/kids-viewport-fit-v1.js?v=2"></script>
-<link rel="stylesheet" href="/kids/kids-player-theme-v2.css?v=1">
-
 <style id="kids-quiz-flow-20261213">
 /* KIDS_QUIZ_FLOW_20261213: one scroll owner; no stacked safe-area insets.
    All quiz data, answer evaluation, theme tokens and audio gates stay intact. */
@@ -12040,7 +12013,7 @@ html:root body #quizModal.modal.open{
   border-radius:0!important;overflow:hidden!important;
   background:var(--kqp-bg)!important;
   animation:none!important;transform:none!important;
-  touch-action:pan-y!important;
+  touch-action:pan-x pan-y!important;
 }
 html:root body #quizModal.open > .modal-shell{
   --quiz-flow-side:max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
@@ -12085,7 +12058,7 @@ html:root body #quizModal.open > .modal-shell > #quizStage.quiz-stage{
   overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
   overflow-anchor:none!important;scroll-behavior:auto!important;scrollbar-gutter:auto!important;
   scroll-padding:12px 0 calc(20px + env(safe-area-inset-bottom,0px))!important;
-  -webkit-overflow-scrolling:touch;touch-action:pan-y!important;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y!important;
 }
 html:root body #quizModal.open #quizStage > :is(#quizBody,.quiz-learning-dashboard,.quiz-library-panel){
   flex:0 0 auto!important;box-sizing:border-box!important;width:100%!important;
@@ -12100,7 +12073,7 @@ html:root body #quizModal.open .quiz-library-tools{
   position:relative!important;top:auto!important;
 }
 html:root body #quizModal.open .quiz-library-categories{touch-action:pan-x pan-y!important}
-html:root body #quizModal.open .quiz-library-row{content-visibility:visible!important}
+html:root body #quizModal.open .quiz-library-row{content-visibility:auto!important}
 html:root body #quizModal.open .quiz-library-open{white-space:normal!important}
 html:root body #quizModal.open .quiz-local-learning{
   min-width:0!important;width:100%!important;max-width:none!important;
@@ -12193,6 +12166,34 @@ html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secon
   html:root body #quizModal.open .quiz-review-actions{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
+<link rel="stylesheet" href="/kids/kids-girl-palette-authority-v1427.css?v=1428" data-kids-girl-palette="1427">
+<!-- KIDS_PARENTS_DASHBOARD_V1432: isolated parent administration, FINAL color layer -->
+<link rel="stylesheet" href="/kids/parents-dashboard-v1432.css?v=1435" data-kids-parents="1432">
+<script src="/kids/parents-dashboard-v1432.js?v=1441" defer></script>
+<!-- KIDS_PARENT_COMPACT_TIMER_V1436: inherits existing art, theme and five-tab navigation -->
+<link rel="stylesheet" href="/kids/parents-compact-timer-v1436.css?v=1440">
+<script src="/kids/parents-compact-timer-v1436.js?v=1440" defer></script>
+<!-- TAWḤĪD KIDS Visitor Settings v1: Parent notifications + Quick Qibla -->
+<link rel="stylesheet" href="/kids/parent-notifications-visitor-v1.css?v=1">
+<script src="/kids/parent-notifications-visitor-v1.js?v=1" defer></script>
+<script src="/kids/kids-push-v1.js?v=1" defer></script>
+<link rel="stylesheet" href="/kids/kids-ios-parent-rating-v1.css?v=3">
+<script src="/kids/kids-ios-parent-rating-v1.js?v=4" defer></script>
+<script src="/kids/kids-account-overlay-v1.js?v=1" defer></script>
+<script src="/kids/kids-prayer-push-v1.js?v=1" defer></script>
+<!-- KIDS_QIBLA_FOCUS_V1442: kids-only compact home CTA, real GPS and sensor-based compass, profile color authority -->
+<link rel="stylesheet" href="/kids/kids-qibla-focus-v1442.css?v=1448">
+<script src="/kids/kids-qibla-focus-v1442.js?v=1448" defer></script>
+<!-- KIDS_PROFILE_LAYOUT_CONTRACT_V1447: automatic parent card width and boy/girl colour inheritance -->
+<link rel="stylesheet" href="/kids/kids-profile-layout-contract-v1447.css?v=1447">
+<link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
+<link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
+<link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=4">
+<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1505-cover">
+<script src="/kids/kids-viewport-fit-v1.js?v=2"></script>
+<link rel="stylesheet" href="/kids/kids-player-theme-v2.css?v=1">
+
+
 <script>
 /* KIDS_QUIZ_FLOW_20261213: reset only on real page/question changes,
    never on feedback, audio readiness, timer or content re-render. */
