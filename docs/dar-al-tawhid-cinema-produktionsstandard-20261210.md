@@ -6,8 +6,11 @@
 
 | Format | Siegel Nr. 17 oben links | Signatur unten rechts |
 |---|---|---|
-| 16:9 · 1920 × 1080 | x = 96, y = 54, Ø 174 px | sichtbare Kanten x = 1824, y = 1026; Referenzbreite 326 px |
+| 16:9 · 1920 × 1080 | x = 96, y = 54, Ø 144 px | sichtbare Kanten x = 1824, y = 1026; Referenzbreite 326 px |
 | 9:16 · 1080 × 1920 | x = 84, y = 228, Ø 152 px | sichtbare Kanten x = 996, y = 1692; Referenzbreite 238 px |
+
+
+**Querformat-Regel:** Das Original-Rundsiegel Nr. 17 bleibt in Intro und laufendem 16:9-Film für Serhat und Sarah bei Ø 144 px, x = 96, y = 54 (Außenkante, 100 % Deckkraft und Originalfarben). Das frühere größere Querformatmaß ist aufgehoben. Titel, Rubriken, Belege und Quellen niemals in oder hinter dem Siegel platzieren. Auf dichten Tafeln die Textfläche getrennt planen und im Export kontrollieren. 9:16, Signaturen, Lichtzug und gesperrte App-Endkarte bleiben unverändert.
 
 **Markenkopf:** Originalfarben, Form und integrierte Schrift unverändert, dauerhaft 100 % Deckkraft. Kein separater Schriftzug oder Markentrenner. Am Videobeginn ein einzelner weicher Lichtzug über dem Siegel, auf dessen Kontur begrenzt. Kein Glitzer, Stern oder Bling. Danach steht das Siegel unverändert.
 
@@ -326,7 +329,6 @@ Kopierbarer Startauftrag:
 ```
 
 
-
 ## Verbindlicher Farbstandard: CLASSIC HERITAGE
 
 ### Einzige Serhat-Farbwelt: CLASSIC HERITAGE · Antikes Elfenbein
@@ -344,9 +346,7 @@ Freigabe Serhat, 13.12.2026: Hintergrund Nr. 6 „Antikes Elfenbein“ auf oberf
 Die beiden fertigen Endkarten und beide neutralen Papierflächen stehen im [Master-ZIP](https://drive.google.com/file/d/18HKfqlAoBQoLjl6-ycCdeFer7ek9Ze82/view). Endkarten: `Serhat-HERITAGE-KLASSISCH-Endkarte-16x9.png` und `Serhat-HERITAGE-KLASSISCH-Endkarte-9x16.png`. Papierflächen: `Serhat-CLASSIC-Buchpapier-16x9.png` und `Serhat-CLASSIC-Buchpapier-9x16.png`. Layout, Proportionen, Original-Icons, Store-Badges und Apple-TV-Icon unverändert. Keine eigenen Endkarten nachbauen. Die jeweils richtige Datei verwenden, nie ein Format in das andere strecken oder beschneiden.
 
 
-
 DĀR AL TAWḤĪD | CINEMA
-
 
 
 **Goldakzente für diese Serhat-Farbwelt:** Mattes Dunkelantikgold `#76552D` ist verbindlich für alle goldenen Gestaltungselemente in 16:9 und 9:16: Intro und Titelkarten, Quellen-, Beleg-, Vergleichs- und Einordnungstafeln, Diagrammlinien und -rauten, Zierlinien, Signaturlinie, Trenner im gesperrten Endkartenlayout sowie Endkarten. Prüfe feine Linien auch im gerenderten Handybild. Gold nicht aufhellen, kein Glanz oder Glitzern; keine Änderung an Schriftfarben, Papierfläche, Original-Icons, Store-Badges, gelieferten Siegeln oder der separaten transparenten Markierung auf Originalscans. Sarahs ELEGANCE bleibt unverändert.
