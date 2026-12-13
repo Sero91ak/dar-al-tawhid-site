@@ -167,6 +167,16 @@ Satzspiegel: Rubrik → Titel → durchgehende Trennlinie → Aussage → Quelle
 
 Eigene gesperrte Safe Area für Marke oben links, Titel, Lesetext, Beleg samt Zoom/Rückkehr, Fundstelle, Untertitel, Signatur und Schlusskarte. Position, Grundlinie und Maßstab wiederkehrender Elemente bleiben vom ersten bis zum letzten Bild stabil. Kurze Aussagen in ihrer Lesezone größer, lange gut lesbar und sinnvoll umbrechen oder an Sinnpausen teilen. 16:9 erlaubt ein seitliches Nebeneinander; im Beleglayout beginnt der Text an der eigenen linken Lesekante unterhalb des Siegels. 9:16 nativ stapeln, unter der Kopfzeile links Platz zum Lesen halten. Signatur und Kopfmarke folgen den Ankern im aktiven Master; Social-Überdeckung separat prüfen. Rechts und unten die Plattformbedienung freihalten. Je Plattform am Handy prüfen; kein automatisch beschnittenes 16:9.
 
+
+### Belegseiten: eine Originalseite, ein Kamerazug
+
+- Wo echte Buchscans verwendet werden, pro Belegseite genau **ein sichtbares Original**, keine zweite Kopie, kein paralleles Miniaturbild und keine Überblendung zwischen Vollseite und Ausschnitt derselben Seite. Sarahs Regel „keine Buchscansequenzen in reinen Erzählvideos“ bleibt bestehen.
+- Beginn: vollständige Originalseite in einer für das jeweilige Format großzügig bemessenen freien Bildfläche, nicht in der Ecke; alle vier Ecken mit klarer Papierkante und etwa 14–20 px Rundung bei 1080er Referenz. Logo, Signatur, Titel und Untertitel einschließlich Schatten und Bewegungsreserve freihalten.
+- Dieselbe Seite fährt nach vorn. Ein ruhiger Kamera-Zoom innerhalb ihres Bereichs macht die belegte Zeile groß. Die Markierung erscheint am tatsächlichen Sprechzeitpunkt auf genau dieser Zeile und bleibt an den Koordinaten der Originalseite verankert; echte Seite und Originaltext nicht verändern. Im Detail darf das Kamerafenster einen Ausschnitt der Seite zeigen, aber keine zweite Karte darstellen.
+- Mehrere Stellen derselben Seite: innerhalb der vergrößerten Seite ruhig nach oben oder unten weiterfahren, die Stellen der Sprecherreihenfolge entsprechend nacheinander markieren. Vorherige Markierungen nicht abblenden. Bei zusammenhängenden Belegstellen derselben Seite kein Zwischenzoom zurück und keine zweite Seite einblenden.
+- Erst nach der letzten zugehörigen Aussage zoomt dieselbe Seite zurück in ihre freie, möglichst große Ablagefläche. Dort ist sie komplett und mit allen bereits gesetzten Markierungen sichtbar. Kein Sprung, kein Miniaturparken, kein Doppelbild. Bei einem tatsächlich neuen Originalbeleg erst den aktuellen Scan aus dem Bild führen; danach den nächsten zeigen. Reservezeit für Rückfahrt beim Schnitt einplanen, ohne Sprecheraufnahme oder Belegzuordnung zu verschieben.
+- In After Effects eine Originalscan-Ebene oder eine Scan-Unterkomposition mit seitenfesten Markierungen verwenden. Position, Skalierung und Ausschnitt separat animierbar halten. Je Fundstelle Einstieg, Scroll-Zwischenphase und Rückkehr im Export framegenau prüfen; für 9:16 separat komponieren. Keine KI-Neugenerierung eines Belegs.
+
 ## 06 | Marke und Sprecher-Signatur
 
 Für diesen Abschnitt gilt der aktive Master ganz oben. Die folgenden Regeln betreffen nur das eigenständige Motivwasserzeichen.
