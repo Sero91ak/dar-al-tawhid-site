@@ -49,7 +49,7 @@ window.addEventListener("beforeinstallprompt",function(event){
 .kids-card{display:grid;grid-template-columns:clamp(46px,13vw,58px) minmax(0,1fr);align-items:start;gap:clamp(10px,3vw,14px);padding:11px 8px 8px 0;margin-top:8px;border-top:1px solid var(--line);--accent:#d8b260}
 .kids-card .emblem-img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .kids-card .value{margin:4px 0 7px;white-space:normal}
-.kids-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.kids-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.kids-platforms>a:first-child{grid-column:1/-1}.kids-platforms .kids-platform strong{overflow-wrap:anywhere}.kids-platforms .kids-platform small{overflow-wrap:anywhere}.kids-platforms #installKidsPwa,.kids-platforms #installKidsApk{min-height:60px}.kids-card #kidsApkStatus{margin:7px 0 0}
 .kids-platform{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 9px;border:1px solid var(--line);border-radius:13px;background:rgba(216,178,96,.07);font-size:clamp(12px,2.7vw,15px);line-height:1.2;color:var(--ink);text-decoration:none}
 .kids-help{margin:7px 0 0;color:#eadfcb;font-size:clamp(11px,2.4vw,13px);line-height:1.35}.kids-platform small{color:var(--gold2);font-size:.84em;margin-top:3px}
 .kids-platform:hover,.kids-platform:focus-visible{background:rgba(216,178,96,.17);outline:2px solid var(--gold2);outline-offset:1px}
@@ -82,10 +82,12 @@ window.addEventListener("beforeinstallprompt",function(event){
           <h2 class="value" id="kids-app-title">TAWḤĪD KIDS</h2>
           <div class="kids-platforms">
             <a class="kids-platform" href="https://apps.apple.com/de/app/taw%E1%B8%A5%C4%ABd-kids/id6817062152" target="_blank" rel="noopener noreferrer" aria-label="TAWḤĪD KIDS im App Store öffnen"><strong>App Store ↗</strong><small>iPhone &amp; iPad</small></a>
-            <a class="kids-platform" id="installKidsPwa" href="/kids/pwa-install.html" aria-label="TAWḤĪD KIDS als Android-Web-App installieren" aria-describedby="kids-android-help kidsInstallStatus"><strong>Android ↓</strong><small>Web-App installieren</small></a>
+            <a class="kids-platform" id="installKidsPwa" href="/kids/pwa-install.html" aria-label="TAWḤĪD KIDS als Android-Web-App installieren" aria-describedby="kids-android-help kidsInstallStatus"><strong>Android · Web-App ↓</strong><small>Im Browser installieren</small></a>
+            <a class="kids-platform" id="installKidsApk" href="/kids.apk" aria-label="TAWḤĪD KIDS Android-APK herunterladen" aria-describedby="kids-android-help kidsApkStatus"><strong>Android · APK ↓</strong><small>Installationsdatei herunterladen</small></a>
           </div>
-          <p class="kids-help" id="kids-android-help">Auf Android: Installiere die eigenständige Kids-Web-App mit ihrem eigenen App-Symbol. Die Installation im Browser bestätigen.</p>
+          <p class="kids-help" id="kids-android-help">Android: Wähle die Web-App für die Installation über den Browser ohne APK-Datei. Alternativ kannst du die offizielle APK herunterladen und über Android installieren. Beide öffnen TAWḤĪD KIDS. Eine Variante genügt.</p>
           <p class="android-install-status" id="kidsInstallStatus" role="status" aria-live="polite" hidden></p>
+          <p class="android-install-status" id="kidsApkStatus" role="status" aria-live="polite" hidden></p>
         </div>
       </section>
     </nav>
@@ -202,6 +204,25 @@ window.addEventListener("beforeinstallprompt",function(event){
       // Older Android browsers require a document with the separate Kids manifest.
       location.assign(kidsButton.href);
     }
+  });
+  const apkButton=document.getElementById("installKidsApk");
+  const apkStatus=document.getElementById("kidsApkStatus");
+  if(apkButton&&apkStatus)apkButton.addEventListener("click",function(event){
+    event.preventDefault();
+    function sayApk(message){apkStatus.textContent=message;apkStatus.hidden=false;}
+    if(!isAndroid){sayApk("Die APK ist ausschließlich für Android. Auf iPhone und iPad bitte den App Store nutzen.");return;}
+    if(apkButton.getAttribute("aria-busy")==="true")return;
+    apkButton.setAttribute("aria-busy","true");
+    sayApk("Offiziellen APK-Download prüfen …");
+    fetch("/kids.apk",{method:"HEAD",redirect:"manual",cache:"no-store"}).then(function(response){
+      const type=response.headers.get("Content-Type")||"";
+      if(response.type==="opaqueredirect"||(response.ok&&type.includes("application/vnd.android.package-archive"))){
+        sayApk("APK-Download wird geöffnet. Danach die Datei in Android öffnen und die Installation bestätigen.");
+        location.assign(apkButton.href);
+      }else{
+        sayApk("Die APK ist momentan nicht als Download verfügbar. Du kannst alternativ die Kids-Web-App installieren.");
+      }
+    }).catch(function(){sayApk("APK-Download konnte nicht geprüft werden. Bitte später erneut versuchen oder die Web-App installieren.");}).finally(function(){apkButton.removeAttribute("aria-busy");});
   });
   document.querySelectorAll(".row").forEach(function(row){
     row.addEventListener("pointerdown",function(){row.classList.add("is-lit");});
