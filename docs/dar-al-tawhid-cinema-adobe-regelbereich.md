@@ -1,6 +1,14 @@
 # DĀR AL TAWḤĪD | CINEMA · Adobe-Regelbereich
 Stand: 13.12.2026 · Für Serhat Abu Malik und Sarah Umm Dawud · 16:9 und 9:16
 
+### Atmosphärenmotive als Teil des Hintergrunds
+
+**Global für Serhat Abu Malik und Sarah Umm Dawud, in 16:9 und separat komponiertem 9:16.** Illustrative Fotos, Standbilder und KI-Motive sind keine aufgelegten Karten. Als bildfüllende Hintergrundebene einsetzen oder weich und ohne sichtbare Naht in die vorhandene Projektfläche überführen. Ausschnitt, Perspektive, Licht, Farbe, Körnung und Kontrast auf die Szene und die aktive Farbwelt abstimmen. Keine Rechteckkante, Rahmung, Eckrundung oder Kartenschatten bei einem Atmosphärenmotiv. Motiv nicht strecken; bei Bedarf für beide Formate getrennt komponieren oder passend neu erzeugen.
+
+**Ebenen trennen:** Hintergrundmotiv unten, lesbarer Titel/Aussage/Quelle und gegebenenfalls adaptiver Schreibgrund darüber, Logo und Signatur in ihren eigenen geschützten Zonen. Nur den Bereich hinter Text bei Bedarf dezent regulieren; nicht das ganze Motiv pauschal überdecken. Für Adobe/After Effects/Premiere: Motiv als eigene Ebene, weiche Verlaufsmaske und nicht destruktive Farb-/Lichtanpassung. Für Foto- und Videogeneratoren: Motiv bildfüllend mit ruhiger Fläche für die spätere Typografie planen; keine Rahmen, Text- oder Branding-Ebenen ins Motiv generieren.
+
+**Ausnahmen bleiben unverändert.** Original-Belegscans sind Quellen, keine Hintergrundmotive: freistehende originale Papierkante, eine Originalseite pro Ansicht, erst komplett zeigen, dann kontrollierter Detailzoom/Scroll mit sprachsynchronen Markierungen, danach vollständiger Rücklauf in freier Fläche mit den Markierungen. Kein Foto als Beleg ausgeben. Die formatgerechte gesperrte App-Endkarte weder integrieren noch neu gestalten. Vor Export im Handybild auf sichtbare Bildkanten, Kontrast, Text-, Scan-, Logo- und Signaturkollisionen prüfen.
+
 ## Vor jedem Projekt: verbindlichen Master lesen
 - [Aktueller Cinema-Master in GitHub](https://github.com/Sero91ak/dar-al-tawhid-site/blob/main/docs/dar-al-tawhid-cinema-produktionsstandard-20261210.md)
 - [Cinema-Master in Google Drive](https://drive.google.com/file/d/15yKgfc9f2VN1adNXczcGFfRUxFplUdlM/view)
