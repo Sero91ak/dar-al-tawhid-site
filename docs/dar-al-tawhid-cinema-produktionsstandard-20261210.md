@@ -2,6 +2,15 @@
 
 ## Aktiver Cinema-Master · Nr. 17, Signaturen und Animation · 13.12.2026
 
+### Globale Regel: Mitlaufender Schreibgrund mit adaptivem Kontrast · 13.12.2026
+
+**Für Sarah Umm Dawud und Serhat Abu Malik, 16:9 und 9:16:** Bei vorgesehenem Schreib-/Zeilen-Reveal wächst eine weich auslaufende, getönte Kontrastfläche synchron direkt hinter dem sichtbar werdenden Schreibzug mit: Arabisch von rechts nach links, Deutsch von links nach rechts, jeweils Zeile für Zeile. Der Grund setzt mit dem ersten sichtbaren Strich ein, wächst weder vor dem Schriftzug voraus noch läuft er als eigener Effekt hinterher. Die freigelegte Fläche bleibt dezent hinter der fertigen Zeile und geht mit ihr aus dem Bild. Keine statische Schattierung, kein harter Balken, kein Kapselkasten, kein Vollbild-Schleier und kein Untertitel-Effekt. Freigegebenes Original-Schriftbild inklusive arabischer Zeichen und Diakritika bleibt unverändert.
+
+**Motiv bestimmt die Tönung:** Auf hellem Papier, Stein oder einer hellen Wand den Grund leicht abdunkeln; auf dunklem Motiv eine hellere, zur aktiven Farbwelt passende Abtönung wählen, z. B. warmes Elfenbein, nicht pauschal Reinweiß. Motivstruktur und natürliche Beleuchtung bleiben erhalten. Helligkeit pro Einstellung und bei bewegtem Untergrund ruhig nachführen, ohne Flackern oder sichtbare Pegelsprünge. Farbwahl, Deckkraft und Weichheit nach Kontrast vor Ort bestimmen statt ein festes Preset blind anzuwenden. Der Grund darf keine Quellen, Scans, Personen, Titel oder geschützte Marken-/Signaturzonen überdecken.
+
+Originaltext und Schreibgrund auf getrennten Ebenen mit gemeinsamem Reveal-Timing halten. Stiftton bleibt an die bestehenden Freigaben gebunden; insbesondere den Qurʾān-Zeilen-Reveal nach 15.7 **in Stille** lassen. Untertitel, Sprecher-Signatur und gesperrte App-Endkarte unverändert nach ihren eigenen Regeln. Umsetzung lokal in After Effects oder geeigneten Adobe-Werkzeugen, keine KI-Generierung erforderlich.
+
+
 **Global für Serhat Abu Malik und Sarah Umm Dawud.** [Originale und freigegebene Formatvorlagen](https://drive.google.com/file/d/1YSj5L7VMasoebkKXCSxFMJlgDWv5VJla/view). Frühere Logo-, Signatur- und Introvarianten sind für neue Filme aufgehoben. Die gesperrte App-Endkarte, das In-Bild-Wasserzeichen, Beleg-Siegel, Profilfarbwelten und übrige Produktionsregeln bleiben unverändert.
 
 | Format | Siegel Nr. 17 oben links | Signatur unten rechts |
