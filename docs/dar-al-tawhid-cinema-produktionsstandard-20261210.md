@@ -439,3 +439,44 @@ ELEGANCE-Farbwelt, Amiri, Cormorant Garamond, Lora, arabische Erzählung mit deu
 Für Sarahs Signatur unten rechts in allen Cinema-Formaten, einschließlich Intro und Cover: Rollenbezeichnung, Originalschriftzug und die originale Schwunglinie komplett in tiefem Schwarz (#151311) ausführen, nicht in Gold, Pflaume oder wechselnder Schriftfarbe. Die Originalformen bleiben erhalten. Bei dunklem Untergrund die Fläche hinter der Signatur lokal und weich aufhellen, nie die Signatur umfärben oder einen harten Kasten setzen. Position, Bewegung, Safe Area und Größen bleiben unverändert. Kein Eingriff in Siegel, Wortmarke oder übrige ELEGANCE-Farben. Diese Korrektur betrifft die Farbe, nicht die Namensschreibweise.
 
 Verbindliche Namens- und Animationsfreigabe: Sarah Umm Dawud (exakt so). In jedem animierten Cinema-Einsatz der Signatur soll ihr schwarzer Originalschriftzug (nicht neu gesetzt) mit einer stiftgeführten Aufdeckmaske entlang der Schriftzüge sichtbar werden, danach die originale Schwunglinie in realer Schreibrichtung. Zeitlich synchrones, dezentes Stiftgeräusch nur solange geschrieben wird; kein Licht über der Signatur, keine bloße Überblendung oder geradlinige Wipe als Ersatz. Die unveränderte Rollenbezeichnung ist ebenfalls schwarz und steht oberhalb des Namens. Ein statisches Cover zeigt den vollständigen fertigen Schriftzug. Der Logo-Lichtzug und Metallakzent liegen davor. Gilt für 16:9 und 9:16.
+
+## ZERO CREDIT – MULTI-MODEL PRODUCTION SYSTEM
+Verbindlich für sämtliche bestehenden und künftigen CINEMA-Projekte von Serhat Abu Malik und Sarah Umm Dawud, für jede Länge, beide Formate und alle Produktionsbereiche. Ziel: filmisch kraftvoll und realistisch, möglichst nahe an Seedance. Keine zusätzlichen generativen Credits für reguläre Bild- und Videoarbeit, keine zusätzlichen Abos. Bisherige Gestaltungs-, Quellen-, Audio- und Abnahmeregeln gelten weiter; ElevenLabs unterliegt der getrennten Budgetfreigabe. Stand der Modellwerte: Serhats Adobe-Konto, 13.12.2026, keine allgemeine Tarifgarantie.
+
+1 | Bilder: Modell und freigegebene Einstellung
+GPT Image 2.6 Sunburst: Medium; für Hauptmotive, historische Szenen, komplexe und emotional starke Komposition. High laut Kontobeobachtung 30 Credits, gesperrt.
+GPT Image 2: nur Unlimited; für präzise Vorgaben und komplexe Alternativen.
+Gemini 3.1 Nano Banana 2: 1K und bevorzugt 2K; für Serien, Referenzen, Perspektiven, Figuren- und Kleidungskontinuität. 4K laut Kontobeobachtung 30 Credits, gesperrt.
+Gemini 3 Nano Banana Pro: nur Unlimited; für gezielte Bearbeitung und referenzgebundene Komposition.
+MAI Image 2.7: nur Unlimited; Fotorealismus, Korrekturen und Details.
+MAI Image 2.7 Flash: nur Unlimited; schnelle Entwürfe und Perspektivtests.
+Kling Image 4.0: nur Unlimited; dynamische Bildmotive und Animations-Startbilder.
+FLUX 3 Image: bis 2K laut Kontobeobachtung; für Landschaft, Architektur, Stein, Holz, Stoff und Licht.
+Modell je Motiv wählen, nicht alles mit einem Modell generieren. Inklusive 2K bevorzugen; tatsächliches Ergebnis entscheidet.
+
+2 | Video: drei Kernmodelle, jeweils nur bei belegtem Unlimited
+Runway Gen-4.5: Hauptszenen, menschliche Bewegungen, Kleidung, kontrollierte räumliche Kamera und emotionale Höhepunkte. 5, 8 oder 10 Sekunden nur soweit die konkrete Länge bei der gewählten Auflösung als Unlimited angezeigt wird.
+Kling Video 2.5 Turbo: geplantes Standardformat 1080p/24 fps/5 s für Serienproduktion, Alltag, Textilien, Wind, Wasser und kurze dynamische Einstellungen. Abweichende Modell-/Auflösungsangebote nicht als inkludiert annehmen.
+Luma Ray 3.14: ruhige Kamerafahrt, Architektur, Stadttiefe, Wüsten und atmosphärische Beleuchtung. Auflösung, Länge und konkrete Funktion ausdrücklich im Konto prüfen.
+Seedance 2.5 nicht routinemäßig einsetzen. Laut Konto je 4 s: 720p 380, 1080p 920, 4K 1.500 Credits. 30 s bei linearer Hochrechnung 11.250 Credits, kein bestätigtes 30-s-Angebot. Keine kostenpflichtigen Premium-Modelle, Qualitätsstufen oder Upscaler ohne ausdrückliche Freigabe Serhats.
+
+3 | Verbindliche Reihenfolge
+(1) Recherche und Drehbuch: islamische Originalquellen, historischer Kontext, Aussagen und Handlung.
+(2) Voice-first: freigegebene Masterstimme, echte Laufzeit und Sprachanker, Abschnitte und emotionale Schwerpunkte.
+(3) Vollständiges Storyboard vor Bildjobs: Nummer, Sprachanker, Start/Ende/Dauer, Ort, Figuren/Kleidung, Komposition, Kamera, Licht, Bewegung, Bild- und Videomodell, Foley, Übergang und geplante Unlimited-Einstellung.
+(4) Bilder: historische Referenzen, konsistente Farbwelt/Licht, bedarfsgerechte Varianten; nur geprüfte Bilder animieren.
+(5) Individuelle Animation: Bewegung nach Aussage, Masken gezielt setzen, ruhige Motive nur so weit bewegen, wie die Aussage es braucht. Bei Fehlern Prompt oder Startbild verbessern und inklusive Alternativen nutzen.
+(6) After Effects: Motion, originales Siegel, Signatur mit echtem Schreibaufbau, Quellen nach Projekt, Stabilisierung, Perspektive, Licht/Schatten und klassische Skalierung.
+(7) Premiere Pro: vollständiger Schnitt, Voice-Sync, Anschlüsse, Modell-Farbabgleich, natürliche Geräusche mit Ducking, Untertitel, Intro, App-Endkarte und Export. Erst 16:9 prüfen und fertigstellen; 9:16 danach eigenständig komponieren und prüfen.
+
+4 | Bewegung, Kontinuität und Qualitätsprüfung
+Keine Diashow oder reine Zoomfolge. Natürliches Gehen, Textilien, weiche Luftbewegung, Wasserreflexe, unabhängige Blätter oder gezielte Details dort, wo sie zur Aussage gehören. Architektur, Wände und Manuskripte stabil halten. Kein Morphing, Flackern, verformte Anatomie, übertriebene Kamera oder künstliche Zeitlupe. Keine Gesichter entgegen den Darstellungsvorgaben.
+Kontinuität mit konsistenten Referenzen, Kleidung, Licht, Historik, Perspektive, Achse, Bewegungsrichtung und sinnvollen Anschlüssen sichern. Start-/Endbilder nur bei inklusiver Funktion. Kurze Kling-Szenen sinnvoll verbinden; längere Runway-Clips für Aktionen mit mehr Zeit.
+Jeden Clip und jedes Bild einzeln prüfen: Glaubwürdigkeit, Anatomie, Bewegung, Architektur, Schärfe, Materialien, Kamera, Licht, Darstellungsvorgaben, Textbezug, Anschlüsse und Gestaltung. Fehler beheben statt übernehmen: Prompt, Startbild, erneuter Unlimited-Take, alternatives Unlimited-Modell, danach After Effects.
+
+5 | Kontrolle vor jedem Generieren
+Konto, exakten Modellnamen, Qualität, Auflösung, Länge, Funktion/Werkzeug und angezeigten Verbrauch prüfen. Nur bei eindeutig Unlimited oder 0 zusätzlichen Credits starten. Fehlt der Nachweis oder erscheint ein Credit-Preis: stoppen. Kein automatischer kostenpflichtiger Ersatz. Firefly Web im angemeldeten Konto benutzen, sofern nur diese Oberfläche das Angebot nachweisbar einschließt. Kein automatisches Übertragen des Angebots auf MCP, API, Creative Production oder andere Zugänge. Keine Umgehung technischer Beschränkungen oder Nutzungsbedingungen.
+
+6 | Weiterhin verbindlich
+Individuelle Farbwelten, originales CINEMA-Logo, Logo- und Signaturanimation, Safe Areas, historisch glaubwürdige Darstellung ohne erkennbare Gesichter, keine Musik, natürliche Sounds unter der Stimme, geprüfte Quellen, ausreichend lange und lesbare Scans nur bei Serhat, Sarahs separate ELEGANCE-Erzählweise ohne Scan-Sequenzen, die aktuellen Signaturvorgaben (einschließlich der schwarzen stiftgeführten Signatur Sarah Umm Dawud).
+
