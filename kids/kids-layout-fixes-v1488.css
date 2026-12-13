@@ -491,3 +491,108 @@ html:root body .app{
     display:none!important;
   }
 }
+
+/* 11) Compact portrait / Duo cover: one physical viewport, one symmetric
+   content gutter and one full-bleed home image. Do not squeeze a logo into
+   a fixed-height box; allow the existing shell to scroll on short displays.
+   No wide/tablet/landscape, palette, player operation or prayer changes. */
+@media (orientation:portrait) and (max-width:430px),
+       (orientation:portrait) and (max-width:749px) and (max-height:860px){
+  html:root body .app{
+    --kids-cover-gutter:max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+    box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    padding-inline:0!important;margin-inline:0!important;
+  }
+  html:root body .app > .shell,
+  html:root[data-view] body .app > .shell{
+    --kids-edge-l:var(--kids-cover-gutter);
+    --kids-edge-r:var(--kids-cover-gutter);
+    box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    padding-inline:var(--kids-cover-gutter)!important;
+    margin-inline:0!important;
+  }
+  html:root body .app > .shell:has(> #view-today.active),
+  html:root[data-view="today"] body .app > .shell{
+    padding-top:0!important;
+  }
+  html:root body .app > .shell > #view-today.view.active{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin-inline:0!important;padding-inline:0!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world{
+    box-sizing:border-box!important;
+    width:calc(100% + 2 * var(--kids-cover-gutter))!important;
+    max-width:none!important;min-width:0!important;
+    margin:0 calc(-1 * var(--kids-cover-gutter))!important;
+    padding:0 var(--kids-cover-gutter) 8px!important;
+    border-radius:0!important;
+    height:auto!important;max-height:none!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label]{
+    display:flex!important;flex-direction:column!important;
+    justify-content:flex-start!important;align-items:center!important;
+    box-sizing:border-box!important;
+    width:100%!important;max-width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;
+    padding:max(24px,calc(env(safe-area-inset-top,0px) + 10px)) 6px 12px!important;
+    gap:10px!important;
+    overflow:visible!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero > :is(.kids-wordmark,.hero-copy){
+    position:relative!important;inset:auto!important;transform:none!important;
+    flex:0 0 auto!important;
+    width:100%!important;max-width:100%!important;
+    min-width:0!important;height:auto!important;max-height:none!important;
+    margin:0!important;overflow:visible!important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world .kids-wordmark{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world .kids-wordmark > img.wm-dar-reference-v1222{
+    width:min(80%,320px)!important;max-width:100%!important;height:auto!important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world .wm-kids{
+    font-size:clamp(38px,12vw,66px)!important;line-height:1!important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world > .kids-salah-stage{
+    width:100%!important;max-width:none!important;
+    margin-inline:0!important;
+    padding-inline:0!important;
+    height:auto!important;max-height:none!important;
+  }
+  /* All five dock cells and all main home entry capsules use the same
+     left/right edge, including the newer Hörwelt/Player tile. */
+  html:root body .app > .bottom-nav{
+    box-sizing:border-box!important;
+    left:var(--kids-cover-gutter)!important;right:var(--kids-cover-gutter)!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
+    margin:0!important;transform:none!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    justify-items:stretch!important;align-items:stretch!important;
+  }
+  html:root body .app > .bottom-nav > .nav-btn{
+    box-sizing:border-box!important;width:100%!important;min-width:0!important;
+    max-width:none!important;min-height:62px!important;
+    padding-inline:0!important;justify-self:stretch!important;
+  }
+  html:root body .app > .bottom-nav > .nav-btn .ico{
+    width:clamp(28px,8vw,36px)!important;height:clamp(28px,8vw,36px)!important;
+    min-width:0!important;min-height:0!important;
+  }
+  html:root body .app #view-today.view.active > :is(#kidsAcademyPriority,.big-choice-grid,.kids-salaf-feature,#knowledgeCard,.daily-journey,.resume,.kids-hoerwelt-tile){
+    box-sizing:border-box!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    margin-inline:0!important;align-self:stretch!important;
+  }
+  html:root body .app #view-today.view.active > :is(.kids-hoerwelt-tile,.kids-salaf-feature),
+  html:root body .app #view-today.view.active > .big-choice-grid > .choice{
+    box-sizing:border-box!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    min-height:clamp(176px,44vw,205px)!important;
+    height:auto!important;max-height:none!important;
+    border-radius:clamp(23px,5vw,30px)!important;
+  }
+}
