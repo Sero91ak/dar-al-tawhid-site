@@ -335,7 +335,7 @@ Kopierbarer Startauftrag:
 
 ### CLASSIC HERITAGE · Variante 9 „Antikes Salbeigrau“ (verbindlich ab 13.12.2026)
 
-Diese Palette gilt **für alle CLASSIC-HERITAGE-Produktionen**, in **16:9 und separat 9:16**, für Beleg-, Quellen-, Vergleichs- und Einordnungstafeln sowie passende Intro-/Vorschaulayouts. Sie ersetzt alle älteren CLASSIC-HERITAGE-Farbangaben auf diesen Layouts. STONE HERITAGE und Sarahs ELEGANCE behalten ihre Paletten. Die gesperrte App-Endkarte bleibt in beiden Formaten unverändert; bereits veröffentlichte Videos werden nicht verändert.
+Diese Palette gilt **für alle CLASSIC-HERITAGE-Produktionen**, in **16:9 und separat 9:16**, für Beleg-, Quellen-, Vergleichs- und Einordnungstafeln sowie passende Intro-/Vorschaulayouts. Sie ersetzt alle älteren CLASSIC-HERITAGE-Farbangaben auf diesen Layouts. STONE HERITAGE und Sarahs ELEGANCE behalten ihre Paletten. Die CLASSIC-Endkarte verwendet ab 13.12.2026 die farblich aktualisierten Variante-9-PNGs; ihre Geometrie und Assets bleiben gesperrt. Bereits veröffentlichte Videos werden nicht verändert.
 
 | Element | Verbindliche Farbe und Anwendung |
 |---|---|
@@ -350,3 +350,13 @@ Diese Palette gilt **für alle CLASSIC-HERITAGE-Produktionen**, in **16:9 und se
 Originalscans, Siegel und Logos nicht umfärben, vier Scan-Ecken auch im Zoom vollständig im Bild lassen. Für Text auf Intro-Motiven den lokalen Kontrast mit einer dezenten Schattierung oder anderer Platzierung sichern; kein Kapselkasten. Auf der Vollfläche erreichen Titel/Marke/Name rund 6,2:1, Aussagen 5,8:1 und Quellen 4,8:1. Vor dem Export am Handy und im finalen Frame prüfen.
 
 DĀR AL TAWḤĪD | CINEMA
+
+### CLASSIC HERITAGE · App-Endkarte · Variante 9 (13.12.2026)
+
+Ab 13.12.2026 werden ausschließlich die aktualisierten CLASSIC-PNGs im Master-ZIP eingesetzt: `Serhat-HERITAGE-KLASSISCH-Endkarte-16x9.png` (1920 × 1080) und `Serhat-HERITAGE-KLASSISCH-Endkarte-9x16.png` (1080 × 1920). Die bisherige helle Fläche `#F0E1D0` entfällt für CLASSIC. Der Aufbau bleibt gesperrt: identische Proportionen, Platzierung, Original-Icons, Store-Badges und Apple-TV-Icon in voller Breite. Keine Umfärbung der Assets, keine neuen Schatten. STONE und ELEGANCE bleiben unverändert.
+
+- Fläche flächig `#9D9881` ohne Verlauf, Vignette oder Randabdunklung.
+- Wortmarke und Haupttitel `#171713`; Aussagen und Hauptzeilen `#211C16`.
+- Rubriken, Labels und Quellenhinweise `#F5EFE4` (warmes Creme-Elfenbein).
+- Linien, Rauten und Wortmarken-Trenner `#D6C29B` (helles Antikgold); senkrechter Trenner exakt **5 px** im jeweiligen finalen PNG.
+- Dieselben Creme- und Goldwerte sind für die entsprechenden Elemente in der aktuellen Produktion „Wenn andere Gesetze über Qurʾān und Sunnah gestellt werden“ vereinbart. Auf Salbeigrau hat Creme rechnerisch nur etwa 2,53:1 Kontrast; kleine Quellenzeilen im Handy-Export prüfen, nicht stillschweigend Color- oder Layoutwerte der Endkarte abändern. Für andere CLASSIC-Tafeln bleibt dunkle Bronze der kontrastreiche Standard.
