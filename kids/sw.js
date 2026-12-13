@@ -14,7 +14,7 @@ const CORE_PRECACHE=[
   "/kids/assets/fonts/noto-naskh-arabic-arabic.woff2",
   "/kids/kids-local-geocode-v1.js?v=1483",
   "/kids/kids-quran-audio-v1.js?v=1483",
-  "/kids/kids-parent-gate-v1.js?v=1482",
+  "/kids/kids-parent-gate-v1.js?v=1484",
   "/kids/datenschutz.html",
   "/kids/splash-visitor-v1.css?v=20261018-1",
   "/kids/splash-visitor-v1.js?v=20261018-1",
