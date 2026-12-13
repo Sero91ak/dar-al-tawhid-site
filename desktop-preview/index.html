@@ -2379,8 +2379,23 @@ button,input,select{font:inherit}
       if(!/\bAndroid\b/i.test(String(navigator.userAgent||"")))return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      var hint=document.querySelector("[data-dar-pwa-hint]");
-      if(hint)hint.textContent="Android bereitet den Installationsdialog vor. Bitte erneut auf „Web-App installieren“ tippen.";
+      var waiting="Der Installationsdialog ist noch nicht freigegeben. Bleib in Chrome, Edge oder Samsung Internet und tippe gleich erneut auf Installieren. In Telegram, Instagram oder WhatsApp diese Seite zuerst in Chrome öffnen. Danach im Browser-Menü „App installieren“ oder „Zum Startbildschirm hinzufügen“ wählen.";
+      var homeHint=document.getElementById("darPwaHomeHint");
+      if(homeHint)homeHint.textContent=waiting;
+      document.querySelectorAll("[data-dar-pwa-hint]").forEach(function(el){el.textContent=waiting});
+      var toast=document.getElementById("darPwaInstallToast");
+      if(!toast&&document.body){
+        toast=document.createElement("div");
+        toast.id="darPwaInstallToast";
+        toast.setAttribute("role","status");
+        toast.setAttribute("aria-live","polite");
+        toast.style.cssText="position:fixed;z-index:9999;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(92vw,520px);padding:14px 16px;border:1px solid rgba(190,154,83,.4);border-radius:16px;background:#14282b;color:#fffaf0;box-shadow:0 18px 48px rgba(0,0,0,.28);font:600 13px/1.5 system-ui,sans-serif;text-align:center";
+        document.body.appendChild(toast);
+      }
+      if(toast){toast.textContent=waiting;toast.style.display="block"}
+      if("serviceWorker" in navigator){
+        navigator.serviceWorker.register("/public-pwa-install-sw.js",{scope:"/",updateViaCache:"none"}).catch(function(){});
+      }
       return;
     }
     event.preventDefault();
@@ -3010,7 +3025,7 @@ body.desktop-overhaul-v18.dar-v8-player-fullscreen .v8-real-player .dar-v8-qa-to
       '<p>Ein eigener Lernbereich für Kinder mit Qurʾān, Geschichten, Hören und Entdecken.</p>'+
       '<div class="dar-kids-dl__actions">'+
         '<a class="dar-kids-dl__store" href="'+store+'" target="_blank" rel="noopener noreferrer" aria-label="TAWḤĪD KIDS im App Store laden">Im App Store</a>'+
-        '<a class="dar-kids-dl__android" href="/kids.apk" aria-label="TAWḤĪD KIDS auf Android installieren">Installieren</a>'+
+        '<a class="dar-kids-dl__android" href="/kids/install/?auto=1" aria-label="TAWḤĪD KIDS Android-Web-App installieren">Installieren</a>'+
       '</div>'+
     '</div>'+
   '</article>';
