@@ -1,5 +1,11 @@
 > **Status:** verbindlich (verbindliche Regel, abgelegt auf ausdrücklichen Auftrag des Eigentümers)
 
+### Originales CINEMA-Icon als Wandgravur
+
+**Global für Serhat Abu Malik und Sarah Umm Dawud, in 16:9 und separat komponiertem 9:16.** Wenn ein illustratives Motiv eine geeignete große, freie Wand hat, diese Fläche bewusst schon bei Bildentwurf und Generierung als Platz für das große, klar erkennbare **freigegebene Original-Rundsiegel Nr. 17 (DĀR AL TAWḤĪD | CINEMA)** einplanen. Auf hellem Material dunkler; auf dunklem Material hell oder dunkel Ton in Ton, solange Form und Details gut erkennbar sind. Das Icon materialgerecht eingraviert oder reliefartig mit Perspektive, Oberflächenstruktur und vorhandener Lichtrichtung gestalten. Kein aufgeklebtes Logo, Glitzern, Kasten oder zusätzlicher Schriftzug. Freie Textfläche und Signaturzone wahren; keine Überlagerung mit Personen oder wichtigen Requisiten. Ohne geeignete Wand keine Gravur erzwingen.
+
+**Originalform sichern:** Die KI erzeugt bzw. gestaltet die geeignete Wand und ihren Freiraum. Das freigegebene Original-Icon materialgerecht als eigene Ebene integrieren und vor der Animation prüfen; keine vom Modell frei nachgezeichnete Marke und keine veränderte Inschrift übernehmen. Dies ist die ausdrücklich zulässige, gezielte Einbindung eines Originalzeichens im Motiv, keine Ausnahme für generierte Logos. In Bewegung muss die Gravur perspektivisch fest an der Wand bleiben. Kleines Markenlogo oben links und Signatur bleiben unverändert in ihren geschützten Bereichen. Keine Gravur auf echten Originalscans, in Quellenangaben oder auf der gesperrten App-Endkarte.
+
 ### Atmosphärenmotive als Teil des Hintergrunds
 
 **Global für Serhat Abu Malik und Sarah Umm Dawud, in 16:9 und separat komponiertem 9:16.** Illustrative Fotos, Standbilder und KI-Motive sind keine aufgelegten Karten. Als bildfüllende Hintergrundebene einsetzen oder weich und ohne sichtbare Naht in die vorhandene Projektfläche überführen. Ausschnitt, Perspektive, Licht, Farbe, Körnung und Kontrast auf die Szene und die aktive Farbwelt abstimmen. Keine Rechteckkante, Rahmung, Eckrundung oder Kartenschatten bei einem Atmosphärenmotiv. Motiv nicht strecken; bei Bedarf für beide Formate getrennt komponieren oder passend neu erzeugen.
