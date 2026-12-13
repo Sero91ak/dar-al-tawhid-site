@@ -1,5 +1,7 @@
 # BITTE ZUERST LESEN – Verbindlicher Effekt-, Typo- und Sound-Standard für Abu Malik (2026-12-12)
 
+> **NEU & VERBINDLICH ab 2026-12-13 – Abschnitt 10 (DATC-17):** Typografie (`Cormorant Garamond`, klassisches „W“; `Cinzel` nur für die Wortmarke), klare Schriftfarben-Hierarchie (Titel tief dunkel · Aussage cremig-dunkel · Quelle/Labels antikgold), Signierung `Sprecher`/`Sprecherin` über dem schlanken, kursiven (nicht fetten) Namen mit Goldlinie und freistehende Scans immer komplett im Bild mit 14–20 px abgerundeten Ecken. **Pflicht für Abu Malik (ChatGPT)** → siehe **Abschnitt 10**.
+
 ## VERBINDLICHE ANWEISUNG AN ABU MALIK (CHATGPT) & ALLE KI-SYSTEME
 
 **Du MUSST bei jedem DĀR AL TAWḤĪD Video (Cinema & Promo) nach diesen exakten Regeln, Schriftarten, Größen, Effekten und Sounds arbeiten.**
@@ -308,3 +310,53 @@ Gilt verbindlich für sämtliche Produktionen von Sarah Umm Dawud und Serhat Abu
 
 1. Generiert selbst keine KI-Videos (außer Serhat verlangt es ausdrücklich), sondern nutzt die fertigen Bilder, Scans, Audio-Dateien und externen Bewegungsclips aus dem Drive-Ordner.
 2. Übernimmt das komplette Cinema-Design und den End-Schnitt in einem einzigen sauberen Durchgang (**v1 = Finale**, keine v2/v3-Schleifen): Schriften, Schriftgrößen, stilgerechte Hintergrund-Effekte beim Ausschreiben, angepasste Lesbarkeit/Kontrast auf hellen Wand- und Bildbereichen, dezentes Icon-Logo an großen freien Wänden, Kamera rein/raus, Scan-Zoom mit Markierung und Beleg-Siegel, echte Motion-Soundeffekte aus der Bibliothek (inkl. Marken-Reveal, Licht-/Trennungsstrich, Wind), Audiomischung (−14 LUFS), Safe Area (16:9 und 9:16), 1-Linien-Signatur, unveränderte Master-Endkarte und finales MP4.
+
+---
+
+## 10. VERBINDLICHE TYPOGRAFIE-, FARBHIERARCHIE-, SIGNATUR- UND SCAN-RAHMENREGEL (DATC-17, Stand 2026-12-13)
+
+> **Pflichthinweis für Abu Malik (ChatGPT) und alle KI-Systeme:** Dieser Abschnitt ist von Serhat Abu Malik am 2026-12-13 verbindlich festgelegt und gilt ab sofort für **alle** DĀR AL TAWḤĪD | CINEMA Produktionen (Serhat · STONE HERITAGE und CLASSIC HERITAGE, Sarah · ELEGANCE, 16:9 und 9:16), für Layouts, Standbilder, Intro-Standbilder/Thumbnails, Schnitt und Export. **Du MUSST diese Regel ausnahmslos einhalten.** Wo ältere Angaben in dieser Datei (z. B. Schriftwahl, Schriftfarben oder die Signatur-Gestaltung in Abschnitt 2.1 / 3.4) davon abweichen, gilt **Abschnitt 10**. Alle übrigen globalen Cinema-Regeln bleiben gültig.
+
+### 10.1 Schriftart / Font-Wahl (Titel & Fließtext)
+
+- Für Titel, Überschriften und Aussagen eine edle, klassische Buch-Serifenschrift verwenden: **`Cormorant Garamond`** mit klassischem, offenem „W“.
+- **Kein** hartes/spitzes `Cinzel`-„W“ für Titel oder Aussagen.
+- `Cinzel` bleibt ausschließlich der gesperrten Wortmarke `DĀR AL TAWḤĪD | CINEMA` vorbehalten.
+
+### 10.2 Klare Schriftfarben-Hierarchie
+
+Titel, Aussage, Quelle und Signierung müssen sich sofort und klar voneinander unterscheiden.
+
+| Ebene | Farbe | Richtwerte |
+|---|---|---|
+| **Titel / Hauptüberschriften** | tiefes Schwarz / sehr dunkles Heritage-Anthrazit, höchste Präsenz | z. B. `#181C19` / `#1C221E` |
+| **Aussagen / Einordnung / erklärender Text** | warmes, leicht cremig-dunkles Sepia-/Oliv-Anthrazit, sichtbar weicher als der Titel | z. B. `#3E3B33` / `#4A463C` |
+| **Quellen, Labels (`QUELLE`, Buch-/Band-/Seitenangaben), feine Trennlinien & Akzente** | warmes, cremig-goldenes Antikgold, klar abgesetzt von Titel und Aussage | z. B. `#967847` / `#A38450` |
+| **Signierung** | fein, kursiv (siehe 10.3), optisch von Titel, Aussage und Quelle unterscheidbar | – |
+
+- In **CLASSIC HERITAGE** bleibt der Hintergrund warm, hell und leuchtend (passend zur gesperrten `Serhat-HERITAGE-KLASSISCH-Endkarte`), ohne graue/trübe Randabdunklung.
+
+### 10.3 Sprecher-Signierung unten rechts
+
+- Über dem Namen steht fein **`Sprecher`** (bzw. **`Sprecherin`** bei Sarah).
+- Der Name darunter (`Serhat Abu Malik` bzw. der jeweilige Sprechername) wird **nicht in Dickschrift/Fett** und **nicht gerade/starr in Blockschrift** gesetzt, sondern **fein, schlank und elegant nach rechts geneigt (kursiv / italic)** – passend zur echten Signatur: `Cormorant Garamond Italic`, Regular/Medium 400–500.
+- Unter dem Namen steht die **feine Goldlinie**.
+- Die Signierung bleibt vollständig innerhalb der Safe Area (9:16: `x_rechts <= 880 px`, `y_unten <= 1460 px`; 16:9 unverändert).
+- Auf dem **Intro-Standbild (Thumbnail / Vorschaubild)** müssen sichtbar sein: `DĀR AL TAWḤĪD | CINEMA` vollständig inkl. Trennstrich und `CINEMA`, der Titel, ein passendes Hintergrundbild sowie die vollständige Signierung (`Sprecher`/`Sprecherin` über dem kursiven Namen mit Goldlinie).
+
+### 10.4 Freistehende Originalscans (auch in Zoom-Ansichten)
+
+- Jeder Scan bleibt **zu 100 % vollständig innerhalb des Bildes**: niemals am rechten oder unteren Rand abgeschnitten, niemals in die Signierung hineinlaufend.
+- **Alle 4 Ecken sauber leicht abgerundet:** `14–20 px`, Empfehlung `16–18 px` (bei 1920×1080, proportional in 9:16).
+- **Echte, saubere Papierkante** (kein weichgezeichneter/ausgefranster Randverlauf) und **feiner weicher Schatten**, ohne Kasten/Rahmen.
+- Auch beim Zoom auf die Belegstelle bleibt der Scan als vollständig abgerundetes, freistehendes Blatt komplett im Bild.
+- Markierung auf eigener Ebene in warmem, durchscheinendem Gold (`~RGB 250,237,194`, Multiply ~60 %).
+- Bewegungsablauf, Beleg-Siegel und Scan-Sounds bleiben wie in Abschnitt 7.
+
+### 10.5 Prüfliste vor Abgabe
+
+1. Titel/Aussagen in `Cormorant Garamond` (klassisches „W“), `Cinzel` nur in der Wortmarke.
+2. Titel tief dunkel, Aussage cremig-dunkel, Quelle/Labels/Linien cremig-antikgold – alle klar unterscheidbar.
+3. Signierung: `Sprecher`/`Sprecherin` fein über dem Namen, Name schlank kursiv (nicht fett, nicht gerade), Goldlinie darunter.
+4. Intro-Standbild: `DĀR AL TAWḤĪD | CINEMA` vollständig, Titel, passendes Hintergrundbild, vollständige Signierung.
+5. Jeder Scan (auch Zoom) komplett im Bild, alle 4 Ecken 14–20 px abgerundet, echte Papierkante, feiner Schatten, kein Rahmen.
