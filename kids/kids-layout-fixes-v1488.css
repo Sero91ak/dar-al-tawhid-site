@@ -497,7 +497,7 @@ html:root body .app{
    a fixed-height box; allow the existing shell to scroll on short displays.
    No wide/tablet/landscape, palette, player operation or prayer changes. */
 @media (orientation:portrait) and (max-width:430px),
-       (orientation:portrait) and (max-width:749px) and (max-height:860px){
+       (orientation:portrait) and (max-width:749px) and (max-height:860px) and (max-aspect-ratio:3/4){
   html:root body .app{
     --kids-cover-gutter:max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
     box-sizing:border-box!important;
