@@ -49,7 +49,7 @@
       var modal=byId("quizModal");
       if(modal&&modal.classList.contains("open")){
         if(mode==="dashboard")renderDashboard();
-        if(mode==="library")renderLibrary();
+        if(mode==="library"&&!directQuestion)renderLibrary();
       }
       return ok;
     });
@@ -349,7 +349,7 @@
           escapeHtml([q.sourceType,q.source].filter(Boolean).join(" · ")||"Quellenprüfung ausstehend")+'</p>'+
         '<button id="quizLocalExplainAudio" type="button" class="quiz-library-audio" disabled>Erklärung anhören</button>'+
       '</section>'+
-      '<button id="quizLocalNext" class="quiz-next" type="button" disabled aria-disabled="true" style="display:none">Nächste Frage ›</button>'+
+      '<button id="quizLocalNext" class="quiz-next" type="button" disabled aria-disabled="true" style="display:none">'+(directQuestion?'Zur Übersicht':localIndex===localRound.length-1?'Auswertung ansehen':'Nächste Frage ›')+'</button>'+
       '</section>';
     refreshLocalQuizListen(q);
     var listen=byId("quizLocalListen");
@@ -413,6 +413,7 @@
       try{window.DARKidsOwnerVoice&&window.DARKidsOwnerVoice.stop()}catch(_){}
       if(!localAnswered||this.disabled||localRound[localIndex]!==q)return;
       this.disabled=true;this.setAttribute("aria-disabled","true");
+      if(directQuestion){showLibrary();return}
       localIndex++;renderLocalQuizQuestion();
     });
   }
@@ -845,7 +846,7 @@
     }
   }
   function renderLibrary(){
-    ensureUi();mode="library";directQuestion=false;visibleLimit=PAGE_SIZE;updateModeButtons();
+    ensureUi();var keepLimit=mode==="library";mode="library";directQuestion=false;if(!keepLimit)visibleLimit=PAGE_SIZE;updateModeButtons();
     var modal=byId("quizModal"),panel=byId("quizLibraryPanel"),back=byId("quizLibraryBack");
     if(modal){syncPremiumGender(modal);modal.classList.add("quiz-library-mode");modal.classList.remove("quiz-dashboard-mode","quiz-round-mode");modal.setAttribute("data-quiz-band",bandId())}
     if(byId("quizLearningDashboard"))byId("quizLearningDashboard").classList.remove("show");
@@ -896,7 +897,7 @@
     window.fetchKidsQuiz=function(){
       var p=originalFetch.apply(this,arguments);
       return Promise.resolve(p).then(function(result){
-        setTimeout(function(){refreshSummary();if(mode==="dashboard")renderDashboard();if(mode==="library")renderLibrary()},0);
+        setTimeout(function(){refreshSummary();if(mode==="dashboard")renderDashboard();if(mode==="library"&&!directQuestion)renderLibrary()},0);
         return result;
       });
     };
@@ -921,12 +922,12 @@
   });
   window.addEventListener("dar-kids-quiz-error",function(){
     if(mode==="dashboard")renderDashboard();
-    if(mode==="library")renderLibrary();
+    if(mode==="library"&&!directQuestion)renderLibrary();
   });
   window.addEventListener("dar-kids-quiz-loaded",function(){
     refreshSummary();
     if(mode==="dashboard")renderDashboard();
-    if(mode==="library")renderLibrary();
+    if(mode==="library"&&!directQuestion)renderLibrary();
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();
