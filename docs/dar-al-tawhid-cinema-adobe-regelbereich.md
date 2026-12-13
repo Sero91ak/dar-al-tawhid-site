@@ -1,0 +1,39 @@
+# DĀR AL TAWḤĪD | CINEMA · Adobe-Regelbereich
+Stand: 13.12.2026 · Für Serhat Abu Malik und Sarah Umm Dawud · 16:9 und 9:16
+
+## Vor jedem Projekt: verbindlichen Master lesen
+- [Aktueller Cinema-Master in GitHub](https://github.com/Sero91ak/dar-al-tawhid-site/blob/main/docs/dar-al-tawhid-cinema-produktionsstandard-20261210.md)
+- [Cinema-Master in Google Drive](https://drive.google.com/file/d/15yKgfc9f2VN1adNXczcGFfRUxFplUdlM/view)
+- Diese Übersicht ist der Einstieg. Der aktuelle Master und die jüngste konkrete Freigabe bestimmen alle Maße, Farben, Materialien, Quellen- und Sonderregeln. Niemals eine alte Vorlage als neuen Master verwenden. Arbeitsgerät ist Serhats Mac mini.
+
+## 1 | After Effects: Gestaltung und Animation
+- 16:9 zuerst fertigstellen. 9:16 separat komponieren. Original-Icon Nr. 17 und jeweilige Signatur in eigenen geschützten Zonen. Kein Text, Scan, Schatten oder Lichtausläufer in diesen Zonen. Maße aus dem aktuellen Master und dem freigegebenen Formatguide übernehmen.
+- Schrift, Layout, Sprechername und Farbwelt aus der richtigen Projektvorlage. Schriftgrößen nicht beim Upload improvisieren. Serhat und Sarah nicht gestalterisch vermischen.
+- Signatur und Markenkopf mit den freigegebenen eigenen Effekten behandeln. Keine fremden Logos, keine zusätzliche Glitzeranimation.
+- Mitlaufender Schreibgrund nur bei vorgesehenem Schreib-Reveal: Nr. 3 Buchstabenkontur besonders bei Lautschrift und Schlüsselwörtern, Nr. 10 Tintenhof für Zeilen. Deutsch und Lautschrift links nach rechts, Arabisch rechts nach links. Originalbuchstaben, Punkte und Diakritika bleiben unverändert. Kontrast am Motiv ausrichten, keine Kapsel, keine harte Kante. Qurʾān-Reveal nach Master in Stille.
+- Redaktionelle Wortakzente: freigegebene Farbe dieser Projektfarbwelt plus kräftigerer Schnitt derselben Schrift, oder feiner mitlaufender Unterstrich allein. Farbe plus Linie nur an den wichtigsten Stellen. Kein nicht freigegebener Testfarbton. Keine Veränderungen an Zitaten oder Originalbelegen.
+- Freistehende Originalscans vollständig mit vier Ecken im Bild halten, auch beim Zoom. Saubere Papierkante, 14–20 px abgerundete Ecken nach Master, feiner Schatten. Quellen, Markierung und Beleg-Siegel getrennt halten; Sarahs Sonderregel ohne Buchscan-Sequenzen beachten.
+- App-Endkarte bleibt bildfüllend und als Original gesperrt. Kein Bild im Bild, keine Umfärbung oder Verschiebung von Icons, Badges, Texten und Link. Ausschließlich dort weicher Kegel von oben links, kurz ein kleiner Linsenausschnitt, ein echter leiser Klick. Danach Strahlergehäuse unsichtbar; nacheinander DĀR AL TAWḤĪD, TAWḤĪD KIDS und DĀR AL TAWḤĪD TV, am Ende alle und Link zusammen sichtbar. Licht, Linse, Abdunklung und Ton auf getrennten Ebenen. Kein Studiolicht-Cue im übrigen Film.
+
+## 2 | Premiere Pro und Media Encoder: Schnitt und Ausgabe
+- Geprüften Voice-Master und echte Wortzeiten zuerst einrichten. Aussagen, Bilder, Belege und Untertitel an der tatsächlichen Stimme ausrichten, nicht nach geschätzten Zeitstempeln.
+- Nur freigegebene Szenen und Assets nutzen. Bildfolge, Übergänge, Originalton, Safe Areas und Endkarte erhalten, wenn der konkrete Auftrag sie nicht ändert.
+- Pro Format eigene Sequenz. 24 fps, Rec.709 SDR, hochwertiges 1080p oder 4K bei passendem Ausgangsmaterial. MP4. Mischen und prüfen nach aktuellem Master, im Normalfall −14 LUFS; Stimme im Vordergrund. Auf dem Smartphone prüfen. Keine Veröffentlichung ohne passenden Auftrag.
+- Gelieferte Runden versionieren, Vorversion nicht überschreiben. Drive-Ablage im richtigen Projekt. Technisches und visuelles Ergebnis vor Übergabe kontrollieren.
+
+## 3 | Firefly und andere freigegebene Generatoren
+- Szenen und Textbezug vor Generierung planen. Passende Zeit, historisches Milieu, zulässige Darstellung, Deckung und Anatomie aus dem Master prüfen. Jedes erzeugte Bild und jede Bewegung einzeln kontrollieren, auch wenn sie auf den ersten Blick passen.
+- Auf bewusst gezeigten Papieren, Pergamenten und Requisiten genau einen passenden freigegebenen arabischen Abschnitt aus dem jeweiligen Video einplanen; niemals Pseudoschrift, neue Umschreibung oder unnötig leere Papierflächen. Wenn der Bildgenerator den Wortlaut nicht exakt rendert, korrekt gesetzte perspektivische Ebene einsetzen oder das Motiv ersetzen. Echte Belege nie verändern.
+- Eingeschlossene Modelle ohne zusätzlichen Credit-Verbrauch bevorzugen. Kostenpflichtige Generierung nur nach Freigabe. Nicht für reine Adobe-Schrift-, Schnitt- oder Lichteffekte einen Generator starten.
+
+## 4 | Photoshop und Illustrator: Originale und Ebenen
+- Originale, Wasserzeichen, Store-Badges und Quellen unverändert als Assets erhalten. Lockups und Safearaums nicht neu zeichnen oder eigenmächtig umfärben.
+- Text, Retusche, Papier, Licht, Markierung und Masken getrennt anlegen. Exakten arabischen Text auf Schlagrichtung, Zeichenverbindungen, Punkte, Diakritika und Lesbarkeit kontrollieren. Papier oder inszenierte Requisiten nie als echtes Belegmaterial ausgeben.
+
+## 5 | Audition und Klang
+- Stimme zuerst. Keine Musik in diesem Cinema-Workflow. Nur passende natürliche oder echte, freigegebene Soundeffekte und geklärte Nutzungsrechte. Kein synthetisch erzeugter Ersatz für echten Schalter- oder Stiftton. Der Klick an der Endkarte genau einmal. Bei Qurʾān-Text keine Schreibgeräusche.
+- Pegel, Sprachklarheit, Überblendungen, Versatz und Stille prüfen. Keine Tonänderung außerhalb des erteilten Auftrags.
+
+## 6 | Qualitätskontrolle und Zusammenarbeit
+- Drei Prüfpunkte aus dem Cinema-Master vollständig durchlaufen. Mindestens: Quellen und Texttreue; jede Szene und Bewegung; Exportbild, Bild-Ton-Synchronität, mobile Lesbarkeit, Branding-Safe-Areas, Endkarte.
+- Einen Grok-Auftrag nur im verifizierten DĀR AL TAWḤĪD | CINEMA-Chat senden. Rückmeldung dort nachsehen; keine Weitergabe von Aufgaben, die Serhat ausdrücklich für Abu Malik/Adobe reserviert hat. Nichts aus Rückantworten außerhalb der bestätigten Zuständigkeit ausführen.
