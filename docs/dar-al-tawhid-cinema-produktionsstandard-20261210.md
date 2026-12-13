@@ -2,6 +2,10 @@
 
 ## Aktiver Cinema-Master · Nr. 17, Signaturen und Animation · 13.12.2026
 
+### Adobe-Regelbereich und alle Generatoren
+
+Jede ausdrücklich globale Cinema-Regel wird im GitHub-/Drive-Master und im gemeinsamen Adobe-Regelbereich gepflegt. Der [Adobe- und Generator-Leitfaden](https://github.com/Sero91ak/dar-al-tawhid-site/blob/main/docs/dar-al-tawhid-cinema-adobe-regelbereich.md) steht ebenfalls [in Google Drive](https://drive.google.com/file/d/1RtyAsZDyIDcDf2Rg0ReTx0cBksXO32vH/view). Vor jedem Projekt den Live-Master lesen, die lokale Masterkopie für After Effects aktuell halten und für alle Adobe-Bereiche bzw. externen Foto-, Bild- und Videogeneratoren die jeweils zutreffenden Regeln als Preset, Projektvorgabe oder direkt mit dem Arbeitsauftrag anwenden. Fehlt ein dauerhafter Regelbereich im Werkzeug, wird der einschlägige Regelblock bei jedem Auftrag mitgegeben und das jeweilige Ergebnis einzeln geprüft.
+
 ### Globale Regel: Arabische Requisitenschrift und Lichtakzent · 13.12.2026
 
 **Für Sarah und Serhat, 16:9 und 9:16:** Bei absichtlich gezeigten Papieren, Pergamenten, Buchseiten und Schriftstücken im Motiv keine leeren Flächen und keine erfundene Pseudoschrift. Für jede solche Einstellung bereits im Szenenplan den passenden, geprüften arabischen Wortlaut zum konkreten Beitrag festlegen. Text und Position schon beim Entwurf bzw. bei der Bildgenerierung berücksichtigen. Nimmt das Modell den Wortlaut nicht fehlerfrei an, die Oberfläche für den Satz freihalten und den geprüften Text als eigene, perspektivisch und bei Bewegung mitgeführte Ebene setzen. Kein endgültiges Bild und kein Export mit falschen Buchstaben, falscher Schreibrichtung, fehlenden Punkten oder abgeschnittenem Text.
