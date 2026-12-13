@@ -343,7 +343,7 @@ Freigabe Serhat, 13.12.2026: Hintergrund Nr. 6 „Antikes Elfenbein“ auf oberf
 | Titel, Wortmarke, Signatur | `#171713` Tiefschwarz. Cormorant Garamond für Titel und Texte; Cinzel nur in der Wortmarke. Den Namen unter „Sprecher“ schlank kursiv setzen, darunter eine feine Goldlinie. Original-Icon nicht umfärben. |
 | Aussagen, Erklärungen, Unterzeilen | `#211C16` warmes Dunkelsepia. |
 | Quellen, Fundstellen und Rubriken | `#322517` dunkle Bronze. Kein cremefarbener Kleintext. |
-| Dekorative Linien, Raute, Wortmarken-Trenner | `#D6C29B` helles Antikgold. Wortmarken-Trenner exakt 5 px im jeweiligen finalen Format. |
+| Dekorative Linien, Raute, Wortmarken-Trenner | `#76552D` mattes Dunkelantikgold. Wortmarken-Trenner exakt 5 px im jeweiligen finalen Format. |
 
 Die beiden fertigen Endkarten und beide neutralen Papierflächen stehen im [Master-ZIP](https://drive.google.com/file/d/18HKfqlAoBQoLjl6-ycCdeFer7ek9Ze82/view). Endkarten: `Serhat-HERITAGE-KLASSISCH-Endkarte-16x9.png` und `Serhat-HERITAGE-KLASSISCH-Endkarte-9x16.png`. Papierflächen: `Serhat-CLASSIC-Buchpapier-16x9.png` und `Serhat-CLASSIC-Buchpapier-9x16.png`. Layout, Proportionen, Original-Icons, Store-Badges und Apple-TV-Icon unverändert. Keine eigenen Endkarten nachbauen. Die jeweils richtige Datei verwenden, nie ein Format in das andere strecken oder beschneiden.
 
@@ -351,3 +351,6 @@ Die beiden fertigen Endkarten und beide neutralen Papierflächen stehen im [Mast
 
 DĀR AL TAWḤĪD | CINEMA
 
+
+
+**Goldakzente für diese Serhat-Farbwelt:** Mattes Dunkelantikgold `#76552D` ist verbindlich für alle goldenen Gestaltungselemente in 16:9 und 9:16: Intro und Titelkarten, Quellen-, Beleg-, Vergleichs- und Einordnungstafeln, Diagrammlinien und -rauten, Zierlinien, Signaturlinie, 5-px-Wortmarken-Trenner sowie Endkarten. Prüfe feine Linien auch im gerenderten Handybild. Gold nicht aufhellen, kein Glanz oder Glitzern; keine Änderung an Schriftfarben, Papierfläche, Original-Icons, Store-Badges, gelieferten Siegeln oder der separaten transparenten Markierung auf Originalscans. Sarahs ELEGANCE bleibt unverändert.
