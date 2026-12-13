@@ -129,6 +129,7 @@ window.addEventListener("beforeinstallprompt",function(event){
     if(!busy){label.textContent="Jetzt installieren";status.hidden=true;}
   });
   window.addEventListener("appinstalled",function(){
+    if(kidsBusy)return; // The cross-app Kids request must not mark the adult app installed.
     deferred=null;
     window.__darLinksEarlyInstallPrompt=null;
     busy=false;
@@ -141,11 +142,6 @@ window.addEventListener("beforeinstallprompt",function(event){
       return;
     }
     if(busy||kidsBusy)return;
-    if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches){
-      label.textContent="Bereits installiert";
-      showStatus("Du verwendest bereits die installierte App.",false);
-      return;
-    }
     const installEvent=window.__darLinksEarlyInstallPrompt||deferred;
     if(!installEvent){
       if(typeof navigator.install==="function"){
@@ -198,8 +194,7 @@ window.addEventListener("beforeinstallprompt",function(event){
       try{
         const result=navigator.install({manifest:location.origin+"/kids/manifest.webmanifest",manifestId:location.origin+"/kids/"});
         Promise.resolve(result).then(function(){sayKids("TAWḤĪD KIDS: Installation oder Öffnen bestätigt.");}).catch(function(error){
-          if(error&&error.name==="AbortError"){sayKids("Kids-Installation wurde nicht bestätigt.");return;}
-          sayKids("Der direkte Kids-Dialog ist in diesem Browser nicht verfügbar.");
+          sayKids(error&&error.name==="AbortError"?"Kids-Installation wurde nicht bestätigt.":"Der direkte Kids-Dialog ist in diesem Browser nicht verfügbar.");
           const link=document.createElement("a");link.href=kidsButton.href;link.textContent="Kids-Installationsansicht öffnen";kidsStatus.appendChild(document.createElement("br"));kidsStatus.appendChild(link);
         }).finally(function(){kidsBusy=false;});
       }catch(error){kidsBusy=false;location.assign(kidsButton.href);}
