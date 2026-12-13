@@ -3,7 +3,7 @@
 <head>
 <meta name="dar-kids-quiz-release" content="v1466-v4-test-webkit-public-qa-locked">
 <!-- KIDS VISITOR iOS only · illustrated boot, same approved TEST artwork -->
-<script id="kids-visitor-boot-guard">(function(){var ua="";try{ua=navigator.userAgent||""}catch(e){}var android=/Android/i.test(ua)||window.DAR_KIDS_ANDROID===true;var active=window.DAR_KIDS_IOS_APP===true||android;window.__DAR_KIDS_VISITOR_SPLASH_ACTIVE__=active;if(active){document.documentElement.classList.add("kids-visitor-booting");setTimeout(function(){if(!window.__KIDS_VISITOR_SPLASH_1__){document.documentElement.classList.remove("kids-visitor-booting");var e=document.getElementById("kids-visitor-boot");if(e)e.remove();}},10000);}})();</script>
+<script id="kids-visitor-boot-guard">(function(){var ua="";try{ua=navigator.userAgent||""}catch(e){}var android=/Android/i.test(ua)||window.DAR_KIDS_ANDROID===true;if(android)document.documentElement.classList.add("kids-android-surface");var active=window.DAR_KIDS_IOS_APP===true||android;window.__DAR_KIDS_VISITOR_SPLASH_ACTIVE__=active;if(active){document.documentElement.classList.add("kids-visitor-booting");setTimeout(function(){if(!window.__KIDS_VISITOR_SPLASH_1__){document.documentElement.classList.remove("kids-visitor-booting");var e=document.getElementById("kids-visitor-boot");if(e)e.remove();}},10000);}})();</script>
 <style id="kids-visitor-first-frame">
 html.kids-visitor-booting,html.kids-visitor-booting body{margin:0;background:#07152f!important;overflow:hidden!important;color-scheme:dark}
 html.kids-visitor-booting body>:not(#kids-visitor-boot):not(script){visibility:hidden!important}
@@ -7091,7 +7091,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1494",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1495",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -12025,7 +12025,7 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 <link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
 <link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
 <link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=4">
-<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1504">
+<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1505">
 <script src="/kids/kids-viewport-fit-v1.js?v=2"></script>
 <link rel="stylesheet" href="/kids/kids-player-theme-v2.css?v=1">
 </html>

@@ -315,6 +315,18 @@ html:root body .app{
   min-width:100%!important;
   max-width:none!important;
 }
+/* Android browser and installed web app. The 58px shell inset is the iOS
+   status band. On Android it is empty navy above Heute. Hören already
+   cancels that inset. iOS, iPad and desktop keep the existing top. */
+html.kids-android-surface:not([data-view]) body .app .shell,
+html.kids-android-surface[data-view="today"] body .app .shell,
+html.kids-android-surface body .app:has(#view-today.view.active) .shell{
+  padding-top:0!important;
+}
+html.kids-android-surface body .app::before{
+  height:0!important;
+  display:none!important;
+}
 @media (max-width:749px){
   html body .app #view-today.view > .kids-salah-home-world{
     box-sizing:border-box!important;

@@ -1,7 +1,7 @@
 /* KIDS_IOS_PARENT_RATING_V1
    iOS-only parent App Store rating and recommendation.
-   Shown on iOS, iPad, Android browser/PWA and the native shells.
-   Hidden on desktop browsers that are not a touch kids surface.
+   Hidden on Android (browser, installed web app, APK) and on desktop.
+   The App Store card is iOS only.
    No review gating: rate, share and feedback stay visible together.
    External actions pass a short parent arithmetic gate first. */
 (function(root){
@@ -133,9 +133,8 @@ function liveEnv(){
 var env=liveEnv();
 var android=isAndroidSurface(env);
 var ios=isIosKidsSurface(env);
-var preview=previewMode(win.location&&win.location.search);
-var touchKids=ios||android||preview;
-if(!touchKids)return;
+var preview=android?"":previewMode(win.location&&win.location.search);
+if(!ios&&!preview)return;
 
 function storage(){try{return win.localStorage}catch(e){return null}}
 function state(){return storage()?readState(storage()):blank()}
