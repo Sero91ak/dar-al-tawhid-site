@@ -1,5 +1,9 @@
 > **Status:** verbindlich (verbindliche Regel, abgelegt auf ausdrücklichen Auftrag des Eigentümers)
 
+### Hochformat: Produzentensiegel Nr. 17 höher positioniert
+
+**Verbindlich für Serhat und Sarah, nur für 9:16 (1080 × 1920):** Oberer linker Anker des Original-Rundsiegels Nr. 17: **x = 84 px, y = 204 px**, Durchmesser unverändert **152 px**, Originalfarben und Deckkraft unverändert. Die eigene Siegel-Schutzzone wandert mit (x = 68 bis 252, y = 188 bis 372). Lichtzug und Austrittskante bleiben in dieser Zone. Frühere Höhenangaben für diesen Markenkopf sind ersetzt. Signatur (rechte Kante x = 996, Unterkante y = 1692), Text-/Scan-Zonen, Querformat und gesperrte App-Endkarte bleiben unverändert. Keine automatische Plattform-Garantie: Bedienelemente in TikTok, Reels und Shorts vor Veröffentlichung prüfen.
+
 ### Originales CINEMA-Icon als Wandgravur
 
 **Global für Serhat Abu Malik und Sarah Umm Dawud, in 16:9 und separat komponiertem 9:16.** Wenn ein illustratives Motiv eine geeignete große, freie Wand hat, diese Fläche bewusst schon bei Bildentwurf und Generierung als Platz für das große, klar erkennbare **freigegebene Original-Rundsiegel Nr. 17 (DĀR AL TAWḤĪD | CINEMA)** einplanen. Auf hellem Material dunkler; auf dunklem Material hell oder dunkel Ton in Ton, solange Form und Details gut erkennbar sind. Das Icon materialgerecht eingraviert oder reliefartig mit Perspektive, Oberflächenstruktur und vorhandener Lichtrichtung gestalten. Kein aufgeklebtes Logo, Glitzern, Kasten oder zusätzlicher Schriftzug. Freie Textfläche und Signaturzone wahren; keine Überlagerung mit Personen oder wichtigen Requisiten. Ohne geeignete Wand keine Gravur erzwingen.
@@ -44,7 +48,7 @@ Originaltext und Schreibgrund auf getrennten Ebenen mit gemeinsamem Reveal-Timin
 | Format | Siegel Nr. 17 oben links | Signatur unten rechts |
 |---|---|---|
 | 16:9 · 1920 × 1080 | x = 96, y = 54, Ø 144 px | sichtbare Kanten x = 1824, y = 1026; Referenzbreite 326 px |
-| 9:16 · 1080 × 1920 | x = 84, y = 228, Ø 152 px | sichtbare Kanten x = 996, y = 1692; Referenzbreite 238 px |
+| 9:16 · 1080 × 1920 | x = 84, y = 204, Ø 152 px | sichtbare Kanten x = 996, y = 1692; Referenzbreite 238 px |
 
 
 **Querformat-Regel:** Das Original-Rundsiegel Nr. 17 bleibt in Intro und laufendem 16:9-Film für Serhat und Sarah bei Ø 144 px, x = 96, y = 54 (Außenkante, 100 % Deckkraft und Originalfarben). Das frühere größere Querformatmaß ist aufgehoben. Titel, Rubriken, Belege und Quellen niemals in oder hinter dem Siegel platzieren. Auf dichten Tafeln die Textfläche getrennt planen und im Export kontrollieren. 9:16, Signaturen, Lichtzug und gesperrte App-Endkarte bleiben unverändert.
@@ -63,7 +67,7 @@ Originaltext und Schreibgrund auf getrennten Ebenen mit gemeinsamem Reveal-Timin
 
 **Signatur:** Originalvorlage passend zur Stimme, ohne weißen Hintergrund. Rolle, Name und originalen Unterzug trennen. Rolle ruhig, Name in glaubwürdiger Schreibfolge freilegen, danach die vorhandene Linie zeichnen und alles stehen lassen. Stift-auf-Papier-Klang nur während sichtbarer Züge von Name **und Linie**, stumm beim Absetzen. Kein Lichtzug über der Signatur. Schriftfarbe je nach Motiv und Farbwelt für Kontrast anpassen, niemals Schriftform oder Proportion verändern. Eine sichtbare Feder, deren Spitze dem Pfad folgt und anschließend rechts hinausgeht, ist eine getrennte Testoption, kein Masterstandard.
 
-**Hochformat:** Den Platz neben dem Siegel für Titel und die Fläche darunter für Text oder Scan nutzen. Die freigegebenen 84 px Seitenrand und 228 px oben/unten gehören zur Vollbildkomposition. Sie sind keine Garantie gegen Überdeckung im Feed. TikTok, Reels und Shorts vor Veröffentlichung einzeln in der Handy-Vorschau prüfen. Falls Bedienelemente wichtige Elemente verdecken, eigene Social-Fassung aus der editierbaren Vorlage rendern; nicht den kompletten Upload nachträglich kleiner ziehen. Lange Texte bei Bedarf auf mehr Tafeln verteilen.
+**Hochformat:** Den Platz neben dem Siegel für Titel und die Fläche darunter für Text oder Scan nutzen. Das Logo sitzt 84 px vom linken und 204 px vom oberen Rand; die Signatur behält 228 px Bodenabstand. Sie sind keine Garantie gegen Überdeckung im Feed. TikTok, Reels und Shorts vor Veröffentlichung einzeln in der Handy-Vorschau prüfen. Falls Bedienelemente wichtige Elemente verdecken, eigene Social-Fassung aus der editierbaren Vorlage rendern; nicht den kompletten Upload nachträglich kleiner ziehen. Lange Texte bei Bedarf auf mehr Tafeln verteilen.
 
 > **Gültig ab:** 10.12.2026
 > **Eigentümer:** Serhat Abu Malik
