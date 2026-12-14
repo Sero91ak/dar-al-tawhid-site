@@ -45,7 +45,7 @@ if(!android){button.hidden=true;document.getElementById("ios").hidden=false;say(
 window.addEventListener("beforeinstallprompt",function(event){event.preventDefault();window.__kidsInstallEvent=event;ready();});
 window.addEventListener("appinstalled",function(){installed=true;window.__kidsInstallEvent=null;button.disabled=true;manual.hidden=true;say("TAWḤĪD KIDS wurde installiert. Über das eigene App-Symbol öffnen.");});
 if(window.__kidsInstallEvent)ready();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("/kids/sw.js?v=1495",{scope:"/kids/",updateViaCache:"none"}).catch(function(){});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/kids/sw.js?v=1496",{scope:"/kids/",updateViaCache:"none"}).catch(function(){});
 button.addEventListener("click",function(){
   if(busy||installed)return;
   const event=window.__kidsInstallEvent;

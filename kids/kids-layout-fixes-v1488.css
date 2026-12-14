@@ -596,3 +596,48 @@ html:root body .app{
     border-radius:clamp(23px,5vw,30px)!important;
   }
 }
+
+/* KIDS_FULL_VIEWPORT_V1506: a single, full dynamic WebView surface.
+   Never subtract the dock or a transient visual viewport from the scrollport.
+   Only interactive controls respect the safe area; the background and scroll
+   surface extend to every edge. The floating dock belongs to this same app. */
+html:root:has(body > .app){
+  height:100%!important;height:100dvh!important;min-height:0!important;
+  max-height:none!important;overflow:hidden!important;
+}
+html:root body:has(> .app){
+  position:fixed!important;inset:0!important;width:100%!important;
+  height:100%!important;height:100dvh!important;min-height:0!important;
+  max-height:none!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;
+}
+html:root body .app{
+  position:relative!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+}
+html:root body .app > .shell,
+html:root[data-view] body .app > .shell{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  max-width:none!important;height:100%!important;min-height:0!important;
+  max-height:none!important;margin:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  padding-bottom:var(--kids-dock-scroll-clearance,calc(100px + env(safe-area-inset-bottom,0px)))!important;
+  scroll-padding-bottom:var(--kids-dock-scroll-clearance,calc(100px + env(safe-area-inset-bottom,0px)))!important;
+}
+html:root body .app > .bottom-nav,
+html:root[data-view] body .app > .bottom-nav{
+  position:absolute!important;top:auto!important;
+  bottom:max(8px,env(safe-area-inset-bottom,0px))!important;
+  left:max(8px,env(safe-area-inset-left,0px))!important;
+  right:max(8px,env(safe-area-inset-right,0px))!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  box-sizing:border-box!important;margin:0!important;transform:none!important;
+  padding-bottom:6px!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+@media (orientation:landscape) and (max-height:520px){
+  html:root body .app > .bottom-nav,
+  html:root[data-view] body .app > .bottom-nav{padding-bottom:3px!important;}
+}

@@ -1,26 +1,15 @@
-/* Resolve the actual visible WebView viewport after rotation, fold changes, or browser chrome resize.
-   v2 (rotation fix 2026-12-10): measure the LAYOUT viewport (innerWidth/innerHeight), never the zoomed
-   visual viewport. During a rotation iOS/Android briefly report a scaled visualViewport (or a pinch zoom
-   is active); writing those values into --kids-viewport-* shrank the whole app and pushed the dock into
-   the middle (looked like a second header / a bar on the right). Also re-measure until the size is
-   stable after an orientation or fold change, because the final size often arrives after the last event. */
+/* KIDS_FULL_VIEWPORT_V1506: the layout viewport stays independent of zoom, keyboard and transient fold visual-viewport measurements. CSS owns full dynamic height; these values are layout-only fallbacks. */
 (() => {
   "use strict";
   if (window.__kidsViewportFit) return;
-  window.__kidsViewportFit = { version: 2 };
+  window.__kidsViewportFit = { version: 3 };
   const root = document.documentElement;
   let scheduled = false;
   let settleTimers = [];
   let last = "";
   function size() {
-    const vv = window.visualViewport;
-    let width = window.innerWidth || root.clientWidth || 0;
-    let height = window.innerHeight || root.clientHeight || 0;
-    // Only trust the visual viewport when it is not zoomed (scale 1), e.g. Android browser chrome.
-    if (vv && Math.abs((vv.scale || 1) - 1) < 0.01 && vv.width > 0 && vv.height > 0) {
-      if (Math.abs(vv.width - width) <= 2) width = vv.width;
-      if (vv.height < height && height - vv.height < 160) height = vv.height;
-    }
+    const width = root.clientWidth || window.innerWidth || 0;
+    const height = root.clientHeight || window.innerHeight || 0;
     return { width: Math.max(1, Math.round(width)), height: Math.max(1, Math.round(height)) };
   }
   function syncViewport() {

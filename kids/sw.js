@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1495";
+const CACHE_NAME="dar-al-tawhid-kids-v1496";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -131,8 +131,8 @@ const CORE_PRECACHE=[
   "/kids/kids-player-theme-v2.css?v=1",
   "/kids/story-album-player.css?v=4",
   "/kids/kids-ipad-wide-v1.css?v=4",
-  "/kids/kids-layout-fixes-v1488.css?v=1504",
-  "/kids/kids-viewport-fit-v1.js?v=2",
+  "/kids/kids-layout-fixes-v1488.css?v=1506-fullviewport",
+  "/kids/kids-viewport-fit-v1.js?v=3",
   "/kids/stories-home-v1133.css?v=1152",
   "/kids/stories-home-v1138.css?v=1152",
   "/kids/story-hub.js?v=29",
@@ -217,7 +217,7 @@ const CORE_PRECACHE=[
   "/kids/assets/dua-3d/home.svg?v=1221",
   "/kids/assets/dua-3d/mosque.svg?v=1221",
   "/kids/assets/dua-3d/shield.svg?v=1221",
-  "/kids/navigation-v1182.js?v=1425",
+  "/kids/navigation-v1182.js?v=1426",
   "/kids/top-stability-v1.js?v=20261128-top1",
   "/kids/kids-age-typography.css?v=5",
   "/kids/story-library-cards.css?v=9",
