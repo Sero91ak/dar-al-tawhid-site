@@ -223,7 +223,7 @@ function requestGps(){
  (window.DARKidsDevicePermissions?.locate||navigator.geolocation.getCurrentPosition.bind(navigator.geolocation))(pos=>{
   if(!isOpen||epoch!==session||requestId!==gpsRequest)return;
   $("kqGps").disabled=false;
-  const p={lat:pos.coords.latitude,lon:pos.coords.longitude,name:"Mein aktueller Standort"};
+  const p={lat:pos.coords.latitude,lon:pos.coords.longitude,name:window.DARKidsLocalGeocode?.gpsName(pos.coords.latitude,pos.coords.longitude)||"Ort bestätigen",locationSource:"gps",cityApproximate:true};
   if(selectPlace(p,"gps"))message("GPS bestimmt"+(Number.isFinite(pos.coords.accuracy)?" (±"+Math.round(pos.coords.accuracy)+" m)":"")+". Jetzt kannst du den Live-Kompass starten.");
  },err=>{
   if(!isOpen||epoch!==session||requestId!==gpsRequest)return;
