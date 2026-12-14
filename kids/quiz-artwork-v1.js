@@ -55,8 +55,17 @@
     var ix=hash(String(q.id||q.number||q.category||"quiz"))%choices.length;
     return {url:root+files[choices[ix]],position:"50% 50%",family:choices[ix],candidates:choices.map(function(k){return root+files[k]})};
   }
+  // Do not create another Image for every repeated topic/dashboard render.
+  // A failed preload remains retryable; no decoded image objects are retained.
+  var preloaded=new Set();
   function preload(urls){
-    unique(urls||[]).slice(0,4).forEach(function(url){var i=new Image();i.decoding="async";i.src=url});
+    unique(urls||[]).slice(0,4).forEach(function(url){
+      if(preloaded.has(url))return;
+      preloaded.add(url);
+      var i=new Image();i.decoding="async";
+      i.onerror=function(){preloaded.delete(url)};
+      i.src=url;
+    });
   }
   window.KidsQuizArtwork={version:1,files:files,categories:categories,resolve:resolve,preload:preload};
 })();

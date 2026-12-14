@@ -1,0 +1,70 @@
+name: Kids Responsive Subpage QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'kids/**'
+      - '.github/workflows/kids-responsive-subpage-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    # First audit is intentionally restricted to the owner's isolated review lane.
+    if: github.head_ref == 'staging/kids-subpage-geometry-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: ios-compact
+            engine: webkit
+            platform: ios
+            vp: duo-cover-compact,iphone-se,iphone-mini,iphone-standard,iphone-pro-max
+          - id: android-fold
+            engine: chromium
+            platform: android
+            vp: galaxy-s,fold-closed,fold-closed-land,fold-open,fold-open-land
+          - id: ios-tablet
+            engine: webkit
+            platform: ios
+            vp: ipad-mini-port,ipad-mini-land,ipad-air-port,ipad-air-land,ipad-pro-port,ipad-pro-land
+          - id: web
+            engine: chromium
+            platform: web
+            vp: duo-cover-compact,iphone-standard,fold-open,ipad-mini-port,mac
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --ignore-scripts --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Start isolated local site
+        run: |
+          python3 -m http.server 38287 --bind 127.0.0.1 >/tmp/kids-responsive-server.log 2>&1 &
+          for n in {1..20}; do
+            if curl -fsS http://127.0.0.1:38287/kids/start.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Measure and capture responsive pages
+        env:
+          KIDS_BASE: http://127.0.0.1:38287
+          KIDS_QA_ENGINE: ${{ matrix.engine }}
+          KIDS_QA_PLATFORM: ${{ matrix.platform }}
+          KIDS_VP: ${{ matrix.vp }}
+          KIDS_QA_OUT: ${{ runner.temp }}/kids-layout-${{ matrix.id }}
+        run: node kids/tools/kids-layout-suite.mjs
+      - name: Save audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kids-layout-${{ matrix.id }}
+          path: ${{ runner.temp }}/kids-layout-${{ matrix.id }}/
+          retention-days: 7
+          if-no-files-found: warn
