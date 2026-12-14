@@ -409,7 +409,7 @@ document.addEventListener("keydown",e=>{if(!overlay.hidden&&e.key==="Escape")clo
 overlay.querySelector("#kidsSalahGps").addEventListener("click",()=>{
  err.textContent="";
  if(!navigator.geolocation){err.textContent="Standort ist hier nicht verfügbar. Suche bitte deine Stadt.";return;}
- navigator.geolocation.getCurrentPosition(pos=>{
+ (window.DARKidsPermissions?.requestLocation||navigator.geolocation.getCurrentPosition.bind(navigator.geolocation))(pos=>{
   const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Berlin";
   setPlace({lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),tz,name:"Dein Standort"});
   closeSettings();

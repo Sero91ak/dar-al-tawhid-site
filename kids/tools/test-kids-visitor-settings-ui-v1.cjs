@@ -44,3 +44,5 @@ assert.equal(utc("2026-10-18","05:00","Europe/Berlin"),Date.parse("2026-10-18T03
 assert.equal(utc("2026-12-18","05:00","Europe/Berlin"),Date.parse("2026-12-18T04:00:00Z"));
 assert.equal(utc("2026-03-29","05:00","Europe/Berlin"),Date.parse("2026-03-29T03:00:00Z"));
 console.log("PASS: Kids visitor preferences & Qibla UI, distinct test/adult guards, timezone/DST");
+
+require("./test-permissions-onboarding-v1.cjs");

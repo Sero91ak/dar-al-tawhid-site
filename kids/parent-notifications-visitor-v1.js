@@ -292,7 +292,7 @@ function init(){
  });
  $("knQiblaGps").addEventListener("click",()=>{
   if(!navigator.geolocation){message("Standortzugriff nicht verfügbar.");return}
-  navigator.geolocation.getCurrentPosition(pos=>{
+  (window.DARKidsPermissions?.requestLocation||navigator.geolocation.getCurrentPosition.bind(navigator.geolocation))(pos=>{
    selectedCity={name:"Mein Standort",lat:pos.coords.latitude,lon:pos.coords.longitude};
    set(QIBLA,JSON.stringify(selectedCity));heading=null;refreshQibla();
   },()=>message("GPS nicht erlaubt. Bitte eine Stadt suchen."),{enableHighAccuracy:false,timeout:10000,maximumAge:60000});
