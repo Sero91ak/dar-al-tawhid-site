@@ -23,6 +23,7 @@ Keine Zuschreibung darf aus einer bloßen thematischen Ähnlichkeit erzeugt werd
 
 - Qurʾān 4:23 — Abū Hurayrah — Ṣaḥīḥ Muslim, Nr. 1408a; Ṣaḥīḥ al-Buḫārī, Nr. 5109 — ṣaḥīḥ — https://sunnah.com/muslim/16/39
 - Qurʾān 4:114 — Umm Kulthūm bint ʿUqbah — Ṣaḥīḥ al-Buḫārī, Nr. 2692; Ṣaḥīḥ Muslim, Nr. 2605 — ṣaḥīḥ — https://sunnah.com/bukhari/53/3
+- Qurʾān 2:263 — Abū Hurayrah — Ṣaḥīḥ al-Buḫārī, Nr. 2989; Ṣaḥīḥ Muslim, Nr. 1009 — ṣaḥīḥ — https://sunnah.com/bukhari/56/198
 
 ## Hinweis zu Qurʾān 13:28
 
