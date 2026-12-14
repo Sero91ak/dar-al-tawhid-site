@@ -1,7 +1,8 @@
-/* Only the existing native visitor container activates this boot. */
+/* Shared visitor boot for website, PWA, Android and iOS. */
 #kids-visitor-boot{display:none!important}
+#kids-visitor-boot.ktb-storybook,#kids-visitor-boot.ktb-soft-fallback{display:flex!important}
 html.kids-visitor-booting #kids-visitor-boot{display:flex!important}
-/* KIDS VISITOR iOS · illustrated boot, full-bleed on every aspect ratio.
+/* KIDS VISITOR global · illustrated boot, full-bleed on every aspect ratio.
  * Three artworks (phone 9:16, tablet 3:4, wide 16:9) are cover-scaled and centred: no bands, no blur strips, no stretching.
  * The loading bar sits on the painted carpet at art-relative coordinates, clamped to 90vw. */
 html.kids-visitor-booting,html.kids-visitor-booting body{background:#07132d!important;overflow:hidden!important}
@@ -98,5 +99,5 @@ html.kids-visitor-booting body > :not(#kids-visitor-boot):not(script){visibility
 }
 @media (prefers-reduced-motion:reduce){#kids-visitor-boot .ktb-fill{transition:none}#kids-visitor-boot.ktb-soft-fallback.ktb-transition-go{animation-duration:.16s}}
 
-/* The Visitor boot must stay completely absent in ordinary website/PWA and updated native shells. */
+/* Hide the boot outside initial startup and its reveal transition. */
 html:not(.kids-visitor-booting) #kids-visitor-boot:not(.ktb-storybook):not(.ktb-soft-fallback){display:none!important;visibility:hidden!important}

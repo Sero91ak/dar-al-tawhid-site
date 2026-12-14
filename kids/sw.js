@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1494";
+const CACHE_NAME="dar-al-tawhid-kids-v1495";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -16,9 +16,11 @@ const CORE_PRECACHE=[
   "/kids/kids-quran-audio-v1.js?v=1483",
   "/kids/kids-parent-gate-v1.js?v=1484",
   "/kids/datenschutz.html",
-  "/kids/splash-visitor-v1.css?v=20261018-1",
-  "/kids/splash-visitor-v1.js?v=20261018-1",
+  "/kids/splash-visitor-v1.css?v=20261214-global1",
+  "/kids/splash-visitor-v1.js?v=20261214-global1",
   "/kids/assets/kids-splash-20261017-v1.jpg",
+  "/kids/assets/kids-splash-tablet-20261128-v1.jpg",
+  "/kids/assets/kids-splash-wide-20261128-v1.jpg",
   "/kids/kids-birth-month-v1431.js?v=1431",
   "/kids/kids-birth-month-v1431.css?v=1431",
   "/kids/kids-nav-v1421.css?v=1422",
@@ -114,7 +116,7 @@ const CORE_PRECACHE=[
   "/kids/assets/kids-owner-voice/996533039c958c21c976.m4a",
   "/kids/assets/kids-owner-voice/cd31c4ca743ad8173e90.m4a",
   "/kids/data/verified-content.json",
-  "/kids/prophet-stories.css?v=44",
+  "/kids/prophet-stories.css?v=45",
   "/kids/story-policy.js?v=2",
   "/kids/prophet-stories.js?v=45&outrofix=20261017",
   "/kids/mubashshirun-stories.css?v=29",
@@ -275,7 +277,7 @@ const PRECACHE=CORE_PRECACHE.concat([
   "/kids/data/dua-audio.json",
   "/kids/data/owner-voice-audio.json",
   "/kids/quiz-library.css?v=20261026-premium1&artwork=20261204",
-  "/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204",
+  "/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1",
   "/kids/quiz-v4-bridge.js?v=20261013-academy1",
   "/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027",
   "/kids/quiz-v4-approved-player.js?v=20261027-owner-v4",
@@ -502,7 +504,7 @@ self.addEventListener("fetch",function(event){
   if(url.pathname==="/kids/quiz-library.js"||url.pathname==="/kids/quiz-library.css"||url.pathname==="/kids/quiz-artwork-v1.js"){
     // Stable offline fallback for a stale cache-busted HTML entry (iOS PWA).
     var quizFallback=url.pathname==="/kids/quiz-library.js"
-      ?"/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204":url.pathname==="/kids/quiz-library.css"
+      ?"/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1":url.pathname==="/kids/quiz-library.css"
       ?"/kids/quiz-library.css?v=20261026-premium1&artwork=20261204":"/kids/quiz-artwork-v1.js?v=20261204";
     event.respondWith(networkFirst(request,quizFallback));
     return;

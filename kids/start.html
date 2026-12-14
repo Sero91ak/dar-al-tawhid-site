@@ -2,12 +2,13 @@
 <html lang="de">
 <head>
 <meta name="dar-kids-quiz-release" content="v1466-v4-test-webkit-public-qa-locked">
-<!-- KIDS VISITOR iOS only · illustrated boot, same approved TEST artwork -->
-<script id="kids-visitor-boot-guard">(function(){var ua="";try{ua=navigator.userAgent||""}catch(e){}var android=/Android/i.test(ua)||window.DAR_KIDS_ANDROID===true;var active=window.DAR_KIDS_IOS_APP===true||android;window.__DAR_KIDS_VISITOR_SPLASH_ACTIVE__=active;if(active){document.documentElement.classList.add("kids-visitor-booting");setTimeout(function(){if(!window.__KIDS_VISITOR_SPLASH_1__){document.documentElement.classList.remove("kids-visitor-booting");var e=document.getElementById("kids-visitor-boot");if(e)e.remove();}},10000);}})();</script>
+<!-- KIDS VISITOR global · illustrated boot, same approved TEST artwork -->
+<script id="kids-visitor-boot-guard">(function(){var active=true;window.__DAR_KIDS_VISITOR_SPLASH_ACTIVE__=active;if(active){document.documentElement.classList.add("kids-visitor-booting");setTimeout(function(){if(!window.__KIDS_VISITOR_SPLASH_1__){document.documentElement.classList.remove("kids-visitor-booting");var e=document.getElementById("kids-visitor-boot");if(e)e.remove();}},10000);}})();</script>
 <style id="kids-visitor-first-frame">
 html.kids-visitor-booting,html.kids-visitor-booting body{margin:0;background:#07152f!important;overflow:hidden!important;color-scheme:dark}
 html.kids-visitor-booting body>:not(#kids-visitor-boot):not(script){visibility:hidden!important}
 #kids-visitor-boot{display:none!important}
+#kids-visitor-boot.ktb-storybook,#kids-visitor-boot.ktb-soft-fallback{display:flex!important}
 #kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-20261017-v1.jpg");--ktb-ar:.5625;--ktb-bar-top:81.05%;--ktb-bar-w:86%;--ktb-tf:.031;--ktb-pf:.026;--ktb-ph:max(100dvh,calc(100vw / var(--ktb-ar)))}
 @media (min-aspect-ratio:62/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-tablet-20261128-v1.jpg");--ktb-ar:.75;--ktb-bar-top:81.5%;--ktb-bar-w:56%;--ktb-tf:.028;--ktb-pf:.024}}
 @media (min-aspect-ratio:85/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-wide-20261128-v1.jpg");--ktb-ar:1.7778;--ktb-bar-top:85.8%;--ktb-bar-w:34%;--ktb-tf:.024;--ktb-pf:.020}}
@@ -22,8 +23,8 @@ html.kids-visitor-booting #kids-visitor-boot{position:fixed!important;inset:0!im
 #kids-visitor-boot .ktb-recover{display:none}
 </style>
 <link rel="preload" as="image" href="/kids/assets/kids-splash-20261017-v1.jpg">
-<link rel="stylesheet" href="/kids/splash-visitor-v1.css?v=20261128-bleed" media="print" onload="this.media='all'">
-<script defer src="/kids/splash-visitor-v1.js?v=20261018-1"></script>
+<link rel="stylesheet" href="/kids/splash-visitor-v1.css?v=20261214-global1" media="print" onload="this.media='all'">
+<script defer src="/kids/splash-visitor-v1.js?v=20261214-global1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c2636">
@@ -2888,7 +2889,7 @@ html:not([data-view="today"]) .view.active{
 <!-- Launch v174: native/PWA opens directly on the approved mosque background; no obsolete intro overlay or audio. -->
 
 
-<link rel="stylesheet" href="/kids/prophet-stories.css?v=44">
+<link rel="stylesheet" href="/kids/prophet-stories.css?v=45">
 <link rel="stylesheet" href="/kids/mubashshirun-stories.css?v=29">
 <link rel="stylesheet" href="/kids/sahabiyyat-stories.css?v=7">
 <link rel="stylesheet" href="/kids/story-follow-reader.css?v=11">
@@ -7091,7 +7092,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1494",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1495",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
