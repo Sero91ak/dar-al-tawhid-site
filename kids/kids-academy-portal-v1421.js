@@ -139,6 +139,10 @@ function pauseFrame(){
  try{frame?.contentWindow?.postMessage({type:"DAR_KIDS_ACADEMY_PAUSE_V1421"},location.origin)}catch(_){}
 }
 function close(keepNewTab){
+ if(window.DARKidsFocusLearning?.snapshot().locked){
+   try{frame?.contentWindow?.DARKidsAcademyFocusFrame?.openSetup()}catch(_){}
+   return;
+ }
  if(!modal||modal.hidden)return;
  ++openToken;
  academyTextInputFocused=false;
@@ -171,7 +175,10 @@ function init(){
  document.addEventListener("click",function(event){
    if(!modal||modal.hidden||modal.style.pointerEvents==="none")return;
    var button=event.target.closest(".bottom-nav .nav-btn");
-   if(button&& !button.classList.contains("kids-academy-tab"))close(true);
+   if(button&& !button.classList.contains("kids-academy-tab")){
+     if(window.DARKidsFocusLearning?.snapshot().locked){event.preventDefault();event.stopImmediatePropagation();return;}
+     close(true);
+   }
  },true);
  window.addEventListener("message",function(event){
    if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow)return;
@@ -182,6 +189,7 @@ function init(){
      return;
    }
    if(event.data&&event.data.type==="DAR_KIDS_ACADEMY_CLOSE_V1421"){
+     if(window.DARKidsFocusLearning?.snapshot().locked)return;
      var goHome=event.data.goHome===true;
      close(goHome);
      if(goHome)one('.bottom-nav .nav-btn[data-target="today"]')?.click();
