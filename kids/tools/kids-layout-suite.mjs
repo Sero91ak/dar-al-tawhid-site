@@ -355,12 +355,32 @@ for (const vp of VIEWPORTS_RUN) {
           const room = shell.scrollHeight - shell.clientHeight;
           shell.scrollTop = Math.min(120, room);
           const reached = shell.scrollTop;
+          shell.scrollTop = room;
+          const cta = document.querySelector('#duaHubDetail.open #duaHubGerman');
+          const dock = document.querySelector('.app > .bottom-nav');
+          const back = document.querySelector('#duaHubDetail.open .kids-detail-dock-back');
+          const header = document.querySelector('#duaHubDetail.open > .kids-detail-appbar');
+          const ctaRect = cta?.getBoundingClientRect();
+          const backRect = back?.getBoundingClientRect();
+          const headerRect = header?.getBoundingClientRect();
+          const dockTop = dock?.getBoundingClientRect().top ?? shell.getBoundingClientRect().bottom;
+          const headerBottom = headerRect?.bottom ?? 0;
+          const ctaReachable = !!ctaRect && ctaRect.width > 0 && ctaRect.height > 0 &&
+            ctaRect.bottom <= dockTop + 1 && ctaRect.top >= headerBottom - 1;
+          const viewportWidth = document.documentElement.clientWidth;
+          const backInside = !!backRect && backRect.left >= 0 && backRect.right <= viewportWidth + 1;
+          const dockRect = dock?.getBoundingClientRect();
+          const dockCentered = !!dockRect && Math.abs(dockRect.left - (viewportWidth - dockRect.right)) <= 2;
+          const scrollEnd = shell.scrollTop;
           shell.scrollTop = previous;
-          return { overflowY, room, reached };
+          return { overflowY, room, reached, scrollEnd, ctaReachable, backInside, dockCentered };
         });
         const detail = await shot(page, dir, 'dua-detail');
         if (!/^(auto|scroll)$/.test(scroll.overflowY) || (scroll.room > 5 && scroll.reached < 1)) {
           detail.audit.issues.push({ type: 'dua-detail-scroll-locked', ...scroll });
+        }
+        if (!scroll.ctaReachable || !scroll.backInside || !scroll.dockCentered) {
+          detail.audit.issues.push({ type: 'dua-detail-end-or-safe-area', ...scroll });
         }
         rec.pages.dua_detail = detail;
         await page.evaluate(() => {
