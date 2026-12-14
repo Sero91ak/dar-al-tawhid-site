@@ -1,6 +1,14 @@
 package de.daraltawhid.kids
 
 import android.annotation.SuppressLint
+import android.Manifest
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.PackageManager
+import android.os.Build
+import android.webkit.GeolocationPermissions
+import org.json.JSONObject
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -33,6 +41,78 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var errorOverlay: LinearLayout
     private var pendingUrl: String = KidsShell.START_URL
+    private var pendingGeo: Pair<String, GeolocationPermissions.Callback>? = null
+    private val devicePrefs by lazy { getSharedPreferences("kids_device_permissions", MODE_PRIVATE) }
+    private val notifications by lazy { getSystemService(NotificationManager::class.java) }
+    private val notifyChannel = "kids_parent_test"
+    private val geoRequest = 481
+    private val notifyRequest = 482
+
+    private fun trustedKidsPage(): Boolean {
+        val uri = webView.url?.let(Uri::parse) ?: return false
+        return uri.scheme == "https" && KidsShell.isOwnHost(uri) && uri.path.orEmpty().startsWith("/kids/")
+    }
+    private fun notifyAllowed(): Boolean =
+        notifications.areNotificationsEnabled() &&
+        (Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
+
+    private fun replyDevice(message: String = "") {
+        if (!::webView.isInitialized || !trustedKidsPage()) return
+        val status = when {
+            !notifyAllowed() -> "nicht erlaubt"
+            devicePrefs.getBoolean("notifications", false) -> "erlaubt · Prüfmitteilungen aktiv"
+            else -> "System erlaubt · App ausgeschaltet"
+        }
+        val payload = JSONObject().put("notifications", status).put("message", message)
+        webView.evaluateJavascript("window.dispatchEvent(new CustomEvent('dar-kids-device-native',{detail:$payload}))", null)
+    }
+
+    private fun handleDeviceAction(action: String) {
+        when (action) {
+            "status" -> replyDevice()
+            "open-settings" -> try {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            } catch (_: ActivityNotFoundException) { replyDevice("Bitte die Android-App-Einstellungen manuell öffnen.") }
+            "request-notifications" -> {
+                if (notifyAllowed()) {
+                    devicePrefs.edit().putBoolean("notifications", true).apply()
+                    replyDevice("Systemfreigabe erteilt. Fernversand noch nicht verbunden.")
+                } else if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), notifyRequest)
+                } else replyDevice("Bitte Mitteilungen in den Android-App-Einstellungen erlauben.")
+            }
+            "disable-notifications" -> {
+                devicePrefs.edit().putBoolean("notifications", false).apply()
+                notifications.cancel("kids-permission", 481)
+                replyDevice("Prüfmitteilungen ausgeschaltet.")
+            }
+            "test-notifications" -> {
+                if (!notifyAllowed() || !devicePrefs.getBoolean("notifications", false)) {
+                    replyDevice("Mitteilungen zuerst erlauben."); return
+                }
+                notifications.createNotificationChannel(NotificationChannel(notifyChannel, "Kids · Prüfmitteilungen", NotificationManager.IMPORTANCE_DEFAULT))
+                val test = Notification.Builder(this, notifyChannel)
+                    .setSmallIcon(android.R.drawable.ic_dialog_info)
+                    .setContentTitle("TAWḤĪD KIDS")
+                    .setContentText("Deine Prüfmitteilung ist angekommen.")
+                    .setAutoCancel(true).build()
+                notifications.notify("kids-permission", 481, test)
+                replyDevice("Prüfmitteilung an Android übergeben.")
+            }
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == geoRequest) {
+            val p = pendingGeo; pendingGeo = null
+            val allowed = checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            if (p != null) p.second.invoke(p.first, allowed && trustedKidsPage(), false)
+        } else if (requestCode == notifyRequest) {
+            devicePrefs.edit().putBoolean("notifications", notifyAllowed()).apply()
+            replyDevice(if (notifyAllowed()) "Systemfreigabe erteilt." else "Mitteilungen nicht erlaubt.")
+        }
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -64,6 +144,18 @@ class MainActivity : AppCompatActivity() {
         }
         webView.webViewClient = KidsWebViewClient()
         webView.webChromeClient = KidsChromeClient()
+
+        // Origin-scoped device permission bridge, no background location or push provider.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(
+                webView, "DARKidsDeviceSettings",
+                setOf("https://dar-al-tawhid.de", "https://www.dar-al-tawhid.de")
+            ) { _, message, sourceOrigin, isMainFrame, _ ->
+                if (!isMainFrame || sourceOrigin.scheme != "https" || !KidsShell.isOwnHost(sourceOrigin)) return@addWebMessageListener
+                val action = message.data ?: return@addWebMessageListener
+                runOnUiThread { if (trustedKidsPage()) handleDeviceAction(action) }
+            }
+        }
 
         // A narrowly scoped native bridge. Only the trusted HTTPS Kids
         // main frame may request the settings screen; no setting is changed.
@@ -141,6 +233,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         webView.onResume()
+        replyDevice()
     }
 
     override fun onPause() {
@@ -173,6 +266,23 @@ class MainActivity : AppCompatActivity() {
     }
 
     private inner class KidsChromeClient : WebChromeClient() {
+        override fun onGeolocationPermissionsShowPrompt(origin: String, callback: GeolocationPermissions.Callback) {
+            val uri = Uri.parse(origin)
+            if (!trustedKidsPage() || uri.scheme != "https" || !KidsShell.isOwnHost(uri)) {
+                callback.invoke(origin, false, false); return
+            }
+            if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                callback.invoke(origin, true, false); return
+            }
+            if (pendingGeo != null) { callback.invoke(origin, false, false); return }
+            pendingGeo = Pair(origin, callback)
+            requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), geoRequest)
+        }
+
+        override fun onGeolocationPermissionsHidePrompt() {
+            pendingGeo = null
+        }
+
         override fun onCreateWindow(
             view: WebView,
             isDialog: Boolean,

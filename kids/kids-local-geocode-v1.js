@@ -198,7 +198,29 @@ function search(query,count){
   hits.sort(function(a,b){return a.rank-b.rank||a.city.id-b.city.id});
   return hits.slice(0,count||8).map(function(h){var c=h.city;return{id:c.id,name:c.name,country:c.country,country_code:c.country_code,admin1:c.admin1,latitude:c.latitude,longitude:c.longitude,timezone:c.timezone}});
 }
-window.DARKidsLocalGeocode=Object.freeze({search:search,count:CITIES.length});
+/* Offline nearest-city hint, NOT a municipal boundary lookup. Never transmit GPS. */
+function nearest(lat,lon,maxKm){
+ lat=Number(lat);lon=Number(lon);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+ var rad=Math.PI/180,best=null,km=Infinity;
+ for(var c of CITIES){
+  var h=Math.sin((c.latitude-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(c.latitude*rad)*Math.sin((c.longitude-lon)*rad/2)**2;
+  var d=6371*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,h))));
+  if(d<km){km=d;best=c}
+ }
+ if(!best||km>Math.min(15,Math.max(0,Number(maxKm)||8)))return null;
+ return {name:best.name,country:best.country,distanceKm:km,approximate:true};
+}
+function gpsName(lat,lon){
+ var c=nearest(lat,lon,8);
+ return c?"Nähe "+c.name:"Ort bestätigen";
+}
+function isPlaceholder(name){return /^(dein|mein)( aktueller)? standort$|^standort$|^ort bestätigen$/i.test(String(name||"").trim())}
+function normalizePlace(p){
+ if(!p||!isPlaceholder(p.name))return p;
+ return Object.assign({},p,{name:gpsName(p.lat,p.lon),locationSource:"gps",cityApproximate:true});
+}
+window.DARKidsLocalGeocode=Object.freeze({search:search,nearest:nearest,gpsName:gpsName,normalizePlace:normalizePlace,count:CITIES.length});
 var nativeFetch=window.fetch;
 if(typeof nativeFetch==="function"){
   window.fetch=function(input,init){

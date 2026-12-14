@@ -15,6 +15,7 @@ let place=null,days={},lastDay="",fetchTicket=0,lastFetch=0,lastAttempt=0;
 try{place=JSON.parse(localStorage.getItem(STORE)||"null");}catch(_){}
 if(!place||!Number.isFinite(+place.lat)||!Number.isFinite(+place.lon)||!place.tz)place=null;
 try{if(place)new Intl.DateTimeFormat("en-GB",{timeZone:place.tz});}catch(_){place=null;}
+if(place&&window.DARKidsLocalGeocode){const resolved=window.DARKidsLocalGeocode.normalizePlace(place);if(resolved!==place){place=resolved;try{localStorage.setItem(STORE,JSON.stringify(place))}catch(_){}}}
 try{const saved=JSON.parse(localStorage.getItem(CACHE)||"{}");if(saved&&saved.placeKey===placeKey(place)&&saved.days)days=saved.days;}catch(_){}
 const stage=document.createElement("section");
 stage.className="kids-salah-stage";
@@ -406,23 +407,45 @@ let inputTimer=null,searchTicket=0;
 overlay.querySelector("#kidsSalahClose").addEventListener("click",closeSettings);
 overlay.addEventListener("click",e=>{if(e.target===overlay)closeSettings();});
 document.addEventListener("keydown",e=>{if(!overlay.hidden&&e.key==="Escape")closeSettings();});
-overlay.querySelector("#kidsSalahGps").addEventListener("click",()=>{
- err.textContent="";
- if(!navigator.geolocation){err.textContent="Standort ist hier nicht verfügbar. Suche bitte deine Stadt.";return;}
- navigator.geolocation.getCurrentPosition(pos=>{
-  const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Berlin";
-  setPlace({lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),tz,name:"Dein Standort"});
-  closeSettings();
- },()=>{err.textContent="Standort nicht freigegeben. Suche bitte deine Stadt.";},
- {enableHighAccuracy:false,timeout:15000,maximumAge:30*60*1000});
+const gpsButton=overlay.querySelector("#kidsSalahGps");
+let gpsAttempt=0,gpsWatchdog=null;
+function resetGPS(){
+ clearTimeout(gpsWatchdog);gpsWatchdog=null;
+ gpsButton.disabled=false;gpsButton.textContent="Meinen Standort verwenden";
+}
+gpsButton.addEventListener("click",()=>{
+ if(gpsButton.disabled)return;
+ const ticket=++gpsAttempt;
+ err.textContent="Standort wird ermittelt. Bitte erlaube den Zugriff, falls dein Gerät danach fragt.";
+ gpsButton.disabled=true;gpsButton.textContent="Standort wird ermittelt …";
+ const fail=(e)=>{
+  if(ticket!==gpsAttempt)return;
+  ++gpsAttempt;resetGPS();
+  err.textContent=e?.code===1?"Standortzugriff ausgeschaltet oder nicht erlaubt. Bitte unter Eltern → Standort & Benachrichtigungen oder in den Geräteeinstellungen freigeben. Du kannst auch eine Stadt suchen.":"Standort konnte nicht ermittelt werden. Bitte erneut versuchen oder eine Stadt suchen.";
+ };
+ gpsWatchdog=setTimeout(()=>fail({code:3}),22000);
+ try{
+  if(!navigator.geolocation){fail({code:2});return;}
+  const locate=window.DARKidsDevicePermissions?.locate||navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+  locate(pos=>{
+   if(ticket!==gpsAttempt||overlay.hidden)return;
+   const lat=+pos.coords.latitude.toFixed(3),lon=+pos.coords.longitude.toFixed(3);
+   if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){fail({code:2});return;}
+   ++gpsAttempt;resetGPS();
+   const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Berlin";
+   setPlace({lat,lon,tz,name:window.DARKidsLocalGeocode?.gpsName(lat,lon)||"Ort bestätigen",locationSource:"gps",cityApproximate:true,angle:place?.angle||12,asr:place?.asr||1});
+   closeSettings();
+  },fail,{enableHighAccuracy:false,timeout:15000,maximumAge:0});
+ }catch(_){fail({code:2});}
 });
+
 function openSettings(){
  overlay.dataset.gender=document.querySelector(".app")?.dataset.gender||"boy";
  overlay.hidden=false;err.textContent="";results.innerHTML="";
  angle.value=String(place?.angle||12);asr.value=String(place?.asr||1);
  overlay.querySelector("#kidsSalahClose").focus();
 }
-function closeSettings(){overlay.hidden=true;$("#kidsSalahLocation").focus();}
+function closeSettings(){++gpsAttempt;resetGPS();overlay.hidden=true;$("#kidsSalahLocation").focus();}
 overlay.querySelector("#kidsSalahSaveMethod").addEventListener("click",()=>{
  if(!place){err.textContent="Wähle bitte zuerst deinen Gebetsort.";return;}
  setPlace({...place,angle:Number(angle.value),asr:Number(asr.value)});closeSettings();
@@ -458,6 +481,7 @@ async function searchCity(query){
 }
 function placeKey(p){return p?[p.lat,p.lon,p.tz,p.angle||12,p.asr||1].join("|"):"";}
 function setPlace(p){
+ p=window.DARKidsLocalGeocode?.normalizePlace(p)||p;
  const changed=placeKey(place)!==placeKey(p);
  place=p;
  try{localStorage.setItem(STORE,JSON.stringify(p));}catch(_){}
@@ -469,7 +493,7 @@ function setPlace(p){
 /* KIDS_PRAYER_V1: the parent area can change the place; the home screen follows. */
 window.addEventListener("dar-kids-prayer-place-set",e=>{
  const p=e&&e.detail;
- if(p&&Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)&&p.tz&&placeKey(p)!==placeKey(place))setPlace(p);
+ if(p&&Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)&&p.tz&&(placeKey(p)!==placeKey(place)||p.name!==place?.name))setPlace(p);
 });
 function dateInZone(date,tz){
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);

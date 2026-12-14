@@ -220,10 +220,10 @@ function requestGps(){
  if(!navigator.geolocation){message("GPS nicht verfügbar. Bitte Stadt suchen.");return}
  message("Dein Standort wird gesucht …");
  $("kqGps").disabled=true;
- navigator.geolocation.getCurrentPosition(pos=>{
+ (window.DARKidsDevicePermissions?.locate||navigator.geolocation.getCurrentPosition.bind(navigator.geolocation))(pos=>{
   if(!isOpen||epoch!==session||requestId!==gpsRequest)return;
   $("kqGps").disabled=false;
-  const p={lat:pos.coords.latitude,lon:pos.coords.longitude,name:"Mein aktueller Standort"};
+  const p={lat:pos.coords.latitude,lon:pos.coords.longitude,name:window.DARKidsLocalGeocode?.gpsName(pos.coords.latitude,pos.coords.longitude)||"Ort bestätigen",locationSource:"gps",cityApproximate:true};
   if(selectPlace(p,"gps"))message("GPS bestimmt"+(Number.isFinite(pos.coords.accuracy)?" (±"+Math.round(pos.coords.accuracy)+" m)":"")+". Jetzt kannst du den Live-Kompass starten.");
  },err=>{
   if(!isOpen||epoch!==session||requestId!==gpsRequest)return;

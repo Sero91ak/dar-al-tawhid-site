@@ -40,7 +40,7 @@ function readPlace(){
   if(p&&isFinite(+p.lat)&&isFinite(+p.lon)&&p.tz)return p}catch(e){}
  return state.place&&isFinite(+state.place.lat)?state.place:null;
 }
-function placeName(p){return p?(String(p.name||"Dein Ort").split(",")[0].trim()||"Dein Ort"):"Noch kein Ort gewählt"}
+function placeName(p){p=window.DARKidsLocalGeocode?.normalizePlace(p)||p;return p?(String(p.name||"Dein Ort").split(",")[0].trim()||"Dein Ort"):"Noch kein Ort gewählt"}
 function permText(){
  switch(state.permission){
   case "granted":case "provisional":case "ephemeral":return "Mitteilungen sind auf diesem Gerät erlaubt.";
@@ -220,9 +220,9 @@ function build(){
  gps.addEventListener("click",function(){
   if(!navigator.geolocation){say("Standort ist hier nicht verfügbar. Bitte sucht eine Stadt.");return}
   say("Standort wird bestimmt …");
-  navigator.geolocation.getCurrentPosition(function(pos){
+  (window.DARKidsDevicePermissions?.locate||navigator.geolocation.getCurrentPosition.bind(navigator.geolocation))(function(pos){
    var tz="Europe/Berlin";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
-   setPlace({lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),tz:tz,name:"Dein Standort"});say("Ort gespeichert.");
+   setPlace({lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),tz:tz,name:window.DARKidsLocalGeocode?.gpsName(pos.coords.latitude,pos.coords.longitude)||"Ort bestätigen",locationSource:"gps",cityApproximate:true});say("Ort gespeichert.");
   },function(){say("Standort nicht freigegeben. Bitte sucht eine Stadt.")},{enableHighAccuracy:false,timeout:15000,maximumAge:30*60*1000});
  });
  q.addEventListener("input",function(){
