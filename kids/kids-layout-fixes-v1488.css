@@ -870,3 +870,82 @@ html:root.duahub-detail-open body .app > .shell{overflow-y:auto!important;overfl
     margin-inline:0!important;
   }
 }
+
+/* KIDS_GLOBAL_SCROLL_REACHABILITY_20261214
+   All main tabs use one layout scrollport, independent of orientation.
+   Symmetric safe gutters also make legacy centered full-bleed formulas safe.
+   No changes to player state, imagery, themes, or navigation destinations. */
+html:root body .app > .shell,
+html:root[data-view] body .app > .shell {
+  --kids-edge-l:max(clamp(10px,2vw,24px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --kids-edge-r:var(--kids-edge-l);
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  scroll-padding-bottom:var(--kids-dock-scroll-clearance,calc(112px + env(safe-area-inset-bottom,0px)))!important;
+}
+/* Real in-flow content must contribute to shell.scrollHeight. The single
+   measured dock reserve belongs to .shell, not to an arbitrary reader. */
+html:root body .app > .shell > .view.active {
+  height:auto!important;min-height:0!important;max-height:none!important;
+}
+html:root body .app > .shell > #view-dua.view.active:has(#duaHubDetail.open),
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open {
+  position:relative!important;
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin-inline:0!important;padding-bottom:0!important;
+  overflow:visible!important;
+}
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open > .duahub-detail-scroll {
+  box-sizing:border-box!important;
+  width:calc(100% + var(--kids-edge-l) + var(--kids-edge-r))!important;
+  min-width:0!important;max-width:none!important;
+  margin-left:calc(-1 * var(--kids-edge-l))!important;
+  margin-right:calc(-1 * var(--kids-edge-r))!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;flex:0 0 auto!important;
+}
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open .duahub-textcard {
+  flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  justify-content:flex-start!important;overflow:visible!important;
+}
+/* Header backgrounds bleed to the shell edges; back buttons and copy
+   stay inside the safe area. Do not apply a second viewport-relative shift. */
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open > .kids-detail-appbar,
+html:root body .app > .shell > .view.active.kids-detail-page > .kids-detail-appbar,
+html:root body .app > .shell > .view.active.kids-detail-page > .kids-detail-hero {
+  box-sizing:border-box!important;
+  width:calc(100% + var(--kids-edge-l) + var(--kids-edge-r))!important;
+  min-width:0!important;max-width:none!important;
+  margin-left:calc(-1 * var(--kids-edge-l))!important;
+  margin-right:calc(-1 * var(--kids-edge-r))!important;
+}
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open > .kids-detail-appbar,
+html:root body .app > .shell > .view.active.kids-detail-page > .kids-detail-appbar {
+  padding-left:max(12px,env(safe-area-inset-left,0px))!important;
+  padding-right:max(12px,env(safe-area-inset-right,0px))!important;
+}
+html:root body > .kids-detail-appbar.kids-portal-appbar {
+  box-sizing:border-box!important;
+  left:0!important;right:0!important;width:auto!important;min-width:0!important;max-width:none!important;
+  margin-inline:0!important;
+}
+html:root body .app > .bottom-nav,
+html:root[data-view] body .app > .bottom-nav {
+  --kids-dock-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  left:var(--kids-dock-side)!important;right:var(--kids-dock-side)!important;
+  inset-inline:var(--kids-dock-side)!important;
+  width:auto!important;max-width:none!important;margin-inline:0!important;transform:none!important;
+}
+/* Height, not device name, determines the landscape layout. Compact the
+   decorative stage before text; allow scrolling rather than truncation. */
+@media (orientation:landscape) and (max-height:900px) {
+  html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open .duahub-detail-hero {
+    height:auto!important;min-height:clamp(96px,22dvh,180px)!important;
+    max-height:none!important;aspect-ratio:auto!important;
+  }
+  html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open .duahub-detail-hero #duaHubDetailTitle {
+    font-size:clamp(23px,4.6dvh,36px)!important;
+  }
+}
