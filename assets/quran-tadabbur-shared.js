@@ -162,6 +162,7 @@
           generation: entry.generation,
           category: entry.relation || entry.generation || "Tadabbur",
           text: entry.text,
+          originalText: entry.originalText || "",
           source: entry.source,
           grading: entry.grading,
           note: entry.note || "",
@@ -228,6 +229,7 @@
         return '<article class="quran-athar-card">' +
           '<div class="quran-athar-card-head"><h4>' + escapeHtml(item.person || item.name || "Überlieferung") + '</h4>' +
           '<span class="quran-athar-badge">' + escapeHtml(item.generation || item.category || "Tadabbur") + '</span></div>' +
+          (item.originalText ? '<p class="quran-athar-text quran-athar-original" dir="rtl" lang="ar">' + escapeHtml(item.originalText) + '</p>' : '') +
           '<p class="quran-athar-text">' + escapeHtml(item.text || "") + '</p>' +
           '<div class="quran-athar-source"><b>Quelle:</b> ' + source +
           (item.grading ? '<span class="quran-athar-note">Einstufung: ' + escapeHtml(item.grading) + '</span>' : '') +

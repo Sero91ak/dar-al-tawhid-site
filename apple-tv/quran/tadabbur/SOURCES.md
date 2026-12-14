@@ -21,6 +21,9 @@ Keine Zuschreibung darf aus einer bloßen thematischen Ähnlichkeit erzeugt werd
 - Qurʾān 49:10 — ʿAbdullāh ibn ʿUmar — Ṣaḥīḥ al-Buḫārī, Nr. 2442 — ṣaḥīḥ — https://dorar.net/h/jlxZZOdn
 - Qurʾān 49:12 — Abū Hurayrah — Ṣaḥīḥ al-Buḫārī, Nr. 6064 — ṣaḥīḥ — https://dorar.net/h/ILVJp7NB
 
+- Qurʾān 4:23 — Abū Hurayrah — Ṣaḥīḥ Muslim, Nr. 1408a; Ṣaḥīḥ al-Buḫārī, Nr. 5109 — ṣaḥīḥ — https://sunnah.com/muslim/16/39
+- Qurʾān 4:114 — Umm Kulthūm bint ʿUqbah — Ṣaḥīḥ al-Buḫārī, Nr. 2692; Ṣaḥīḥ Muslim, Nr. 2605 — ṣaḥīḥ — https://sunnah.com/bukhari/53/3
+
 ## Hinweis zu Qurʾān 13:28
 
 Die Formulierung „Das Herz findet seine Ruhe im Gedenken an Allah“ wird nicht als direktes Muǧāhid-Zitat gespeichert. In Tafsīr aṭ-Ṭabarī ist von Muǧāhid zu diesem Vers ein anderer Wortlaut überliefert. Für die konkrete Aussage über Sakīnah beim Gedenken wird deshalb der authentische Ḥadīṯ aus Ṣaḥīḥ Muslim Nr. 2700 verwendet.
