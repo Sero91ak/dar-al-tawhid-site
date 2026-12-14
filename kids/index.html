@@ -5326,6 +5326,7 @@ function openDailyDua(){
 }
 function stopDuaAudio(){
   duaAudioPlaying=false;
+  duaAudio.onended=null;duaAudio.onerror=null;
   try{duaAudio.pause()}catch(e){}
   try{duaAudio.removeAttribute("src");duaAudio.load()}catch(e2){}
   try{if(window.DARKidsOwnerVoice)window.DARKidsOwnerVoice.stop()}catch(e3){}
@@ -6188,6 +6189,7 @@ function renderQuizProgress(){
   }).join("");
 }
 function renderQuizQuestion(){
+  window.DARKidsLearningAudio?.stopQuiz();
   if(currentQuizIndex>=currentQuiz.length){(window.renderQuizFinish||renderQuizFinish)();return}
   renderKidsQuizAgePicker();
   saveKidsQuizSession();
@@ -6262,8 +6264,13 @@ function renderQuizQuestion(){
     window.DARKidsTermLearning?.stop?.();
     currentQuizIndex++;renderQuizQuestion();
   });
+  var questionNode=document.getElementById("quizQuestion");
+  var audioEpoch=window.DARKidsLearningAudio?.quizEpoch();
   setTimeout(function(){
-    if(currentQuiz[currentQuizIndex]!==q)return;
+    if(currentQuiz[currentQuizIndex]!==q||quizLocked||!document.getElementById("quizModal").classList.contains("open")||
+       document.getElementById("quizQuestion")!==questionNode||
+       (window.DARKidsLearningAudio&&window.DARKidsLearningAudio.quizEpoch()!==audioEpoch))return;
+    if(document.getElementById("quizModal").classList.contains("quiz-dashboard-mode")||document.getElementById("quizModal").classList.contains("quiz-library-mode"))return;
     refreshQuizListenState();
     quizSpeak(quizPrompt(q),{quizPrompt:true,source:"kids-quiz-question",quizId:q.id,quizQuestion:q,quizPart:"question"});
   },250);
@@ -6350,6 +6357,7 @@ function chooseQuizAnswer(index,button){
     function questionStillOpen(){
       var modal=document.getElementById("quizModal");
       return !!(modal&&modal.classList.contains("open")&&
+        !modal.classList.contains("quiz-dashboard-mode")&&!modal.classList.contains("quiz-library-mode")&&
         currentQuizIndex===answeredIndex&&currentQuiz[currentQuizIndex]===answeredQuestion);
     }
     // Keep term explanations visually available, but do not autoplay
@@ -7051,7 +7059,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
 </script>
 
 <script src="/kids/content-studio-feed.js?v=studio9"></script>
-<script src="/kids/owner-voice.js?v=20261210-t72-audio"></script>
+<script src="/kids/owner-voice.js?v=20261210-t72-audio&audioexit=20261214-v1"></script>
 <script src="/kids/dua-word-meanings-v1.js?v=2"></script>
 <script src="/kids/dua-phonetic-alignment-v1.js?v=1"></script>
 <script src="/kids/dua-smart-learn.js?v=1312"></script>
@@ -7092,7 +7100,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1498",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1499",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8133,7 +8141,7 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/deen-lessons.js?v=14"></script>
 <script src="/kids/global-story-glow-v1216.js?v=1218-calm"></script>
 <script src="/kids/term-learning.js?v=1"></script>
-<script src="/kids/dua-hub-v1219.js?v=1422" data-kids-dua-hub="1259"></script>
+<script src="/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1" data-kids-dua-hub="1259"></script>
 <script src="/kids/story-hub.js?v=29"></script>
 <script src="/kids/kids-age-typography.js?v=3"></script>
 <script src="/kids/quiz-v4-bridge.js?v=20261013-academy1"></script>
@@ -8141,7 +8149,7 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/quiz-v4-test-preview.js?v=20261026-audition1&recovery=20261027-v1&listen=20261027-v2&playback=20261027-v4"></script>
 <script>window.DARKidsQuizV4Approved&&window.DARKidsQuizV4Approved.load();</script>
 <script src="/kids/quiz-artwork-v1.js?v=20261204"></script>
-<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2"></script>
+<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v1"></script>
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full" data-kids-section-heroes-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1148" data-kids-stories-home-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1138.css?v=1152" data-kids-stories-home-polish="1">
@@ -11884,7 +11892,7 @@ html body :is(
 <link rel="stylesheet" href="/kids/kids-nav-v1421.css?v=1422" data-kids-navigation-contract="v1421">
 <link rel="stylesheet" href="/kids/kids-academy-girl-seam-v1421.css?v=1422" data-kids-girl-account-portal="v1421">
 <link rel="stylesheet" href="/kids/kids-motion-v1422.css?v=1422" data-kids-motion="v1422">
-<script defer src="/kids/kids-academy-portal-v1421.js?v=1428-dock"></script>
+<script defer src="/kids/kids-academy-portal-v1421.js?v=1428-dock&audioexit=20261214-v1"></script>
 <style id="kids-home-priority-and-card-width-v1424">
 /* Home-first academy spotlight. The previous story resume stays in the DOM
    for the existing story resume logic but is not presented on the homepage. */
@@ -12228,6 +12236,88 @@ html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secon
   var observer=new MutationObserver(sync);
   observer.observe(modal,{attributes:true,attributeFilter:["class"]});
   observer.observe(body,{childList:true});
+  sync();
+})();
+</script>
+
+<script id="kids-learning-audio-lifecycle-v1">
+/* Only learning surfaces own this cancellation boundary. Story/album players
+   deliberately retain their own background playback contract. */
+(function(){
+  "use strict";
+  var epoch=0;
+  function call(fn){try{if(typeof fn==="function")fn()}catch(_){}}
+  function stopQuiz(){
+    epoch++;
+    call(function(){window.DARKidsQuizV4Approved?.stop?.()});
+    call(function(){window.DARKidsTermLearning?.stop?.()});
+  }
+  function stopVoice(){
+    call(function(){window.DARKidsOwnerVoice?.stop?.()});
+    call(function(){window.speechSynthesis?.cancel?.()});
+    call(function(){window.DARKidsTermLearning?.stop?.()});
+  }
+  function stopDua(){
+    call(function(){window.DARKidsDuaHub?.stop?.()});
+    call(function(){window.DARDuaSmartLearn?.stop?.()});
+    call(function(){if(typeof stopDuaAudio==="function")stopDuaAudio()});
+  }
+  function stopRecitation(){
+    call(function(){if(typeof stopQuran==="function")stopQuran()});
+    call(function(){if(typeof releaseMicStream==="function")releaseMicStream()});
+  }
+  function open(id,cls){var el=document.getElementById(id);return !!(el&&el.classList.contains(cls||"open"))}
+  function quizVisible(){return open("quizModal")&&!document.hidden}
+  var player=window.DARKidsQuizV4Approved;
+  if(player&&typeof player.play==="function"){
+    var play=player.play;
+    player.play=function(q,part,opts){
+      if(!quizVisible()||document.getElementById("quizModal").classList.contains("quiz-dashboard-mode"))return false;
+      return play.call(this,q,part,opts);
+    };
+  }
+  var speak=window.quizSpeak;
+  if(typeof speak==="function")window.quizSpeak=function(text,opts){
+    if(opts&&(opts.quizId||/^kids-quiz/.test(String(opts.source||"")))&&!quizVisible())return false;
+    return speak.apply(this,arguments);
+  };
+  window.DARKidsLearningAudio=Object.freeze({stopQuiz:stopQuiz,quizEpoch:function(){return epoch}});
+  var surfaces=[
+    ["quizModal","open",stopQuiz],
+    ["knowledgeModal","open",stopVoice],
+    ["duaModal","open",stopDua],
+    ["view-dua","active",stopDua],
+    ["duaHubDetail","open",stopDua],
+    ["duaSmartLearn","open",function(){call(function(){window.DARDuaSmartLearn?.stop?.()})}],
+    ["quranModal","open",stopRecitation],
+    ["fullQuranModal","open",stopRecitation]
+  ];
+  var states=new Map(),observer=typeof MutationObserver==="function"?new MutationObserver(sync):null;
+  function sync(){
+    surfaces.forEach(function(s){
+      var el=document.getElementById(s[0]);if(!el)return;
+      var prev=states.get(s[0]),next=el.classList.contains(s[1]);
+      if(!prev||prev.el!==el){if(observer)observer.observe(el,{attributes:true,attributeFilter:["class"]})}
+      else if(prev.active&&!next)s[2]();
+      states.set(s[0],{el:el,active:next});
+    });
+  }
+  // Existing surface nodes only; lazy Du'a nodes are discovered on navigation,
+  // not by a global subtree observer or polling timer.
+  function afterNav(){queueMicrotask(sync)}
+  document.addEventListener("click",afterNav,true);
+  document.addEventListener("pointerup",afterNav,true);
+  if(observer)observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-view","class"]});
+  function stopVisible(){
+    surfaces.forEach(function(s){if(open(s[0],s[1]))s[2]()});
+    if(open("kidsAcademyPortal","is-open")){
+      var frame=document.getElementById("kidsAcademyPortalFrame");
+      call(function(){frame?.contentWindow?.stopAll?.()});
+      call(function(){frame?.contentWindow?.postMessage({type:"DAR_KIDS_ACADEMY_PAUSE_V1421"},location.origin)});
+    }
+  }
+  window.addEventListener("pagehide",stopVisible);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stopVisible();else sync()});
   sync();
 })();
 </script>

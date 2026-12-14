@@ -267,6 +267,8 @@
   // Serhat master clips from the public manifest; private review clips stay hidden.
   // No old text-keyed Quiz/Flash catalog. Only exact V4 ID+part audio.
   function localQuizApprovedAudioText(){return "";}
+  function stopQuizAudio(){window.DARKidsLearningAudio?.stopQuiz();clearTimeout(searchTimer);clearTimeout(voiceRefreshTimer);}
+  function quizOpen(){var m=byId("quizModal");return !!(m&&m.classList.contains("open"));}
   function localQuizPlay(q,part,options){
     options=options||{};
     var v4=window.DARKidsQuizV4Approved;
@@ -319,6 +321,7 @@
     }
   });
   function renderLocalQuizQuestion(){
+    stopQuizAudio();
     var body=byId("quizBody"),progress=byId("quizProgress");
     if(!body)return;
     var q=localRound[localIndex];
@@ -444,11 +447,13 @@
     renderLocalQuizQuestion();
   }
   function startRound(cat,roundMode){
+    stopQuizAudio();
     if(!canonicalItems().length){
       showDashboard();
+      var requestEpoch=window.DARKidsLearningAudio?.quizEpoch();
       ensureQuizData().then(function(ok){
         var modal=byId("quizModal");
-        if(ok&&modal&&modal.classList.contains("open"))startRound(cat,roundMode);
+        if(ok&&modal&&modal.classList.contains("open")&&mode==="dashboard"&&window.DARKidsLearningAudio?.quizEpoch()===requestEpoch)startRound(cat,roundMode);
       });
       return;
     }
@@ -595,6 +600,7 @@
     modal.setAttribute("data-quiz-persona",value==="girl"?"girl":value==="boy"?"boy":"neutral");
   }
   function showDashboard(){
+    stopQuizAudio();
     ensureUi();
     mode="dashboard";directQuestion=false;category="all";updateModeButtons();
     var modal=byId("quizModal");
@@ -669,6 +675,7 @@
   function closeKidsQuiz(){
     var modal=byId("quizModal");
     if(!modal)return false;
+    stopQuizAudio();
     modal.classList.remove("open","quiz-dashboard-mode","quiz-library-mode","quiz-round-mode");
     modal.setAttribute("aria-hidden","true");
     modal.removeAttribute("aria-modal");
@@ -782,7 +789,7 @@
   }
   function scheduleVoiceRefresh(){
     clearTimeout(voiceRefreshTimer);
-    voiceRefreshTimer=setTimeout(function(){if(mode==="library"&&!directQuestion)renderList()},650);
+    voiceRefreshTimer=setTimeout(function(){if(quizOpen()&&mode==="library"&&!directQuestion)renderList()},650);
   }
   function renderList(){
     var list=byId("quizLibraryList"),meta=byId("quizLibraryResultCount"),more=byId("quizLibraryMore"),hint=byId("quizLibraryMetaHint");if(!list)return;
@@ -846,6 +853,7 @@
     }
   }
   function renderLibrary(){
+    if(mode!=="library"||directQuestion)stopQuizAudio();
     ensureUi();var keepLimit=mode==="library";mode="library";directQuestion=false;if(!keepLimit)visibleLimit=PAGE_SIZE;updateModeButtons();
     var modal=byId("quizModal"),panel=byId("quizLibraryPanel"),back=byId("quizLibraryBack");
     if(modal){syncPremiumGender(modal);modal.classList.add("quiz-library-mode");modal.classList.remove("quiz-dashboard-mode","quiz-round-mode");modal.setAttribute("data-quiz-band",bandId())}
@@ -856,8 +864,9 @@
     var label=byId("quizAgeLabel");if(label)label.textContent=ageLabel()+" · alle Fragen";
     if(panel)panel.scrollTop=0;
   }
-  function showLibrary(){renderLibrary()}
+  function showLibrary(){stopQuizAudio();renderLibrary()}
   function openQuestion(q){
+    stopQuizAudio();
     mode="library";directQuestion=true;updateModeButtons();
     try{localStorage.removeItem("kids.quiz.session.v1")}catch(_){}
     var modal=byId("quizModal"),panel=byId("quizLibraryPanel"),back=byId("quizLibraryBack");

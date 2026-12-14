@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1498";
+const CACHE_NAME="dar-al-tawhid-kids-v1499";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -27,7 +27,7 @@ const CORE_PRECACHE=[
   "/kids/kids-motion-v1422.css?v=1422",
   "/kids/kids-girl-palette-authority-v1427.css?v=1428",
   "/kids/kids-academy-girl-seam-v1421.css?v=1422",
-  "/kids/kids-academy-portal-v1421.js?v=1428-dock",
+  "/kids/kids-academy-portal-v1421.js?v=1428-dock&audioexit=20261214-v1",
   "/kids/assets/kids-icons/learning-book-3d-v1422.png?v=1422",
   "/kids/assets/kids-icons/dua-real-v12.png?v=1421",
   "/kids/kids-ui-contract-v1420.css?v=1425",
@@ -182,7 +182,7 @@ const CORE_PRECACHE=[
   "/kids/assets/kids-term-audio/shayatin-basic-61c60d5712f6.m4a",
   "/kids/assets/kids-term-audio/shayatin-deep-88325399338e.m4a",
     // KIDS_TERM_AUDIO_PRECACHE_END
-  "/kids/dua-hub-v1219.js?v=1422",
+  "/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1",
   "/kids/assets/profile-avatars/boy-kufi-v1235.svg",
   "/kids/assets/profile-avatars/girl-hijab-pink-v1235.svg",
   "/kids/assets/dua-premium/hero-v1222.jpg?v=1233",
@@ -225,7 +225,7 @@ const CORE_PRECACHE=[
   "/kids/kids-touch-rail.css?v=17",
   "/kids/kids-card-interaction.js?v=7",
   "/kids/kids-age-typography.js?v=3",
-  "/kids/owner-voice.js?v=20261210-t72-audio",
+  "/kids/owner-voice.js?v=20261210-t72-audio&audioexit=20261214-v1",
   "/kids/dua-smart-learn.css?v=1261",
   "/kids/dua-layout-v1259.css?v=1311",
   "/kids/dua-learn-cinema-v1261.css?v=1261",
@@ -278,7 +278,7 @@ const PRECACHE=CORE_PRECACHE.concat([
   "/kids/data/dua-audio.json",
   "/kids/data/owner-voice-audio.json",
   "/kids/quiz-library.css?v=20261026-premium1&artwork=20261204",
-  "/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2",
+  "/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v1",
   "/kids/quiz-v4-bridge.js?v=20261013-academy1",
   "/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027",
   "/kids/quiz-v4-approved-player.js?v=20261027-owner-v4",
@@ -331,13 +331,13 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/global-detail-dock-v1247.css?v=1428",
   "/kids/global-detail-dock-v1247.js?v=1428",
   "/kids/kids-ui-contract-v1420.css?v=1425",
-  "/kids/kids-academy-portal-v1421.js?v=1428-dock",
+  "/kids/kids-academy-portal-v1421.js?v=1428-dock&audioexit=20261214-v1",
   "/kids/kids-academy-girl-seam-v1421.css?v=1422",
   "/kids/kids-nav-v1421.css?v=1422",
   "/kids/start",
   "/kids/start.html",
   "/kids/index.html",
-  "/kids/dua-hub-v1219.js?v=1422",
+  "/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1",
   "/kids/dua-hub-v1219.css?v=1278",
   "/kids/assets/profile-avatars/boy-kufi-v1235.svg",
   "/kids/assets/profile-avatars/girl-hijab-pink-v1235.svg",
@@ -386,7 +386,7 @@ const KIDS_BOOT_PRECACHE=[
 "/kids/akademie/curriculum-v28.js?v=20261012-28",
   "/kids/akademie/curriculum-v29.js?v=20261012-29",
   "/kids/akademie/school-progress-v11.js?v=20261012-31",
-  "/kids/owner-voice.js?v=20261210-t72-audio",
+  "/kids/owner-voice.js?v=20261210-t72-audio&audioexit=20261214-v1",
   "/kids/data/academy-audio.json?v=20261210-t72-audio"
 ];
 
@@ -505,7 +505,7 @@ self.addEventListener("fetch",function(event){
   if(url.pathname==="/kids/quiz-library.js"||url.pathname==="/kids/quiz-library.css"||url.pathname==="/kids/quiz-artwork-v1.js"){
     // Stable offline fallback for a stale cache-busted HTML entry (iOS PWA).
     var quizFallback=url.pathname==="/kids/quiz-library.js"
-      ?"/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2":url.pathname==="/kids/quiz-library.css"
+      ?"/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v1":url.pathname==="/kids/quiz-library.css"
       ?"/kids/quiz-library.css?v=20261026-premium1&artwork=20261204":"/kids/quiz-artwork-v1.js?v=20261204";
     event.respondWith(networkFirst(request,quizFallback));
     return;
@@ -719,7 +719,7 @@ const KIDS_OFFLINE_SEEDS=[
   "/kids/akademie/curriculum-v28.js?v=20261012-28",
   "/kids/akademie/curriculum-v29.js?v=20261012-29",
   "/kids/akademie/school-progress-v11.js?v=20261012-31",
-  "/kids/owner-voice.js?v=20261210-t72-audio",
+  "/kids/owner-voice.js?v=20261210-t72-audio&audioexit=20261214-v1",
   "/kids/data/academy-audio.json?v=20261210-t72-audio",
   "/kids/data/owner-voice-audio.json?v=2",
   "/kids/data/dua-audio.json?v=8",

@@ -675,7 +675,9 @@
     }
   }
 
+  let audioExitEpoch=0;
   function stopAudio() {
+    audioExitEpoch++;
     try { window.DARKidsTermLearning?.stop?.(); } catch (_) {}
     try {
       if (window.DARDuaSmartLearn?.stop) window.DARDuaSmartLearn.stop();
@@ -684,7 +686,7 @@
       if (window.DARKidsOwnerVoice?.stop) window.DARKidsOwnerVoice.stop();
     } catch (_) {}
     if (fallbackAudio) {
-      try { fallbackAudio.pause(); fallbackAudio.src = ""; } catch (_) {}
+      try { fallbackAudio.onended=null;fallbackAudio.onerror=null;fallbackAudio.pause();fallbackAudio.removeAttribute("src");fallbackAudio.load(); } catch (_) {}
       fallbackAudio = null;
     }
     qa(".duahub-listen.is-playing").forEach(el => el.classList.remove("is-playing"));
@@ -713,9 +715,11 @@
     const button = q("#duaHubListen");
     button?.classList.add("is-playing");
     setLast(d.id);
+    const requestEpoch=audioExitEpoch;
     const smart = window.DARDuaSmartLearn;
     if (smart && typeof smart.playPreview === "function") {
       const fallback = () => {
+        if(requestEpoch!==audioExitEpoch||detailItem!==d||!q("#view-dua")?.classList.contains("active")||!q("#duaHubDetail")?.classList.contains("open"))return;
         if (d.audioArabicUrl) {
           fallbackAudio = new Audio(String(d.audioArabicUrl));
           fallbackAudio.playsInline = true;
@@ -749,7 +753,8 @@
     stopAudio();
     const text = String(d.audioGermanText || ((d.childPrompt || "") + " " + (d.meaning || ""))).replace(/\s+/g, " ").trim();
     const glossary = window.DARKidsTermLearning;
-    const isCurrent = () => detailItem === d && !!q("#duaHubDetail")?.classList.contains("open");
+    const requestEpoch=audioExitEpoch;
+    const isCurrent = () => requestEpoch===audioExitEpoch&&detailItem === d && !!q("#view-dua")?.classList.contains("active")&&!!q("#duaHubDetail")?.classList.contains("open");
     const explainTerms = () => {
       if (!isCurrent() || !glossary?.playFor) return;
       glossary.playFor(
@@ -997,6 +1002,7 @@
         if (d) { activate(); openDetail(d); }
       },
       closeDetail,
+      stop:stopAudio,
       refresh: () => { renderChips(); renderLibrary(); renderResume(); enhanceProfileCard(); }
     });
   }

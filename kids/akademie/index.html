@@ -4397,7 +4397,7 @@ function prepareOwnerVoice(){
  window.__academyOwnerVoiceRequested=true;
  window.__academyOwnerVoicePromise=new Promise(resolve=>{
   const script=document.createElement("script");
-  script.src="/kids/owner-voice.js?v=academy-arabic-terms-20261127";script.async=true;
+  script.src="/kids/owner-voice.js?v=academy-arabic-terms-20261127&audioexit=20261214-v1";script.async=true;
   script.onload=()=>resolve(window.DARKidsOwnerVoice||null);
   script.onerror=()=>{
    window.__academyOwnerVoiceRequested=false;
@@ -4615,6 +4615,7 @@ function returnToKids(goHome=false){
  }else location.assign("/kids/");
 }
 function academyNavBack(){
+ stopAll();
  if(!$("#lessonMain").hidden){
   const key=academyOverviewScroll.subjectKey;
   if(key&&SUBJECTS[key]){
@@ -4965,6 +4966,7 @@ function academyDisplayChoices(q,index,lessonScope=""){
  return original.slice(start).concat(original.slice(0,start));
 }
 function showQuestion(){
+ stopAll();
  const q=questions()[qIndex];if(!q){finish();return}
  choice=null;answered=false;attempts=0;$("#retryChoice").hidden=true;
  $("#questionIndex").textContent="Frage "+(qIndex+1)+" von "+questions().length;

@@ -90,6 +90,7 @@ function create(){
  frame.setAttribute("allow","microphone; autoplay");
  frame.addEventListener("load",function(){
    ready=true;
+   if(modal.hidden||modal.style.pointerEvents==="none")pauseFrame();
    measure();
    requestAnimationFrame(function(){if(modal)modal.classList.add("is-ready")});
  });
@@ -132,11 +133,15 @@ function open(event){
    try{frame.contentWindow.postMessage({type:"DAR_KIDS_ACADEMY_RESUME_V1421"},location.origin)}catch(_){}
  }
 }
+function pauseFrame(){
+ try{frame?.contentWindow?.stopAll?.()}catch(_){}
+ try{frame?.contentWindow?.postMessage({type:"DAR_KIDS_ACADEMY_PAUSE_V1421"},location.origin)}catch(_){}
+}
 function close(keepNewTab){
  if(!modal||modal.hidden)return;
  ++openToken;
  academyTextInputFocused=false;
- try{frame.contentWindow.postMessage({type:"DAR_KIDS_ACADEMY_PAUSE_V1421"},location.origin)}catch(_){}
+ pauseFrame();
  modal.classList.remove("is-open");
  modal.style.pointerEvents="none";
  if(keepNewTab){
