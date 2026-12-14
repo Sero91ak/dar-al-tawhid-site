@@ -3629,6 +3629,7 @@ var recitationWrong=-1;
 var recitationTranscript="";
 var recitationPermissionReady=false;
 var recitationStream=null;
+var recitationExitEpoch=0;
 var mediaRecorder=null;
 var recordingChunks=[];
 var recordingUrl="";
@@ -4053,6 +4054,7 @@ function stopPractice(keepRecording){
 }
 function stopQuran(){
   clearTimeout(speakAlongTimer);
+  quranAudio.onended=null;quranAudio.onerror=null;
   stopPractice(false);
   try{quranAudio.pause()}catch(e){}
   quranAudio.removeAttribute("src");
@@ -4468,7 +4470,9 @@ function stopRecordingCapture(){
   if(practiceActive)document.getElementById("micStateText").textContent="Mikrofon hört weiter";
 }
 function releaseMicStream(){
+  recitationExitEpoch++;
   stopPractice(false);
+  var playback=document.getElementById("recitationPlaybackAudio");if(playback)try{playback.pause()}catch(_){}
   if(recitationStream){
     recitationStream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});
   }
@@ -4585,7 +4589,12 @@ function ensureMicrophonePermission(){
   if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"){
     return Promise.resolve(microphoneUnavailable("Dieses Gerät stellt der App gerade kein Mikrofon bereit.", "Mikrofon nicht verfügbar"));
   }
+  var requestEpoch=recitationExitEpoch;
   return navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    if(requestEpoch!==recitationExitEpoch||document.hidden||!document.getElementById("quranModal")?.classList.contains("open")){
+      if(stream&&stream.getTracks)stream.getTracks().forEach(function(t){try{t.stop()}catch(_){}});
+      return false;
+    }
     var track=stream&&stream.getAudioTracks?stream.getAudioTracks()[0]:null;
     if(!track||track.readyState!=="live"){
       if(stream&&stream.getTracks)stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});
@@ -4610,6 +4619,7 @@ function ensureMicrophonePermission(){
     document.getElementById("micStateText").textContent="Mikrofon bereit";
     return true;
   }).catch(function(error){
+    if(requestEpoch!==recitationExitEpoch)return false;
     var name=String(error&&error.name||"");
     var message=name==="NotAllowedError"||name==="SecurityError"
       ?"Mikrofonzugriff ist nicht freigegeben. Erlaube das Mikrofon für diese App."
@@ -4998,7 +5008,9 @@ document.getElementById("speakAlong")?.addEventListener("click",function(){
   // bevor der asynchrone Mikrofon-Permission-Dialog zurückkehrt.
   primeWordAudioFromGesture();
 
+  var requestEpoch=recitationExitEpoch;
   ensureMicrophonePermission().then(function(ok){
+    if(requestEpoch!==recitationExitEpoch)return;
     if(!ok){
       btn.classList.remove("active","mic-live");
       btn.textContent=" SPRECHEN";
@@ -7100,7 +7112,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1499",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1500",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8147,9 +8159,9 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/quiz-v4-bridge.js?v=20261013-academy1"></script>
 <script src="/kids/quiz-v4-approved-player.js?v=20261027-owner-v4"></script>
 <script src="/kids/quiz-v4-test-preview.js?v=20261026-audition1&recovery=20261027-v1&listen=20261027-v2&playback=20261027-v4"></script>
-<script>window.DARKidsQuizV4Approved&&window.DARKidsQuizV4Approved.load();</script>
+<!-- Quiz V4 manifest is loaded on explicit Quiz entry by openKidsQuizHub. -->
 <script src="/kids/quiz-artwork-v1.js?v=20261204"></script>
-<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v1"></script>
+<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v2"></script>
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full" data-kids-section-heroes-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1148" data-kids-stories-home-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1138.css?v=1152" data-kids-stories-home-polish="1">
@@ -11892,7 +11904,7 @@ html body :is(
 <link rel="stylesheet" href="/kids/kids-nav-v1421.css?v=1422" data-kids-navigation-contract="v1421">
 <link rel="stylesheet" href="/kids/kids-academy-girl-seam-v1421.css?v=1422" data-kids-girl-account-portal="v1421">
 <link rel="stylesheet" href="/kids/kids-motion-v1422.css?v=1422" data-kids-motion="v1422">
-<script defer src="/kids/kids-academy-portal-v1421.js?v=1428-dock&audioexit=20261214-v1"></script>
+<script defer src="/kids/kids-academy-portal-v1421.js?v=1428-dock&audioexit=20261214-v2"></script>
 <style id="kids-home-priority-and-card-width-v1424">
 /* Home-first academy spotlight. The previous story resume stays in the DOM
    for the existing story resume logic but is not presented on the homepage. */
@@ -12281,7 +12293,12 @@ html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secon
     if(opts&&(opts.quizId||/^kids-quiz/.test(String(opts.source||"")))&&!quizVisible())return false;
     return speak.apply(this,arguments);
   };
-  window.DARKidsLearningAudio=Object.freeze({stopQuiz:stopQuiz,quizEpoch:function(){return epoch}});
+  window.DARKidsLearningAudio=Object.freeze({stopQuiz:stopQuiz,quizEpoch:function(){return epoch},leaveForAcademy:function(){
+    if(open("quizModal"))stopQuiz();
+    if(open("knowledgeModal"))stopVoice();
+    if(open("view-dua","active")||open("duaModal")||open("duaSmartLearn"))stopDua();
+    if(open("quranModal")||open("fullQuranModal"))stopRecitation();
+  }});
   var surfaces=[
     ["quizModal","open",stopQuiz],
     ["knowledgeModal","open",stopVoice],

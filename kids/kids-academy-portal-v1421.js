@@ -113,6 +113,7 @@ function open(event){
  if(closingTimer){clearTimeout(closingTimer);closingTimer=null}
  modal.style.pointerEvents="";
  var wasOpen=!modal.hidden&&modal.classList.contains("is-open");
+ if(!wasOpen)window.DARKidsLearningAudio?.leaveForAcademy?.();
  var token=++openToken;
  modal.hidden=false;
  document.documentElement.classList.add("kids-academy-portal-active");
@@ -168,7 +169,7 @@ function init(){
  // The underlying global tabs stay clickable while the Academy is visible.
  // The original handlers then select Today/Hören/Du'a/Eltern normally.
  document.addEventListener("click",function(event){
-   if(!modal||modal.hidden||!modal.classList.contains("is-open"))return;
+   if(!modal||modal.hidden||modal.style.pointerEvents==="none")return;
    var button=event.target.closest(".bottom-nav .nav-btn");
    if(button&& !button.classList.contains("kids-academy-tab"))close(true);
  },true);

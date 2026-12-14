@@ -906,7 +906,7 @@
     window.fetchKidsQuiz=function(){
       var p=originalFetch.apply(this,arguments);
       return Promise.resolve(p).then(function(result){
-        setTimeout(function(){refreshSummary();if(mode==="dashboard")renderDashboard();if(mode==="library"&&!directQuestion)renderLibrary()},0);
+        setTimeout(function(){refreshSummary();if(!quizOpen())return;if(mode==="dashboard")renderDashboard();if(mode==="library"&&!directQuestion)renderLibrary()},0);
         return result;
       });
     };
@@ -917,24 +917,21 @@
     // Load the bundled 450-question source before the first tile tap.
     if(!canonicalItems().length)ensureQuizData();
     try{localStorage.removeItem("kids.quiz.ageBand")}catch(_){}
-    var attempts=0;
-    (function waitForQuizData(){
-      refreshSummary();
-      if(canonicalItems().length>0){if(mode==="dashboard")renderDashboard();return}
-      attempts++;
-      if(attempts<24)setTimeout(waitForQuizData,250);
-    })();
+    refreshSummary();
+    // The local question pack is seeded synchronously; render only on entry or data events.
   }
   window.addEventListener("dar-kids-owner-voice-ready",function(){
     voiceRefreshAttempts=0;
-    if(mode==="library"&&!directQuestion)renderList();
+    if(quizOpen()&&mode==="library"&&!directQuestion)renderList();
   });
   window.addEventListener("dar-kids-quiz-error",function(){
+    if(!quizOpen())return;
     if(mode==="dashboard")renderDashboard();
     if(mode==="library"&&!directQuestion)renderLibrary();
   });
   window.addEventListener("dar-kids-quiz-loaded",function(){
     refreshSummary();
+    if(!quizOpen())return;
     if(mode==="dashboard")renderDashboard();
     if(mode==="library"&&!directQuestion)renderLibrary();
   });
