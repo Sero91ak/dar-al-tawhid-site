@@ -137,3 +137,5 @@ assert.ok(miniStyle.includes("KIDS_INLINE_LEARN_STATUS_V1440")&&
  "Mini timer profile styling or parent slider presentation missing");
 
 console.log("KIDS_PARENTS_DASHBOARD_V1432_OK: 3 shells, color contrast, folds, profiles, existing actions, offline");
+
+require("./test-focus-learning-v1.cjs");
