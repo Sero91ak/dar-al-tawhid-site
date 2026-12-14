@@ -106,6 +106,14 @@ function create(){
 function open(event){
  if(event&&typeof event.preventDefault==="function")event.preventDefault();
  if(!create())return;
+ // The existing Lernen tab is also the accessible recovery/controls entry.
+ if(event&&window.DARKidsFocusLearning?.snapshot().locked&&!modal.hidden){
+   try{
+    var focusFrame=frame?.contentWindow?.DARKidsAcademyFocusFrame;
+    if(focusFrame)focusFrame.openSetup();else window.DARKidsFocusLearning.requestAction("stop");
+   }catch(_){window.DARKidsFocusLearning.requestAction("stop");}
+   return;
+ }
  trigger=(event&&event.currentTarget)||one(".kids-academy-tab");
  var girl=one(".app")?.getAttribute("data-gender")==="girl";
  modal.dataset.gender=girl?"girl":"boy";
@@ -133,6 +141,13 @@ function open(event){
  }
 }
 function close(keepNewTab){
+ if(window.DARKidsFocusLearning?.snapshot().locked){
+   try{
+    var focusFrame=frame?.contentWindow?.DARKidsAcademyFocusFrame;
+    if(focusFrame)focusFrame.openSetup();else window.DARKidsFocusLearning.requestAction("stop");
+   }catch(_){window.DARKidsFocusLearning.requestAction("stop");}
+   return;
+ }
  if(!modal||modal.hidden)return;
  ++openToken;
  academyTextInputFocused=false;
@@ -165,7 +180,10 @@ function init(){
  document.addEventListener("click",function(event){
    if(!modal||modal.hidden||!modal.classList.contains("is-open"))return;
    var button=event.target.closest(".bottom-nav .nav-btn");
-   if(button&& !button.classList.contains("kids-academy-tab"))close(true);
+   if(button&& !button.classList.contains("kids-academy-tab")){
+     if(window.DARKidsFocusLearning?.snapshot().locked){event.preventDefault();event.stopImmediatePropagation();return;}
+     close(true);
+   }
  },true);
  window.addEventListener("message",function(event){
    if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow)return;
@@ -176,6 +194,7 @@ function init(){
      return;
    }
    if(event.data&&event.data.type==="DAR_KIDS_ACADEMY_CLOSE_V1421"){
+     if(window.DARKidsFocusLearning?.snapshot().locked)return;
      var goHome=event.data.goHome===true;
      close(goHome);
      if(goHome)one('.bottom-nav .nav-btn[data-target="today"]')?.click();
