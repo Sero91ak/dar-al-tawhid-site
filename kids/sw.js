@@ -133,6 +133,7 @@ const CORE_PRECACHE=[
   "/kids/story-album-player.css?v=4",
   "/kids/kids-ipad-wide-v1.css?v=4",
   "/kids/kids-layout-fixes-v1488.css?v=1507-adaptive",
+  "/kids/kids-layout-fixes-v1488.css?v=1508-inner",
   "/kids/kids-layout-fixes-v1488.css?v=1504",
   "/kids/kids-viewport-fit-v1.js?v=3",
   "/kids/stories-home-v1133.css?v=1152",
