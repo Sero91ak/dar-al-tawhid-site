@@ -53,3 +53,25 @@ assert.equal(migrated.lat,original.lat);
 assert.equal(migrated.lon,original.lon);
 assert.equal(geo.normalizePlace({...original,name:"Bonn"}).name,"Bonn");
 console.log("PASS: offline city hint, existing GPS migration, no fabricated city, manual name preserved");
+
+
+function runPrayerGPSButtonTests(source,assert){
+ const start=source.indexOf('const gpsButton=overlay.querySelector("#kidsSalahGps");'),end=source.indexOf("\nfunction openSettings()",start);
+ assert(start>=0&&end>start,"actual GPS handler found");
+ let success,error,timer,click,stored,closed=0;
+ const err={textContent:""},button={disabled:false,textContent:"",addEventListener(_,fn){click=fn}};
+ const overlay={hidden:false,querySelector(){return button}};
+ const window={DARKidsLocalGeocode:{gpsName:()=>"Nähe Rheinbach"},DARKidsDevicePermissions:{locate:(ok,fail)=>{success=ok;error=fail}}};
+ const nav={geolocation:{}};
+ const run=new Function("overlay","err","window","navigator","setTimeout","clearTimeout","setPlace","closeSettings","place",source.slice(start,end));
+ run(overlay,err,window,nav,fn=>{timer=fn;return 1},()=>{},p=>{stored=p},()=>{closed++},{angle:15,asr:2});
+ click();assert(button.disabled&&button.textContent.includes("ermittelt"),"immediate feedback");
+ timer();assert(!button.disabled&&err.textContent.includes("nicht ermittelt"),"no-callback timeout");
+ success({coords:{latitude:50.6256,longitude:6.9491}});assert(!stored,"ignore stale GPS callback");
+ click();error({code:1});assert(!button.disabled&&err.textContent.includes("Eltern"),"permission error recovery");
+ click();success({coords:{latitude:50.6256,longitude:6.9491}});
+ assert(stored.name==="Nähe Rheinbach"&&stored.angle===15&&stored.asr===2&&closed===1,"real result and existing method preserved");
+}
+
+runPrayerGPSButtonTests(read("kids/prayer-stage-v1261.js"),assert);
+console.log("PASS: actual GPS button response and timeout");
