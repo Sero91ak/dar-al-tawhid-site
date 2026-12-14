@@ -185,7 +185,7 @@ function refreshProfile(){
   if(slider)slider.value=String(state.duration);
  }
  if(document.hidden){pauseActive();return}
- if(focusLocked()||state.rewardPending)ensureAcademy();
+ if(focusLocked())ensureAcademy();
  if(focusLocked()){
   if(!state.manualPause&&lessonVisible()&&!state.running){state.running=true;state.lastTick=Date.now();save();}
   else if(state.running&&!lessonVisible()){pauseActive();}
