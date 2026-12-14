@@ -24,7 +24,7 @@ function parent(fn){const g=window.DARKidsParentGate;if(g?.require)g.require("de
 function openSettings(){close();parent(()=>{notice="";show("settings");query();})}
 function close(){if(dlg?.open)dlg.close();mode="";}
 function markSeen(){write(SEEN,"1");const b=$("kidsDevicePermissionIntro");if(b)b.hidden=true;}
-function show(m){build();mode=m;render();if(!dlg.open)dlg.showModal()}
+function show(m){build();dlg.dataset.gender=document.querySelector(".app")?.dataset.gender==="girl"?"girl":"boy";mode=m;render();if(!dlg.open)dlg.showModal()}
 function say(t){notice=t;render()}
 function locate(ok,fail,opts){
  if(prefs().location===false){fail?.({code:1,message:"Standort in den Elterneinstellungen deaktiviert"});return}
@@ -51,8 +51,9 @@ function locationStatus(){if(prefs().location===false)return "Aus · keine neuen
 function browserSupported(){return !android()&&!!window.Notification&&!!navigator.serviceWorker&&window.isSecureContext}
 function notifyStatus(){
  if(ios()){
+  const permLabel={granted:"System erlaubt",provisional:"vorläufig erlaubt",ephemeral:"vorübergehend erlaubt",notDetermined:"noch nicht angefragt",unknown:"Status wird geprüft"}[nativeState]||nativeState;
   const enabled=!!(nativePrefs?.content||nativePrefs?.topics||nativePrefs?.learning||Object.keys(prayerPrefs||{}).some(k=>k!=="advance"&&prayerPrefs[k]===true));
-  return nativeState==="denied"?"iOS-Systemfreigabe aus":nativeState==="unknown"?"iOS-Status wird geprüft":enabled?"Erinnerungen ausgewählt · "+nativeState:"Keine Erinnerungen eingeschaltet · "+nativeState;
+  return nativeState==="denied"?"iOS-Systemfreigabe aus":nativeState==="unknown"?"iOS-Status wird geprüft":enabled?"Erinnerungen ausgewählt · "+permLabel:"Keine Erinnerungen eingeschaltet · "+permLabel;
  }
  if(android())return apk()?("Android-Systemfreigabe: "+apkState+" · Fernversand nicht verbunden"):"APK-Aktualisierung erforderlich";
  if(!browserSupported())return apple()&&!standalone()?"Als Home-Bildschirm-WebApp installieren":"Browser-Mitteilungen hier nicht verfügbar";
@@ -130,7 +131,7 @@ window.DARKidsDevicePermissions=Object.freeze({locate,open:openSettings});
 function mount(){
  const page=$("view-parents"),home=$("view-today"),join=$("kidsJoin");
  if(page){const card=node("section",null,"parent-card"),b=button("Standort & Benachrichtigungen",openSettings);b.classList.add("kdp-entry");card.id="kidsDevicePermissionEntry";card.append(b);const anchor=page.querySelector(".page-head");if(anchor)anchor.after(card);else page.prepend(card);}
- if(home&&!read(SEEN)){const card=node("section",null,"parent-card"),b=button("Für Eltern · Standort & Benachrichtigungen einrichten",()=>show("intro"));card.id="kidsDevicePermissionIntro";b.classList.add("kdp-entry");card.append(b);home.append(card);}
+ if(home&&!read(SEEN)){const card=node("section",null,"parent-card"),b=button("Für Eltern · Standort & Benachrichtigungen einrichten",()=>show("intro"));card.id="kidsDevicePermissionIntro";b.classList.add("kdp-entry");card.append(b);const anchor=$("kidsAcademyPriority")||home.querySelector(".hero");if(anchor)anchor.after(card);else home.prepend(card);}
  if(join&&!read(SEEN)){let wasOpen=join.classList.contains("open");new MutationObserver(()=>{const now=join.classList.contains("open");if(wasOpen&&!now&&!read(SEEN)&&!window.DARKidsFocusLearning?.snapshot().locked){show("intro")}wasOpen=now;}).observe(join,{attributes:true,attributeFilter:["class"]});}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
