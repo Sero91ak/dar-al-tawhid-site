@@ -7,6 +7,7 @@ import android.net.Uri
 import android.graphics.Color
 import android.os.Bundle
 import android.os.Message
+import android.provider.Settings
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebChromeClient
@@ -21,10 +22,12 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 
 class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
@@ -61,6 +64,41 @@ class MainActivity : AppCompatActivity() {
         }
         webView.webViewClient = KidsWebViewClient()
         webView.webChromeClient = KidsChromeClient()
+
+        // A narrowly scoped native bridge. Only the trusted HTTPS Kids
+        // main frame may request the settings screen; no setting is changed.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(
+                webView, "DARKidsFocusSettings",
+                setOf("https://dar-al-tawhid.de", "https://www.dar-al-tawhid.de")
+            ) { _, message, sourceOrigin, isMainFrame, _ ->
+                if (!isMainFrame || sourceOrigin.scheme != "https" ||
+                    !KidsShell.isOwnHost(sourceOrigin) ||
+                    message.data != "open-security-settings") return@addWebMessageListener
+                val current = webView.url?.let(Uri::parse) ?: return@addWebMessageListener
+                if (current.scheme != "https" || !KidsShell.isOwnHost(current) ||
+                    !current.path.orEmpty().startsWith("/kids/")) return@addWebMessageListener
+                runOnUiThread {
+                    AlertDialog.Builder(this)
+                        .setTitle("Für Eltern")
+                        .setMessage("Android-Sicherheitseinstellungen öffnen? Suche dort nach App anheften oder Bildschirm fixieren.")
+                        .setNegativeButton("Abbrechen", null)
+                        .setPositiveButton("Einstellungen öffnen") { _, _ ->
+                            try {
+                                startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+                            } catch (_: ActivityNotFoundException) {
+                                try {
+                                    startActivity(Intent(Settings.ACTION_SETTINGS))
+                                } catch (_: ActivityNotFoundException) {
+                                    // Manual instructions remain in the learning guide.
+                                }
+                            }
+                        }
+                        .show()
+                }
+            }
+        }
+
 
         // A modern WebView forwards overlapping system bars and cutouts to CSS
         // safe-area-inset-* itself. Never add native padding on top of that.
