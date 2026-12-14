@@ -38,9 +38,9 @@ function requestLocation(){
   gpsState="granted";
   const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/Berlin";
   let prior={};try{prior=JSON.parse(read(STORE)||"{}")||{}}catch(_){}
-  const p={lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),tz,name:"Dein Standort",angle:prior.angle||12,asr:prior.asr||1};
+  const p={lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),tz,name:window.DARKidsLocalGeocode?.gpsName(pos.coords.latitude,pos.coords.longitude)||"Ort bestätigen",locationSource:"gps",cityApproximate:true,angle:prior.angle||12,asr:prior.asr||1};
   write(STORE,JSON.stringify(p));window.dispatchEvent(new CustomEvent("dar-kids-prayer-place-set",{detail:p}));
-  say("Standort für Gebetszeiten und Qibla gespeichert.");
+  say("Standort für Gebetszeiten und Qibla gespeichert: "+p.name+". Die Ortszuordnung ist eine Näherung. Du kannst sie manuell bestätigen oder ändern.");
  },err=>{save("location",old===true);gpsState=err?.code===1?"denied":"unknown";say("Standort nicht verfügbar oder nicht erlaubt. Du kannst einen Ort manuell auswählen.")},{enableHighAccuracy:false,timeout:15000,maximumAge:0});
 }
 function disableLocation(){generation++;save("location",false);say("Neue GPS-Abfragen sind ausgeschaltet. Der bisher gewählte Gebetsort bleibt gespeichert; die Systemfreigabe kann in den Geräteeinstellungen entzogen werden.")}
@@ -87,6 +87,15 @@ function render(){
  const loc=node("section",null,"kdp-section");
  loc.append(node("h3","Standort"),node("p","Nur bei Bedarf für Gebetszeiten und Qibla. Keine Hintergrundortung. Du kannst auch eine Stadt manuell wählen."),node("p",locationStatus(),"kdp-status"),
  button("Standort freigeben",requestLocation,true),button("Standort ausschalten",disableLocation));
+ let savedPlace=null;try{savedPlace=JSON.parse(read(STORE)||"null")}catch(_){}
+ if(savedPlace?.cityApproximate){
+  const guess=String(savedPlace.name||"").replace(/^Nähe /,"");
+  if(savedPlace.name?.startsWith("Nähe "))loc.append(button(guess+" als Gebetsort bestätigen",()=>{
+   const p={...savedPlace,name:guess,cityApproximate:false,locationSource:"gps-confirmed"};
+   write(STORE,JSON.stringify(p));window.dispatchEvent(new CustomEvent("dar-kids-prayer-place-set",{detail:p}));say("Gebetsort bestätigt: "+guess);
+  }));
+ }
+ loc.append(button("Gebetsort manuell auswählen",()=>{close();const b=$("kidsSalahLocation");if(b)b.click();}));
  const n=node("section",null,"kdp-section");n.append(node("h3","Benachrichtigungen"),node("p",notifyStatus(),"kdp-status"));
  if(ios()){
  n.append(button("Mitteilungen einrichten",()=>nativeOpen("general"),true),button("Gebets-Erinnerungen einrichten",()=>nativeOpen("prayer")),button("Alle Erinnerungen ausschalten",disableNotifications),button("iOS-App-Einstellungen öffnen",()=>sendIOS("openSettings")));
