@@ -77,7 +77,7 @@ function disableNotifications(){
   bridge("disable");
   bridge("prayerSave",{prefs:{fajr:false,dhuhr:false,asr:false,maghrib:false,isha:false,advance:0}});
   notify("Ausschalten angefordert. Der tatsächliche Status wird von iOS bestätigt.");
- }else{prefs.notifications=false;save();notify("Kids-Mitteilungen ausgeschaltet. Die Systemfreigabe lässt sich zusätzlich in den Geräte- bzw. Browser-Einstellungen widerrufen.");}
+ }else{prefs.notifications=false;save();if(apk())askAndroid("disable-notifications");notify("Kids-Mitteilungen ausgeschaltet. Die Systemfreigabe lässt sich zusätzlich in den Geräte- bzw. Browser-Einstellungen widerrufen.");}
 }
 async function testNotification(){
  if(ios()){bridge("test");return;}
@@ -165,8 +165,9 @@ function mount(){
  const h=el("header"),t=el("h2","","Standort & Benachrichtigungen");t.id="kpermTitle";h.append(t);body=el("div","kperm-body");dialog.append(h,body,el("footer"));document.body.append(dialog);
  dialog.addEventListener("cancel",()=>{if(mode==="intro")put(SEEN,"1");mode=""});
  function offer(){
-  if(get(SEEN)||document.hidden)return;
-  if($("kidsJoin")?.classList.contains("open")||$("profileJoin")?.hidden===false||document.querySelector("dialog[open]")||window.DARKidsFocusLearning?.snapshot().locked){setTimeout(offer,1500);return;}
+  if(get(SEEN))return;
+  if(document.hidden){setTimeout(offer,2000);return;}
+  if($("kidsJoin")?.classList.contains("open")||$("kidsParentGate")?.classList.contains("open")||$("profileJoin")?.hidden===false||document.querySelector("dialog[open]")||window.DARKidsFocusLearning?.snapshot().locked){setTimeout(offer,1500);return;}
   show("intro");
  }
  setTimeout(offer,1800);
