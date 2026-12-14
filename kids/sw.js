@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1490";
+const CACHE_NAME="dar-al-tawhid-kids-v1511";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -14,7 +14,7 @@ const CORE_PRECACHE=[
   "/kids/assets/fonts/noto-naskh-arabic-arabic.woff2",
   "/kids/kids-local-geocode-v1.js?v=1483",
   "/kids/kids-quran-audio-v1.js?v=1483",
-  "/kids/kids-parent-gate-v1.js?v=1482",
+  "/kids/kids-parent-gate-v1.js?v=1482&focus=20261214-v1",
   "/kids/datenschutz.html",
   "/kids/splash-visitor-v1.css?v=20261018-1",
   "/kids/splash-visitor-v1.js?v=20261018-1",
@@ -25,7 +25,7 @@ const CORE_PRECACHE=[
   "/kids/kids-motion-v1422.css?v=1422",
   "/kids/kids-girl-palette-authority-v1427.css?v=1428",
   "/kids/kids-academy-girl-seam-v1421.css?v=1422",
-  "/kids/kids-academy-portal-v1421.js?v=1428-dock",
+  "/kids/kids-academy-portal-v1421.js?v=1428-dock&focus=20261214-v1",
   "/kids/assets/kids-icons/learning-book-3d-v1422.png?v=1422",
   "/kids/assets/kids-icons/dua-real-v12.png?v=1421",
   "/kids/kids-ui-contract-v1420.css?v=1425",
@@ -318,15 +318,15 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/kids-profile-layout-contract-v1447.css?v=1447",
   "/kids/parents-dashboard-v1432.css?v=1435",
   "/kids/parents-dashboard-v1432.js?v=1441",
-  "/kids/parents-compact-timer-v1436.css?v=1440",
-  "/kids/parents-compact-timer-v1436.js?v=1440",
+  "/kids/parents-compact-timer-v1436.css?v=1440&focus=20261214-v1",
+  "/kids/parents-compact-timer-v1436.js?v=1440&focus=20261214-v1",
   "/kids/kids-birth-month-v1431.js?v=1431",
   "/kids/kids-birth-month-v1431.css?v=1431",
   "/kids/akademie/girl-profile-authority-v1430.css?v=1430",
   "/kids/global-detail-dock-v1247.css?v=1428",
   "/kids/global-detail-dock-v1247.js?v=1428",
   "/kids/kids-ui-contract-v1420.css?v=1425",
-  "/kids/kids-academy-portal-v1421.js?v=1428-dock",
+  "/kids/kids-academy-portal-v1421.js?v=1428-dock&focus=20261214-v1",
   "/kids/kids-academy-girl-seam-v1421.css?v=1422",
   "/kids/kids-nav-v1421.css?v=1422",
   "/kids/start",
