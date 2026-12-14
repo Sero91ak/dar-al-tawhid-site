@@ -1,3 +1,12 @@
+## KIDS_GLOBAL_SCROLL_REACHABILITY_20261214 — alle Seiten, alle Bildschirmgrößen
+
+- Hochformat: vorhandene Höhe und Breite sinnvoll nutzen. Kein künstlicher Scrollweg, kein unnötiger Leerraum. Wenn der Inhalt nicht vollständig passt, bleibt er trotzdem scrollbar.
+- Querformat und Duo/Fold (geschlossen, geöffnet, Zwischenformat): Layout nach tatsächlich verfügbarer Breite **und** Höhe; dekorative Hero-Flächen und Abstände zuerst kompakt gestalten, Texte/CTA niemals abschneiden oder verstecken.
+- Genau ein vertikaler Scroll-Owner je normaler Ansicht (Haupttabs: `.shell`; eigenständige Modals und Akademie behalten ihren eigenen geprüften Scrollport). Horizontale Inhaltsleisten bleiben bedienbar.
+- Die untere bestehende Fünfernavigation bleibt sichtbar und zentriert. Der Scroll-Endabstand wird aus der tatsächlichen Unterkante des Scrollports und Oberkante des Docks gemessen; kein doppelter Safe-Area-Abzug.
+- Global keine abgeschnittenen Zurück-Buttons, keine verschobenen Hero-Bilder, keine halb verdeckten letzten Aktionen. Full-bleed aus den realen Shell-Gutters ableiten; eine symmetrische Safe-Area schützt ältere Zentrierformeln.
+- Abnahme für alle Tabs, Quiz/Fragen, Duʿāʾ-Detail/Erklärung/Lernen, Akademie, Geschichten, Eltern und Profile: bis zum tatsächlichen letzten CTA scrollen, seine Sichtbarkeit und Bedienbarkeit prüfen, kurze Seiten auf unnötigen Scrollweg prüfen und Drehung sowie Fold-Wechsel testen. Junge/Mädchen, iOS/WKWebView, Android/PWA, Tablet/iPad und Browser. Ein programmatisch bewegbarer Scrollport allein reicht nicht als Abnahme. Audio- und Profilzustände unverändert lassen. Kein Live-Release ohne die erforderlichen Prüfungen.
+
 ## KIDS_FAMILY_STRUCTURE_V1435 — Familienübersicht im vorhandenen Eltern-Design
 
 - **Nur Struktur aus der externen HTML-Vorschau übernehmen; niemals deren Farbwelt, Schrift, Navigation oder Mock-Daten importieren.** Die Kinder-Besucher-App besitzt eine bereits freigegebene eigenständige Jungen- und Mädchenoberfläche, inklusive sämtlicher Themes; bestehende CSS-Variablen von `#view-parents`, Original-Avatare und der originale `#profileCard` sind verbindlich.
