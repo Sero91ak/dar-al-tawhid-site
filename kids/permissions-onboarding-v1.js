@@ -22,7 +22,7 @@ const webSupported=()=>web()&&"Notification" in window&&"serviceWorker" in navig
 const save=()=>put(KEY,JSON.stringify(prefs));
 const notify=txt=>{message=txt;refresh()};
 function parent(fn){const g=window.DARKidsParentGate;if(g?.require)g.require("permissions",fn);else notify("Elternfreigabe momentan nicht verfügbar.");}
-function requestLocation(ok,fail,options){
+function requestLocation(ok,fail,options,approved=false){
  const run=()=>{
   if(!navigator.geolocation){notify("Standort ist auf diesem Gerät nicht verfügbar.");fail?.({code:2});return;}
   if(prefs.location!==true){prefs.location=true;save();}
@@ -36,7 +36,7 @@ function requestLocation(ok,fail,options){
    refresh();fail?.(err);
   },options);
  };
- if(prefs.location===true)run();else parent(run);
+ if(prefs.location===true||approved)run();else parent(run);
 }
 function setLocation(){
  requestLocation(pos=>{
@@ -44,7 +44,7 @@ function setLocation(){
   window.dispatchEvent(new CustomEvent("dar-kids-prayer-place-set",{detail:{lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),tz,name:"Dein Standort"}}));
   notify("Standort ermittelt. Gebetszeiten und Qibla können aktualisiert werden.");
  },()=>notify("Standort nicht verfügbar oder verweigert. Eine Stadt kann jederzeit manuell gewählt werden."),
- {enableHighAccuracy:false,timeout:15000,maximumAge:60000});
+ {enableHighAccuracy:false,timeout:15000,maximumAge:60000},true);
 }
 function disableLocation(){gpsEpoch++;prefs.location=false;save();notify("GPS-Zugriff in Kids ausgeschaltet. Der zuletzt gewählte Gebetsort bleibt gespeichert; eine Stadt kann manuell gewählt werden.");}
 function askGeoStatus(){
@@ -87,7 +87,7 @@ async function testNotification(){
  try{
   const reg=await navigator.serviceWorker.getRegistration("/kids/");
   if(!reg||new URL(reg.scope).pathname!=="/kids/")throw Error("Kids worker missing");
-  await reg.showNotification("TAWḤĪD KIDS",{body:"As-Salāmu ʿalaykum! Das ist eine lokale Prüfmitteilung.",tag:"kids-permission-test",icon:"/kids/icon-192.png"});
+  await reg.showNotification("TAWḤĪD KIDS",{body:"As-Salāmu ʿalaykum! Das ist eine lokale Prüfmitteilung.",tag:"kids-permission-test",icon:"/kids/assets/kids-icons/learning-book-3d-v1422.png"});
   notify("Lokale Prüfmitteilung angezeigt. Dies ist kein Fern-Push-Test.");
  }catch(_){notify("Prüfmitteilung nicht verfügbar. Bitte die installierte Kids-WebApp verwenden.");}
 }
