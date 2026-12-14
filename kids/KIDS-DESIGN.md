@@ -1,3 +1,12 @@
+## KIDS_DEVICE_PERMISSIONS_V1 (14.12.2026)
+
+- After existing initial profile onboarding (including skip), offer optional, one-time location and notification setup. Existing users can find the entry on Home and in Eltern. No system dialog without explicit parent confirmation; no repeated compulsory prompt.
+- Shared parent-controlled settings: location for prayer/Qibla only, rounded coordinates, no background location. Turning off blocks new GPS requests in all existing controls, including late callbacks; manually selected prayer place remains usable. Device/browser permission itself is managed by the OS.
+- Use the existing native iOS Kids reminder bridge and its category settings. Do not initialize a new provider on launch. All-off disables native content/learning and prayer reminders, with status returned by the existing bridge.
+- Browser/PWA: real browser permission plus local test through Kids service worker, not a claim of remote delivery. Apple web push requires installed home-screen PWA where supported. Android APK: native runtime coarse location and notification permission plus local test and app-settings shortcut. APK update and actual device validation required.
+- Separate remote push from OS permissions. The Kids OneSignal app has web/APNs configured but FCM is not configured. Do not initialize a second OneSignal web app on the shared origin before verifying isolation from the adult app's existing SDK/storage/worker, consent and locked push lanes. No shared or adult push changes. No remote test to real subscribers without explicit approval.
+- Dialog uses profile colors, fixed title/footer, scrollable content and safe-area-aware sizing. QA: test-device-permissions-v1.cjs, native APK build, physical iOS/Android and PWA permission/denial/revocation tests.
+
 ## KIDS_FOCUS_LEARNING_MODE — Meine Fokus-Lernzeit (14.12.2026)
 
 - Existing per-profile timer `kids.dailyTimer.v1436.*`, 5–20 minute selection and original read-only countdown inside the Lernen tab remain the sole timer.
