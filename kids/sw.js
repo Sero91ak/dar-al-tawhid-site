@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1514";
+const CACHE_NAME="dar-al-tawhid-kids-v1515";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -6,6 +6,7 @@ const KIDS_BUILD_ID="kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren";
 const DUA_AUDIO_RUNTIME="1244";
 // QUIZ_HOME_RESTORE_V1225: refresh installed PWAs with the restored Quiz entry.
 const CORE_PRECACHE=[
+  "/kids/permissions-onboarding-v1.js?v=1",
   "/kids/kids-fonts-v1.css?v=1482",
   "/kids/assets/fonts/cinzel-latin.woff2",
   "/kids/assets/fonts/cinzel-latin-ext.woff2",
@@ -562,7 +563,7 @@ self.addEventListener("fetch",function(event){
     event.respondWith(networkFirst(request));return;
   }
   /* KIDS_PUSH_V1: parent reminder settings for the native app stay current. */
-  if(url.pathname==="/kids/kids-push-v1.js"||url.pathname==="/kids/kids-prayer-push-v1.js"){
+  if(url.pathname==="/kids/permissions-onboarding-v1.js"||url.pathname==="/kids/kids-push-v1.js"||url.pathname==="/kids/kids-prayer-push-v1.js"){
     event.respondWith(networkFirst(request));
     return;
   }
