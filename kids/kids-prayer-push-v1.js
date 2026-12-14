@@ -220,7 +220,7 @@ function build(){
  gps.addEventListener("click",function(){
   if(!navigator.geolocation){say("Standort ist hier nicht verfügbar. Bitte sucht eine Stadt.");return}
   say("Standort wird bestimmt …");
-  navigator.geolocation.getCurrentPosition(function(pos){
+  (window.DARKidsDevicePermissions?.locate||navigator.geolocation.getCurrentPosition.bind(navigator.geolocation))(function(pos){
    var tz="Europe/Berlin";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}
    setPlace({lat:+pos.coords.latitude.toFixed(3),lon:+pos.coords.longitude.toFixed(3),tz:tz,name:"Dein Standort"});say("Ort gespeichert.");
   },function(){say("Standort nicht freigegeben. Bitte sucht eine Stadt.")},{enableHighAccuracy:false,timeout:15000,maximumAge:30*60*1000});
