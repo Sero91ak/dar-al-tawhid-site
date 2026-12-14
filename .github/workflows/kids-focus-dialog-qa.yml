@@ -1,0 +1,35 @@
+name: Kids Focus Dialog Geometry
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'kids/akademie/index.html'
+      - 'kids/kids-academy-portal-v1421.js'
+      - 'kids/parents-compact-timer-v1436.js'
+      - 'kids/tools/test-focus-dialog-geometry.mjs'
+      - '.github/workflows/kids-focus-dialog-qa.yml'
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --ignore-scripts --package-lock=false playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Verify focus dialog geometry and parent actions
+        env:
+          KIDS_FOCUS_QA_ENGINE: ${{ matrix.engine }}
+        run: node kids/tools/test-focus-dialog-geometry.mjs
