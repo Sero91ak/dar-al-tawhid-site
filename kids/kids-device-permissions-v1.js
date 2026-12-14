@@ -30,8 +30,18 @@ function locate(ok,fail,opts){
  if(prefs().location===false){fail?.({code:1,message:"Standort in den Elterneinstellungen deaktiviert"});return}
  if(!navigator.geolocation){fail?.({code:2,message:"Standort nicht verfügbar"});return}
  const ticket=generation;
- navigator.geolocation.getCurrentPosition(p=>{if(ticket===generation&&prefs().location!==false)ok(p)},e=>{if(ticket===generation)fail?.(e)},opts);
+ let settled=false;
+ const finish=(callback,value)=>{
+  if(settled)return;settled=true;clearTimeout(watchdog);
+  if(ticket!==generation||prefs().location===false)return;
+  callback?.(value);
+ };
+ const watchdog=setTimeout(()=>finish(fail,{code:3,message:"Zeitüberschreitung"}),22000);
+ try{
+  navigator.geolocation.getCurrentPosition(p=>finish(ok,p),e=>finish(fail,e),opts);
+ }catch(_){finish(fail,{code:2,message:"Standortabfrage nicht verfügbar"});}
 }
+
 function requestLocation(){
  const old=prefs().location;save("location",true);notice="Standort wird angefragt …";render();
  locate(pos=>{
