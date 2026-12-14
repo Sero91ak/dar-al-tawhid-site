@@ -806,3 +806,38 @@ html:root body #quizModal.open .quiz-premium-copy{width:100%!important;min-width
 }
 /* Preserve the dedicated full-page Duʿāʾ detail scroll owner. */
 html:root.duahub-detail-open body .app > .shell{overflow:hidden!important}
+
+/* KIDS_COMPACT_INNER_SURFACES_V1508
+   Cover/compact portrait only. Match the existing cover breakpoint;
+   do not alter the home, dock, tablet, wide fold, player or audio rules.
+   Full-bleed outer heroes use the actual shell gutters, not viewport maths.
+   The library scroll owns its gutter; avoid a second inset in its list. */
+@media (orientation:portrait) and (max-width:430px),
+       (orientation:portrait) and (max-width:749px) and (max-height:860px) and (max-aspect-ratio:3/4){
+  html:root body .app > .shell > #view-stories.view.active > .stories-world-head.stories-hero{
+    box-sizing:border-box!important;
+    width:calc(100% + var(--kids-edge-l, 12px) + var(--kids-edge-r, 12px))!important;
+    max-width:none!important;min-width:0!important;
+    margin-left:calc(-1 * var(--kids-edge-l, 12px))!important;
+    margin-right:calc(-1 * var(--kids-edge-r, 12px))!important;
+    padding-left:max(clamp(18px,5vw,22px),var(--kids-edge-l, 12px))!important;
+    padding-right:max(clamp(18px,5vw,22px),var(--kids-edge-r, 12px))!important;
+  }
+  html:root body .app > .shell > #view-stories.view.active > :is(#deenEntry,#psProphetEntry,#msEntry,#syEntry){
+    box-sizing:border-box!important;width:100%!important;
+    max-width:none!important;min-width:0!important;margin-inline:0!important;
+  }
+  html:root body :is(#msLibraryPage,#syLibraryPage).ms-library-page .ms-list{
+    box-sizing:border-box!important;width:100%!important;
+    max-width:none!important;min-width:0!important;
+    margin-inline:0!important;padding-inline:0!important;
+  }
+  /* The quiz header has three named grid cells but four DOM children.
+     Its legacy spacer otherwise creates an implicit second grid row. */
+  html:root body #quizModal.open > .modal-shell > .modal-top > .top-spacer{
+    display:none!important;
+  }
+  html:root body #quizModal.open > .modal-shell{
+    --quiz-flow-side:max(10px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  }
+}
