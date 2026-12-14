@@ -1,0 +1,8 @@
+# DĀR AL TAWḤĪD | CINEMA · Oberflächen sind Teil des Motivs
+Gilt global für Sarah und Serhat in Hoch- und Querformat, ab 14.12.2026.
+
+- Logos, Gravuren, Inschriften, Requisitenschrift und andere motivische Kennzeichen dürfen nie wie separat aufgesetzte Grafiken aussehen. Anlage als Teil des Bildes von Anfang an. Falls eine Generierung Logo oder Schrift nicht exakt reproduziert, die unveränderten Originalkonturen bzw. den geprüften Text materialgerecht einarbeiten und ein fest integriertes Quellbild oder Quellvideo ausgeben; eine nur flach aufgelegte Ebene ist kein akzeptabler Ersatz.
+- Das Ergebnis übernimmt Perspektive, Putz- oder Papierstruktur, Falten, Beleuchtung, Schatten und Verdeckungen des Gegenstands. Die Gravur bleibt in der Wand, Tinte auf dem Papier; nichts driftet unabhängig. Ohne sichtbaren Federkontakt steht der zur Szene passende geprüfte Fuṣḥā-Text ab dem ersten sichtbaren Bild. Kein selbstschreibendes Papier und keine erfundene Schrift.
+- Für Wandgravuren das originale Cinema-Siegel Nr. 17 verwenden, nicht nachzeichnen oder neu generieren. In einer geeigneten Szene deutlich sichtbar und flächenangepasst als Vertiefung, nicht als Schild, Sticker, schwebende Ebene oder eingefärbter Hintergrund. Für Formatwechsel neu einmessen.
+- Bewusst redaktionelle Texte im freien Bildraum (Verse, Duʿāʾ, Stichwörter, Untertitel) sind eine eigene Kategorie und dürfen eigene Motion-Ebenen haben. Sie geben sich nicht als Beschriftung einer physischen Fläche aus.
+- Vor der Freigabe Anfang, Ende, Bewegungswechsel und Export der vollständigen Einstellung auf Perspektive, Haftung, Material und korrekte Schrift prüfen. Fehlerhafte Einstellungen ersetzen, nicht als fertig abgeben.
