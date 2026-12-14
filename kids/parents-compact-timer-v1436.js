@@ -159,16 +159,8 @@ function changeDuration(raw){
  if(state.running)state.lastTick=Date.now();
  state.stopped=false;save();render();
 }
-function playPause(){
- if(!state||state.complete)return;
- if(state.running){
-  pauseActive();return;
- }
- if(state.remaining===0)state.remaining=state.duration*60;
- state.running=true;state.visible=true;state.dismissed=false;state.stopped=false;
- state.lastTick=Date.now();
- save();render();
-}
+function playPause(){openSetup();}
+
 function stopTimer(){
  if(!state)return;
  if(completionHandle){clearTimeout(completionHandle);completionHandle=null}
@@ -371,7 +363,7 @@ if(panel){
  note.setAttribute("role","status");
  panel.querySelector(".parent-note")?.before(actions,note);
  if(!note.parentNode)panel.append(actions,note);
- start.addEventListener("click",function(){openSetup();});
+ start.addEventListener("click",playPause);
  stop.addEventListener("click",function(){authorize("stop",stopTimer);});
  reset.addEventListener("click",function(){authorize("reset",resetTimer);});
  slider.addEventListener("input",function(){changeDuration(slider.value)});
