@@ -107,6 +107,14 @@ function create(){
 function open(event){
  if(event&&typeof event.preventDefault==="function")event.preventDefault();
  if(!create())return;
+ // The existing Lernen tab is also the accessible recovery/controls entry.
+ if(event&&window.DARKidsFocusLearning?.snapshot().locked&&!modal.hidden){
+   try{
+    var focusFrame=frame?.contentWindow?.DARKidsAcademyFocusFrame;
+    if(focusFrame)focusFrame.openSetup();else window.DARKidsFocusLearning.requestAction("stop");
+   }catch(_){window.DARKidsFocusLearning.requestAction("stop");}
+   return;
+ }
  trigger=(event&&event.currentTarget)||one(".kids-academy-tab");
  var girl=one(".app")?.getAttribute("data-gender")==="girl";
  modal.dataset.gender=girl?"girl":"boy";
@@ -140,7 +148,10 @@ function pauseFrame(){
 }
 function close(keepNewTab){
  if(window.DARKidsFocusLearning?.snapshot().locked){
-   try{frame?.contentWindow?.DARKidsAcademyFocusFrame?.openSetup()}catch(_){}
+   try{
+    var focusFrame=frame?.contentWindow?.DARKidsAcademyFocusFrame;
+    if(focusFrame)focusFrame.openSetup();else window.DARKidsFocusLearning.requestAction("stop");
+   }catch(_){window.DARKidsFocusLearning.requestAction("stop");}
    return;
  }
  if(!modal||modal.hidden)return;
