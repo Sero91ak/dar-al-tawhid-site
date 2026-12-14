@@ -1,5 +1,9 @@
 > **Status:** verbindlich (verbindliche Regel, abgelegt auf ausdrücklichen Auftrag des Eigentümers)
 
+### Matte Buchpapier-Textur Nr. 1 · verbindlich ab 14.12.2026
+
+Für Serhat Abu Malik (CLASSIC HERITAGE) und Sarah Umm Dawud (ELEGANCE CINEMA): Auf neutralen Titel-, Zwischen- und Informationsflächen die freigegebene matte Buchpapier-Textur Nr. 1 als feste, dezente Hintergrundstruktur verwenden, damit freie Flächen nicht leer wirken. Die Textur ist gemeinsam, die Farbwelten bleiben getrennt: Serhat behält Antikes Elfenbein (#DCD0BC); bei Sarah die Struktur in ELEGANCE-Elfenbein (#F2E8DF) abtönen. Kein Glanz, kein harter Kontrast, keine Kapsel. In After Effects, Premiere Pro und vergleichbaren Adobe-Apps als eigene editierbare Hintergrundebene einsetzen; bei Firefly und anderen Generatoren bei passenden Motiven als Materialvorgabe berücksichtigen. Filmotive, Buchscans, Text, Logo, Signatur und gesperrte App-Endkarten nicht pauschal überlagern; deren Regeln und Safe Areas bleiben bestehen. Die Regel gilt für beauftragte Formate. Sarahs aktuelle Ḥafṣah-Produktion bleibt ausschließlich 16:9.
+
 ### Erklärpassagen: Fokuswechsel und gezielter Wendepunkt (Kombination Nr. 2 + Nr. 3)
 
 **Global für Serhat Abu Malik und Sarah Umm Dawud, 16:9 und separat komponiertes 9:16.** Wenn aufeinanderfolgende Sätze einen gemeinsamen Gedanken erklären, von der ersten inhaltlichen Aussage an ein passendes Motiv oder eine verständliche Einblendung zeigen. Keine unbeabsichtigten Leerstrecken, während die Stimme bereits erklärt. Nicht jeden Satz einzeln auf einer neuen Tafel austauschen: Zusammengehörige Kernaussagen bleiben kurz in einer gemeinsamen, ruhigen Anordnung. Synchron zur freigegebenen Stimme wird die gerade gesprochene Zeile in der aktiven Projektfarbwelt stärker gesetzt; vorherige Zeilen treten optisch zurück, bleiben aber lesbar. Nicht endlos Zeilen stapeln; bei Gedankengrenzen bewusst Platz schaffen.
@@ -406,7 +410,7 @@ Kopierbarer Startauftrag:
 
 ### Einzige Serhat-Farbwelt: CLASSIC HERITAGE · Antikes Elfenbein
 
-Freigabe Serhat, 13.12.2026: Hintergrund Nr. 6 „Antikes Elfenbein“ auf oberflächlich mattem Buchpapier Nr. 1. Dies ist die **einzige aktive Serhat-Cinema-Vorlage**, in 16:9 und separat 9:16. STONE HERITAGE, Salbeigrau und frühere Serhat-Farbvarianten sind für neue und laufende Schnitte nicht mehr zulässig. Keine rückwirkende Änderung bereits veröffentlichter Filme. Sarahs ELEGANCE bleibt unverändert.
+Freigabe Serhat, 13.12.2026: Hintergrund Nr. 6 „Antikes Elfenbein“ auf oberflächlich mattem Buchpapier Nr. 1. Dies ist die **einzige aktive Serhat-Cinema-Vorlage**, in 16:9 und separat 9:16. STONE HERITAGE, Salbeigrau und frühere Serhat-Farbvarianten sind für neue und laufende Schnitte nicht mehr zulässig. Keine rückwirkende Änderung bereits veröffentlichter Filme. Sarahs ELEGANCE-Farbwelt bleibt unverändert; für neutrale Flächen gilt auch dort die oben freigegebene matte Buchpapier-Textur.
 
 | Element | Verbindliche Ausführung |
 |---|---|
