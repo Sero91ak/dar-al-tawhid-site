@@ -1,8 +1,13 @@
-import pkg from '/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.js';
+const playwrightModule = await import('playwright').catch(() => import('/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.js'));
+const pkg = playwrightModule.default || playwrightModule;
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-const { chromium } = pkg;
+const engine = process.env.KIDS_QA_ENGINE || 'chromium';
+const browserType = pkg[engine];
+if (!browserType) throw new Error('Unsupported browser engine: ' + engine);
+const platform = process.env.KIDS_QA_PLATFORM || 'ios';
+const userAgent = platform === 'ios' ? 'DarAlTawhidKids-iOS CreatorTest' : platform === 'android' ? 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 DarAlTawhidKids-Android' : undefined;
 const BASE = process.env.KIDS_BASE || 'http://127.0.0.1:38287';
 const START = BASE.replace(/\/$/, '') + '/kids/start.html';
 const PRIVACY = BASE.replace(/\/$/, '') + '/kids/datenschutz.html';
@@ -250,13 +255,15 @@ const LESSON_STEPS = [
   { step: 4, name: 'lesson-merken' },
 ];
 
-const browser = await chromium.launch({
+const browser = await browserType.launch({
   headless: true,
-  executablePath: '/usr/bin/google-chrome',
-  args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  ...(engine === 'chromium' ? {
+    executablePath: process.env.KIDS_CHROME || (existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined),
+    args: ['--no-sandbox', '--disable-dev-shm-usage'],
+  } : {}),
 });
 
-const summary = { base: BASE, at: new Date().toISOString(), viewports: [] };
+const summary = { base: BASE, engine, platform, at: new Date().toISOString(), viewports: [] };
 let failCount = 0, checkCount = 0;
 
 for (const vp of VIEWPORTS_RUN) {
@@ -268,11 +275,11 @@ for (const vp of VIEWPORTS_RUN) {
   {
     const ctx = await browser.newContext({
       viewport: { width: vp.width, height: vp.height },
-      deviceScaleFactor: vp.dpr, userAgent: 'DarAlTawhidKids-iOS CreatorTest',
+      deviceScaleFactor: vp.dpr, userAgent,
       locale: 'de-DE', hasTouch: vp.mobile, isMobile: vp.mobile,
     });
     const page = await ctx.newPage();
-    await page.addInitScript(() => { window.DAR_KIDS_IOS_APP = true; window.DAR_KIDS_NATIVE_START = false; });
+    await page.addInitScript(p => { window.DAR_KIDS_IOS_APP = p === 'ios'; window.DAR_KIDS_NATIVE_START = false; }, platform);
     try {
       await page.goto(START, { waitUntil: 'domcontentloaded', timeout: 45000 });
       await page.waitForSelector('#kids-visitor-boot', { timeout: 8000 });
@@ -294,7 +301,7 @@ for (const vp of VIEWPORTS_RUN) {
 
   const ctx = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
-    deviceScaleFactor: vp.dpr, userAgent: 'DarAlTawhidKids-iOS CreatorTest',
+    deviceScaleFactor: vp.dpr, userAgent,
     locale: 'de-DE', hasTouch: vp.mobile, isMobile: vp.mobile,
   });
   const page = await ctx.newPage();
@@ -598,6 +605,7 @@ for (const vp of VIEWPORTS_RUN) {
   }
 
   const flags = [];
+  if (rec.error) { failCount++; flags.push('viewport:1'); }
   for (const [name, info] of Object.entries(rec.pages)) {
     checkCount++;
     const n = (info.audit && info.audit.issues && info.audit.issues.length) || (info.error ? 1 : 0);
