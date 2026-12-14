@@ -3924,6 +3924,8 @@ html body .academy-focus-dialog{
 .academy-focus-dialog select,.academy-focus-dialog button{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--focus-line);box-sizing:border-box;padding:8px 12px;max-width:100%;color:var(--focus-ink);background:var(--focus-raised)}
 .academy-focus-dialog select{width:100%;text-align:left}
 .academy-focus-dialog input[type=range]{width:100%;min-height:44px;accent-color:var(--focus-accent)}
+.academy-focus-dialog .focus-guide-steps{text-align:left;padding-inline-start:24px;color:var(--focus-ink);line-height:1.55;font-size:clamp(14px,2.8vw,18px)}
+.academy-focus-dialog .focus-guide-steps li{margin-block:8px}
 .academy-focus-dialog .focus-actions{display:grid;gap:8px;margin-top:12px}
 .academy-focus-dialog .focus-primary{background:var(--focus-accent);color:#29232b;font-weight:700}
 .academy-focus-dialog .focus-medal{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 13px;border:2px solid var(--focus-accent);border-radius:50%;font-size:42px;color:var(--focus-accent);background:var(--focus-raised)}
@@ -5282,6 +5284,50 @@ function focusShow(mode,content){
  const dialog=focusCreateDialog();focusMode=mode;dialog.replaceChildren(content);
  if(!dialog.open)dialog.showModal();
 }
+
+function focusGuide(){
+ const parent=focusParent();if(!parent)return;
+ const info=parent.platformInfo();
+ const box=document.createElement("div");
+ box.append(focusText("h2","Geschützte Lernzeit · Für Eltern"),
+  focusText("p","Die Fokus-Lernzeit sperrt andere Bereiche in TAWḤĪD KIDS. Eine zusätzliche Gerätesperre ist freiwillig und wird von den Eltern eingerichtet. Bleibe erreichbar und beende sie bei Bedarf sofort."));
+ const steps=document.createElement("ol");steps.className="focus-guide-steps";
+ function step(t){steps.append(focusText("li",t))}
+ const actions=document.createElement("div");actions.className="focus-actions";
+ if(info.apple){
+  box.append(focusText("h3","iPhone und iPad · Geführter Zugriff"));
+  step("Einstellungen → Bedienungshilfen → Geführter Zugriff öffnen und aktivieren.");
+  step("Einen Eltern-Code festlegen. Face ID oder Touch ID können je nach Gerät zusätzlich eingerichtet werden.");
+  step("TAWḤĪD KIDS öffnen. Dreimal die Seiten-, obere oder Home-Taste drücken und Geführten Zugriff starten.");
+  step("Zum Beenden die Systemfunktion erneut öffnen und mit dem Eltern-Code oder der eingerichteten Biometrie bestätigen. Nach dem Lernziel endet nur die interne App-Sperre automatisch.");
+  box.append(steps,focusText("p","Wichtig: Apple weist darauf hin, dass Rettungsdienste und Unfallerkennung während des geführten Zugriffs nicht verfügbar sind. Nur unter Aufsicht nutzen."));
+  actions.append(focusButton("Apple-Anleitung öffnen",()=>window.open("https://support.apple.com/de-de/111795","_blank","noopener")));
+ }else if(info.android){
+  box.append(focusText("h3",info.apk?"Android · installierte APK":"Android · WebApp"));
+  if(!info.apk&&!info.standalone){
+   step("Öffne TAWḤĪD KIDS in Chrome. Tippe auf das Menü ⋮ und dann auf „App installieren“ oder „Zum Startbildschirm hinzufügen“. Kein APK-Download nötig.");
+   if(info.canInstall)actions.append(focusButton("WebApp installieren",()=>{if(!parent.installWebApp())focusGuide();},true));
+  }
+  step("Öffne die Android-Einstellungen. Suche nach „App anheften“, „Bildschirm fixieren“ oder „Fenster anheften“. Der Menüpfad hängt vom Hersteller ab.");
+  step("Aktiviere die Funktion und, sofern angeboten, den Gerätecode zum Loslösen.");
+  step("Öffne die Kids-App bzw. installierte WebApp. Öffne die Übersicht der zuletzt verwendeten Apps, tippe auf das App-Symbol und wähle „Anheften“.");
+  step("Zum Loslösen die auf deinem Gerät angezeigte Tastenkombination oder Geste verwenden und ggf. den Gerätecode eingeben. Die Eltern behalten die Kontrolle.");
+  box.append(steps);
+  if(info.canOpenAndroidSettings)actions.append(focusButton("Android-Sicherheitseinstellungen öffnen",()=>{if(!parent.openAndroidSettings())focusGuide();}));
+  else box.append(focusText("p","Öffne die Einstellungen manuell. Dieses Gerät bzw. diese App-Version bietet keinen sicheren direkten Einstellungssprung."));
+  if(!info.apk)box.append(focusText("p","Ob eine installierte WebApp einzeln angeheftet werden kann, hängt von Browser und Gerät ab. Andernfalls gilt die interne Fokus-Sperre."));
+  actions.append(focusButton("Android-Anleitung öffnen",()=>window.open("https://support.google.com/android/answer/9455138?hl=de","_blank","noopener")));
+ }else{
+  box.append(focusText("h3","Browser · PC und andere Geräte"));
+  step("Wähle Thema und Minuten und bestätige mit der Elternfreigabe.");
+  step("Die App sperrt andere Kids-Bereiche. Andere Programme und Browser-Tabs können technisch nicht gesperrt werden.");
+  step("Beim Verlassen der Lernseite wird keine Hintergrundzeit angerechnet. Eltern können die Sitzung jederzeit beenden.");
+  box.append(steps);
+ }
+ box.append(focusText("p","Bei Unwohlsein oder dringendem Bedarf die Lernzeit unterbrechen und helfen. Die Gerätesperre nie unbeaufsichtigt einsetzen."));
+ actions.append(focusButton("Zur Lernzeit zurück",focusOpen,true));
+ box.append(actions);focusShow("guide",box);
+}
 function focusOpen(){
  const parent=focusParent();if(!parent)return;
  const s=parent.snapshot();
@@ -5327,7 +5373,7 @@ function focusOpen(){
   },true);
   start.disabled=!eligible.length;
   if(!eligible.length)body.append(focusText("p","Aktuell ist kein Thema freigeschaltet. Du kannst später wieder lernen."));
-  actions.append(start,focusButton("Abbrechen",focusCloseDialog));
+  actions.append(start,focusButton("Gerätesperre einrichten · Für Eltern",()=>parent.requestHelp(focusGuide)),focusButton("Abbrechen",focusCloseDialog));
  }
  body.append(actions);focusShow("setup",body);
 }
