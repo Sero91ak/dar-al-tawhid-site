@@ -351,9 +351,10 @@ window.addEventListener("appinstalled",function(){focusInstallPrompt=null;});
 function platformInfo(){
  var ua=navigator.userAgent||"";
  var android=/Android/i.test(ua),apk=/TawhidKidsAndroid/i.test(ua);
- var apple=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ var nativeApple=!!(window.DAR_IOS_NATIVE_APP||window.DAR_OFFICIAL_IOS_APP||/DarAlTawhidKids-iOS/i.test(ua));
+ var apple=nativeApple||/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  var standalone=!!(window.matchMedia?.("(display-mode: standalone)").matches||navigator.standalone);
- return {android,apk,apple,standalone,canInstall:!!focusInstallPrompt&&!apk&&!standalone,
+ return {android,apk,apple,nativeApple,standalone,canInstall:!!focusInstallPrompt&&!apk&&!standalone,
  canOpenAndroidSettings:apk&&typeof window.DARKidsFocusSettings?.postMessage==="function"};
 }
 function installWebApp(){
