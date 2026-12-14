@@ -7092,7 +7092,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1497",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1498",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8141,7 +8141,7 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/quiz-v4-test-preview.js?v=20261026-audition1&recovery=20261027-v1&listen=20261027-v2&playback=20261027-v4"></script>
 <script>window.DARKidsQuizV4Approved&&window.DARKidsQuizV4Approved.load();</script>
 <script src="/kids/quiz-artwork-v1.js?v=20261204"></script>
-<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1"></script>
+<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2"></script>
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full" data-kids-section-heroes-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1148" data-kids-stories-home-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1138.css?v=1152" data-kids-stories-home-polish="1">
@@ -12190,7 +12190,7 @@ html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secon
 <link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
 <link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
 <link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=4">
-<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1506-fullviewport">
+<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1507-adaptive">
 <script src="/kids/kids-viewport-fit-v1.js?v=3"></script>
 <link rel="stylesheet" href="/kids/kids-player-theme-v2.css?v=1">
 

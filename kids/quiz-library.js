@@ -531,7 +531,7 @@
           '<p class="quiz-premium-description">'+(bandId()==="4-6"?"Höre zu, überlege und sammle neue Sterne. Jede Frage macht dich ein Stück wissender.":bandId()==="7-8"?"Entdecke Tawḥīd, Qurʾān und gute Taten. Du lernst Schritt für Schritt, in deinem Tempo.":"Fordere dein Wissen heraus, erkenne Zusammenhänge und festige dein Verständnis von Tawḥīd, Qurʾān und Sunnah.")+'</p>'+
           '<div class="quiz-premium-actions"><button id="quizPremiumStart" type="button">✦ Quiz starten</button><button id="quizPremiumExplore" type="button">Themen entdecken</button></div>'+
         '</div>'+
-        '<div class="quiz-premium-mark" aria-hidden="true"><span class="quiz-premium-spark one">✦</span><span class="quiz-premium-geometry"><span>۞</span></span><span class="quiz-premium-spark two">✧</span></div>'+
+        /* No geometric emblem in the public quiz welcome artwork. */
       '</section>'+
       '<section class="quiz-dash-head">'+
         '<div class="quiz-dash-title"><span class="quiz-dash-eyebrow">'+escapeHtml(ageLabel())+' · aus den Einstellungen</span>'+
