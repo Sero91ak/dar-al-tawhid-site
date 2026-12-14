@@ -36,7 +36,7 @@ Globale Cover-Regel (9:16 und 16:9): Nur im Vorschaubild vor dem Anklicken das f
 
 ### Adobe-Regelbereich und alle Generatoren
 
-Jede ausdrücklich globale Cinema-Regel wird im GitHub-/Drive-Master und im gemeinsamen Adobe-Regelbereich gepflegt. Der [Adobe- und Generator-Leitfaden](https://github.com/Sero91ak/dar-al-tawhid-site/blob/main/docs/dar-al-tawhid-cinema-adobe-regelbereich.md) steht ebenfalls [in Google Drive](https://drive.google.com/file/d/1RtyAsZDyIDcDf2Rg0ReTx0cBksXO32vH/view). Vor jedem Projekt den Live-Master lesen, die lokale Masterkopie für After Effects aktuell halten und für alle Adobe-Bereiche bzw. externen Foto-, Bild- und Videogeneratoren die jeweils zutreffenden Regeln als Preset, Projektvorgabe oder direkt mit dem Arbeitsauftrag anwenden. Fehlt ein dauerhafter Regelbereich im Werkzeug, wird der einschlägige Regelblock bei jedem Auftrag mitgegeben und das jeweilige Ergebnis einzeln geprüft.
+Jede ausdrücklich globale Cinema-Regel wird im GitHub-/Drive-Master und im gemeinsamen Adobe-Regelbereich gepflegt. Der [Adobe- und Generator-Leitfaden](https://github.com/Sero91ak/dar-al-tawhid-site/blob/main/docs/dar-al-tawhid-cinema-adobe-regelbereich.md) steht ebenfalls [in Google Drive](https://drive.google.com/file/d/1RtyAsZDyIDcDf2Rg0ReTx0cBksXO32vH/view). Code, Skripte und Code-Render folgen zusätzlich dem [Premium-Standard für Code, Skript und Code-Render](cinema-code-render-premium.md). Vor jedem Projekt den Live-Master lesen, die lokale Masterkopie für After Effects aktuell halten und für alle Adobe-Bereiche bzw. externen Foto-, Bild- und Videogeneratoren die jeweils zutreffenden Regeln als Preset, Projektvorgabe oder direkt mit dem Arbeitsauftrag anwenden. Fehlt ein dauerhafter Regelbereich im Werkzeug, wird der einschlägige Regelblock bei jedem Auftrag mitgegeben und das jeweilige Ergebnis einzeln geprüft.
 
 ### Globale Regel: Arabische Requisitenschrift und Lichtakzent · 13.12.2026
 
@@ -359,6 +359,8 @@ Text, Scan, Marker, Symbole, Partikel, Logo und Signatur auf eigenen Ebenen halt
 Gesamtexport auf harte Szenenschnitte, Ruckeln, abgeschnittene Texte, stabile Markenpositionen und jede unterlegte Tonspur prüfen. Stimme bleibt überall verständlich. Auf Handy und Fernseher ansehen; auf beiden Geräten mit Kopfhörern und über Lautsprecher gegenhören. Erst dann als fertig markieren.
 
 ## 13 | Skriptgestützte Produktion · Ergänzung 10.12.2026
+
+Für Code, Skripte und Code-Render gilt zusätzlich der [Premium-Standard für Code, Skript und Code-Render](cinema-code-render-premium.md).
 
 **Geltung:** Alle DAR-Videos, einschließlich HERITAGE, ELEGANCE und DAR Motion Comic. Dieser Abschnitt ändert nur den Arbeitsablauf. Layout, Architektur, Typografie, Farben, Safe Areas, Quellenregeln, Intro, Poster vor dem Anklicken, Endkarte, Logo, Signatur und die bestehenden Freigaben bleiben unverändert.
 
