@@ -1,3 +1,14 @@
+## KIDS_FOCUS_LEARNING_MODE — Meine Fokus-Lernzeit (14.12.2026)
+
+- Existing per-profile timer `kids.dailyTimer.v1436.*`, 5–20 minute selection and original read-only countdown inside the Lernen tab remain the sole timer.
+- Direct Academy entry below the hero plus focus controls in subject/lesson header; parent settings open the same setup and preserve selected duration. Only already accessible curriculum lessons may be chosen.
+- Every start, manual pause, resume, stop and reset uses a new existing parent-gate arithmetic challenge, without grace reuse. The arithmetic challenge is an app-level child gate, not a cryptographic PIN or OS lock.
+- Lock other app tabs and lesson/category exit until countdown ends or parent authorizes Stop. Pause keeps the lock and stops audio. Persist exact lesson ID, remaining seconds and manual-pause state locally by child profile; restore the Academy on reopen. Continue to honor existing lesson access and drafts. Do not mark lesson complete merely because time is up.
+- Count visible selected lesson time only; suspend when hidden, parental controls are open, or after 3 minutes without interaction unless recognized lesson audio is active. No wall-clock time outside the app; no claim to measure actual attention. Resume on renewed engagement. Parent recovery through Lernen remains available even if iframe fails.
+- Completion unlocks navigation, retains existing timer completion state, and presents a one-time boy/girl celebration with reduced-motion support: Mā šāʾ الله! Du hast dein Lernziel erreicht! Möge الله dir nützliches Wissen schenken und dein Wissen vermehren. Manual stop has no success celebration.
+- Do not restrict the OS, emergency functions, or app closing. No new cloud data, new timer, or changes to curriculum, existing age gates, story playback and profile records.
+- QA: `kids/tools/test-focus-learning-v1.cjs` plus actual browser, iOS/Android WebView, tablet/Fold portrait/landscape, parent gate, offline restart, keyboard and safe-area tests before publishing.
+
 ## KIDS_FAMILY_STRUCTURE_V1435 — Familienübersicht im vorhandenen Eltern-Design
 
 - **Nur Struktur aus der externen HTML-Vorschau übernehmen; niemals deren Farbwelt, Schrift, Navigation oder Mock-Daten importieren.** Die Kinder-Besucher-App besitzt eine bereits freigegebene eigenständige Jungen- und Mädchenoberfläche, inklusive sämtlicher Themes; bestehende CSS-Variablen von `#view-parents`, Original-Avatare und der originale `#profileCard` sind verbindlich.
