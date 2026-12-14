@@ -1,0 +1,12 @@
+# DĀR AL TAWḤĪD | CINEMA – Adaptiver Schreibgrund: Tintenhof 10
+
+**Verbindlich für Serhat Abu Malik und Sarah Umm Dawud, für jedes Video und alle Formate.** Diese Entscheidung ersetzt ältere Regeln, die Nr. 3 und Nr. 10 gleichberechtigt eingesetzt haben.
+
+1. **Standard: Nr. 10 – Tintenhof.** Wann immer eine animierte Schrift einen adaptiven Schreibgrund braucht, wird ausschließlich Nr. 10 verwendet. Nr. 3, die schmale Tintenbahn, bleibt als Reserve erhalten und kommt nur auf Serhats ausdrücklichen Wunsch zum Einsatz.
+2. **Bewegung:** Der weiche Hof entsteht unmittelbar um die Buchstaben, sobald sie sichtbar werden, und folgt ihrer Form und Schreibrichtung. Arabisch von rechts nach links, Deutsch und Lautschrift von links nach rechts. Bei gesprochenen Einblendungen setzen Schrift und Hof mit dem zugehörigen Wort ein und bleiben beim Szenenwechsel konsistent.
+3. **Farbe:** Der Hof übernimmt die jeweilige Produktionsfarbwelt und richtet seine Stärke nach der Fläche hinter der Schrift. Auf hellen Bereichen zurückhaltend, auf dunkleren ausreichend kräftig für gut lesbare dunkle Schrift. Keine pauschale weiße Aufhellung. Serhat: kühler, gedeckter Salbei- und Olivsteinton, nicht das warme Creme aus der ersten Probe. Sarah: ihre ELEGANCE-Farbwelt mit warmem Elfenbein, Altrosé und Pflaume, motivabhängig abgestimmt. Bestehende Filmfarbwelten, Schriftfarben, Logos und Signaturen werden dadurch nicht geändert.
+4. **Form:** Sanft auslaufend, ohne Kasten, Balken, Kapsel, flächigen Nebel oder grellen Schein. Haut-, Stoff- und Hintergrundfarben außerhalb des Schriftbereichs bleiben unverändert. Normale Untertitel bleiben separat und bekommen den Effekt nicht automatisch.
+5. **Einblendung ≠ Requisite:** Tintenhof 10 gehört zu animierten Einblendungen, etwa Schlüsselzeilen, Versen und Duʿāʾ. Echte Schrift auf Pergament und Gravuren werden nicht mit diesem Effekt simuliert; sie bleiben Teil des Bildmotivs.
+6. **Filmprüfung:** Am exportierten Film kontrollieren, dass Schrift und Hof sichtbar gemeinsam beginnen, richtige Laufrichtung und ausreichenden Kontrast haben und an keinem Schnitt wieder ohne Hof erscheinen. Prüfung im Originalexport und in kleiner Vorschau, ohne Veröffentlichung.
+
+**Laufender Auftrag:** In Sarahs Ḥafṣah-Film bei der Texteinblendung im Wissenskreis sowie beim Duʿāʾ ab dem ersten gesprochenen Wort und in der Folgeaufnahme Nr. 10 einsetzen. Keine Nr. 3 als automatischer Ersatz.
