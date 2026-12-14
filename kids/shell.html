@@ -7112,7 +7112,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1514",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1515",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -12198,6 +12198,7 @@ html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secon
 <link rel="stylesheet" href="/kids/parent-notifications-visitor-v1.css?v=1">
 <script src="/kids/parent-notifications-visitor-v1.js?v=1" defer></script>
 <script src="/kids/kids-push-v1.js?v=1" defer></script>
+<script src="/kids/permissions-onboarding-v1.js?v=1" defer></script>
 <link rel="stylesheet" href="/kids/kids-ios-parent-rating-v1.css?v=3">
 <script src="/kids/kids-ios-parent-rating-v1.js?v=4" defer></script>
 <script src="/kids/kids-account-overlay-v1.js?v=1" defer></script>
