@@ -17,3 +17,11 @@ Für alle Produktionen, Sprecher, Videolängen, Formate und Produktionswerkzeuge
 3. **Vor Freigabe und Veröffentlichung:** Tatsächlich exportierte Datei prüfen, nicht nur die Schnittvorschau. Formtreue und Schärfe des Logos in normaler Größe und Nahansicht abgleichen. Auch Schrift, Bewegung, Ton und die vorgesehenen Formate prüfen. Bei einem Verstoß keine Freigabe oder Veröffentlichung. Festgestellten Fehler korrigieren und den Export erneut prüfen.
 
 **Konkrete Anwendung:** Die bisherige Ḥafṣah-Fassung ist nicht freigegeben. Wandgravur Nr. 17 formtreu aus dem Original neu einsetzen und zusammen mit Pergamentmotiven und Tintenhof-Animation im neuen Export prüfen.
+
+## Arabische Schreibbewegung: rechts nach links
+
+Für alle Cinema-Videos und alle Tools gilt: Wird Arabisch sichtbar geschrieben, beginnt die Zeile rechts. Die Feder oder Hand und die neu entstehende Schrift bewegen sich als Zeile synchron von rechts nach links. Das gilt auf Papier, Pergament, Tafeln und anderen Oberflächen sowie für animierte Schrift und Tintenhof 10. Der Strichverlauf einzelner Buchstaben muss ihrer tatsächlichen Form entsprechen.
+
+Nur geprüften arabischen Wortlaut verwenden. Buchstabenverbindungen und Darstellung prüfen; bereits sichtbare Schrift bleibt fest an der Oberfläche. Kein Spiegeln, keine rückwärts abgespielte Bewegung, keine lesbare KI-Fantasieschrift. Bei Deutsch und anderen Sprachen gilt deren jeweilige Schreibrichtung.
+
+Vor dem Schnitt und im Export Bewegung und Zeichenfolge in Echtzeit und Bild für Bild prüfen. Wenn eine Einstellung Arabisch von links nach rechts suggeriert oder ihre Richtung nicht eindeutig ist: nicht freigeben, korrigieren oder als statisches Detail ohne Schreibgeste neu planen.
