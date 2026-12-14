@@ -5294,12 +5294,13 @@ function focusOpen(){
   body.append(focusText("p","Thema: "+lessonTitle(s.lesson)));
   const remaining=String(Math.floor(s.remaining/60)).padStart(2,"0")+":"+String(s.remaining%60).padStart(2,"0");
   body.append(focusText("p","Noch "+remaining+" Minuten Lernzeit"));
-  if(!s.paused)actions.append(focusButton("Weiterlernen",focusCloseDialog,true));
+  if(focusCurrentLesson()!==s.lesson)body.append(focusText("p","Die Lektion ist noch nicht verfügbar. Deine Zeit bleibt erhalten. Bitte deine Eltern um Hilfe."));
+  if(!s.paused&&focusCurrentLesson()===s.lesson)actions.append(focusButton("Weiterlernen",focusCloseDialog,true));
   actions.append(focusButton(s.paused?"Mit Eltern fortsetzen":"Mit Eltern pausieren",()=>{
    parent.requestAction(s.paused?"resume":"pause");
   }));
   actions.append(focusButton("Mit Eltern beenden",()=>parent.requestAction("stop")));
-  if(s.paused)actions.append(focusButton("Schließen",focusCloseDialog));
+  if(s.paused||focusCurrentLesson()!==s.lesson)actions.append(focusButton("Schließen",focusCloseDialog));
   if(!$("#lessonMain").hidden&&finished&&!s.paused)actions.append(focusButton("Thema wiederholen",()=>{
    focusCloseDialog();begin(s.lesson);
   }));
@@ -5342,14 +5343,16 @@ function focusReward(s){
 }
 function focusReflect(s){
  const available=!!focusParent();
- $("#academyFocusEntry").hidden=!available;
- $("#academyFocusHeader").hidden=!available;
- document.body.dataset.focusLearning=String(!!s.locked);
- document.body.dataset.focusPaused=String(!!s.paused&&!!s.locked);
- $("#academyFocusHeader").textContent=s.locked?"◷ Fokus":"◷ Lernzeit";
+ const entry=$("#academyFocusEntry"),header=$("#academyFocusHeader");
+ const headerHidden=!available||(!s.locked&&!$("#academyHome").hidden);
+ if(entry.hidden===available)entry.hidden=!available;
+ if(header.hidden!==headerHidden)header.hidden=headerHidden;
  const sig=String(s.locked)+":"+String(s.paused)+":"+String(s.lesson);
  if(sig!==focusLastReflect){
   focusLastReflect=sig;
+  document.body.dataset.focusLearning=String(!!s.locked);
+  document.body.dataset.focusPaused=String(!!s.paused&&!!s.locked);
+  header.textContent=s.locked?"◷ Fokus":"◷ Lernzeit";
   $("#lessonMain").inert=!!s.paused&&!!s.locked;
   if(s.paused&&s.locked)stopAll();
   if(focusMode==="setup"&&focusDialog?.open){focusCloseDialog();if(s.locked&&s.paused)focusOpen();}
@@ -5363,7 +5366,7 @@ for(const event of ["pointerdown","touchstart","keydown","wheel","scroll"])docum
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)focusTouch();});
 window.DARKidsAcademyFocusFrame=Object.freeze({
  currentLesson:focusCurrentLesson,isLearning:focusIsLearning,openSetup:focusOpen,reflect:focusReflect,
- restore:function(lesson){if(focusCurrentLesson()!==lesson)begin(lesson);focusTouch();return focusCurrentLesson()===lesson;},
+ restore:function(lesson){if(focusCurrentLesson()!==lesson)begin(lesson);focusTouch();const ok=focusCurrentLesson()===lesson;if(!ok)focusOpen();return ok;},
  pauseAudio:stopAll
 });
 if(focusParent())focusReflect(focusSession());
