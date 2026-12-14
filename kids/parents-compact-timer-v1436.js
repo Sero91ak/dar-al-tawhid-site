@@ -71,7 +71,7 @@ function load(){
  profileId=activeProfile();
  var old=null;
  try{old=JSON.parse(localStorage.getItem(KEY+profileId)||"null")}catch(_){}
- if(!old||(!old.focusLesson&&old.day!==today())||!Number.isFinite(old.remaining)||!Number.isFinite(old.duration)){state=fresh();return}
+ if(!old||(!old.focusLesson&&!old.rewardPending&&old.day!==today())||!Number.isFinite(old.remaining)||!Number.isFinite(old.duration)){state=fresh();return}
  var n=clamp(old.duration);
  state={day:today(),duration:n,remaining:Math.min(n*60,Math.max(0,Math.ceil(old.remaining))),
  running:false,lastTick:0,visible:!!old.visible,complete:!!old.complete,
@@ -129,9 +129,9 @@ function render(){
  pill.classList.toggle("is-paused",!state.running&&!state.complete);
  document.body.classList.toggle("kids-timer-visible1437",show);
  digits.textContent=fmt(state.remaining);
- pill.setAttribute("aria-label",(state.complete?"Lernzeit beendet":state.running?"Lernzeit läuft":"Lernzeit pausiert")+" – Elternbereich öffnen");
+ pill.setAttribute("aria-label",state.complete?"Lernziel erreicht":state.running?"Fokus-Lernzeit läuft":"Fokus-Lernzeit wartet");
  if(start){
-  start.textContent=focusLocked()?"▶ Zur Fokus-Lernzeit":"▶ Fokus-Lernzeit vorbereiten";
+  start.textContent=focusLocked()?"Zur Lernzeit":"▶ Lernzeit wählen";
   start.disabled=false;
  }
  if(stop)stop.disabled=!(show&&!state.complete);
@@ -140,7 +140,7 @@ function render(){
   state.stopped?"Der Timer wurde gestoppt. Du kannst eine neue Lernzeit starten.":
   state.running?"Lernzeit läuft · "+fmt(state.remaining):
   show?"Pausiert · "+fmt(state.remaining):
-  "Minuten wählen und mit Start beginnen.";
+  "Minuten wählen, Thema festlegen und mit Elternfreigabe starten.";
  reflectMinutes();
  syncDock();
  reflectFocus();
@@ -186,16 +186,17 @@ function resetTimer(){
 }
 function refreshProfile(){
  var id=activeProfile();
- if(focusLocked()&&id!==profileId){pauseActive();return;}
+ if(focusLocked()&&id!==profileId){pauseActive();ensureAcademy();render();return;}
  if(id!==profileId||!state||(!focusLocked()&&!state.rewardPending&&state.day!==today())){
   pauseActive();
   load();
   if(slider)slider.value=String(state.duration);
  }
  if(document.hidden){pauseActive();return}
+ if(focusLocked()||state.rewardPending)ensureAcademy();
  if(focusLocked()){
-  ensureAcademy();
   if(!state.manualPause&&lessonVisible()&&!state.running){state.running=true;state.lastTick=Date.now();save();}
+  else if(state.running&&!lessonVisible()){pauseActive();}
  }
  render();
 }
@@ -281,32 +282,37 @@ function frameAPI(){try{return academyFrame()?.contentWindow?.DARKidsAcademyFocu
 function lessonVisible(){
  var portal=document.getElementById("kidsAcademyPortal");
  if(document.hidden||!portal||portal.hidden||portal.style.pointerEvents==="none")return false;
- try{return frameAPI()?.currentLesson()===state.focusLesson}catch(_){return false}
+ try{var api=frameAPI();return !document.querySelector("#kidsParentGate.open")&&api?.currentLesson()===state.focusLesson&&api.isLearning()}catch(_){return false}
 }
+var restoreAPI=null,restoreLesson=null;
 function ensureAcademy(){
  var portal=document.getElementById("kidsAcademyPortal");
  if(!portal||portal.hidden||portal.style.pointerEvents==="none")window.DARKidsAcademyPortalV1421?.open();
  var api=frameAPI();
- if(api&&focusLocked()&&api.currentLesson()!==state.focusLesson)api.restore(state.focusLesson);
+ if(api&&focusLocked()&&api.currentLesson()!==state.focusLesson&&(restoreAPI!==api||restoreLesson!==state.focusLesson)){
+  restoreAPI=api;restoreLesson=state.focusLesson;api.restore(state.focusLesson);
+ }else if(!focusLocked()||api?.currentLesson()===state.focusLesson){restoreAPI=null;restoreLesson=null; }
 }
 var focusSignature="", setupPending=false;
-function snapshot(){return {locked:focusLocked(),lesson:state?.focusLesson||null,paused:!!state?.manualPause,remaining:state?.remaining||0,duration:state?.duration||currentSelection(),rewardPending:!!state?.rewardPending};}
+function snapshot(){return {locked:focusLocked(),lesson:state?.focusLesson||null,paused:!!state?.manualPause,remaining:state?.remaining||0,duration:state?.duration||currentSelection(),min:limits().min,max:limits().max,rewardPending:!!state?.rewardPending};}
 function reflectFocus(){
  var locked=focusLocked(),sig=String(locked)+":"+String(state?.manualPause)+":"+String(state?.focusLesson)+":"+String(state?.rewardPending);
  if(sig!==focusSignature){
   focusSignature=sig;
   document.documentElement.classList.toggle("kids-focus-learning-active",locked);
-  if(shell)shell.inert=locked;
+  if(shell){if(locked&&!shell.inert){shell.inert=true;shell.dataset.focusOwnInert="1";}else if(!locked&&shell.dataset.focusOwnInert==="1"){shell.inert=false;delete shell.dataset.focusOwnInert;}}
   if(slider)slider.disabled=locked;
   dock?.querySelectorAll(".nav-btn").forEach(function(b){
    if(b.classList.contains("kids-academy-tab"))return;
-   if(locked)b.setAttribute("aria-disabled","true");else b.removeAttribute("aria-disabled");
+   if(locked&&!b.inert){b.inert=true;b.dataset.focusOwnInert="1";b.setAttribute("aria-disabled","true");}else if(!locked&&b.dataset.focusOwnInert==="1"){b.inert=false;delete b.dataset.focusOwnInert;b.removeAttribute("aria-disabled");}
   });
  }
  var api=frameAPI();
  if(api){
   if(setupPending){setupPending=false;api.openSetup();}
   api.reflect(snapshot());
+ }else if(setupPending&&!document.hidden){
+  var portal=document.getElementById("kidsAcademyPortal");if(!portal||portal.hidden)window.DARKidsAcademyPortalV1421?.open();
  }
 }
 function authorize(action,fn){
@@ -325,6 +331,8 @@ function requestStart(minutes,lesson,activate){
  var expectedProfile=activeProfile();
  authorize("start",function(){
   if(focusLocked()||activeProfile()!==expectedProfile||!activate())return;
+  if(completionHandle){clearTimeout(completionHandle);completionHandle=null;}
+  profileId=expectedProfile;
   state=fresh();state.duration=clamp(minutes);state.remaining=state.duration*60;
   state.focusLesson=lesson;state.visible=true;state.running=true;state.lastTick=Date.now();
   save();render();
@@ -369,7 +377,7 @@ if(panel){
  slider.addEventListener("input",function(){changeDuration(slider.value)});
 }
 load();render();
-if(focusLocked())requestAnimationFrame(ensureAcademy);
+if(focusLocked()||state.rewardPending)requestAnimationFrame(ensureAcademy);
 protectIdleTabs();
 window.addEventListener("pagehide",pauseActive,{passive:true});
 window.addEventListener("blur",pauseActive,{passive:true});
@@ -386,7 +394,7 @@ window.visualViewport?.addEventListener("resize",syncDock,{passive:true});
 if(dock&&typeof ResizeObserver==="function")new ResizeObserver(function(){requestAnimationFrame(syncDock)}).observe(dock);
 window.addEventListener("storage",function(e){
  if(e.key==="kids.activeProfile"){refreshProfile();return}
- if(e.key&&e.key.indexOf(KEY)===0&&!state?.running){load();render()}
+ if(e.key===KEY+profileId&&!state?.running){load();render()}
 });
 setInterval(function(){if(!document.hidden)refreshProfile()},350);
 })();
