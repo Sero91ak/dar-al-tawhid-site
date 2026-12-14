@@ -1,3 +1,14 @@
+## KIDS_PERMISSIONS_ONBOARDING_V1 (14.12.2026)
+
+- Offer a one-time voluntary introduction after existing welcome/profile setup; existing installations receive the same offer once. No operating-system prompt until an explicit parent action.
+- Permanent Eltern entry: "Standort & Benachrichtigungen". Use parent gate, profile colors, real status, manual city fallback and safe-area-aware responsive dialog with reachable footer.
+- Reuse the existing Kids prayer place and GPS handlers; disabling the app GPS preference suppresses automatic/new location access until parent approval, including invalidation of pending callbacks. It does not revoke the OS permission or erase the previously chosen prayer location. No background location tracking.
+- iOS: use existing native Kids push and prayer bridges. Disable both sets of reminders. Do not initialize the adult push SDK or send anything automatically.
+- APK: Android runtime approximate foreground location and POST_NOTIFICATIONS, only trusted HTTPS Kids main frame. Native local test notification and app-settings shortcut. A signed APK rebuild is required.
+- Web/PWA: browser permission and explicit local test notification only until the dedicated Kids remote subscription is safely isolated from adult same-origin OneSignal storage. No claim that a browser permission equals a push subscription. Apple web push requires an installed supported PWA. No automatic enrollment.
+- OneSignal Kids is configured for APNs and web, but Android FCM sender configuration is absent. Remote web enrollment and native Android remote push remain separate release blockers requiring device verification and dedicated setup. Never attach adult subscription tags, child profiles or location to the push provider.
+- Test first launch, skip, parent approval, denied/revoked access, GPS disabled during an outstanding request, city fallback, notification enable/disable, safe-area/scroll on all device formats. Do not claim real remote delivery until verified end to end.
+
 ## KIDS_FOCUS_LEARNING_MODE — Meine Fokus-Lernzeit (14.12.2026)
 
 - Existing per-profile timer `kids.dailyTimer.v1436.*`, 5–20 minute selection and original read-only countdown inside the Lernen tab remain the sole timer.
