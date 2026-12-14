@@ -3948,7 +3948,8 @@ html body .academy-focus-dialog:not([open]){display:none!important}
 .academy-focus-dialog .focus-dialog-footer .focus-actions{margin:0}
 .academy-focus-dialog .focus-actions a{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--focus-line);padding:8px 12px;box-sizing:border-box;color:var(--focus-ink);background:var(--focus-raised);overflow-wrap:anywhere}
 .academy-focus-dialog .focus-copy-field{width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--focus-line);border-radius:10px;padding:8px;color:var(--focus-ink);background:var(--focus-raised);font:inherit;user-select:text!important;-webkit-user-select:text!important;touch-action:auto}
-.academy-focus-dialog .focus-copy-status{min-height:1.3em;font-size:13px;color:var(--focus-muted)}
+.academy-focus-dialog .focus-copy-status{font-size:13px;color:var(--focus-muted)}
+.academy-focus-dialog .focus-copy-status:empty{display:none}
 
 .academy-focus-dialog::backdrop{background:rgba(13,15,24,.6)}
 .academy-focus-dialog h2{color:var(--focus-accent);margin:0 0 8px;font-size:clamp(21px,4vw,29px);line-height:1.2}
@@ -5326,12 +5327,13 @@ function focusShow(mode,content){
  const actions=content.querySelector(":scope > .focus-actions");
  const region=document.createElement("div");region.className="focus-dialog-body";
  const nodes=[];
- if(title){const header=document.createElement("header");header.className="focus-dialog-title";header.append(title);nodes.push(header);}
+ if(title){const header=document.createElement("header");header.className="focus-dialog-title";header.tabIndex=-1;header.setAttribute("autofocus","");header.append(title);nodes.push(header);}
  if(actions)actions.remove();
  region.append(content);nodes.push(region);
  if(actions){const footer=document.createElement("footer");footer.className="focus-dialog-footer";footer.append(actions);nodes.push(footer);}
  dialog.replaceChildren(...nodes);
  if(!dialog.open)dialog.showModal();
+ const heading=dialog.querySelector(".focus-dialog-title");if(heading)heading.focus({preventScroll:true});
  region.scrollTop=0;
 }
 function focusGuideLink(label,url){
@@ -5341,8 +5343,8 @@ function focusCopySetting(box,label,value){
  const field=document.createElement("input");field.type="text";field.readOnly=true;field.value=value;field.className="focus-copy-field";field.setAttribute("aria-label",label);
  const status=focusText("p","");status.className="focus-copy-status";status.setAttribute("role","status");
  const button=focusButton(label,async()=>{
-  try{await navigator.clipboard.writeText(value);status.textContent="Kopiert.";}
-  catch(_){field.focus();field.select();field.setSelectionRange(0,value.length);status.textContent="Text ausgewählt. Zum Kopieren gedrückt halten.";}
+  try{await navigator.clipboard.writeText(value);button.textContent="Suchbegriff kopiert ✓";status.textContent="Kopiert. Jetzt in der Einstellungen-Suche einfügen.";}
+  catch(_){field.focus({preventScroll:true});field.select();field.setSelectionRange(0,value.length);field.scrollIntoView({block:"nearest"});status.textContent="Text ausgewählt. Zum Kopieren gedrückt halten.";}
  });
  box.append(field,status);return button;
 }
@@ -5352,18 +5354,18 @@ function focusGuide(){
  const info=parent.platformInfo();
  const box=document.createElement("div");
  box.append(focusText("h2","Geschützte Lernzeit · Für Eltern"),
-  focusText("p","Die Fokus-Lernzeit sperrt andere Bereiche in TAWḤĪD KIDS. Eine zusätzliche Gerätesperre ist freiwillig und wird von den Eltern eingerichtet. Bleibe erreichbar und beende sie bei Bedarf sofort."));
+  focusText("p","Die Fokus-Lernzeit sperrt die übrigen Kids-Bereiche. Eltern können zusätzlich freiwillig eine Gerätesperre einrichten."));
  const steps=document.createElement("ol");steps.className="focus-guide-steps";
  function step(t){steps.append(focusText("li",t))}
  const actions=document.createElement("div");actions.className="focus-actions";
  if(info.apple){
   box.append(focusText("h3","iPhone und iPad · Geführter Zugriff"));
   step("Einstellungen → Bedienungshilfen → Geführter Zugriff öffnen und aktivieren.");
-  step("Einen Eltern-Code festlegen. Face ID oder Touch ID können je nach Gerät zusätzlich eingerichtet werden.");
-  step("TAWḤĪD KIDS öffnen. Dreimal die Seiten-, obere oder Home-Taste drücken und Geführten Zugriff starten.");
-  step("Zum Beenden die Systemfunktion erneut öffnen und mit dem Eltern-Code oder der eingerichteten Biometrie bestätigen. Nach dem Lernziel endet nur die interne App-Sperre automatisch.");
-  box.append(steps,focusText("p","Wichtig: Apple weist darauf hin, dass Rettungsdienste und Unfallerkennung während des geführten Zugriffs nicht verfügbar sind. Nur unter Aufsicht nutzen."));
-  box.append(focusText("p","iOS erlaubt keinen direkten Sprung in dieses Systemmenü. Öffne die Einstellungen-App manuell und suche nach „Geführter Zugriff“."));
+  step("Eltern-Code festlegen; Face ID oder Touch ID sind optional.");
+  step("Kids-App öffnen. Dreimal die Seiten-, obere oder Home-Taste drücken und Geführten Zugriff starten.");
+  step("Zum Beenden die Systemfunktion erneut öffnen und authentifizieren. Die interne Lernzeit endet automatisch; die Gerätesperre beenden die Eltern.");
+  box.append(steps,focusText("p","Nur unter Aufsicht: Laut Apple sind Unfallerkennung und Rettungsdienste während des geführten Zugriffs nicht verfügbar."));
+  box.append(focusText("p","Ein Direktsprung ist unter iOS nicht verfügbar. Öffne Einstellungen und suche nach „Geführter Zugriff“."));
   if(info.nativeApple){
    actions.append(focusCopySetting(box,"Suchbegriff kopieren","Geführter Zugriff"));
   }else{
@@ -5391,7 +5393,7 @@ function focusGuide(){
   step("Beim Verlassen der Lernseite wird keine Hintergrundzeit angerechnet. Eltern können die Sitzung jederzeit beenden.");
   box.append(steps);
  }
- box.append(focusText("p","Bei Unwohlsein oder dringendem Bedarf die Lernzeit unterbrechen und helfen. Die Gerätesperre nie unbeaufsichtigt einsetzen."));
+ box.append(focusText("p","Bei Unwohlsein oder dringendem Bedarf sofort unterbrechen. Gerätesperren nie unbeaufsichtigt einsetzen."));
  actions.append(focusButton("Zur Lernzeit zurück",focusOpen,true));
  box.append(actions);focusShow("guide",box);
 }
