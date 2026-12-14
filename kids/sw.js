@@ -6,7 +6,7 @@ const KIDS_BUILD_ID="kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren";
 const DUA_AUDIO_RUNTIME="1244";
 // QUIZ_HOME_RESTORE_V1225: refresh installed PWAs with the restored Quiz entry.
 const CORE_PRECACHE=[
-  "/kids/kids-device-permissions-v1.js?v=1&city=1",
+  "/kids/kids-device-permissions-v1.js?v=1&city=1&gps=2",
   "/kids/kids-fonts-v1.css?v=1482",
   "/kids/assets/fonts/cinzel-latin.woff2",
   "/kids/assets/fonts/cinzel-latin-ext.woff2",
@@ -46,7 +46,7 @@ const CORE_PRECACHE=[
   "/kids/assets/kids-salah-v1272/isha.png?v=1277",
   "/kids/assets/kids-salah-v1262/cinematic-still.jpg",
   "/kids/prayer-stage-v1261.css?v=1320",
-  "/kids/prayer-stage-v1261.js?v=1342&permissions=1&city=1",
+  "/kids/prayer-stage-v1261.js?v=1342&permissions=1&city=1&gps=2",
   "/kids/assets/kids-home-v1222/dar-title-reference-clean.svg?v=1229",
   "/kids/assets/kids-home-v1219/dar-title-reference.png?v=1229",
   "/kids/assets/kids-home-v1219/dar-title-reference.png?v=1229",
@@ -352,7 +352,7 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/akademie/index.html",
   "/kids/akademie/answer-choice-only-v1.js?v=20261105-02",
   "/kids/prayer-stage-v1261.css?v=1320",
-  "/kids/prayer-stage-v1261.js?v=1342&permissions=1&city=1",
+  "/kids/prayer-stage-v1261.js?v=1342&permissions=1&city=1&gps=2",
   "/kids/assets/kids-salah-v1272/hero-home.png?v=1274",
   "/kids/assets/kids-home-v1222/dar-title-reference-clean.svg?v=1229",
   "/kids/manifest.webmanifest",
