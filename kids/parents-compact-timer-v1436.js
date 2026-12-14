@@ -341,8 +341,33 @@ function requestAction(action){
   save();render();
  });
 }
+// Platform help uses only real host capabilities; never fake a device lock.
+var focusInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){
+ if(!/Android/i.test(navigator.userAgent||""))return;
+ e.preventDefault();focusInstallPrompt=e;
+});
+window.addEventListener("appinstalled",function(){focusInstallPrompt=null;});
+function platformInfo(){
+ var ua=navigator.userAgent||"";
+ var android=/Android/i.test(ua),apk=/TawhidKidsAndroid/i.test(ua);
+ var apple=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ var standalone=!!(window.matchMedia?.("(display-mode: standalone)").matches||navigator.standalone);
+ return {android,apk,apple,standalone,canInstall:!!focusInstallPrompt&&!apk&&!standalone,
+ canOpenAndroidSettings:apk&&typeof window.DARKidsFocusSettings?.postMessage==="function"};
+}
+function installWebApp(){
+ var event=focusInstallPrompt;if(!event)return false;
+ focusInstallPrompt=null;
+ try{event.prompt();return true}catch(_){return false}
+}
+function openAndroidSettings(){
+ if(!platformInfo().canOpenAndroidSettings)return false;
+ try{window.DARKidsFocusSettings.postMessage("open-security-settings");return true}catch(_){return false}
+}
 window.DARKidsFocusLearning=Object.freeze({
  snapshot,requestStart,requestAction,openSetup,
+ platformInfo,installWebApp,openAndroidSettings,requestHelp:function(fn){if(typeof fn==="function")authorize("help",fn);},
  acknowledgeReward:function(){if(state?.rewardPending){state.rewardPending=false;save();render();}}
 });
 document.addEventListener("click",function(e){
