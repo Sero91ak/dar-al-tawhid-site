@@ -3882,13 +3882,61 @@ body[data-kids-portal="true"][data-profile="girl"] .academy-header.kids-detail-a
 </style>
 
 <!-- KIDS_PARENT_COMPACT_TIMER_V1436: inherits existing art, theme and five-tab navigation -->
-<link rel="stylesheet" href="/kids/parents-compact-timer-v1436.css?v=1440">
-<script src="/kids/parents-compact-timer-v1436.js?v=1440" defer></script>
+<link rel="stylesheet" href="/kids/parents-compact-timer-v1436.css?v=1440&focus=20261214-v1">
+<script src="/kids/parents-compact-timer-v1436.js?v=1440&focus=20261214-v1" defer></script>
 
 <style id="kids-academy-choice-only-v2">#lessonMain #choices:not([hidden]){display:grid}#lessonMain #answerModeCaption{font-size:clamp(14px,2.5vw,17px);font-weight:700}</style>
 <style id="kids-academy-focus-intro">
 .lesson-stage[data-lesson-step="2"] .spoken-line[hidden]:has(> #evidenceLead){display:none!important}
 </style>
+
+<style id="kids-focus-learning-v1">
+html body .academy-focus-entry,html body .academy-focus-header,html body .academy-focus-dialog{
+ --focus-bg:#102b39;--focus-raised:#214454;--focus-ink:#fff5e3;--focus-muted:#d7e3e3;--focus-accent:#edcb82;--focus-line:#56727a;
+}
+html body[data-profile="girl"] :is(.academy-focus-entry,.academy-focus-header,.academy-focus-dialog){
+ --focus-bg:#3a2943;--focus-raised:#573d5d;--focus-ink:#fff2ed;--focus-muted:#f1dce7;--focus-accent:#e9bfd3;--focus-line:#98718c;
+}
+html body .academy-focus-entry:not([hidden]){
+ display:grid!important;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:12px;
+ box-sizing:border-box;width:100%;margin:12px 0;padding:12px 15px;min-height:74px;
+ color:var(--focus-ink)!important;background:linear-gradient(135deg,var(--focus-raised),var(--focus-bg))!important;
+ border:1px solid var(--focus-line);border-radius:20px;text-align:left;font:inherit;cursor:pointer;
+}
+.academy-focus-entry strong,.academy-focus-entry small{display:block;white-space:normal;overflow-wrap:anywhere}
+.academy-focus-entry strong{font-size:clamp(17px,3vw,23px);color:var(--focus-accent)}
+.academy-focus-entry small{font-size:clamp(12px,2.4vw,16px);color:var(--focus-muted);line-height:1.35}
+.academy-focus-icon{display:grid;place-items:center;min-height:44px;font-size:30px;color:var(--focus-accent)}
+html body .academy-header #academyFocusHeader:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;min-width:44px;padding:4px 8px;box-sizing:border-box;border:1px solid var(--focus-line);border-radius:12px;background:var(--focus-bg);color:var(--focus-accent);font:inherit;font-weight:650;font-size:clamp(12px,2.6vw,16px);white-space:nowrap}
+html body .academy-focus-entry[hidden],html body #academyFocusHeader[hidden]{display:none!important}
+html body[data-focus-learning="true"] #academyNavHome{display:none!important}
+html body[data-focus-paused="true"] #lessonMain{opacity:.55}
+html body .academy-focus-dialog{
+ position:fixed;inset:8px 8px calc(var(--kids-academy-dock-clearance,96px) + 8px);margin:auto;
+ box-sizing:border-box;width:min(calc(100% - 24px),470px);max-height:calc(100dvh - var(--kids-academy-dock-clearance,96px) - 24px);
+ overflow:auto;overscroll-behavior:contain;border:1px solid var(--focus-line);border-radius:24px;
+ padding:clamp(14px,3dvh,26px);background:var(--focus-bg);color:var(--focus-ink);box-shadow:0 16px 48px #0005;font:inherit;text-align:center
+}
+.academy-focus-dialog::backdrop{background:rgba(13,15,24,.6)}
+.academy-focus-dialog h2{color:var(--focus-accent);margin:0 0 8px;font-size:clamp(21px,4vw,29px);line-height:1.2}
+.academy-focus-dialog p{color:var(--focus-muted);line-height:1.45;margin:6px 0 12px;font-size:clamp(14px,2.8vw,18px)}
+.academy-focus-dialog label{display:block;text-align:left;margin:12px 0 5px;color:var(--focus-ink);font-weight:600}
+.academy-focus-dialog select,.academy-focus-dialog button{font:inherit;min-height:44px;border-radius:12px;border:1px solid var(--focus-line);box-sizing:border-box;padding:8px 12px;max-width:100%;color:var(--focus-ink);background:var(--focus-raised)}
+.academy-focus-dialog select{width:100%;text-align:left}
+.academy-focus-dialog input[type=range]{width:100%;min-height:44px;accent-color:var(--focus-accent)}
+.academy-focus-dialog .focus-actions{display:grid;gap:8px;margin-top:12px}
+.academy-focus-dialog .focus-primary{background:var(--focus-accent);color:#29232b;font-weight:700}
+.academy-focus-dialog .focus-medal{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 13px;border:2px solid var(--focus-accent);border-radius:50%;font-size:42px;color:var(--focus-accent);background:var(--focus-raised)}
+.academy-focus-dialog .focus-reward{animation:kidsFocusRewardPop .5s cubic-bezier(.2,.8,.3,1.15) both}
+@keyframes kidsFocusRewardPop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.academy-focus-dialog .focus-reward{animation:none}}
+@media(max-height:500px) and (orientation:landscape){
+ .academy-focus-dialog{padding:10px 16px;border-radius:18px}
+ .academy-focus-dialog .focus-medal{width:46px;height:46px;font-size:25px;margin-bottom:5px}
+ .academy-focus-dialog .focus-actions{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+}
+</style>
+
 </head>
 <body data-profile="boy" data-preview-release="V17.0-voice-sandbox-20261011" data-preview-deploy="v11-progressive-school-lessons"><main class="wrap">
 
@@ -3899,6 +3947,7 @@ body[data-kids-portal="true"][data-profile="girl"] .academy-header.kids-detail-a
    <img id="academyHeroProfileAvatar" src="/kids/assets/profile-avatars/boy-kufi-v1235.svg" alt="" width="44" height="44" aria-hidden="true">
    <span class="hero-profile-copy"><strong id="academyHeroProfileLabel">Jungenprofil</strong><small id="academyHeroProfileAge">6–8 Jahre</small></span>
   </div>
+ <button class="academy-focus-header" id="academyFocusHeader" type="button" aria-label="Fokus-Lernzeit" hidden>◷ Fokus</button>
  <button class="academy-nav-home" id="academyNavHome" type="button" aria-label="Zur Kids-App"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M9 20v-7h6v7"/></svg></button>
  <div class="academy-brand" hidden><div class="brand">DĀR AL TAWḤĪD · KIDS</div></div>
  <div class="academy-header-actions" hidden><div class="academy-profile" id="academyProfile" hidden><img id="academyAvatar" alt="" src="/kids/assets/profile-avatars/boy-kufi-v1235.svg"><span class="academy-profile-names"><strong id="profileLabel">Kinderprofil</strong><small id="profileRole"></small><small id="academyAgeLabel"></small></span></div></div>
@@ -3909,6 +3958,7 @@ body[data-kids-portal="true"][data-profile="girl"] .academy-header.kids-detail-a
   
   <img class="academy-hero-character" id="academyHeroCharacter" src="/kids/assets/profile-avatars/boy-kufi-v1235.svg" alt="" aria-hidden="true" decoding="async"><div class="overview-copy"><div class="kicker" id="overviewKicker">Deine islamische Lernakademie</div><h1><span class="hero-title-line">Wissen</span> <span class="hero-title-line">entdecken</span></h1><p id="overviewGreeting" class="overview-greeting"><span id="overviewSalam" class="greeting-salam">As-Salāmu ʿalaykum wa Raḥmatullāhi wa Barakātuh.</span><span id="overviewAddress" class="greeting-address">Lieber Bruder.</span><span id="overviewFollowup" class="greeting-followup">Heute lernen wir etwas Neues!</span></p><div class="hero-learning-pill">✦ Qurʾān &amp; Sunnah · Gemeinsam lernen</div></div>
  </section>
+ <button type="button" id="academyFocusEntry" class="academy-focus-entry" hidden><span class="academy-focus-icon" aria-hidden="true">◷</span><span><strong>Meine Fokus-Lernzeit</strong><small>Wähle deine Lernminuten gemeinsam mit deinen Eltern.</small></span><span aria-hidden="true">›</span></button>
  <section class="today-class" aria-labelledby="todayTitle">
   <div class="today-text"><span class="kicker" id="todayKicker">Für dich vorbereitet</span><h2 id="todayTitle">Dein Unterricht heute</h2><p><strong id="todayTopicName">Ṣidq – Wahrhaftigkeit</strong><br><span id="todayTopicIntro">Warum ist es gut, die Wahrheit zu sagen?</span></p><div class="today-summary" id="todaySummary">Deine erste Lektion wartet auf dich.</div><div class="academy-time" id="academyTime">Lernzeit: 8–12 Minuten · Pausen jederzeit</div></div>
   <button type="button" class="pill primary today-button" data-open-lesson="sidq">Unterricht beginnen <span aria-hidden="true">→</span></button>
@@ -4554,6 +4604,7 @@ const SUBJECTS=Object.freeze({
  aqidah:{title:"ʿAqīdah",description:"Tawḥīd, Īmān und Ikhlāṣ aus Qurʾān und Sunnah.",image:"/kids/assets/deen/tawhid.jpg?v=1205"}
 });
 function openCategory(key,{preserveScroll=false}={}){
+ if(focusSession()?.locked){focusOpen();return;}
  const data=SUBJECTS[key];if(!data)return;
  const previousSubjectScroll=$("#academySubject").scrollTop||0;
  if(!$("#academyHome").hidden)academyOverviewScroll.home=$("#academyHome").scrollTop||0;
@@ -4609,12 +4660,15 @@ function updateAcademyAppbar(){
  $("#academyNavBack").setAttribute("aria-label",lessonOpen||categoryOpen?"Zur Lernakademie":"Zur Kids-App");
 }
 function returnToKids(goHome=false){
+ if(focusSession()?.locked){focusOpen();return;}
  stopAll();
  if(KIDS_SEAMLESS_PORTAL_V1421){
    window.parent.postMessage({type:"DAR_KIDS_ACADEMY_CLOSE_V1421",goHome:goHome===true},location.origin);
  }else location.assign("/kids/");
 }
 function academyNavBack(){
+ if(focusSession()?.locked){focusOpen();return;}
+ stopAll();
  if(!$("#lessonMain").hidden){
   const key=academyOverviewScroll.subjectKey;
   if(key&&SUBJECTS[key]){
@@ -4627,10 +4681,13 @@ function academyNavBack(){
  returnToKids();
 }
 function home(restoreTop=0){
+ if(focusSession()?.locked){focusOpen();return;}
  if(!$("#academySubject").hidden)academyOverviewScroll.subject=$("#academySubject").scrollTop||0;
  stopAll();hideCategory();hideLesson();renderHome();updateAcademyAppbar();scrollAcademyViewTop(restoreTop);
 }
 function begin(requested){
+ const focus=focusSession();
+ if(focus?.locked&&requested!==focus.lesson){focusOpen();return;}
  syncProfile();if(!AGE_UI[age]){renderHome();return}
  const enteredFromSubject=!$("#academySubject").hidden;
  const enteredSubjectKey=enteredFromSubject?$("#academySubject").dataset.subject:null;
@@ -4747,7 +4804,7 @@ function initFocusControls(){
   count.setAttribute("aria-live","polite");count.textContent="1 / 3";
   const next=document.createElement("button");next.type="button";next.dataset.focusNext="";
   next.textContent="Weiter →";next.onclick=()=>{
-   if(stageNumber===4&&focusPages[4]>=focusPieces(4).length-1){home();return;}
+   if(stageNumber===4&&focusPages[4]>=focusPieces(4).length-1){if(focusSession()?.locked){focusOpen();return;}home();return;}
    if((stageNumber===1||stageNumber===2)&&focusPages[stageNumber]>=focusPieces(stageNumber).length-1){
      nextStep();return;
    }
@@ -5183,6 +5240,136 @@ setInterval(()=>{
   if(!$("#academySubject").hidden)openCategory($("#academySubject").dataset.subject);
  }
 },60000);
+
+/* KIDS_FOCUS_LEARNING_MODE: parent owns the one countdown and authorization.
+   The same-origin Academy reports the actual lesson and keeps normal
+   age-specific access, drafts, content and audio intact. */
+function focusParent(){
+ try{return KIDS_SEAMLESS_PORTAL_V1421?window.parent.DARKidsFocusLearning||null:null}catch(_){return null}
+}
+function focusSession(){return focusParent()?.snapshot()||null}
+function focusCurrentLesson(){return $("#lessonMain").hidden?null:activeLessonId}
+let focusDialog=null,focusMode="",focusLastInteraction=Date.now(),focusLastReflect="",focusRewardShown=false;
+function focusTouch(){focusLastInteraction=Date.now()}
+function focusIsLearning(){
+ if(document.hidden||$("#lessonMain").hidden||focusDialog?.open)return false;
+ const playing=!!(audio&&!audio.paused)||!!document.querySelector("#lessonMain .is-reading");
+ return playing||Date.now()-focusLastInteraction<180000;
+}
+function focusCloseDialog(){
+ if(focusDialog?.open)focusDialog.close();
+ focusMode="";focusTouch();
+}
+function focusCreateDialog(){
+ if(focusDialog)return focusDialog;
+ focusDialog=document.createElement("dialog");focusDialog.className="academy-focus-dialog";
+ focusDialog.setAttribute("aria-label","Meine Fokus-Lernzeit");
+ focusDialog.addEventListener("cancel",e=>{
+  if(focusMode==="reward"){e.preventDefault();focusParent()?.acknowledgeReward();}
+  focusMode="";focusTouch();
+ });
+ document.body.append(focusDialog);return focusDialog;
+}
+function focusButton(label,action,primary=false){
+ const b=document.createElement("button");b.type="button";b.textContent=label;
+ if(primary)b.className="focus-primary";b.addEventListener("click",action);return b;
+}
+function focusText(tag,text){
+ const e=document.createElement(tag);e.textContent=text;return e;
+}
+function focusShow(mode,content){
+ const dialog=focusCreateDialog();focusMode=mode;dialog.replaceChildren(content);
+ if(!dialog.open)dialog.showModal();
+}
+function focusOpen(){
+ const parent=focusParent();if(!parent)return;
+ const s=parent.snapshot();
+ if(s.rewardPending){focusReward(s);return;}
+ const body=document.createElement("div");
+ body.append(focusText("h2","Meine Fokus-Lernzeit"));
+ const actions=document.createElement("div");actions.className="focus-actions";
+ if(s.locked){
+  body.append(focusText("p",s.paused?"Deine Lernzeit ist pausiert.":"Du bleibst bei deinem Thema. Du schaffst das!"));
+  body.append(focusText("p","Thema: "+lessonTitle(s.lesson)));
+  const remaining=String(Math.floor(s.remaining/60)).padStart(2,"0")+":"+String(s.remaining%60).padStart(2,"0");
+  body.append(focusText("p","Noch "+remaining+" Minuten Lernzeit"));
+  if(focusCurrentLesson()!==s.lesson)body.append(focusText("p","Die Lektion ist noch nicht verfügbar. Deine Zeit bleibt erhalten. Bitte deine Eltern um Hilfe."));
+  if(!s.paused&&focusCurrentLesson()===s.lesson)actions.append(focusButton("Weiterlernen",focusCloseDialog,true));
+  actions.append(focusButton(s.paused?"Mit Eltern fortsetzen":"Mit Eltern pausieren",()=>{
+   parent.requestAction(s.paused?"resume":"pause");
+  }));
+  actions.append(focusButton("Mit Eltern beenden",()=>parent.requestAction("stop")));
+  if(s.paused||focusCurrentLesson()!==s.lesson)actions.append(focusButton("Schließen",focusCloseDialog));
+  if(!$("#lessonMain").hidden&&finished&&!s.paused)actions.append(focusButton("Thema wiederholen",()=>{
+   focusCloseDialog();begin(s.lesson);
+  }));
+ }else{
+  body.append(focusText("p","Wähle ein freigeschaltetes Thema und deine Lernminuten. Deine Eltern bestätigen den Start."));
+  const label=focusText("label","Dein Lernthema");label.htmlFor="focusLessonPick";body.append(label);
+  const select=document.createElement("select");select.id="focusLessonPick";
+  const current=focusCurrentLesson(),subject=$("#academySubject").hidden?null:$("#academySubject").dataset.subject;
+  const st=academySchoolState(),eligible=(current?[current]:subject?availableTopics(subject):lessonIds()).filter(x=>["new","resume","review"].includes(st.access(x)));
+  for(const id of eligible){const o=document.createElement("option");o.value=id;o.textContent=lessonTitle(id);select.append(o)}
+  if(!current&&eligible.includes(st.recommendation))select.value=st.recommendation;
+  body.append(select);
+  const time=focusText("label",s.duration+" Minuten");time.htmlFor="focusMinutesPick";body.append(time);
+  const range=document.createElement("input");range.type="range";range.min=String(s.min||5);range.max=String(s.max||20);range.step="1";range.value=String(s.duration);range.id="focusMinutesPick";
+  range.addEventListener("input",()=>{time.textContent=range.value+" Minuten";});body.append(range);
+  const start=focusButton("Mit Eltern starten",()=>{
+   const chosen=select.value,minutes=Number(range.value);
+   if(!chosen)return;
+   parent.requestStart(minutes,chosen,()=>{
+    if(!["new","resume","review"].includes(academySchoolState().access(chosen)))return false;
+    focusCloseDialog();if(focusCurrentLesson()!==chosen)begin(chosen);
+    focusTouch();return focusCurrentLesson()===chosen;
+   });
+  },true);
+  start.disabled=!eligible.length;
+  if(!eligible.length)body.append(focusText("p","Aktuell ist kein Thema freigeschaltet. Du kannst später wieder lernen."));
+  actions.append(start,focusButton("Abbrechen",focusCloseDialog));
+ }
+ body.append(actions);focusShow("setup",body);
+}
+function focusReward(s){
+ if(focusRewardShown&&focusDialog?.open&&focusMode==="reward")return;
+ focusRewardShown=true;
+ const box=document.createElement("div");box.className="focus-reward";
+ const medal=focusText("div","✦");medal.className="focus-medal";medal.setAttribute("aria-hidden","true");box.append(medal);
+ box.append(focusText("h2","Mā šāʾ الله!"),focusText("p","Du hast dein Lernziel erreicht!"),focusText("h2",s.duration+" Minuten gelernt"),focusText("p","Möge الله dir nützliches Wissen schenken und dein Wissen vermehren."));
+ const actions=document.createElement("div");actions.className="focus-actions";
+ actions.append(focusButton("Al-ḥamdu lillāh! Fertig",()=>{focusCloseDialog();focusParent()?.acknowledgeReward();},true));
+ box.append(actions);focusShow("reward",box);
+}
+function focusReflect(s){
+ const available=!!focusParent();
+ const entry=$("#academyFocusEntry"),header=$("#academyFocusHeader");
+ const headerHidden=!available||(!s.locked&&!$("#academyHome").hidden);
+ if(entry.hidden===available)entry.hidden=!available;
+ if(header.hidden!==headerHidden)header.hidden=headerHidden;
+ const sig=String(s.locked)+":"+String(s.paused)+":"+String(s.lesson);
+ if(sig!==focusLastReflect){
+  focusLastReflect=sig;
+  document.body.dataset.focusLearning=String(!!s.locked);
+  document.body.dataset.focusPaused=String(!!s.paused&&!!s.locked);
+  header.textContent=s.locked?"◷ Fokus":"◷ Lernzeit";
+  $("#lessonMain").inert=!!s.paused&&!!s.locked;
+  if(s.paused&&s.locked)stopAll();
+  if(focusMode==="setup"&&focusDialog?.open){focusCloseDialog();if(s.locked&&s.paused)focusOpen();}
+ }
+ if(s.rewardPending&&!document.hidden)focusReward(s);
+ if(!s.rewardPending){focusRewardShown=false;if(focusMode==="reward")focusCloseDialog();}
+}
+$("#academyFocusEntry").addEventListener("click",focusOpen);
+$("#academyFocusHeader").addEventListener("click",focusOpen);
+for(const event of ["pointerdown","touchstart","keydown","wheel","scroll"])document.addEventListener(event,focusTouch,{passive:true,capture:true});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)focusTouch();});
+window.DARKidsAcademyFocusFrame=Object.freeze({
+ currentLesson:focusCurrentLesson,isLearning:focusIsLearning,openSetup:focusOpen,reflect:focusReflect,
+ restore:function(lesson){if(focusCurrentLesson()!==lesson)begin(lesson);focusTouch();const ok=focusCurrentLesson()===lesson;if(!ok)focusOpen();return ok;},
+ pauseAudio:stopAll
+});
+if(focusParent())focusReflect(focusSession());
+
  /* Direct preview links are only navigation helpers; profile selection still
     respects saved real child profiles over demonstration parameters. */
  const previewRoute=new URLSearchParams(location.search);
