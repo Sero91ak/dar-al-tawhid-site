@@ -220,7 +220,7 @@ function requestGps(){
  if(!navigator.geolocation){message("GPS nicht verfügbar. Bitte Stadt suchen.");return}
  message("Dein Standort wird gesucht …");
  $("kqGps").disabled=true;
- navigator.geolocation.getCurrentPosition(pos=>{
+ (window.DARKidsPermissions?.requestLocation||navigator.geolocation.getCurrentPosition.bind(navigator.geolocation))(pos=>{
   if(!isOpen||epoch!==session||requestId!==gpsRequest)return;
   $("kqGps").disabled=false;
   const p={lat:pos.coords.latitude,lon:pos.coords.longitude,name:"Mein aktueller Standort"};
