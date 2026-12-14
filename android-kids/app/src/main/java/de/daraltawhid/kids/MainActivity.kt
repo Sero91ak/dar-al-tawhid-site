@@ -4,9 +4,11 @@ import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import android.graphics.Color
 import android.os.Bundle
 import android.os.Message
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -16,10 +18,13 @@ import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.LinearLayout
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat
+import androidx.core.graphics.Insets
 import androidx.core.view.WindowInsetsCompat
+import androidx.webkit.WebViewCompat
 
 class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
@@ -29,7 +34,10 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContentView(R.layout.activity_main)
         webView = findViewById(R.id.webView)
         errorOverlay = findViewById(R.id.errorOverlay)
@@ -54,11 +62,26 @@ class MainActivity : AppCompatActivity() {
         webView.webViewClient = KidsWebViewClient()
         webView.webChromeClient = KidsChromeClient()
 
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(0, bars.top, 0, bars.bottom)
-            insets
+        // A modern WebView forwards overlapping system bars and cutouts to CSS
+        // safe-area-inset-* itself. Never add native padding on top of that.
+        // On older engines, inset the WebView exactly once via layout margins
+        // so interactive content cannot end up under a system bar or notch.
+        val webViewMajor = WebViewCompat.getCurrentWebViewPackage(this)
+            ?.versionName?.substringBefore('.')?.toIntOrNull() ?: 0
+        if (webViewMajor < 144) {
+            ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
+                val types = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+                val safe = insets.getInsets(types)
+                val params = view.layoutParams as ViewGroup.MarginLayoutParams
+                if (params.leftMargin != safe.left || params.topMargin != safe.top ||
+                    params.rightMargin != safe.right || params.bottomMargin != safe.bottom) {
+                    params.setMargins(safe.left, safe.top, safe.right, safe.bottom)
+                    view.layoutParams = params
+                }
+                WindowInsetsCompat.Builder(insets).setInsets(types, Insets.NONE).build()
+            }
         }
+        ViewCompat.requestApplyInsets(webView)
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
