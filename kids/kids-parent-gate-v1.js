@@ -35,6 +35,11 @@ function css(){
   "#kidsParentGate button.kpg-ok{background:#e5c47d;color:#112536}",
   "#kidsParentGate button.kpg-cancel{display:block;width:100%;font-size:17px;background:transparent;margin-top:2px}",
   "#kidsParentGate .kpg-msg{min-height:20px;font-size:14px;color:#ffd7a8}",
+  "#kidsParentGate[data-focus-theme='girl'] .kpg-card{background:#3a2943;color:#fff2ed;border-color:#bc8ba9}",
+  "#kidsParentGate[data-focus-theme='girl'] h2{color:#e9bfd3}",
+  "#kidsParentGate[data-focus-theme='girl'] button,#kidsParentGate[data-focus-theme='girl'] .kpg-answer{border-color:#a17a96;background:#573d5d;color:#fff2ed}",
+  "#kidsParentGate[data-focus-theme='girl'] button.kpg-ok{background:#e9bfd3;color:#35243d}",
+  "#kidsParentGate[data-focus-theme='girl'] .kpg-msg{color:#f4d0e0}",
   "@media(max-height:480px){#kidsParentGate .kpg-pad{grid-template-columns:repeat(6,1fr);width:min(100%,420px)}#kidsParentGate button{min-height:44px}}"
   ].join("\n");
   document.head.appendChild(st);
@@ -66,7 +71,19 @@ function build(){
   });
   document.body.appendChild(overlay);
 }
-function show(){
+function show(kind){
+  var prompts={
+    "focus-start":"Fokus-Lernzeit jetzt starten?",
+    "focus-pause":"Fokus-Lernzeit wirklich pausieren?",
+    "focus-resume":"Fokus-Lernzeit fortsetzen?",
+    "focus-stop":"Fokus-Lernzeit wirklich beenden? Die App wird wieder freigegeben.",
+    "focus-reset":"Lernzeit wirklich zurücksetzen?"
+  };
+  var prompt=prompts[kind];
+  if(prompt)overlay.dataset.focusTheme=document.querySelector(".app")?.dataset.gender==="girl"?"girl":"boy";
+  else delete overlay.dataset.focusTheme;
+  overlay.querySelector("#kpgTitle").textContent=prompt?"Elternfreigabe":"Nur für Erwachsene";
+  overlay.querySelector("#kpgText").textContent=prompt?prompt+" Bitte bestätige mit der Rechenaufgabe.":"Bitte löse die Aufgabe, um weiterzugehen.";
   task=makeTask();typed="";
   overlay.querySelector("#kpgTask").textContent="Wie viel ist "+task.text+"?";
   setAnswer();setMsg("");
@@ -106,7 +123,7 @@ function close(passed){
 }
 function require(kind,onPass){
   if(allowed(kind)){if(onPass)onPass();return}
-  var start=function(){build();pendingPass=onPass||null;show()};
+  var start=function(){build();pendingPass=onPass||null;show(kind)};
   if(document.body)start();else document.addEventListener("DOMContentLoaded",start,{once:true});
 }
 function isExternal(a){
