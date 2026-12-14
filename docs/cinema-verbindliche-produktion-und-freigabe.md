@@ -25,3 +25,7 @@ Für alle Cinema-Videos und alle Tools gilt: Wird Arabisch sichtbar geschrieben,
 Nur geprüften arabischen Wortlaut verwenden. Buchstabenverbindungen und Darstellung prüfen; bereits sichtbare Schrift bleibt fest an der Oberfläche. Kein Spiegeln, keine rückwärts abgespielte Bewegung, keine lesbare KI-Fantasieschrift. Bei Deutsch und anderen Sprachen gilt deren jeweilige Schreibrichtung.
 
 Vor dem Schnitt und im Export Bewegung und Zeichenfolge in Echtzeit und Bild für Bild prüfen. Wenn eine Einstellung Arabisch von links nach rechts suggeriert oder ihre Richtung nicht eindeutig ist: nicht freigeben, korrigieren oder als statisches Detail ohne Schreibgeste neu planen.
+
+### Szenenschrift auf Requisiten
+
+Was auf einem Blatt oder Pergament als Teil der Handlung sichtbar geschrieben wird, steht nur auf der Requisite. Denselben Text nicht zusätzlich als Einblendung oder eigens dafür als Übersetzung wiederholen. Nur belegten, zum Erzählabschnitt passenden Wortlaut verwenden. Allgemeine Untertitel der Erzählung und eigenständige Quellenanzeigen bleiben davon unberührt.
