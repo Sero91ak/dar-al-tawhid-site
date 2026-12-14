@@ -77,7 +77,8 @@ function show(kind){
     "focus-pause":"Fokus-Lernzeit wirklich pausieren?",
     "focus-resume":"Fokus-Lernzeit fortsetzen?",
     "focus-stop":"Fokus-Lernzeit wirklich beenden? Die App wird wieder freigegeben.",
-    "focus-reset":"Lernzeit wirklich zurücksetzen?"
+    "focus-reset":"Lernzeit wirklich zurücksetzen?",
+    "focus-help":"Gerätesperre gemeinsam einrichten?"
   };
   var prompt=prompts[kind];
   if(prompt)overlay.dataset.focusTheme=document.querySelector(".app")?.dataset.gender==="girl"?"girl":"boy";
