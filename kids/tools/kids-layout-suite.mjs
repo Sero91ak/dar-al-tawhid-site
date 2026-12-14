@@ -10,6 +10,7 @@ const ROOT = process.env.KIDS_QA_OUT || '/workspace/kids-qa-suite-20261127';
 mkdirSync(ROOT, { recursive: true });
 
 const VIEWPORTS = [
+  { id: 'duo-cover-compact', width: 320, height: 780, dpr: 2, mobile: true },
   { id: 'iphone-se', width: 375, height: 667, dpr: 2, mobile: true },
   { id: 'iphone-mini', width: 375, height: 812, dpr: 2, mobile: true },
   { id: 'iphone-standard', width: 390, height: 844, dpr: 2, mobile: true },
@@ -163,8 +164,8 @@ const AUDIT_FN = () => {
     if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 4 || r.height < 4) continue;
-    if (!isRail(el) && !isRail(el.parentElement) && r.right > vw + 5 && r.left < vw && r.height > 10 && r.top < vh && r.bottom > 0) {
-      issues.push({ type: 'overflow-x', tag: el.tagName, cls: (el.className || '').toString().slice(0, 60), id: el.id, right: round(r.right), vw, text: (el.textContent || '').trim().slice(0, 40) });
+    if (!isRail(el) && !isRail(el.parentElement) && (r.right > vw + 5 || r.left < -5) && r.left < vw && r.right > 0 && r.height > 10 && r.top < vh && r.bottom > 0) {
+      issues.push({ type: 'overflow-x', tag: el.tagName, cls: (el.className || '').toString().slice(0, 60), id: el.id, left: round(r.left), right: round(r.right), vw, text: (el.textContent || '').trim().slice(0, 40) });
     }
     if (r.bottom > dockTop + 8 && r.top < dockTop && r.width > 24 && r.top < vh && r.bottom > 0) {
       const heading = el.matches('h1, .page-head h1, .page-head h2, .hero h1, .salaf-hero h2, .overview-copy h1, .wm-kids, .knowledge-title') || (el.tagName === 'H2' && el.closest('.page-head'));
@@ -337,6 +338,31 @@ for (const vp of VIEWPORTS_RUN) {
       });
       await page.waitForTimeout(600);
       rec.pages.dua = await shot(page, dir, 'dua');
+      try {
+        await page.locator('#view-dua.active [data-duahub-action="random"]').click({ timeout: 10000 });
+        await page.waitForSelector('#duaHubDetail.open #duaHubDetailScroll', { timeout: 10000 });
+        const scroll = await page.evaluate(() => {
+          const shell = document.querySelector('.app > .shell');
+          const overflowY = getComputedStyle(shell).overflowY;
+          const previous = shell.scrollTop;
+          const room = shell.scrollHeight - shell.clientHeight;
+          shell.scrollTop = Math.min(120, room);
+          const reached = shell.scrollTop;
+          shell.scrollTop = previous;
+          return { overflowY, room, reached };
+        });
+        const detail = await shot(page, dir, 'dua-detail');
+        if (!/^(auto|scroll)$/.test(scroll.overflowY) || (scroll.room > 5 && scroll.reached < 1)) {
+          detail.audit.issues.push({ type: 'dua-detail-scroll-locked', ...scroll });
+        }
+        rec.pages.dua_detail = detail;
+        await page.evaluate(() => {
+          const back = document.querySelector('#duaHubBack');
+          if (back) back.click();
+        });
+      } catch (e) {
+        rec.pages.dua_detail = { error: String(e).slice(0, 200) };
+      }
       await page.evaluate(() => {
         const close = document.querySelector('[data-close-dua], .dua-hub-close, .kids-dua-close');
         if (close) close.click();
@@ -486,11 +512,40 @@ for (const vp of VIEWPORTS_RUN) {
     await page.goto(START, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(1500);
     await page.evaluate(() => { try { window.openKidsQuizHub(); } catch (e) {} });
-    await page.waitForTimeout(1200);
-    await page.evaluate(() => {
-      const b = [...document.querySelectorAll('button')].find(x => /Alle Fragen/.test(x.textContent || ''));
-      if (b) b.click();
-    });
+    await page.waitForSelector('#quizModal.open .quiz-topic-card', { timeout: 20000 });
+    try {
+      const topic = await page.evaluate(() => {
+        const issues = [];
+        const cards = [...document.querySelectorAll('#quizModal.open .quiz-topic-card')];
+        let checked = 0;
+        for (const card of cards) {
+          if (!card.querySelector('.quiz-topic-art')) continue;
+          checked++;
+          const art = getComputedStyle(card, '::before');
+          const rect = card.getBoundingClientRect();
+          if (art.transform !== 'none' || art.backgroundSize !== 'cover' ||
+              Math.abs(parseFloat(art.width) - card.clientWidth) > 2 ||
+              Math.abs(parseFloat(art.height) - card.clientHeight) > 2 ||
+              art.top !== '0px' || art.left !== '0px' ||
+              !art.backgroundImage.includes('url(') ||
+              rect.left < -2 || rect.right > innerWidth + 2) {
+            issues.push({ type: 'quiz-topic-art-geometry', name: card.dataset.quizTopic,
+              transform: art.transform, size: art.backgroundSize, width: art.width,
+              height: art.height, cardWidth: card.clientWidth, cardHeight: card.clientHeight,
+              left: rect.left, right: rect.right });
+          }
+        }
+        if (!checked) issues.push({ type: 'quiz-topic-art-missing' });
+        return { checked, issues };
+      });
+      const dashboard = await shot(page, dir, 'quiz-dashboard');
+      dashboard.audit.issues.push(...topic.issues);
+      dashboard.topicArtwork = topic;
+      rec.pages.quiz_dashboard = dashboard;
+    } catch (e) {
+      rec.pages.quiz_dashboard = { error: String(e).slice(0, 200) };
+    }
+    await page.locator('#quizOpenAllQuestions').click({ timeout: 10000 });
     await page.waitForTimeout(1500);
     const quiz = await page.evaluate(async () => {
       const urlOf = (el) => {

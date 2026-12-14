@@ -78,7 +78,12 @@ body:has(.app[data-gender="boy"]) #quizModal,
   box-shadow:var(--kqp-shadow);
 }
 #quizModal .quiz-topic-card{position:relative;isolation:isolate;overflow:hidden}
-#quizModal .quiz-topic-card:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--quiz-topic-art) center/auto 100% no-repeat;opacity:.72}
+/* A topic's artwork is a full card surface, not the rotated fallback ornament. */
+#quizModal .quiz-topic-card:before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:var(--quiz-topic-art,none) center/cover no-repeat;
+  opacity:.72;pointer-events:none;
+}
 #quizModal .quiz-topic-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,24,32,.16),rgba(8,24,32,.83))}
 #quizModal .quiz-finish{border:1px solid var(--kqp-border);border-radius:26px;background-image:linear-gradient(180deg,color-mix(in srgb,var(--kqp-bg) 25%,transparent),color-mix(in srgb,var(--kqp-bg) 91%,transparent)),var(--quiz-finish-art);background-size:cover,contain;background-position:center;background-repeat:no-repeat}
 html[data-kids-boot-gender="girl"] #quizModal .quiz-topic-card:after,
@@ -179,7 +184,7 @@ body:has(.app[data-gender="girl"]) #quizModal .quiz-topic-card:after{background:
   background:linear-gradient(145deg,var(--kqp-surface2),var(--kqp-surface))!important;
   box-shadow:none!important;position:relative;overflow:hidden;
 }
-#quizModal .quiz-topic-card:before{
+#quizModal .quiz-topic-card:not(:has(>.quiz-topic-art)):before{
   content:"";width:120px;height:120px;position:absolute;right:-56px;top:-54px;
   border-radius:36%;transform:rotate(40deg);border:14px solid var(--kqp-glow);
   pointer-events:none;

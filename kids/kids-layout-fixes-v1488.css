@@ -804,8 +804,9 @@ html:root body #quizModal.open .quiz-premium-copy{width:100%!important;min-width
     font-size:clamp(30px,5vw,48px)!important;
   }
 }
-/* Preserve the dedicated full-page Duʿāʾ detail scroll owner. */
-html:root.duahub-detail-open body .app > .shell{overflow:hidden!important}
+/* Duʿāʾ detail has an in-flow reader, not an independent vertical scroller.
+   Restore the existing shell scroll owner; horizontal overflow stays clipped. */
+html:root.duahub-detail-open body .app > .shell{overflow-y:auto!important;overflow-x:hidden!important}
 
 /* KIDS_SUBPAGE_GEOMETRY_20261214
    Narrow subpages only: use the existing shell's actual gutters, not a
