@@ -111,9 +111,8 @@
     if(!nav)return;
     var rect=nav.getBoundingClientRect();
     if(!rect.height)return;
-    var app=nav.closest(".app");
-    var viewport=app?app.getBoundingClientRect().bottom:(window.innerHeight||document.documentElement.clientHeight||0);
-    root.style.setProperty("--kids-dock-scroll-clearance",Math.max(0,Math.ceil(viewport-rect.top+12))+"px");
+    var viewport=window.innerHeight||document.documentElement.clientHeight||0;
+    root.style.setProperty("--kids-dock-scroll-clearance",Math.max(92,Math.ceil(viewport-rect.top+12))+"px");
   }
   function watchDockScrollClearance(){
     measureDockScrollClearance();
@@ -121,7 +120,6 @@
     if(nav&&typeof ResizeObserver==="function"){
       var observer=new ResizeObserver(function(){requestAnimationFrame(measureDockScrollClearance)});
       observer.observe(nav);
-      var app=nav.closest(".app");if(app)observer.observe(app);
     }
     window.addEventListener("resize",measureDockScrollClearance,{passive:true});
     window.addEventListener("orientationchange",function(){setTimeout(measureDockScrollClearance,250)},{passive:true});
