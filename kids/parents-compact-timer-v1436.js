@@ -55,7 +55,7 @@ function currentSelection(){
 function fresh(){
  var n=currentSelection();
  return {day:today(),duration:n,remaining:n*60,running:false,lastTick:0,
- visible:false,complete:false,dismissed:false,stopped:false};
+ visible:false,complete:false,dismissed:false,stopped:false,focusLesson:null,manualPause:false,rewardPending:false};
 }
 function save(){
  try{if(state)localStorage.setItem(KEY+profileId,JSON.stringify(state))}catch(_){}
@@ -71,11 +71,12 @@ function load(){
  profileId=activeProfile();
  var old=null;
  try{old=JSON.parse(localStorage.getItem(KEY+profileId)||"null")}catch(_){}
- if(!old||old.day!==today()||!Number.isFinite(old.remaining)||!Number.isFinite(old.duration)){state=fresh();return}
+ if(!old||(!old.focusLesson&&!old.rewardPending&&old.day!==today())||!Number.isFinite(old.remaining)||!Number.isFinite(old.duration)){state=fresh();return}
  var n=clamp(old.duration);
  state={day:today(),duration:n,remaining:Math.min(n*60,Math.max(0,Math.ceil(old.remaining))),
  running:false,lastTick:0,visible:!!old.visible,complete:!!old.complete,
- dismissed:!!old.dismissed,stopped:!!old.stopped};
+ dismissed:!!old.dismissed,stopped:!!old.stopped,focusLesson:typeof old.focusLesson==="string"?old.focusLesson:null,
+ manualPause:!!old.manualPause,rewardPending:!!old.rewardPending};
  // A page reload/crash/restart must NEVER charge time spent outside the app.
  // Explicitly discard persisted "running" and old "until" wall-clock values.
  if(old.running)save();
@@ -87,6 +88,7 @@ function fmt(s){
 function complete(){
  state.running=false;state.remaining=0;state.lastTick=0;
  state.complete=true;state.visible=true;state.dismissed=false;
+ state.rewardPending=!!state.focusLesson;state.focusLesson=null;state.manualPause=false;
  save();
  if(completionHandle)clearTimeout(completionHandle);
  completionHandle=setTimeout(function(){
@@ -97,7 +99,10 @@ function complete(){
 }
 function tickElapsed(){
  if(!state||!state.running||document.hidden)return;
- var now=Date.now(),seconds=Math.floor((now-state.lastTick)/1000);
+ var now=Date.now();
+ // A long suspended event loop is not proof of actual foreground learning.
+ if(state.focusLesson&&(!lessonVisible()||now-state.lastTick>5000)){state.lastTick=now;return;}
+ var seconds=Math.floor((now-state.lastTick)/1000);
  if(seconds<1)return;
  state.lastTick+=seconds*1000;
  state.remaining=Math.max(0,state.remaining-seconds);
@@ -124,10 +129,10 @@ function render(){
  pill.classList.toggle("is-paused",!state.running&&!state.complete);
  document.body.classList.toggle("kids-timer-visible1437",show);
  digits.textContent=fmt(state.remaining);
- pill.setAttribute("aria-label",(state.complete?"Lernzeit beendet":state.running?"Lernzeit läuft":"Lernzeit pausiert")+" – Elternbereich öffnen");
+ pill.setAttribute("aria-label",state.complete?"Lernziel erreicht":state.running?"Fokus-Lernzeit läuft":"Fokus-Lernzeit wartet");
  if(start){
-  start.textContent=state.complete?"✓ Tagesziel erreicht":state.running?"Ⅱ Pausieren":show?"▶ Fortsetzen":"▶ Starten";
-  start.disabled=state.complete;
+  start.textContent=focusLocked()?"Zur Lernzeit":"▶ Lernzeit wählen";
+  start.disabled=false;
  }
  if(stop)stop.disabled=!(show&&!state.complete);
  if(reset)reset.disabled=!state.visible&&!state.stopped&&!state.complete&&state.remaining===state.duration*60;
@@ -135,13 +140,14 @@ function render(){
   state.stopped?"Der Timer wurde gestoppt. Du kannst eine neue Lernzeit starten.":
   state.running?"Lernzeit läuft · "+fmt(state.remaining):
   show?"Pausiert · "+fmt(state.remaining):
-  "Minuten wählen und mit Start beginnen.";
+  "Minuten wählen, Thema festlegen und mit Elternfreigabe starten.";
  reflectMinutes();
  syncDock();
+ reflectFocus();
 }
 function changeDuration(raw){
  var n=clamp(raw);
- if(!state)return;
+ if(!state||focusLocked())return;
  tickElapsed();
  if(state.complete){
   state=fresh();state.duration=n;state.remaining=n*60;
@@ -153,16 +159,8 @@ function changeDuration(raw){
  if(state.running)state.lastTick=Date.now();
  state.stopped=false;save();render();
 }
-function playPause(){
- if(!state||state.complete)return;
- if(state.running){
-  pauseActive();return;
- }
- if(state.remaining===0)state.remaining=state.duration*60;
- state.running=true;state.visible=true;state.dismissed=false;state.stopped=false;
- state.lastTick=Date.now();
- save();render();
-}
+function playPause(){openSetup();}
+
 function stopTimer(){
  if(!state)return;
  if(completionHandle){clearTimeout(completionHandle);completionHandle=null}
@@ -180,12 +178,18 @@ function resetTimer(){
 }
 function refreshProfile(){
  var id=activeProfile();
- if(id!==profileId||!state||state.day!==today()){
+ if(focusLocked()&&id!==profileId){pauseActive();ensureAcademy();render();return;}
+ if(id!==profileId||!state||(!focusLocked()&&!state.rewardPending&&state.day!==today())){
   pauseActive();
   load();
   if(slider)slider.value=String(state.duration);
  }
  if(document.hidden){pauseActive();return}
+ if(focusLocked())ensureAcademy();
+ if(focusLocked()){
+  if(!state.manualPause&&lessonVisible()&&!state.running){state.running=true;state.lastTick=Date.now();save();}
+  else if(state.running&&!lessonVisible()){pauseActive();}
+ }
  render();
 }
 /* KIDS_INLINE_LEARN_STATUS_V1440.
@@ -262,6 +266,118 @@ function protectIdleTabs(){
 }
 
 
+
+/* KIDS_FOCUS_LEARNING_MODE: reuse the one per-profile timer and dock. */
+function focusLocked(){return !!(state&&state.focusLesson&&!state.complete&&!state.stopped);}
+function academyFrame(){return document.getElementById("kidsAcademyPortalFrame");}
+function frameAPI(){try{return academyFrame()?.contentWindow?.DARKidsAcademyFocusFrame||null}catch(_){return null}}
+function lessonVisible(){
+ var portal=document.getElementById("kidsAcademyPortal");
+ if(document.hidden||!portal||portal.hidden||portal.style.pointerEvents==="none")return false;
+ try{var api=frameAPI();return !document.querySelector("#kidsParentGate.open")&&api?.currentLesson()===state.focusLesson&&api.isLearning()}catch(_){return false}
+}
+var restoreAPI=null,restoreLesson=null;
+function ensureAcademy(){
+ var portal=document.getElementById("kidsAcademyPortal");
+ if(!portal||portal.hidden||portal.style.pointerEvents==="none")window.DARKidsAcademyPortalV1421?.open();
+ var api=frameAPI();
+ if(api&&focusLocked()&&api.currentLesson()!==state.focusLesson&&(restoreAPI!==api||restoreLesson!==state.focusLesson)){
+  restoreAPI=api;restoreLesson=state.focusLesson;api.restore(state.focusLesson);
+ }else if(!focusLocked()||api?.currentLesson()===state.focusLesson){restoreAPI=null;restoreLesson=null; }
+}
+var focusSignature="", setupPending=false;
+function snapshot(){return {locked:focusLocked(),lesson:state?.focusLesson||null,paused:!!state?.manualPause,remaining:state?.remaining||0,duration:state?.duration||currentSelection(),min:limits().min,max:limits().max,rewardPending:!!state?.rewardPending};}
+function reflectFocus(){
+ var locked=focusLocked(),sig=String(locked)+":"+String(state?.manualPause)+":"+String(state?.focusLesson)+":"+String(state?.rewardPending);
+ if(sig!==focusSignature){
+  focusSignature=sig;
+  document.documentElement.classList.toggle("kids-focus-learning-active",locked);
+  if(shell){if(locked&&!shell.inert){shell.inert=true;shell.dataset.focusOwnInert="1";}else if(!locked&&shell.dataset.focusOwnInert==="1"){shell.inert=false;delete shell.dataset.focusOwnInert;}}
+  if(slider)slider.disabled=locked;
+  dock?.querySelectorAll(".nav-btn").forEach(function(b){
+   if(b.classList.contains("kids-academy-tab"))return;
+   if(locked&&!b.inert){b.inert=true;b.dataset.focusOwnInert="1";b.setAttribute("aria-disabled","true");}else if(!locked&&b.dataset.focusOwnInert==="1"){b.inert=false;delete b.dataset.focusOwnInert;b.removeAttribute("aria-disabled");}
+  });
+ }
+ var api=frameAPI();
+ if(api){
+  if(setupPending){setupPending=false;api.openSetup();}
+  api.reflect(snapshot());
+ }else if(setupPending&&!document.hidden){
+  var portal=document.getElementById("kidsAcademyPortal");if(!portal||portal.hidden)window.DARKidsAcademyPortalV1421?.open();
+ }
+}
+function authorize(action,fn){
+ var gate=window.DARKidsParentGate;
+ if(!gate||typeof gate.require!=="function")return;
+ // Unknown gate kinds never reuse the 10-minute parents-area grace period.
+ gate.require("focus-"+action,fn);
+}
+function openSetup(){
+ setupPending=true;
+ window.DARKidsAcademyPortalV1421?.open();
+ reflectFocus();
+}
+function requestStart(minutes,lesson,activate){
+ if(focusLocked()||typeof lesson!=="string"||!lesson||typeof activate!=="function")return;
+ var expectedProfile=activeProfile();
+ authorize("start",function(){
+  if(focusLocked()||activeProfile()!==expectedProfile||!activate())return;
+  if(completionHandle){clearTimeout(completionHandle);completionHandle=null;}
+  profileId=expectedProfile;
+  state=fresh();state.duration=clamp(minutes);state.remaining=state.duration*60;
+  state.focusLesson=lesson;state.visible=true;state.running=true;state.lastTick=Date.now();
+  save();render();
+ });
+}
+function requestAction(action){
+ if(!focusLocked()||!["pause","resume","stop"].includes(action))return;
+ var expected=state.focusLesson,expectedProfile=profileId;
+ authorize(action,function(){
+  if(!focusLocked()||state.focusLesson!==expected||profileId!==expectedProfile)return;
+  if(action==="stop"){stopTimer();return;}
+  if(action==="pause"){pauseActive();if(!focusLocked())return;state.manualPause=true;frameAPI()?.pauseAudio();}
+  else{state.manualPause=false;state.running=lessonVisible();state.lastTick=state.running?Date.now():0;}
+  save();render();
+ });
+}
+// Platform help uses only real host capabilities; never fake a device lock.
+var focusInstallPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){
+ if(!/Android/i.test(navigator.userAgent||""))return;
+ e.preventDefault();focusInstallPrompt=e;
+});
+window.addEventListener("appinstalled",function(){focusInstallPrompt=null;});
+function platformInfo(){
+ var ua=navigator.userAgent||"";
+ var android=/Android/i.test(ua),apk=/TawhidKidsAndroid/i.test(ua);
+ var apple=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ var standalone=!!(window.matchMedia?.("(display-mode: standalone)").matches||navigator.standalone);
+ return {android,apk,apple,standalone,canInstall:!!focusInstallPrompt&&!apk&&!standalone,
+ canOpenAndroidSettings:apk&&typeof window.DARKidsFocusSettings?.postMessage==="function"};
+}
+function installWebApp(){
+ var event=focusInstallPrompt;if(!event)return false;
+ focusInstallPrompt=null;
+ try{event.prompt();return true}catch(_){return false}
+}
+function openAndroidSettings(){
+ if(!platformInfo().canOpenAndroidSettings)return false;
+ try{window.DARKidsFocusSettings.postMessage("open-security-settings");return true}catch(_){return false}
+}
+window.DARKidsFocusLearning=Object.freeze({
+ snapshot,requestStart,requestAction,openSetup,
+ platformInfo,installWebApp,openAndroidSettings,requestHelp:function(fn){if(typeof fn==="function")authorize("help",fn);},
+ acknowledgeReward:function(){if(state?.rewardPending){state.rewardPending=false;save();render();}}
+});
+document.addEventListener("click",function(e){
+ if(!focusLocked())return;
+ var target=e.target?.closest?.(".bottom-nav .nav-btn");
+ if(target&&!target.classList.contains("kids-academy-tab")){
+  e.preventDefault();e.stopImmediatePropagation();frameAPI()?.openSetup();
+ }
+},true);
+
 if(panel){
  var actions=document.createElement("div");actions.className="kids-parent-time-actions";
  start=document.createElement("button");start.type="button";start.textContent="▶ Starten";
@@ -273,14 +389,17 @@ if(panel){
  panel.querySelector(".parent-note")?.before(actions,note);
  if(!note.parentNode)panel.append(actions,note);
  start.addEventListener("click",playPause);
- stop.addEventListener("click",stopTimer);
- reset.addEventListener("click",resetTimer);
+ stop.addEventListener("click",function(){authorize("stop",stopTimer);});
+ reset.addEventListener("click",function(){authorize("reset",resetTimer);});
  slider.addEventListener("input",function(){changeDuration(slider.value)});
 }
 load();render();
+if(focusLocked()||state.rewardPending)requestAnimationFrame(ensureAcademy);
 protectIdleTabs();
 window.addEventListener("pagehide",pauseActive,{passive:true});
 window.addEventListener("blur",pauseActive,{passive:true});
+// Moving focus into the Academy iframe also blurs its parent. The next
+// foreground tick resumes only if the selected lesson is actually visible.
 document.addEventListener("visibilitychange",function(){
  if(document.hidden)pauseActive();
  else refreshProfile();
@@ -292,7 +411,7 @@ window.visualViewport?.addEventListener("resize",syncDock,{passive:true});
 if(dock&&typeof ResizeObserver==="function")new ResizeObserver(function(){requestAnimationFrame(syncDock)}).observe(dock);
 window.addEventListener("storage",function(e){
  if(e.key==="kids.activeProfile"){refreshProfile();return}
- if(e.key&&e.key.indexOf(KEY)===0&&!state?.running){load();render()}
+ if(e.key===KEY+profileId&&!state?.running){load();render()}
 });
 setInterval(function(){if(!document.hidden)refreshProfile()},350);
 })();

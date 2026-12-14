@@ -31,7 +31,7 @@ html.kids-visitor-booting #kids-visitor-boot{position:fixed!important;inset:0!im
 <script src="/kids/kids-birth-month-v1431.js?v=1431"></script>
 <script src="/kids/kids-local-geocode-v1.js?v=1483"></script>
 <script src="/kids/kids-quran-audio-v1.js?v=1483"></script>
-<script src="/kids/kids-parent-gate-v1.js?v=1484"></script>
+<script src="/kids/kids-parent-gate-v1.js?v=1484&focus=20261214-v1&guide=20261214-v2"></script>
 <link rel="stylesheet" href="/kids/kids-birth-month-v1431.css?v=1431">
 <script id="kids-profile-first-paint-v1348">
 (function(){
@@ -7112,7 +7112,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1500",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1513",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -9905,7 +9905,7 @@ html[data-view="stories"] #view-stories > :last-child{
 </style>
 
 <script src="/kids/top-stability-v1.js?v=20261128-top1"></script>
-<script src="/kids/navigation-v1182.js?v=1425"></script>
+<script src="/kids/navigation-v1182.js?v=1425-scroll1510"></script>
 
 <style id="kids-home-cinema-v1185">
 #view-today{--home-v1185-deep:#061b26;--home-v1185-petrol:#082b37}
@@ -11904,7 +11904,7 @@ html body :is(
 <link rel="stylesheet" href="/kids/kids-nav-v1421.css?v=1422" data-kids-navigation-contract="v1421">
 <link rel="stylesheet" href="/kids/kids-academy-girl-seam-v1421.css?v=1422" data-kids-girl-account-portal="v1421">
 <link rel="stylesheet" href="/kids/kids-motion-v1422.css?v=1422" data-kids-motion="v1422">
-<script defer src="/kids/kids-academy-portal-v1421.js?v=1428-dock&audioexit=20261214-v2"></script>
+<script defer src="/kids/kids-academy-portal-v1421.js?v=1428-dock&audioexit=20261214-v2&focus=20261214-v1&guide=20261214-v2"></script>
 <style id="kids-home-priority-and-card-width-v1424">
 /* Home-first academy spotlight. The previous story resume stays in the DOM
    for the existing story resume logic but is not presented on the homepage. */
@@ -12192,8 +12192,8 @@ html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secon
 <link rel="stylesheet" href="/kids/parents-dashboard-v1432.css?v=1435" data-kids-parents="1432">
 <script src="/kids/parents-dashboard-v1432.js?v=1441" defer></script>
 <!-- KIDS_PARENT_COMPACT_TIMER_V1436: inherits existing art, theme and five-tab navigation -->
-<link rel="stylesheet" href="/kids/parents-compact-timer-v1436.css?v=1440">
-<script src="/kids/parents-compact-timer-v1436.js?v=1440" defer></script>
+<link rel="stylesheet" href="/kids/parents-compact-timer-v1436.css?v=1440&focus=20261214-v1&guide=20261214-v2">
+<script src="/kids/parents-compact-timer-v1436.js?v=1440&focus=20261214-v1&guide=20261214-v2" defer></script>
 <!-- TAWḤĪD KIDS Visitor Settings v1: Parent notifications + Quick Qibla -->
 <link rel="stylesheet" href="/kids/parent-notifications-visitor-v1.css?v=1">
 <script src="/kids/parent-notifications-visitor-v1.js?v=1" defer></script>
@@ -12210,7 +12210,7 @@ html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secon
 <link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
 <link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
 <link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=4">
-<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1509-subpages">
+<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1510-scroll">
 <script src="/kids/kids-viewport-fit-v1.js?v=3"></script>
 <link rel="stylesheet" href="/kids/kids-player-theme-v2.css?v=1">
 
