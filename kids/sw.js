@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1514";
+const CACHE_NAME="dar-al-tawhid-kids-v1515";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -6,6 +6,7 @@ const KIDS_BUILD_ID="kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren";
 const DUA_AUDIO_RUNTIME="1244";
 // QUIZ_HOME_RESTORE_V1225: refresh installed PWAs with the restored Quiz entry.
 const CORE_PRECACHE=[
+  "/kids/kids-device-permissions-v1.js?v=1",
   "/kids/kids-fonts-v1.css?v=1482",
   "/kids/assets/fonts/cinzel-latin.woff2",
   "/kids/assets/fonts/cinzel-latin-ext.woff2",
@@ -45,7 +46,7 @@ const CORE_PRECACHE=[
   "/kids/assets/kids-salah-v1272/isha.png?v=1277",
   "/kids/assets/kids-salah-v1262/cinematic-still.jpg",
   "/kids/prayer-stage-v1261.css?v=1320",
-  "/kids/prayer-stage-v1261.js?v=1342",
+  "/kids/prayer-stage-v1261.js?v=1342&permissions=1",
   "/kids/assets/kids-home-v1222/dar-title-reference-clean.svg?v=1229",
   "/kids/assets/kids-home-v1219/dar-title-reference.png?v=1229",
   "/kids/assets/kids-home-v1219/dar-title-reference.png?v=1229",
@@ -324,7 +325,7 @@ const PRECACHE=CORE_PRECACHE.concat([
 /* KIDS_GLOBAL_TOP_SCROLL_BOUNDARY_V1428: shared scroll-stop cached for offline first paint. */
 /* V1430 GIRL ACADEMY BOOT: girls must have correct colors even offline on first load. */
 const KIDS_BOOT_PRECACHE=[
-  "/kids/kids-qibla-focus-v1442.js?v=1448",
+  "/kids/kids-qibla-focus-v1442.js?v=1448&permissions=1",
   "/kids/kids-qibla-focus-v1442.css?v=1448",
   "/kids/kids-profile-layout-contract-v1447.css?v=1447",
   "/kids/parents-dashboard-v1432.css?v=1435",
@@ -351,7 +352,7 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/akademie/index.html",
   "/kids/akademie/answer-choice-only-v1.js?v=20261105-02",
   "/kids/prayer-stage-v1261.css?v=1320",
-  "/kids/prayer-stage-v1261.js?v=1342",
+  "/kids/prayer-stage-v1261.js?v=1342&permissions=1",
   "/kids/assets/kids-salah-v1272/hero-home.png?v=1274",
   "/kids/assets/kids-home-v1222/dar-title-reference-clean.svg?v=1229",
   "/kids/manifest.webmanifest",
