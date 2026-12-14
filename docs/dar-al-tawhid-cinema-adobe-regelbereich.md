@@ -1,4 +1,8 @@
 # DĀR AL TAWḤĪD | CINEMA · Adobe-Regelbereich
+
+### Matte Buchpapier-Textur Nr. 1 · verbindlich ab 14.12.2026
+
+Für Serhat Abu Malik (CLASSIC HERITAGE) und Sarah Umm Dawud (ELEGANCE CINEMA): Auf neutralen Titel-, Zwischen- und Informationsflächen die freigegebene matte Buchpapier-Textur Nr. 1 als feste, dezente Hintergrundstruktur verwenden, damit freie Flächen nicht leer wirken. Die Textur ist gemeinsam, die Farbwelten bleiben getrennt: Serhat behält Antikes Elfenbein (#DCD0BC); bei Sarah die Struktur in ELEGANCE-Elfenbein (#F2E8DF) abtönen. Kein Glanz, kein harter Kontrast, keine Kapsel. In After Effects, Premiere Pro und vergleichbaren Adobe-Apps als eigene editierbare Hintergrundebene einsetzen; bei Firefly und anderen Generatoren bei passenden Motiven als Materialvorgabe berücksichtigen. Filmotive, Buchscans, Text, Logo, Signatur und gesperrte App-Endkarten nicht pauschal überlagern; deren Regeln und Safe Areas bleiben bestehen. Die Regel gilt für beauftragte Formate. Sarahs aktuelle Ḥafṣah-Produktion bleibt ausschließlich 16:9.
 Stand: 13.12.2026 · Für Serhat Abu Malik und Sarah Umm Dawud · 16:9 und 9:16
 
 ### Erklärpassagen: Fokuswechsel und gezielter Wendepunkt (Kombination Nr. 2 + Nr. 3)
