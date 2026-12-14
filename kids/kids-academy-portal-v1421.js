@@ -214,6 +214,9 @@ function init(){
    if(event.key==="Escape"&&modal&&!modal.hidden){event.preventDefault();close(false)}
  });
  window.DARKidsAcademyPortalV1421=Object.freeze({open,close,measure});
+ if(["dar-al-tawhid.de","www.dar-al-tawhid.de"].includes(location.hostname)&&new URLSearchParams(location.search).get("focusAcademy")==="1"){
+   requestAnimationFrame(function(){open();});
+ }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
 else init();
