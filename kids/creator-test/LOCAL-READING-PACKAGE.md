@@ -1,11 +1,3 @@
-# KIDS TEST – private local reading collections
-The Ṣaḥābah collection is integrated after the ten Mubashšarūn in the creator app only. Imports stay in IndexedDB on that device, with explicit removal; no upload, no audio, no public draft assets. Existing player and public content are untouched. A package is revalidated against eight existing story/lesson sources on import and restore. Story groups sort by eraOrder and displayOrder (editorial order, not rank). Biographies require 850 words; shorter authentic episodes are allowed as episodes. Use only a reviewed local JSON package. The manual deployment gate remains unchanged: Deploy Dar Test App, kids-creator-staging, target kids-creator. No main merge.
-
-## Local real-package acceptance
-Before importing private drafts, run from the checked-out staging repository:
-
-```sh
-node kids/tools/check-creator-private-sahaba-package.cjs /private/path/KIDS-TEST-Sahaba-Import-013.json
-```
-
-This uses the actual importer and all eight checked-out catalogs. It checks cross-field ID/name/alias collisions and identical WebP files. It does not publish or upload the input. A successful result does not replace historical/visual review or the real iPhone/iPad acceptance. Keep the existing manual deployment gate; do not commit the input JSON or draft media to this public repository.
+# KIDS TEST – authenticated private reading collection
+The 19-story Ṣaḥābah release 017 is stored in the project's Supabase table public.kids_creator_reading_v1. All rows initially have owner_id NULL. Only an explicitly verified and assigned owner UUID may read rows (RLS); anon has no SELECT grant and authenticated has no write grants. Do not assign access using a guessed account. No draft payloads, private keys or account identifiers belong in the public Git repository.
+The isolated Creator Worker injects the existing parent auth module before the reader. On the KIDS TEST audiobook hub it automatically fetches 19 rows with the existing authenticated session and validates all stories against the eight current catalogs. No local import is required and server drafts are not persisted to IndexedDB. Logged-out/unassigned accounts receive a status and link to the existing parent login. No audio, no visitor changes. The existing manual deployment gate remains unchanged.

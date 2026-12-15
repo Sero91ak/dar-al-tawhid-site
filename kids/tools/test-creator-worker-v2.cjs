@@ -42,7 +42,7 @@ const get=(path,method="GET")=>handler.fetch(new Request("https://kids-preview.e
   assert.match(redirect.headers.get("location"),/\/kids\/start\.html$/);
   const home=await get("/kids/start.html");
   assert.equal(home.status,200);
-  const html=await home.text();assert.match(html,/KIDS CONTENT/);assert.match(html,/creator-readonly-sahaba-v1\.js/);
+  const html=await home.text();assert.match(html,/KIDS CONTENT/);assert.match(html,/creator-readonly-sahaba-v1\.js/);assert.match(html,/kids-parent-account-v1\.js\?creator=017/);assert.ok(html.indexOf("kids-parent-account-v1.js")<html.indexOf("creator-readonly-sahaba-v1.js"));
   assert.match(home.headers.get("x-robots-tag"),/noindex/);
   assert.equal(home.headers.get("cache-control"),"private, no-store, max-age=0");
   const png=await get("/kids/assets/icon.png");

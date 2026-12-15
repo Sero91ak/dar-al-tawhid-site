@@ -1,4 +1,4 @@
-/* KIDS TEST only: private local reading-package import. No upload, no audio, no visitor data changes. */
+/* KIDS TEST only: authenticated owner reading collection; no audio or visitor data changes. */
 (() => {
 "use strict";
 if(location.hostname!=="dar-al-tawhid-kids-creator.sero91ak.workers.dev")return;
@@ -53,13 +53,44 @@ function showList(restore=false){current=null;heading.textContent="Weitere Gefä
 function showStory(r){returnScroll=body.scrollTop;current=r;heading.textContent=r.name;sub.textContent=r.title;body.replaceChildren();if(r.artworkData){const img=el("img");img.src=r.artworkData;img.alt="Historischer Bildentwurf, kein belegtes Porträt";img.style.cssText="display:block;width:100%;max-height:55vh;object-fit:contain;padding:8px;box-sizing:border-box;border-radius:16px";body.append(img);}body.append(el("h2","",r.title));if(r.episodePeriod){const context=el("section","ms-sources");context.append(el("strong","","HISTORISCHE EINORDNUNG"),el("p","ms-source-ref",r.episodePeriod));body.append(context);}body.append(el("p","ms-visual-disclaimer",r.visualDisclaimer||"Historische Illustration, kein belegtes Porträt."));if(r.artworkStatus==="character-draft-replacement-required")body.append(el("p","ms-visual-disclaimer","Interner Bildprüfhinweis: neues Ganzkörpermotiv erforderlich."));const article=el("article","ms-read");article.hidden=false;for(const p of r.masterStoryText.split(/\n{2,}/))article.append(el("p","",p));body.append(article);const sources=el("section","ms-sources");sources.append(el("strong","","QUELLEN"));for(const s of r.sourceRefs)sources.append(el("p","ms-source-ref",s));const links=(r.sourceLinks||[]).filter(v=>safeSourceURL(v.url));if(links.length){const details=el("details");details.append(el("summary","","Originalfundstellen anzeigen"));for(const link of links){const p=el("p","ms-source-ref",link.label);const address=el("span","",safeSourceURL(link.url));address.style.cssText="display:block;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;font-size:12px";p.append(address);details.append(p);}sources.append(details);}body.append(sources,el("p","ms-visual-disclaimer","Interner Lesetest · noch nicht vertont."));body.scrollTop=0;back.setAttribute("aria-label","Zurück zur Sammlung");}
 function open(){if(!records.length||page.classList.contains("open"))return;const app=$(".app");prior={inert:!!app?.hasAttribute("inert"),aria:app?.getAttribute("aria-hidden")??null};app?.setAttribute("inert","");app?.setAttribute("aria-hidden","true");document.documentElement.classList.add("ms-library-open");page.classList.add("open");page.setAttribute("aria-hidden","false");showList();back.focus();}
 function attachAfter(anchor,node){if(!anchor||!node||anchor.nextElementSibling===node)return false;anchor.insertAdjacentElement("afterend",node);return true;}
-function mount(){const anchor=$("#msEntry");if(!anchor)return;if(entry){attachAfter(anchor,holder);if(page&&!page.isConnected)document.body.append(page);return;}holder=el("div");holder.id=id;const input=el("input");input.type="file";input.accept=".json,application/json";input.hidden=true;button=el("button","ms-back","Testpaket laden");button.type="button";button.style.cssText="width:auto;height:auto;min-height:44px;padding:8px 14px;margin:12px 0";const status=el("p","ms-visual-disclaimer","Nur auf diesem Gerät. Kein Upload.");status.setAttribute("aria-live","polite");entry=el("button","ms-entry");entry.type="button";entry.hidden=true;entry.style.display="none";const art=el("span","ms-entry-bg");const img=el("img");img.alt="";art.append(img);const copy=el("span","ms-entry-copy");copy.append(el("span","ms-entry-kicker","KIDS TEST · LESEN"),el("strong","","Weitere Gefährten des Propheten ﷺ"));const count=el("span");copy.append(count);entry.append(art,copy);entry.addEventListener("click",open);const clear=el("button","ms-back","Testinhalte entfernen");clear.type="button";clear.hidden=true;clear.style.cssText="width:auto;height:auto;min-height:44px;padding:8px 14px;margin:12px 0 12px 8px";holder.append(entry,button,clear,input,status);attachAfter(anchor,holder);
- page=el("section","ms-library-page");page.id=id+"Page";page.setAttribute("aria-hidden","true");page.setAttribute("role","dialog");page.setAttribute("aria-modal","true");page.style.zIndex="125";const nav=el("div","ms-library-nav");back=el("button","ms-back","‹");back.type="button";back.addEventListener("click",()=>current?showList(true):close());const copy2=el("div");heading=el("strong");sub=el("span");copy2.append(heading,sub);nav.append(back,copy2);body=el("div","ms-library-scroll");body.style.flex="1";body.style.minHeight="0";page.append(nav,body);document.body.append(page);page.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();current?showList(true):close();}});
- function apply(next){records=next;count.textContent=records.length+" Geschichten · nur Lesen";if(records[0]?.artworkData)img.src=records[0].artworkData;else img.removeAttribute("src");entry.hidden=!records.length;entry.style.display=records.length?"":"none";clear.hidden=!records.length;}
- button.addEventListener("click",()=>input.click());
- input.addEventListener("change",async()=>{const f=input.files?.[0];if(!f)return;const revision=++localRevision;button.disabled=true;clear.disabled=true;try{if(f.size>20*1024*1024)throw Error("Paket zu groß.");const p=JSON.parse(await f.text()),next=await validate(p);if(revision!==localRevision)return;await storage("put",p);apply(next);status.textContent="Testpaket geladen und lokal gespeichert.";open();}catch(e){status.textContent="Nicht geladen: "+e.message;}finally{button.disabled=false;clear.disabled=false;input.value="";}});
- clear.addEventListener("click",async()=>{++localRevision;button.disabled=true;clear.disabled=true;try{await storage("delete");if(page.classList.contains("open"))close();apply([]);status.textContent="Lokale Testinhalte entfernt.";}catch(e){status.textContent="Nicht entfernt: "+e.message;}finally{button.disabled=false;clear.disabled=false;}});
- const revision=localRevision;storage("get").then(async p=>{if(p&&revision===localRevision){const next=await validate(p);if(revision===localRevision){apply(next);status.textContent="Lokales Testpaket wiederhergestellt.";}}}).catch(e=>{if(revision===localRevision)status.textContent="Lokaler Bestand nicht geladen: "+e.message;});}
+function mount(){
+ const anchor=$("#msEntry");if(!anchor)return;
+ if(entry){attachAfter(anchor,holder);if(page&&!page.isConnected)document.body.append(page);return;}
+ holder=el("div");holder.id=id;
+ button=el("a","ms-back","Elternkonto öffnen");button.href="/kids/eltern-konto.html";button.hidden=true;button.style.cssText="width:auto;height:auto;min-height:44px;padding:8px 14px;margin:12px 0";
+ const status=el("p","ms-visual-disclaimer","Private Ṣaḥābah-Sammlung wird geprüft …");status.setAttribute("aria-live","polite");
+ entry=el("button","ms-entry");entry.type="button";entry.hidden=true;entry.style.display="none";
+ const art=el("span","ms-entry-bg"),img=el("img");img.alt="";art.append(img);
+ const copy=el("span","ms-entry-copy");copy.append(el("span","ms-entry-kicker","KIDS TEST · LESEN"),el("strong","","Weitere Gefährten des Propheten ﷺ"));const count=el("span");copy.append(count);entry.append(art,copy);entry.addEventListener("click",open);
+ holder.append(entry,button,status);attachAfter(anchor,holder);
+ page=el("section","ms-library-page");page.id=id+"Page";page.setAttribute("aria-hidden","true");page.setAttribute("role","dialog");page.setAttribute("aria-modal","true");page.style.zIndex="125";
+ const nav=el("div","ms-library-nav");back=el("button","ms-back","‹");back.type="button";back.addEventListener("click",()=>current?showList(true):close());const copy2=el("div");heading=el("strong");sub=el("span");copy2.append(heading,sub);nav.append(back,copy2);body=el("div","ms-library-scroll");body.style.flex="1";body.style.minHeight="0";page.append(nav,body);document.body.append(page);
+ page.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();current?showList(true):close();}});
+ function apply(next){records=next;count.textContent=records.length+" Geschichten · nur Lesen";if(records[0]?.artworkData)img.src=records[0].artworkData;else img.removeAttribute("src");entry.hidden=!records.length;entry.style.display=records.length?"":"none";}
+ function conceal(){if(page.classList.contains("open"))close();body.replaceChildren();heading.textContent="";sub.textContent="";current=null;apply([]);}
+ async function refresh(){
+  const rev=++localRevision;conceal();button.hidden=true;status.textContent="Private Ṣaḥābah-Sammlung wird geprüft …";
+  try{
+   if(typeof window.DarKidsParent?.create!=="function")throw Error("Anmeldung nicht verfügbar.");
+   const api=window.DarKidsParent.create({storage:window.localStorage});
+   const result=await api.loadCreatorReading();if(rev!==localRevision)return;
+   if(!result.ok){
+    button.hidden=!(result.error==="session"||result.error==="owner");
+    status.textContent=result.error==="session"?"Private Sammlung: bitte mit dem freigeschalteten Elternkonto anmelden.":result.error==="owner"?"Dieses Konto ist noch nicht für die private Sammlung freigeschaltet.":"Private Sammlung konnte nicht vollständig geladen werden.";
+    return;
+   }
+   const next=await validate({schema:"kids-creator-private-reading-v1",category:{id:KEY},items:result.items});
+   if(rev!==localRevision)return;
+   if(next.length!==19)throw Error("Sammlung unvollständig.");
+   apply(next);status.textContent="19 Geschichten · unveröffentlicht · noch nicht vertont.";
+  }catch(e){if(rev===localRevision){conceal();status.textContent="Private Sammlung nicht geladen: "+e.message;}}
+ }
+ // No device import, no IndexedDB copy of server drafts. Existing local files are not deleted.
+ window.addEventListener("storage",e=>{if(e.key===null||e.key==="dar-kids-parent-session-v1")refresh();});
+ window.addEventListener("pagehide",()=>{++localRevision;conceal();});
+ window.addEventListener("pageshow",e=>{if(e.persisted)refresh();});
+ refresh();
+}
 
 document.addEventListener("click",event=>repairStoriesNavigation(document,window,event));
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();

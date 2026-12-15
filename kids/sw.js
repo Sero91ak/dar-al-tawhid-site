@@ -503,7 +503,7 @@ self.addEventListener("fetch",function(event){
   }
   if(!isKidsRequest(url))return;
   // Creator-only: never serve an older local reader or stale duplicate-check catalogs online.
-  if(url.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"&&(url.pathname==="/kids/creator-readonly-sahaba-v1.js"||/^\/kids\/(?:story-album-player|story-follow-reader|kids-player-theme-v2)\.(?:js|css)$/.test(url.pathname)||/^\/kids\/data\/(?:mubashshirun-stories|sahabiyyat-stories|salaf-library-v1|prophet-stories|stories-authentic|short-stories-voice|deen-lessons|deen-curriculum-v1)\.json$/.test(url.pathname))){
+  if(url.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"&&(url.pathname==="/kids/creator-readonly-sahaba-v1.js"||url.pathname==="/kids/kids-parent-account-v1.js"||/^\/kids\/(?:story-album-player|story-follow-reader|kids-player-theme-v2)\.(?:js|css)$/.test(url.pathname)||/^\/kids\/data\/(?:mubashshirun-stories|sahabiyyat-stories|salaf-library-v1|prophet-stories|stories-authentic|short-stories-voice|deen-lessons|deen-curriculum-v1)\.json$/.test(url.pathname))){
     event.respondWith(networkFirst(request));return;
   }
   // KIDS_QUIZ_HOME_ENTRY_V1450: fetch the current interaction script online,
