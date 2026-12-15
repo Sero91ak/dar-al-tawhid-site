@@ -780,3 +780,8 @@ Sechs geprüfte offene Referenzen aus sechs Sūren wurden ergänzt: 9:36 (Ṣa�
 ## Live-Batch 06-285 und 06-286 — 2026-12-15
 
 06-285 ergänzt zwei offene Referenzen (3:151, 3:157); 06-286 ergänzt fünf offene Verse aus dem ausdrücklich berichteten Banu-Ubayriq-Offenbarungskontext bei Ǧāmiʿ at-Tirmiḏī 3036 (4:105, 4:107, 4:111, 4:113, 4:116). Für 06-286 nennt Dārussalām ḥasan; at-Tirmiḏī selbst bezeichnet den Bericht als gharīb und weist auf andere mursal-Wege hin. Die Differenzierung ist in den Einträgen dokumentiert. Live-Audit: 4.878 eindeutige Einträge, 531 Katalogdateien, 1.358 offene Referenzen, null Duplikate/ungültige Referenzen/Zählabweichungen. Der strenge Katalog-Audit und Live-Ḥadīṯ/Tadabbur-Workflow bestanden. Cloudflare-Deploy für den vorherigen Commit wurde abgebrochen; dieser Statuscommit löst einen neuen Lauf aus, dessen Abschluss gesondert geprüft werden muss.
+
+
+### Quellenpräzisierung 06-286 — 4:106
+
+Der Matn von Ǧāmiʿ at-Tirmiḏī 3036 zitiert nach 4:105 ausdrücklich وَاسْتَغْفِرِ اللَّهَ (4:106) und erläutert den Einschub mit أَىْ مِمَّا قُلْتَ لِقَتَادَةَ. Sprecherzuweisung dieses erklärenden Einschubs und Aussage des Ṣaḥābī werden auseinandergehalten. Der Batch umfasst damit sechs einzeln im Matn nachweisbare Versreferenzen aus diesem Bericht: 4:105, 4:106, 4:107, 4:111, 4:113 und 4:116. Die divergierende Bewertung bleibt sichtbar: at-Tirmiḏī nennt den Bericht gharīb und weist auf mursal-Überlieferungen hin; Dārussalām bewertet die vorliegende Ausgabe als ḥasan. Neuer automatisierter Zählstand nach Katalog- und Gap-Neuberechnung: 4.879 Einträge, 531 Dateien, 1.357 offene Verse.
