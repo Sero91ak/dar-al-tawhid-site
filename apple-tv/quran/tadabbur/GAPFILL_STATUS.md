@@ -8,7 +8,7 @@ Letzter Voll-Audit: 24.09.2026
 
 - Vollständiger Live-Audit aus allen 530 Katalogdateien auf `main`: **4.873 eindeutige Tadabbur-Referenzen**, **1.363 offene Versreferenzen**; Duplikate, ungültige Referenzen und Datei-Zählabweichungen: 0. Der Eintragsindex wurde aus den tatsächlich geladenen Batchdateien abgeleitet; jede Katalogdatei ist genau einmal gelistet.
 - Inhaltliche Live-Bestände umfassen Batch 05c (4:30, 4:74, 4:87, 9:24, 9:100), 06-281 (4:23, 4:114), 06-282 (2:263), 06-283 (3:104, 8:61, 16:125) und 06-284 (9:36, 9:104, 9:108, 10:64, 18:54, 19:96) sowie 06-285 (3:151, 3:157); 4:80 und 5:8 bleiben erhalten. Arabische Matn, deutsche Wiedergaben und Quellen stehen in den Datensätzen.
-- Der kanonische Katalog wird gemeinsam von Web, iOS, Android und Apple TV verwendet. Das Web/iOS/Android-Player-Skript lädt denselben Katalogpfad; tvOS liest denselben Katalog nativ.
+- Der kanonische Katalog wird gemeinsam von Web, iOS, Android und Apple TV verwendet. Der vollständige strenge Prüfer, die Gap-Neuberechnung, der Meilensteinprüfer und die gespeicherte Report-Aktualitätsprüfung bestanden für Commit `7767adfb29d867548b6b17ced9bb1a8c29356b8`. Das Web/iOS/Android-Player-Skript lädt denselben Katalogpfad; tvOS liest denselben Katalog nativ.
 
 ## Aktueller auditfester Stand
 
