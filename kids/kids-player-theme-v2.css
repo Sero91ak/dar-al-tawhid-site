@@ -1,0 +1,196 @@
+/* DĀR TAWḤĪD KIDS · player theme tokens v2
+   Every player surface (Hörwelt-Kachel, Hörwelt-Player, follow reader) reads ONLY these
+   tokens. They are derived from the app's own theme variables (--gold, --aqua, --night,
+   --ink, --kg1427-*), which kids-player-theme-v2.js copies from the active `.app`.
+   Boy profile: the :root palette. Girl profile: the plum palette (.app[data-gender="girl"]).
+   Nothing here hard-codes a colour value, so a profile switch re-themes open players live. */
+.kids-story-player,.kids-follow-reader,.kids-hoerwelt-tile,
+:is(.kids-story-player,.kids-follow-reader,.kids-hoerwelt-tile)[data-kp-gender="boy"],
+:is(.kids-story-player,.kids-follow-reader,.kids-hoerwelt-tile)[data-kp-gender="girl"]{
+  --kp-canvas:var(--kg1427-canvas,var(--night));
+  --kp-paper:var(--kg1427-paper,color-mix(in srgb,var(--night) 86%,white));
+  --kp-raised:var(--kg1427-paper-raised,color-mix(in srgb,var(--night) 76%,white));
+  --kp-deep:color-mix(in srgb,var(--kp-canvas) 68%,black);
+  --kp-line:var(--kg1427-line,color-mix(in srgb,var(--gold) 28%,transparent));
+  --kp-line-soft:color-mix(in srgb,var(--kp-text) 12%,transparent);
+  --kp-text:var(--kg1427-text,var(--ink));
+  --kp-subtext:var(--kg1427-subtext,color-mix(in srgb,var(--ink) 72%,transparent));
+  --kp-accent:var(--gold);
+  --kp-accent-hi:color-mix(in srgb,var(--gold) 72%,white);
+  --kp-accent-2:var(--aqua);
+  --kp-accent-soft:color-mix(in srgb,var(--gold) 18%,transparent);
+  --kp-accent-2-soft:color-mix(in srgb,var(--aqua) 16%,transparent);
+  --kp-on-accent:var(--kg1427-canvas,var(--deep));
+  --kp-action:linear-gradient(150deg,var(--kp-accent-hi),var(--kp-accent));
+  --kp-bg:linear-gradient(180deg,color-mix(in srgb,var(--kp-canvas) 80%,var(--aqua)) 0%,var(--kp-canvas) 42%,var(--kp-deep) 100%);
+  --kp-shadow:0 18px 44px rgba(0,0,0,.34);
+  --kp-focus:var(--kp-accent-hi);
+}
+
+/* =====================================================================
+   Follow-Reader v2 (Hören & Mitlesen · Hören) – letzte Schicht.
+   Diese Datei wird als letztes Stylesheet geladen; der Präfix
+   `html body .kids-follow-reader.kfr-v2` plus !important an den umkämpften
+   Eigenschaften ersetzt die älteren Schichten (story-follow-reader.css v1–v10,
+   salaf-library-v1.css, kids-responsive-architecture-v1478.css,
+   girls-profile-reader-v1340.css) sauber, ohne sie zu löschen.
+   ===================================================================== */
+html body .kids-follow-reader.kfr-v2{
+  --kfr-icon-play:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z'/%3E%3C/svg%3E");
+  --kfr-icon-pause:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='4.5' width='4.4' height='15' rx='1.6'/%3E%3Crect x='13.6' y='4.5' width='4.4' height='15' rx='1.6'/%3E%3C/svg%3E");
+  --kfr-icon-ring-back:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4.5a11.5 11.5 0 1 1-10.8 7.6'/%3E%3Cpath d='M11.6 1.2L16 4.5l-4 3.8'/%3E%3C/svg%3E");
+  --kfr-icon-ring-fwd:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4.5a11.5 11.5 0 1 0 10.8 7.6'/%3E%3Cpath d='M20.4 1.2L16 4.5l4 3.8'/%3E%3C/svg%3E");
+  --kfr-icon-restart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5v5h5'/%3E%3Cpath d='M5.2 15a7.5 7.5 0 1 0 1.3-7.6L4 10'/%3E%3C/svg%3E");
+  padding:0!important;align-items:stretch!important;justify-content:center!important;
+  background:rgba(0,0,0,.58)!important;
+  z-index:30050!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-sheet{
+  position:relative!important;
+  width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  background:var(--kp-bg)!important;color:var(--kp-text)!important;box-shadow:none!important;
+}
+/* Kopfzeile: fest oben inklusive Safe Area */
+html body .kids-follow-reader.kfr-v2 .kfr-head{
+  flex:0 0 auto!important;order:0!important;position:relative!important;inset:auto!important;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 10px!important;
+  background:color-mix(in srgb,var(--kp-canvas) 92%,transparent)!important;
+  border-bottom:1px solid var(--kp-line-soft)!important;color:var(--kp-text)!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-title{color:var(--kp-text)!important}
+html body .kids-follow-reader.kfr-v2 .kfr-subtitle{color:var(--kp-subtext)!important}
+html body .kids-follow-reader.kfr-v2 .kfr-head .kfr-close.kids-detail-dock-back,html body .kids-follow-reader.kfr-v2 .kfr-close{
+  width:52px!important;min-width:52px!important;max-width:52px!important;height:52px!important;min-height:52px!important;max-height:52px!important;border-radius:50%!important;flex:0 0 52px!important;
+  border:1px solid var(--kp-line)!important;background:color-mix(in srgb,var(--kp-paper) 82%,transparent)!important;color:var(--kp-accent-hi)!important;
+}
+/* Cover: nur im reinen Hörmodus groß */
+html body .kids-follow-reader.kfr-v2 .kfr-cover{display:none;margin:0;order:1}
+html body .kids-follow-reader.kfr-v2.audio-only.has-art .kfr-cover{
+  display:block;position:relative;flex:1 1 auto;min-height:0;align-self:center;
+  width:min(calc(100% - 44px),560px,max(150px,46dvh));aspect-ratio:1/1;max-height:calc(100% - 24px);
+  margin:clamp(14px,3dvh,32px) auto;border-radius:clamp(24px,7vw,34px);overflow:hidden;
+  border:1px solid var(--kp-line);background:var(--kp-raised);
+  box-shadow:var(--kp-shadow),0 0 70px -14px var(--kp-accent-soft);
+}
+html body .kids-follow-reader.kfr-v2 .kfr-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+html body .kids-follow-reader.kfr-v2 .kfr-art-shade{position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--kp-canvas) 60%,transparent))}
+html body .kids-follow-reader.kfr-v2.audio-only.is-playing .kfr-cover{animation:kfrBreath 5.2s ease-in-out infinite}
+@keyframes kfrBreath{50%{transform:scale(1.012)}}
+html body .kids-follow-reader.kfr-v2.audio-only:not(.has-art) .kfr-sheet::before{content:"";flex:1 1 auto}
+/* Mitlesetext */
+html body .kids-follow-reader.kfr-v2 .kfr-read{order:2!important;flex:1 1 auto!important;min-height:0!important;padding:18px max(16px,calc((100% - 760px)/2)) 28px!important;background:transparent!important}
+html body .kids-follow-reader.kfr-v2.audio-only .kfr-read{display:none!important}
+html body .kids-follow-reader.kfr-v2 .kfr-read p{color:color-mix(in srgb,var(--kp-text) 84%,transparent)!important;border-color:transparent!important;background:transparent!important}
+html body .kids-follow-reader.kfr-v2 .kfr-read p.past{color:color-mix(in srgb,var(--kp-text) 50%,transparent)!important}
+html body .kids-follow-reader.kfr-v2 .kfr-read p.active{color:var(--kp-text)!important;background:var(--kp-accent-2-soft)!important;border-color:color-mix(in srgb,var(--kp-accent-2) 34%,transparent)!important;box-shadow:none!important}
+html body .kids-follow-reader.kfr-v2[data-reader-view="read"] .kfr-read p,
+html body .kids-follow-reader.kfr-v2[data-reader-view="read"] .kfr-read p.active,
+html body .kids-follow-reader.kfr-v2[data-reader-view="read"] .kfr-read p.past{color:color-mix(in srgb,var(--kp-text) 90%,transparent)!important;background:transparent!important;border-color:transparent!important}
+/* Steuer-Dock unten, über der Safe Area */
+html body .kids-follow-reader.kfr-v2 .kfr-controls{
+  order:3!important;flex:0 0 auto!important;position:relative!important;
+  display:grid!important;
+  grid-template-columns:52px minmax(0,1fr) auto minmax(0,1fr) 52px!important;
+  grid-template-areas:"help help help help help" "progress progress progress progress progress" "time time time time time" "restart back play forward ."!important;
+  align-items:center!important;gap:4px 10px!important;
+  width:100%!important;margin:0!important;
+  padding:12px max(18px,calc((100% - 620px)/2)) calc(env(safe-area-inset-bottom,0px) + 16px)!important;
+  border:0!important;border-top:1px solid var(--kp-line)!important;border-radius:28px 28px 0 0!important;
+  background:color-mix(in srgb,var(--kp-paper) 96%,transparent)!important;
+  box-shadow:0 -16px 40px rgba(0,0,0,.28)!important;
+}
+html body .kids-follow-reader.kfr-v2.audio-only .kfr-controls{border-radius:0!important;border-top-color:transparent!important;background:transparent!important;box-shadow:none!important}
+html body .kids-follow-reader.kfr-v2[data-reader-view="read"] .kfr-controls{display:none!important}
+html body .kids-follow-reader.kfr-v2 .kfr-help{grid-area:help!important;margin:0 0 4px!important;text-align:center!important;font-size:13px!important;line-height:1.4!important;color:var(--kp-subtext)!important}
+html body .kids-follow-reader.kfr-v2 .kfr-help[hidden]{display:none!important}
+/* ziehbarer Fortschritt */
+html body .kids-follow-reader.kfr-v2 .kfr-progress{
+  grid-area:progress!important;position:relative!important;display:block!important;
+  width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important;
+  cursor:pointer!important;touch-action:none!important;-webkit-user-select:none;user-select:none;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-progress::before{
+  content:""!important;position:absolute!important;left:0!important;right:0!important;top:50%!important;height:9px!important;
+  transform:translateY(-50%)!important;border-radius:99px!important;background:color-mix(in srgb,var(--kp-text) 18%,transparent)!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-progress>span{
+  position:absolute!important;left:0!important;top:50%!important;height:9px!important;transform:translateY(-50%)!important;
+  display:block!important;border-radius:99px!important;background:var(--kp-accent)!important;z-index:1!important;min-width:0!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-progress>span::after{
+  content:""!important;position:absolute!important;right:-13px!important;top:50%!important;width:26px!important;height:26px!important;
+  transform:translateY(-50%)!important;border-radius:50%!important;border:3px solid var(--kp-on-accent)!important;
+  background:var(--kp-accent-hi)!important;box-shadow:0 3px 10px rgba(0,0,0,.4)!important;display:block!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-progress:focus-visible{outline:3px solid var(--kp-focus)!important;outline-offset:4px!important}
+html body .kids-follow-reader.kfr-v2 .kfr-time{
+  grid-area:time!important;display:flex!important;justify-content:space-between!important;margin:-6px 0 2px!important;padding:0!important;
+  color:var(--kp-subtext)!important;font-size:13px!important;font-weight:800!important;font-variant-numeric:tabular-nums!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-time-sep{display:none!important}
+/* Transport */
+html body .kids-follow-reader.kfr-v2 :is(.kfr-play,.kfr-skip,.kfr-restart){
+  position:relative!important;display:grid!important;place-items:center!important;flex:0 0 auto!important;
+  padding:0!important;margin:0!important;border-radius:50%!important;cursor:pointer!important;
+  font:inherit!important;line-height:1!important;touch-action:manipulation!important;
+  -webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;
+  transition:transform .15s ease,opacity .2s ease!important;
+}
+html body .kids-follow-reader.kfr-v2 :is(.kfr-play,.kfr-skip,.kfr-restart):active:not(:disabled){transform:scale(.92)!important}
+html body .kids-follow-reader.kfr-v2 :is(.kfr-play,.kfr-skip,.kfr-restart):focus-visible{outline:3px solid var(--kp-focus)!important;outline-offset:3px!important}
+html body .kids-follow-reader.kfr-v2 .kfr-play{
+  grid-area:play!important;justify-self:center!important;
+  width:clamp(76px,22vw,92px)!important;height:clamp(76px,22vw,92px)!important;min-width:0!important;min-height:0!important;
+  border:0!important;background:var(--kp-action)!important;color:var(--kp-on-accent)!important;
+  font-size:0!important;
+  box-shadow:0 12px 30px -6px color-mix(in srgb,var(--kp-accent) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.5)!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-play::before{
+  content:""!important;display:block!important;width:clamp(30px,9vw,38px)!important;height:clamp(30px,9vw,38px)!important;margin-left:5%;background:currentColor!important;
+  -webkit-mask:var(--kfr-icon-play) center/contain no-repeat;mask:var(--kfr-icon-play) center/contain no-repeat;
+}
+html body .kids-follow-reader.kfr-v2.is-playing .kfr-play::before{margin-left:0;-webkit-mask-image:var(--kfr-icon-pause);mask-image:var(--kfr-icon-pause)}
+html body .kids-follow-reader.kfr-v2 .kfr-play:disabled{opacity:.5!important}
+html body .kids-follow-reader.kfr-v2 .kfr-skip{
+  width:clamp(56px,15vw,66px)!important;height:clamp(56px,15vw,66px)!important;min-width:0!important;min-height:0!important;
+  border:0!important;background:transparent!important;color:var(--kp-text)!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-skip-back{grid-area:back!important;justify-self:end!important}
+html body .kids-follow-reader.kfr-v2 .kfr-skip-forward{grid-area:forward!important;justify-self:start!important}
+html body .kids-follow-reader.kfr-v2 .kfr-skip::before{
+  content:"";position:absolute;inset:6%;background:var(--kp-accent);
+  -webkit-mask:var(--kfr-icon-ring-back) center/contain no-repeat;mask:var(--kfr-icon-ring-back) center/contain no-repeat;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-skip-forward::before{-webkit-mask-image:var(--kfr-icon-ring-fwd);mask-image:var(--kfr-icon-ring-fwd)}
+html body .kids-follow-reader.kfr-v2 .kfr-skip span{position:relative;font-size:12.5px!important;font-weight:900!important;letter-spacing:-.02em;color:var(--kp-text)}
+html body .kids-follow-reader.kfr-v2 .kfr-restart{
+  grid-area:restart!important;justify-self:start!important;
+  width:52px!important;height:52px!important;min-width:0!important;min-height:0!important;
+  border:1px solid var(--kp-line-soft)!important;background:transparent!important;color:var(--kp-subtext)!important;font-size:0!important;
+}
+html body .kids-follow-reader.kfr-v2 .kfr-restart::before{content:"";display:block;width:24px;height:24px;background:currentColor;-webkit-mask:var(--kfr-icon-restart) center/contain no-repeat;mask:var(--kfr-icon-restart) center/contain no-repeat}
+html body .kids-follow-reader.kfr-v2 .kfr-restart span{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+/* Tablet / Desktop: zentrierte Karte */
+@media(min-width:760px){
+  html body .kids-follow-reader.kfr-v2{padding:24px!important;align-items:center!important}
+  html body .kids-follow-reader.kfr-v2 .kfr-sheet{width:min(820px,100%)!important;height:min(92dvh,1000px)!important;border:1px solid var(--kp-line)!important;border-radius:32px!important;box-shadow:var(--kp-shadow)!important}
+  html body .kids-follow-reader.kfr-v2 .kfr-head{padding-top:12px!important}
+  html body .kids-follow-reader.kfr-v2 .kfr-controls{padding:14px 28px 20px!important;border-radius:0!important}
+  html body .kids-follow-reader.kfr-v2.audio-only .kfr-sheet{height:min(88dvh,900px)!important}
+}
+/* Handy quer */
+@media(orientation:landscape) and (max-height:560px){
+  html body .kids-follow-reader.kfr-v2 .kfr-help{display:none!important}
+  html body .kids-follow-reader.kfr-v2 .kfr-controls{grid-template-areas:"progress progress progress progress progress" "time time time time time" "restart back play forward ."!important;padding-top:6px!important}
+  html body .kids-follow-reader.kfr-v2 .kfr-play{width:64px!important;height:64px!important}
+  html body .kids-follow-reader.kfr-v2 .kfr-skip{width:52px!important;height:52px!important}
+  html body .kids-follow-reader.kfr-v2.audio-only.has-art .kfr-cover{display:none}
+}
+@media(max-width:359px){
+  html body .kids-follow-reader.kfr-v2 .kfr-controls{grid-template-columns:48px minmax(0,1fr) auto minmax(0,1fr) 8px!important;gap:4px 6px!important;padding-inline:12px!important}
+  html body .kids-follow-reader.kfr-v2 .kfr-restart{width:48px!important;height:48px!important}
+}
+@media(prefers-reduced-motion:reduce){html body .kids-follow-reader.kfr-v2 *{animation:none!important;transition:none!important}}

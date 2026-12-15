@@ -35,7 +35,11 @@ function safeJsonWrite(key,value){
 }
 function safeRemove(key){try{localStorage.removeItem(key)}catch(_){}}
 let nativeNowPlayingAt=0;
+/* Solange die Hörwelt läuft (und kurz nach ihrem Ende), schreibt der Reader keine Now-Playing-Daten. */
+function albumOwnsMedia(){return window.DARKidsMediaOwner==="album"||Date.now()-(Number(window.DARKidsMediaReleasedAt)||0)<900}
 function postNativeNowPlaying(payload,force=false){
+  /* Die Hörwelt (story-album-player.js) steuert Now Playing selbst, solange sie läuft. */
+  if(albumOwnsMedia())return;
   try{
     const handler=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.darKidsNowPlaying;
     if(!handler||typeof handler.postMessage!=="function")return;
@@ -57,7 +61,7 @@ function create(options){
 
   const root=document.createElement("div");
   root.id="kidsFollowReader-"+id;
-  root.className="kids-follow-reader";
+  root.className="kids-follow-reader kfr-v2";
   root.setAttribute("aria-hidden","true");
   root.innerHTML=
     '<section class="kfr-sheet" role="dialog" aria-modal="true" aria-label="Geschichte mitlesen">'+
@@ -65,16 +69,17 @@ function create(options){
         '<button class="kfr-close kids-detail-dock-back" type="button" aria-label="Zurück zur Geschichte"></button><div class="kfr-head-copy kids-detail-appbar-copy"><strong class="kfr-title kids-detail-appbar-title"></strong><span class="kfr-subtitle kids-detail-appbar-subtitle"></span></div>'+
         ''+
       '</header>'+
-      '<div class="kfr-controls">'+
-        '<button class="kfr-skip kfr-skip-back" type="button" data-kfr-seek="-15" aria-label="15 Sekunden zurück">−15 s</button>'+
-        '<button class="kfr-play" type="button">Abspielen</button>'+
-        '<button class="kfr-skip kfr-skip-forward" type="button" data-kfr-seek="15" aria-label="15 Sekunden vor">+15 s</button>'+
-        '<button class="kfr-restart" type="button" aria-label="Geschichte von vorn starten">Von vorn</button>'+
-        '<div class="kfr-time"><span class="kfr-current">0:00</span><span class="kfr-time-sep">/</span><span class="kfr-total">0:00</span></div>'+
-        '<button class="kfr-progress" type="button" role="slider" aria-label="Wiedergabeposition ändern"><span></span></button>'+
-        '<div class="kfr-help">Der aktuelle Abschnitt wird hervorgehoben und folgt der Stimme automatisch. Du kannst jederzeit selbst scrollen.</div>'+
-      '</div>'+
+      '<figure class="kfr-cover" aria-hidden="true"><img class="kfr-art" alt="" decoding="async"><span class="kfr-art-shade"></span></figure>'+
       '<div class="kfr-read" tabindex="0" aria-label="Text zum Mitlesen"></div>'+
+      '<div class="kfr-controls">'+
+        '<div class="kfr-help">Der aktuelle Abschnitt wird hervorgehoben und folgt der Stimme automatisch. Du kannst jederzeit selbst scrollen.</div>'+
+        '<button class="kfr-progress" type="button" role="slider" tabindex="0" aria-label="Wiedergabeposition ändern"><span></span></button>'+
+        '<div class="kfr-time"><span class="kfr-current">0:00</span><span class="kfr-time-sep">/</span><span class="kfr-total">0:00</span></div>'+
+        '<button class="kfr-restart" type="button" aria-label="Geschichte von vorn starten"><span>Von vorn</span></button>'+
+        '<button class="kfr-skip kfr-skip-back" type="button" data-kfr-seek="-15" aria-label="15 Sekunden zurück"><span>−15 s</span></button>'+
+        '<button class="kfr-play" type="button">Abspielen</button>'+
+        '<button class="kfr-skip kfr-skip-forward" type="button" data-kfr-seek="15" aria-label="15 Sekunden vor"><span>+15 s</span></button>'+
+      '</div>'+
     '</section>';
   document.body.appendChild(root);
 
@@ -87,6 +92,7 @@ function create(options){
   const restartEl=root.querySelector(".kfr-restart");
   const closeEl=root.querySelector(".kfr-close");
   const readEl=root.querySelector(".kfr-read");
+  const artEl=root.querySelector(".kfr-art");
   const progressButton=root.querySelector(".kfr-progress");
   const progressEl=root.querySelector(".kfr-progress span");
   const currentEl=root.querySelector(".kfr-current");
@@ -150,6 +156,7 @@ function create(options){
     root.classList.toggle("audio-only",audioOnly);
     root.dataset.readerMode=audioOnly?"audio":"read-along";
     if(titleEl)titleEl.textContent=String(c.title||"Geschichte");
+    if(artEl){const art=String(c.artwork||"");if(art){if(artEl.getAttribute("src")!==art)artEl.setAttribute("src",art);artEl.hidden=false}else{artEl.removeAttribute("src");artEl.hidden=true}root.classList.toggle("has-art",!!art)}
     if(subtitleEl)subtitleEl.textContent=String(c.subtitle||c.album||"DĀR AL TAWḤĪD Kids");
     if(kickerEl)kickerEl.textContent=audioOnly?"HÖRBUCH":"HÖRBUCH · MITLESEN";
     if(helpEl)helpEl.textContent=audioOnly
@@ -305,6 +312,7 @@ function create(options){
     else if(audio.currentTime>0&&!audio.ended)playEl.textContent="Weiterhören";
     else if(audio.ended)playEl.textContent="Nochmal";
     else playEl.textContent=root.classList.contains("audio-only")?"Hörbuch starten":"Abspielen";
+    playEl.setAttribute("aria-label",playEl.textContent);
   }
   function updatePositionState(){
     if(!mediaSessionActive||!("mediaSession" in navigator)||typeof navigator.mediaSession.setPositionState!=="function")return;
@@ -376,6 +384,7 @@ function create(options){
     };
   }
   function activateMediaSession(){
+    if(albumOwnsMedia()){mediaSessionActive=false;return}
     const c=currentContent&&Object.keys(currentContent).length?currentContent:content();
     currentContent=c;
     mediaSessionActive=true;
@@ -550,15 +559,24 @@ function create(options){
   restartEl.addEventListener("click",()=>{clearProgress();if(audio.paused&&typeof options.toggleAudio==="function")options.toggleAudio()});
   closeEl.addEventListener("click",close);
   root.addEventListener("click",e=>{if(e.target===root)close()});
-  progressButton.addEventListener("click",seekFromEvent);
+  let dragging=false;
+  progressButton.addEventListener("pointerdown",e=>{if(e.button&&e.button!==0)return;dragging=true;try{progressButton.setPointerCapture(e.pointerId)}catch(_){}seekFromEvent(e);e.preventDefault()});
+  progressButton.addEventListener("pointermove",e=>{if(dragging)seekFromEvent(e)});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(type=>progressButton.addEventListener(type,()=>{dragging=false}));
+  progressButton.addEventListener("keydown",e=>{
+    const step=e.key==="ArrowLeft"||e.key==="ArrowDown"?-5:e.key==="ArrowRight"||e.key==="ArrowUp"?5:e.key==="PageDown"?-30:e.key==="PageUp"?30:0;
+    if(e.key==="Home"){e.preventDefault();try{audio.currentTime=0}catch(_){}sync(true);persist(true);return}
+    if(!step)return;
+    e.preventDefault();seekBy(step);
+  });
   ["pointerdown","touchstart","wheel"].forEach(type=>readEl.addEventListener(type,()=>{manualUntil=performance.now()+5000},{passive:true}));
   audio.addEventListener("timeupdate",()=>{sync(false);persist(false);if(mediaSessionActive)postNativeNowPlaying(nativePayload(false),false)});
   audio.addEventListener("loadedmetadata",()=>{restore();sync(true)});
   audio.addEventListener("canplay",()=>{restore();sync(false)},{passive:true});
   audio.addEventListener("durationchange",()=>sync(false));
   audio.addEventListener("play",()=>{activateMediaSession();if(options.autoOpen!==false&&!isOpen())open();updatePlay()});
-  audio.addEventListener("pause",()=>{persist(true);try{if("mediaSession" in navigator)navigator.mediaSession.playbackState="paused"}catch(_){}if(mediaSessionActive)postNativeNowPlaying(nativePayload(false),true);updatePlay()});
-  audio.addEventListener("ended",()=>{const key=storyKey();if(key)safeRemove(progressStorageKey(key));setReadingWake(false);try{if("mediaSession" in navigator)navigator.mediaSession.playbackState="none"}catch(_){}if(mediaSessionActive)postNativeNowPlaying(nativePayload(false),true);sync(true)});
+  audio.addEventListener("pause",()=>{persist(true);try{if("mediaSession" in navigator&&!albumOwnsMedia())navigator.mediaSession.playbackState="paused"}catch(_){}if(mediaSessionActive)postNativeNowPlaying(nativePayload(false),true);updatePlay()});
+  audio.addEventListener("ended",()=>{const key=storyKey();if(key)safeRemove(progressStorageKey(key));setReadingWake(false);try{if("mediaSession" in navigator&&!albumOwnsMedia())navigator.mediaSession.playbackState="none"}catch(_){}if(mediaSessionActive)postNativeNowPlaying(nativePayload(false),true);sync(true)});
   audio.addEventListener("seeking",()=>sync(false));
   audio.addEventListener("seeked",()=>{sync(true);persist(true)});
   window.addEventListener("pagehide",()=>{persist(true);setReadingWake(false);if(mediaSessionActive)postNativeNowPlaying(nativePayload(false),true)});

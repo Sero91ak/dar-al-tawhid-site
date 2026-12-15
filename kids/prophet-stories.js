@@ -30,6 +30,7 @@ function heroUrl(item){return DEDICATED_HERO.has(item.id)?ART_ROOT+encodeURIComp
 const DONE_PREFIX="kids.prophetStory.done.";
 let items=[],active=null,activeText="",playing=false,busy=false,followReader=null;
 const audio=new Audio();
+audio.setAttribute("playsinline","");audio.setAttribute("webkit-playsinline","");
 const $=(s,r=document)=>r.querySelector(s);
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -425,6 +426,17 @@ function openStory(id,options={}){
 }
 function closeStory(){window.DARKidsStoryAlbum?.interrupt("prophets");followReader?.close();stopAudio();$("#psModal")?.classList.remove("open","scrolled");unlockPage();clearStoryDeepLink("prophet");active=null}
 function dismissAlbumStory(){followReader?.close({keepAudio:true});$("#psModal")?.classList.remove("open","scrolled");unlockPage();clearStoryDeepLink("prophet")}
+function openAlbumStory(id){
+  const item=items.find(x=>x.id===id),meta=item&&audioMeta(item);
+  if(!meta?.url)return false;
+  try{
+    audio.setAttribute("playsinline","");audio.setAttribute("webkit-playsinline","");
+    const next=new URL(meta.url,location.href).href;
+    if((audio.currentSrc||"")!==next){try{audio.pause()}catch(_){}audio.preload="auto";audio.src=meta.url}
+    playing=false;busy=false;try{audio.currentTime=0}catch(_){}
+  }catch(_){return false}
+  return true;
+}
 function resetAudioForActive(){
   stopAudio();
   const meta=audioMeta(active),note=$("#psVoiceNote");
@@ -515,6 +527,6 @@ async function init(){
   }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
-window.DARKidsProphetStories={id:"prophets",label:"Die Propheten",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:cardUrl(item),hero:heroUrl(item),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>heroUrl(item),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),dismissAlbumStory,play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
+window.DARKidsProphetStories={id:"prophets",label:"Die Propheten",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:cardUrl(item),hero:heroUrl(item),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>heroUrl(item),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),openAlbumStory,dismissAlbumStory,play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
 window.DARKidsStoryAlbum?.register(window.DARKidsProphetStories);
 })();

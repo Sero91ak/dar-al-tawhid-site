@@ -391,6 +391,18 @@ function compactSalafReference(raw){
     getItems:function(){return available().map(function(i){return {...i,title:i.title,url:soundFor(i),image:safeAsset((gender()==="girl"&&i.heroGirl)||i.hero||i.image||""),intro:i.albumIntro||i.summary||""}})},
     getCurrentId:function(){return active?.id||""},title:function(i){return i.title},image:function(i){return safeAsset((gender()==="girl"&&i.heroGirl)||i.hero||i.image||"")},intro:function(i){return i.albumIntro||i.summary||""},
     open:function(){document.querySelector('.nav-btn[data-target="salaf"]')?.click()},dismissAlbumStory,
+    openAlbumStory:function(id){
+      var item=items.find(function(i){return i.id===id});
+      var url=item&&soundFor(item);
+      if(!item||!url)return false;
+      try{
+        audio.setAttribute("playsinline","");audio.setAttribute("webkit-playsinline","");
+        var next=new URL(url,location.href).href;
+        if((audio.currentSrc||"")!==next){try{audio.pause()}catch(_){}audio.preload="auto";audio.src=url}
+        try{audio.currentTime=0}catch(_){}
+      }catch(_){return false}
+      return true;
+    },
     openStory:function(id,options){
       var item=items.find(function(i){return i.id===id});
       if(!item||!textFor(item)||!soundFor(item))return false;

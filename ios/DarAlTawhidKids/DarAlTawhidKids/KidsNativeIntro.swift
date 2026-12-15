@@ -137,7 +137,7 @@ private struct KidsCreatorPanel: View {
                     button("Prüfzentrale · Jahresplan & alle Bereiche", "square.grid.2x2.fill", "console")
                     button("Startseite & Testprofile", "house.fill", "home")
                     button("Qurʾān", "book.closed.fill", "quran")
-                    button("Hörbücher & Prophetengeschichten", "headphones", "stories")
+                    button("Hörbücher", "headphones", "stories")
                     button("Duʿāʾ", "heart.text.square.fill", "dua")
                     button("Elternbereich", "person.2.fill", "parents")
                     button("Akademie · 38 vorhandene Lektionen", "graduationcap.fill", "academy")

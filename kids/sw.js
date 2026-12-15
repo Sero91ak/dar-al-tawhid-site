@@ -114,26 +114,28 @@ const CORE_PRECACHE=[
   "/kids/assets/kids-owner-voice/996533039c958c21c976.m4a",
   "/kids/assets/kids-owner-voice/cd31c4ca743ad8173e90.m4a",
   "/kids/data/verified-content.json",
-  "/kids/prophet-stories.css?v=44",
+  "/kids/prophet-stories.css?v=45",
   "/kids/story-policy.js?v=2",
-  "/kids/prophet-stories.js?v=44&outrofix=20261017",
+  "/kids/prophet-stories.js?v=45&outrofix=20261017",
   "/kids/mubashshirun-stories.css?v=29",
   "/kids/sahabiyyat-stories.css?v=7",
   "/kids/story-card-system.css?v=2",
-  "/kids/mubashshirun-stories.js?v=1415&outrofix=20261017",
-  "/kids/sahabiyyat-stories.js?v=1415&outrofix=20261017",
+  "/kids/mubashshirun-stories.js?v=1416&outrofix=20261017",
+  "/kids/sahabiyyat-stories.js?v=1416&outrofix=20261017",
   "/kids/story-follow-reader.css?v=11",
   "/kids/screen-awake.js?v=1",
-  "/kids/story-follow-reader.js?v=20-player-keep-audio",
+  "/kids/story-follow-reader.js?v=21-player-v2",
   "/kids/story-hub.css?v=12",
-  "/kids/story-album-player.css?v=2",
+  "/kids/kids-player-theme-v2.css?v=1",
+  "/kids/story-album-player.css?v=4",
   "/kids/kids-ipad-wide-v1.css?v=2",
   "/kids/kids-layout-fixes-v1488.css?v=1488",
   "/kids/kids-viewport-fit-v1.js?v=1",
   "/kids/stories-home-v1133.css?v=1152",
   "/kids/stories-home-v1138.css?v=1152",
   "/kids/story-hub.js?v=29",
-  "/kids/story-album-player.js?v=2",
+  "/kids/kids-player-theme-v2.js?v=1",
+  "/kids/story-album-player.js?v=5",
   "/kids/global-story-glow-v1216.css?v=1218-calm",
   "/kids/global-story-glow-v1216.js?v=1218-calm",
   "/kids/dua-hub-v1219.css?v=1278",
@@ -349,7 +351,7 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/kids-story-action-contrast-v1345.css?v=1346",
   "/kids/offline-library-v1.js?v=1",
   "/kids/offline-library-v1.css?v=1",
-  "/kids/salaf-library-v1.js?v=1442",
+  "/kids/salaf-library-v1.js?v=1443",
   "/kids/kids-listening-polish-v1350.css?v=1350",
   "/kids/kids-listening-polish-v1350.js?v=1350",
   "/kids/assets/kids-icons/library-real-v12.png?v=cut1",
@@ -492,7 +494,7 @@ self.addEventListener("fetch",function(event){
   }
   if(!isKidsRequest(url))return;
   // Creator-only: never serve an older local reader or stale duplicate-check catalogs online.
-  if(url.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"&&(url.pathname==="/kids/creator-readonly-sahaba-v1.js"||/^\/kids\/data\/(?:mubashshirun-stories|sahabiyyat-stories|salaf-library-v1|prophet-stories|stories-authentic|short-stories-voice|deen-lessons|deen-curriculum-v1)\.json$/.test(url.pathname))){
+  if(url.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"&&(url.pathname==="/kids/creator-readonly-sahaba-v1.js"||/^\/kids\/(?:story-album-player|story-follow-reader|kids-player-theme-v2)\.(?:js|css)$/.test(url.pathname)||/^\/kids\/data\/(?:mubashshirun-stories|sahabiyyat-stories|salaf-library-v1|prophet-stories|stories-authentic|short-stories-voice|deen-lessons|deen-curriculum-v1)\.json$/.test(url.pathname))){
     event.respondWith(networkFirst(request));return;
   }
   // KIDS_QUIZ_HOME_ENTRY_V1450: fetch the current interaction script online,

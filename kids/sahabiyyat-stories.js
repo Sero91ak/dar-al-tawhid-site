@@ -11,6 +11,7 @@ const MODE_KEY="kids.contentMode.v19";
 const DONE_PREFIX="kids.sahabiyyatStory.done.";
 let items=[],libraryPolicy={},active=null,activeText="",playing=false,busy=false,coverResizeObserver=null,followReader=null;
 const audio=new Audio();
+audio.setAttribute("playsinline","");audio.setAttribute("webkit-playsinline","");
 const $=(s,r=document)=>r.querySelector(s);
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const age=()=>String($(".app")?.getAttribute("data-age")||"6–8");
@@ -306,6 +307,17 @@ function openStory(id,options={}){
 }
 function closeStory(){window.DARKidsStoryAlbum?.interrupt("sahabiyyat");followReader?.close();stopAudio();$("#syModal")?.classList.remove("open");unlockLibrary();clearStoryDeepLink("sahabiyyah");active=null}
 function dismissAlbumStory(){followReader?.close({keepAudio:true});$("#syModal")?.classList.remove("open");unlockLibrary();clearStoryDeepLink("sahabiyyah")}
+function openAlbumStory(id){
+  const item=items.find(x=>x.id===id),meta=item&&audioMeta(item);
+  if(!meta?.url)return false;
+  try{
+    audio.setAttribute("playsinline","");audio.setAttribute("webkit-playsinline","");
+    const next=new URL(meta.url,location.href).href;
+    if((audio.currentSrc||"")!==next){try{audio.pause()}catch(_){}audio.preload="auto";audio.src=meta.url}
+    playing=false;busy=false;try{audio.currentTime=0}catch(_){}
+  }catch(_){return false}
+  return true;
+}
 function renderActive(){
   if(!active)return;
   activeText=textFor(active);
@@ -441,6 +453,6 @@ async function init(){
   }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
-window.DARKidsSahabiyyat={id:"sahabiyyat",label:"Die Ṣaḥābiyyāt",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:art(item,"cover"),hero:art(item,"hero"),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>art(item,"hero"),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),dismissAlbumStory,play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
+window.DARKidsSahabiyyat={id:"sahabiyyat",label:"Die Ṣaḥābiyyāt",audio,getItems:()=>items.map(item=>({...item,url:audioMeta(item)?.url||"",title:item.name,image:art(item,"cover"),hero:art(item,"hero"),intro:item.albumIntro||item.summary||""})),getCurrentId:()=>active?.id||"",title:item=>item.name,image:item=>art(item,"hero"),intro:item=>item.albumIntro||item.summary||"",open:(id,options)=>openStory(id,options),openAlbumStory,dismissAlbumStory,play:toggleAudio,stop:stopAudio,openLibrary,closeLibrary};
 window.DARKidsStoryAlbum?.register(window.DARKidsSahabiyyat);
 })();
