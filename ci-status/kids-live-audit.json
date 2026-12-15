@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-15T10:30:07Z",
+  "timestamp": "2026-12-15T10:30:37Z",
   "trigger": "workflow_run",
   "finishedDeployConclusion": "cancelled",
-  "finishedDeployRun": "49518956870",
+  "finishedDeployRun": "49518961023",
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
@@ -90,12 +90,21 @@
   "lastDeployRuns": [
     {
       "conclusion": null,
+      "created_at": "2026-12-15T10:30:21Z",
+      "head_sha": "cdcffe1866e058365308791dd35d6afd80b841f7",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49519209677",
+      "id": 49519209677,
+      "status": "pending",
+      "updated_at": "2026-12-15T10:30:25Z"
+    },
+    {
+      "conclusion": "cancelled",
       "created_at": "2026-12-15T10:28:59Z",
       "head_sha": "4de3abdba0b174b6d00ef76cc31639e0925ef762",
       "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49518961023",
       "id": 49518961023,
-      "status": "pending",
-      "updated_at": "2026-12-15T10:29:00Z"
+      "status": "completed",
+      "updated_at": "2026-12-15T10:30:25Z"
     },
     {
       "conclusion": "cancelled",
@@ -121,8 +130,8 @@
       "head_sha": "345226b565c0d62988578dd8deb2c8c5d1512a11",
       "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49518946317",
       "id": 49518946317,
-      "status": "queued",
-      "updated_at": "2026-12-15T10:30:05Z"
+      "status": "in_progress",
+      "updated_at": "2026-12-15T10:30:08Z"
     },
     {
       "conclusion": "success",
@@ -132,15 +141,6 @@
       "id": 49517178962,
       "status": "completed",
       "updated_at": "2026-12-15T10:26:13Z"
-    },
-    {
-      "conclusion": "success",
-      "created_at": "2026-12-15T10:17:31Z",
-      "head_sha": "c50a7c7cdeda940753420e0038203f22fa59b254",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49516897832",
-      "id": 49516897832,
-      "status": "completed",
-      "updated_at": "2026-12-15T10:22:27Z"
     }
   ]
 }
