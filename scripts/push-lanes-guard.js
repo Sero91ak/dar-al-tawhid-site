@@ -12,6 +12,8 @@ const { execSync } = require("child_process");
 const ROOT = path.join(__dirname, "..");
 const LOCK_PATH = "content/admin/push-lanes-lock.json";
 const MARKER = "PUSH_LANES_GUARD";
+const { KIDS_LANE, KIDS_APPROVAL, isIsolatedKidsAsset, kidsDiffClass,
+  validKidsCredential } = require("./kids-push-release-guard.cjs");
 
 let failures = 0;
 
@@ -184,10 +186,30 @@ function runPushLanesGuard() {
   const rawMessage = rawCommitMessage();
   const message = rawMessage.toLowerCase();
   const touched = [];
+  const kidsClasses = new Map();
+  for (const file of files) {
+    if (isIsolatedKidsAsset(file)) kidsClasses.set(file, "kids");
+    else if (file === "cloudflare/site-router.js" ||
+             /^kids\/(?:index|start|shell)\.html$/.test(file)) {
+      const cls = kidsDiffClass(file, fileDiff(baseRef, file));
+      if (cls) kidsClasses.set(file, cls);
+    }
+  }
+  if ([...kidsClasses.values()].includes("shared-mixed")) {
+    fail("Kids-Push-Einbau in einer gemeinsam genutzten Datei mit weiteren Änderungen vermischt. Getrennte Freigabe und Commits nötig.");
+  }
 
   for (const [id, lane] of Object.entries(lanes)) {
+    if (id === KIDS_LANE) {
+      // A standalone activation release is protected even when its app files
+      // already exist in main after a blocked earlier deployment.
+      if (kidsClasses.size || laneUnlocked(lane, message)) touched.push(id);
+      continue;
+    }
     let hit = false;
     for (const file of files) {
+      // Exact, Kids-only asset names; NOT a generic folder exception.
+      if (id === "onesignal-core" && lanes[KIDS_LANE] && isIsolatedKidsAsset(file)) continue;
       if (pathInLane(file, lane)) {
         hit = true;
         break;
@@ -200,6 +222,8 @@ function runPushLanesGuard() {
     }
     if (hit) touched.push(id);
   }
+
+  if (!lanes[KIDS_LANE] && kidsClasses.size) fail("Separate Kids-Push-Regel fehlt.");
 
   if (!touched.length) {
     ok("Keine Push-Spur im Diff");
@@ -215,12 +239,23 @@ function runPushLanesGuard() {
     return failures;
   }
 
-  if (lock.passwordRequired === true && !passwordUnlocked(lock, rawMessage)) {
+  const touchesKids = touched.includes(KIDS_LANE);
+  const touchesExisting = touched.some(id => id !== KIDS_LANE && id !== "lock-meta");
+  if (touchesKids && (!lanes[KIDS_LANE] || !validKidsCredential(process.env))) {
+    fail("Kids-Push-Freigabe fehlt oder ist ungültig. Nur das separate GitHub-Secret und seinen Prüffingerabdruck verwenden; nie im Commit.");
+  } else if (touchesKids) {
+    ok("Separate Kids-Push-Freigabe bestätigt");
+  }
+  if (touchesKids && !new RegExp("(^|\\s)" + KIDS_APPROVAL + "(\\s|$)").test(message)) {
+    fail("Der eigenständige Kids-Freigabemarker fehlt.");
+  }
+
+  if (touchesExisting && lock.passwordRequired === true && !passwordUnlocked(lock, rawMessage)) {
     fail(
       "Push-Kennwort fehlt oder ist falsch. Ohne Kennwort und ohne ausdrückliche Nutzer-Anfrage darf kein OneSignal-/Push-Code geändert werden. "
       + "Commit muss enthalten: push-password:<Kennwort>"
     );
-  } else if (lock.passwordRequired === true) {
+  } else if (touchesExisting && lock.passwordRequired === true) {
     ok("Push-Kennwort bestätigt");
   }
 
