@@ -4,6 +4,12 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
+## Aktueller Live-Nachtrag · 15.12.2026
+
+- Gemeinsamer Bestand auf `main`: **4.857 eindeutige Tadabbur-Referenzen**, **1.379 offene Versreferenzen**; Duplikate, ungültige Referenzen und Zählabweichungen: 0.
+- Neue geprüfte Ergänzungen dieses Nachtrags: an-Nisāʾ 4:80 (Ṣaḥīḥ al-Buḫārī 7137) und al-Māʾidah 5:8 (Ṣaḥīḥ Muslim 1827). Beide enthalten arabischen Matn, deutsche Wiedergabe und direkte Primärquellen-URLs; keine Offenbarungsanlässe werden behauptet.
+- Der kanonische Katalog wird gemeinsam von Web, iOS, Android und Apple TV verwendet. Das Web/iOS/Android-Player-Skript lädt denselben Katalogpfad; tvOS liest denselben Katalog nativ.
+
 ## Aktueller auditfester Stand
 
 Der historische Stand `5102` war die Zahl registrierter Zeilen, nicht die Zahl eindeutiger Qurʾān-Referenzen.
