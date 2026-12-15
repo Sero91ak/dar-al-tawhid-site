@@ -775,3 +775,8 @@ Drei sūrenübergreifende offene Versreferenzen wurden anhand authentischer Prim
 ## Live-Batch 06-284 — 2026-12-15
 
 Sechs geprüfte offene Referenzen aus sechs Sūren wurden ergänzt: 9:36 (Ṣaḥīḥ al-Buḫārī 4662), 9:104 (Ṣaḥīḥ al-Buḫārī 1410 und Muslim 1014a), 9:108 (Ṣaḥīḥ Muslim 1398a), 10:64 (Sunan Ibn Māǧah 3898, ḥasan), 18:54 (Ṣaḥīḥ al-Buḫārī 1127) und 19:96 (Ǧāmiʿ at-Tirmiḏī 3161, ḥasan ṣaḥīḥ). Die direkte Verszuordnung von at-Tirmiḏī 662 für 9:104 blieb wegen einer kritisierten Überliefererkette ungenutzt; der Eintrag verwendet stattdessen den authentischen thematischen Parallelbeleg. Der vorhandene Auditlauf über alle 529 Katalogdateien ergibt 4.871 eindeutige Einträge, 1.365 offene Verse sowie null Duplikate, ungültige Referenzen und Zählabweichungen. Die zwölf zuvor zurückgestellten Fälle blieben ausgespart.
+
+
+## Live-Batch 06-285 und 06-286 — 2026-12-15
+
+06-285 ergänzt zwei offene Referenzen (3:151, 3:157); 06-286 ergänzt fünf offene Verse aus dem ausdrücklich berichteten Banu-Ubayriq-Offenbarungskontext bei Ǧāmiʿ at-Tirmiḏī 3036 (4:105, 4:107, 4:111, 4:113, 4:116). Für 06-286 nennt Dārussalām ḥasan; at-Tirmiḏī selbst bezeichnet den Bericht als gharīb und weist auf andere mursal-Wege hin. Die Differenzierung ist in den Einträgen dokumentiert. Live-Audit: 4.878 eindeutige Einträge, 531 Katalogdateien, 1.358 offene Referenzen, null Duplikate/ungültige Referenzen/Zählabweichungen. Der strenge Katalog-Audit und Live-Ḥadīṯ/Tadabbur-Workflow bestanden. Cloudflare-Deploy für den vorherigen Commit wurde abgebrochen; dieser Statuscommit löst einen neuen Lauf aus, dessen Abschluss gesondert geprüft werden muss.
