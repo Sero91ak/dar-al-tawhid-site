@@ -6,8 +6,8 @@ Letzter Voll-Audit: 24.09.2026
 
 ## Aktueller Live-Nachtrag · 15.12.2026
 
-- Vollständiger Live-Audit aus allen 530 Katalogdateien auf `main`: **4.873 eindeutige Tadabbur-Referenzen**, **1.363 offene Versreferenzen**; Duplikate, ungültige Referenzen und Datei-Zählabweichungen: 0. Der Eintragsindex wurde aus den tatsächlich geladenen Batchdateien abgeleitet; jede Katalogdatei ist genau einmal gelistet.
-- Inhaltliche Live-Bestände umfassen Batch 05c (4:30, 4:74, 4:87, 9:24, 9:100), 06-281 (4:23, 4:114), 06-282 (2:263), 06-283 (3:104, 8:61, 16:125) und 06-284 (9:36, 9:104, 9:108, 10:64, 18:54, 19:96) sowie 06-285 (3:151, 3:157); 4:80 und 5:8 bleiben erhalten. Arabische Matn, deutsche Wiedergaben und Quellen stehen in den Datensätzen.
+- Vollständiger Live-Audit aus allen 531 Katalogdateien auf `main`: **4.878 eindeutige Tadabbur-Referenzen**, **1.358 offene Versreferenzen**; Duplikate, ungültige Referenzen und Datei-Zählabweichungen: 0. Der Eintragsindex wurde aus den tatsächlich geladenen Batchdateien abgeleitet; jede Katalogdatei ist genau einmal gelistet.
+- Inhaltliche Live-Bestände umfassen Batch 05c (4:30, 4:74, 4:87, 9:24, 9:100), 06-281 (4:23, 4:114), 06-282 (2:263), 06-283 (3:104, 8:61, 16:125) und 06-284 (9:36, 9:104, 9:108, 10:64, 18:54, 19:96) sowie 06-285 (3:151, 3:157) und 06-286 (4:105, 4:107, 4:111, 4:113, 4:116); 4:80 und 5:8 bleiben erhalten. Arabische Matn, deutsche Wiedergaben und Quellen stehen in den Datensätzen.
 - Der kanonische Katalog wird gemeinsam von Web, iOS, Android und Apple TV verwendet. Der vollständige strenge Prüfer, die Gap-Neuberechnung, der Meilensteinprüfer und die gespeicherte Report-Aktualitätsprüfung bestanden für Commit `7767adfb29d867548b6b17ced9bb1a8c29356b8`. Das Web/iOS/Android-Player-Skript lädt denselben Katalogpfad; tvOS liest denselben Katalog nativ.
 
 ## Aktueller auditfester Stand
@@ -36,11 +36,11 @@ Nach Dedupe-Reparatur und den im Live-Katalog gelisteten Gap-Fill-Batches gilt n
 
 ```text
 Qurʾān-Gesamtverse: 6236
-catalog entriesCount: 4873
-index totalVerifiedEntries: 4873
-loaded entries across 530 catalog files: 4873
-uniqueVerifiedReferences: 4873
-missingCount: 1363
+catalog entriesCount: 4878
+index totalVerifiedEntries: 4878
+loaded entries across 531 catalog files: 4878
+uniqueVerifiedReferences: 4878
+missingCount: 1358
 duplicateCount: 0
 invalidCount: 0
 per-file count mismatches: 0
@@ -49,11 +49,11 @@ firstMissingReference: 2:82
 lastMissingReference: 19:98
 letzter fortlaufender Batch: entries-batch-05z-116.json
 letzter fortlaufender Vers: 114:6
-letzter Gap-Fill-Batch: entries-gap-06-285.json
-nächster Gap-Fill-Batch: entries-gap-06-286.json
+letzter Gap-Fill-Batch: entries-gap-06-286.json
+nächster Gap-Fill-Batch: entries-gap-06-287.json
 ```
 
-Seit der Dedupe-Basis `4190` sind damit `683` zusätzliche eindeutige Referenzen registriert.
+Seit der Dedupe-Basis `4190` sind damit `688` zusätzliche eindeutige Referenzen registriert.
 
 ## Warum kein `entries-batch-05z-117.json`?
 
