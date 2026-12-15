@@ -1,7 +1,2 @@
-# KIDS TEST – local private Ṣaḥābah reading package
-
-Separate collection following the ten Mubashšarūn, without a new audio player. It is activated only by the creator Worker. No draft text or image is checked into this public repository.
-
-Import a local JSON file with schema `kids-creator-private-reading-v1`, category.id `sahaba-additional`, and items with unique id/name/nameAr, title, honorific, masterStoryText, sourceRefs, readOnly=true, audioStatus="not-produced", optional artworkData as base64 data URI. Local file contents remain in memory; no upload or persistence. Existing catalogs are checked before import; rejected items do not change the active library. Source verification and visual review remain editorial duties.
-
-This change does not dispatch the creator deployment. Run the existing **Deploy Dar Test App** workflow manually, branch `kids-creator-staging`, target `kids-creator`, only after review. Never merge into main as part of this test. Never add private draft assets to this public repository or public worker. No ElevenLabs.
+# KIDS TEST – private local reading collections
+The Ṣaḥābah collection is integrated after the ten Mubashšarūn in the creator app only. Imports stay in IndexedDB on that device, with explicit removal; no upload, no audio, no public draft assets. Existing player and public content are untouched. A package is revalidated against eight existing story/lesson sources on import and restore. Story groups sort by eraOrder and displayOrder (editorial order, not rank). Biographies require 850 words; shorter authentic episodes are allowed as episodes. Use only a reviewed local JSON package. The manual deployment gate remains unchanged: Deploy Dar Test App, kids-creator-staging, target kids-creator. No main merge.

@@ -13,7 +13,11 @@ assert.match(config,/run_worker_first\s*=\s*true/);
 assert.match(config,/html_handling\s*=\s*"none"/);
 assert.doesNotMatch(config,/dar-al-tawhid\.de\/kids/);
 const program=new vm.Script(source.replace("export default {","const worker = {")+"\nworker", {filename:"kids-creator-worker.js"});
-const handler=program.runInNewContext({URL,Headers,Response});
+class TestHTMLRewriter {
+  on(selector,handler){assert.equal(selector,"body");this.handler=handler;return this;}
+  transform(response){let appended="";this.handler.element({append(value,opts){assert.equal(opts.html,true);appended+=value;}});return response.text().then(text=>new Response(text+appended,{status:response.status,headers:response.headers}));}
+}
+const handler=program.runInNewContext({URL,Headers,Response,HTMLRewriter:TestHTMLRewriter});
 let calls=0;
 const env={ASSETS:{fetch:async request=>{
   calls++;
@@ -38,7 +42,7 @@ const get=(path,method="GET")=>handler.fetch(new Request("https://kids-preview.e
   assert.match(redirect.headers.get("location"),/\/kids\/start\.html$/);
   const home=await get("/kids/start.html");
   assert.equal(home.status,200);
-  assert.match(await home.text(),/KIDS CONTENT/);
+  const html=await home.text();assert.match(html,/KIDS CONTENT/);assert.match(html,/creator-readonly-sahaba-v1\.js/);
   assert.match(home.headers.get("x-robots-tag"),/noindex/);
   assert.equal(home.headers.get("cache-control"),"private, no-store, max-age=0");
   const png=await get("/kids/assets/icon.png");
@@ -50,6 +54,7 @@ const get=(path,method="GET")=>handler.fetch(new Request("https://kids-preview.e
   assert.equal(home.headers.get("x-frame-options"),"DENY","The Kids shell must stay unframed");
   const academy=await get("/kids/akademie/index.html");
   assert.equal(academy.status,200);
+  assert.doesNotMatch(await academy.text(),/creator-readonly-sahaba-v1\.js/);
   assert.equal(academy.headers.get("x-frame-options"),"SAMEORIGIN",
     "Lernen embeds the academy in a same-origin iframe; DENY leaves the tab blank");
   const academyDir=await get("/kids/akademie");
