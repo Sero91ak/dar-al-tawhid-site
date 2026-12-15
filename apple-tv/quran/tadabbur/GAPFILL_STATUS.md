@@ -36,11 +36,11 @@ Nach Dedupe-Reparatur und den im Live-Katalog gelisteten Gap-Fill-Batches gilt n
 
 ```text
 Qurʾān-Gesamtverse: 6236
-catalog entriesCount: 4871
-index totalVerifiedEntries: 4871
-loaded entries across 529 catalog files: 4871
-uniqueVerifiedReferences: 4871
-missingCount: 1365
+catalog entriesCount: 4873
+index totalVerifiedEntries: 4873
+loaded entries across 530 catalog files: 4873
+uniqueVerifiedReferences: 4873
+missingCount: 1363
 duplicateCount: 0
 invalidCount: 0
 per-file count mismatches: 0
@@ -50,10 +50,10 @@ lastMissingReference: 19:98
 letzter fortlaufender Batch: entries-batch-05z-116.json
 letzter fortlaufender Vers: 114:6
 letzter Gap-Fill-Batch: entries-gap-06-285.json
-nächster Gap-Fill-Batch: entries-gap-06-285.json
+nächster Gap-Fill-Batch: entries-gap-06-286.json
 ```
 
-Seit der Dedupe-Basis `4190` sind damit `681` zusätzliche eindeutige Referenzen registriert.
+Seit der Dedupe-Basis `4190` sind damit `683` zusätzliche eindeutige Referenzen registriert.
 
 ## Warum kein `entries-batch-05z-117.json`?
 
