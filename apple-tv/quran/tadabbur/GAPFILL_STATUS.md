@@ -753,3 +753,8 @@ Ein Vers: 6:85, isnād ḥasan, mit aṭ-Ṭabarīs eigenem Vorbehalt. 239 Stell
 ## Batch 06-280 — 26.11.2026
 
 Sechs Verse aus Tafsīr aṭ-Ṭabarī: 9:65, 9:66, 9:74, 9:107, 13:13, 13:30. Der Durchgang von 7:83 bis 19:98 ist sonst ohne zugelassene Stufe im Prüfprotokoll. 15:86 und 16:105 haben in der erreichbaren Ṭabarī-Fassung keinen Text und in den sechs Hadithbüchern keinen Treffer. Sie stehen ebenfalls im Prüfprotokoll. Der offene Rest ab 7:83 ist damit durchgesehen. Katalog 4852/6236, Lücken 1384. Details in SOURCE_REVIEW_06-280.md.
+
+
+## Live-Nachtrag 2026-12-15 — sūrenübergreifender Block 4:30, 4:74, 4:87, 9:24, 9:100
+
+Fünf authentische Berichte aus Ṣaḥīḥ al-Buḫārī (Nr. 6864, 2817, 6527, 15) und Ṣaḥīḥ Muslim (Nr. 74a) wurden anhand ihrer Primärseiten mit arabischem Matn, Erzähler, Sammlungsreferenz und deutscher Wiedergabe eingepflegt. Die Versbezüge sind textnah/thematisch erläutert; kein sabab an-nuzūl wird behauptet. Die zwölf zurückgestellten Fälle blieben ausgespart. Katalog/Index: 4862 eindeutige Einträge; offener Bericht: 1374 Referenzen. Gemeinsamer Katalogpfad bedient Web, iOS/iPadOS, tvOS und Android WebView; installierte Client-Synchronisierung ist weiterhin nicht separat zur Laufzeit abgenommen.
