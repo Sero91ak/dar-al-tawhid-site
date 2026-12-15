@@ -1,4 +1,4 @@
-/* KIDS TEST only: authenticated owner reading collection; no audio or visitor data changes. */
+/* KIDS TEST only: PIN-accessed read-only preview; no audio or visitor data changes. */
 (() => {
 "use strict";
 if(location.hostname!=="dar-al-tawhid-kids-creator.sero91ak.workers.dev")return;
@@ -45,6 +45,18 @@ function repairStoriesNavigation(doc,win,event){
  win.showTab("stories");
  return view.classList.contains("active");
 }
+async function fetchPinCollection(pin,fetcher){
+ if(typeof pin!=="string"||!/^\d{4}$/.test(pin))return {ok:false,error:"pin"};
+ try{
+  const r=await fetcher("https://djyfkttjbdraynuxrzno.supabase.co/functions/v1/kids-creator-reading-pin-v1",{
+    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"
+  });
+  if(r.status===403||r.status===401)return {ok:false,error:"pin"};
+  if(!r.ok)return {ok:false,error:"server"};
+  const pkg=await r.json();if(pkg?.schema!=="kids-creator-private-reading-v1"||pkg?.category?.id!==KEY||!Array.isArray(pkg.items)||pkg.items.length!==19)return {ok:false,error:"incomplete"};
+  return {ok:true,pkg};
+ }catch{return {ok:false,error:"network"};}
+}
 function database(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE);};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 async function storage(op,value){const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,op==="get"?"readonly":"readwrite");const store=tx.objectStore(STORE),request=op==="get"?store.get(KEY):op==="put"?store.put(value,KEY):store.delete(KEY);let result;request.onsuccess=()=>{result=request.result};tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Speicherung abgebrochen."));});}finally{db.close();}}
 function close(){page.classList.remove("open");page.setAttribute("aria-hidden","true");if(prior){if(prior.inert===false)$(".app")?.removeAttribute("inert");if(prior.aria===null)$(".app")?.removeAttribute("aria-hidden");else $(".app")?.setAttribute("aria-hidden",prior.aria);prior=null;}document.documentElement.classList.remove("ms-library-open");(entry?.hidden?button:entry)?.focus();}
@@ -57,39 +69,45 @@ function mount(){
  const anchor=$("#msEntry");if(!anchor)return;
  if(entry){attachAfter(anchor,holder);if(page&&!page.isConnected)document.body.append(page);return;}
  holder=el("div");holder.id=id;
- button=el("a","ms-back","Elternkonto öffnen");button.href="/kids/eltern-konto.html";button.hidden=true;button.style.cssText="width:auto;height:auto;min-height:44px;padding:8px 14px;margin:12px 0";
- const status=el("p","ms-visual-disclaimer","Private Ṣaḥābah-Sammlung wird geprüft …");status.setAttribute("aria-live","polite");
+ const form=el("form");form.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0";
+ const label=el("label","","KIDS TEST · Zugang");label.htmlFor=id+"Pin";
+ const pinInput=el("input");pinInput.id=id+"Pin";pinInput.type="password";pinInput.inputMode="numeric";pinInput.autocomplete="off";pinInput.maxLength=4;pinInput.minLength=4;pinInput.pattern="[0-9]{4}";pinInput.required=true;pinInput.placeholder="PIN";pinInput.setAttribute("aria-label","Test-PIN");pinInput.style.cssText="min-height:44px;width:92px;max-width:100%;border:1px solid currentColor;border-radius:12px;padding:8px;font-size:16px;background:transparent;color:inherit";
+ button=el("button","ms-back","Öffnen");button.type="submit";button.style.cssText="width:auto;height:auto;min-height:44px;padding:8px 14px";form.append(label,pinInput,button);
+ const status=el("p","ms-visual-disclaimer","Test-PIN eingeben · kein Elternkonto erforderlich.");status.setAttribute("aria-live","polite");
  entry=el("button","ms-entry");entry.type="button";entry.hidden=true;entry.style.display="none";
  const art=el("span","ms-entry-bg"),img=el("img");img.alt="";art.append(img);
  const copy=el("span","ms-entry-copy");copy.append(el("span","ms-entry-kicker","KIDS TEST · LESEN"),el("strong","","Weitere Gefährten des Propheten ﷺ"));const count=el("span");copy.append(count);entry.append(art,copy);entry.addEventListener("click",open);
- holder.append(entry,button,status);attachAfter(anchor,holder);
+ holder.append(entry,form,status);attachAfter(anchor,holder);
  page=el("section","ms-library-page");page.id=id+"Page";page.setAttribute("aria-hidden","true");page.setAttribute("role","dialog");page.setAttribute("aria-modal","true");page.style.zIndex="125";
  const nav=el("div","ms-library-nav");back=el("button","ms-back","‹");back.type="button";back.addEventListener("click",()=>current?showList(true):close());const copy2=el("div");heading=el("strong");sub=el("span");copy2.append(heading,sub);nav.append(back,copy2);body=el("div","ms-library-scroll");body.style.flex="1";body.style.minHeight="0";page.append(nav,body);document.body.append(page);
  page.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();current?showList(true):close();}});
  function apply(next){records=next;count.textContent=records.length+" Geschichten · nur Lesen";if(records[0]?.artworkData)img.src=records[0].artworkData;else img.removeAttribute("src");entry.hidden=!records.length;entry.style.display=records.length?"":"none";}
  function conceal(){if(page.classList.contains("open"))close();body.replaceChildren();heading.textContent="";sub.textContent="";current=null;apply([]);}
- async function refresh(){
-  const rev=++localRevision;conceal();button.hidden=true;status.textContent="Private Ṣaḥābah-Sammlung wird geprüft …";
+ const PIN_KEY="dar-kids-creator-preview-pin-017";
+ let remembered="";
+ try{remembered=sessionStorage.getItem(PIN_KEY)||"";}catch{}
+ function remember(pin){remembered=pin;try{if(pin)sessionStorage.setItem(PIN_KEY,pin);else sessionStorage.removeItem(PIN_KEY);}catch{}}
+ function showForm(show){form.hidden=!show;form.style.display=show?"flex":"none";}
+ async function refresh(pin){
+  const rev=++localRevision;conceal();showForm(true);button.disabled=true;pinInput.disabled=true;status.textContent="Testgeschichten werden geladen …";
   try{
-   if(typeof window.DarKidsParent?.create!=="function")throw Error("Anmeldung nicht verfügbar.");
-   const api=window.DarKidsParent.create({storage:window.localStorage});
-   const result=await api.loadCreatorReading();if(rev!==localRevision)return;
+   const result=await fetchPinCollection(pin,fetch);if(rev!==localRevision)return;
    if(!result.ok){
-    button.hidden=!(result.error==="session"||result.error==="owner");
-    status.textContent=result.error==="session"?"Private Sammlung: bitte mit dem freigeschalteten Elternkonto anmelden.":result.error==="owner"?"Dieses Konto ist noch nicht für die private Sammlung freigeschaltet.":"Private Sammlung konnte nicht vollständig geladen werden.";
+    if(result.error==="pin")remember("");
+    status.textContent=result.error==="pin"?"PIN nicht korrekt. Bitte erneut eingeben.":"Testgeschichten konnten noch nicht vollständig geladen werden. Bitte erneut versuchen.";
     return;
    }
-   const next=await validate({schema:"kids-creator-private-reading-v1",category:{id:KEY},items:result.items});
+   const next=await validate(result.pkg);
    if(rev!==localRevision)return;
    if(next.length!==19)throw Error("Sammlung unvollständig.");
-   apply(next);status.textContent="19 Geschichten · unveröffentlicht · noch nicht vertont.";
-  }catch(e){if(rev===localRevision){conceal();status.textContent="Private Sammlung nicht geladen: "+e.message;}}
+   remember(pin);apply(next);showForm(false);status.textContent="19 Geschichten · noch nicht vertont.";
+  }catch(e){if(rev===localRevision){conceal();status.textContent="Testgeschichten nicht geladen: "+e.message;}}
+  finally{if(rev===localRevision){button.disabled=false;pinInput.disabled=false;pinInput.value="";}}
  }
- // No device import, no IndexedDB copy of server drafts. Existing local files are not deleted.
- window.addEventListener("storage",e=>{if(e.key===null||e.key==="dar-kids-parent-session-v1")refresh();});
+ form.addEventListener("submit",e=>{e.preventDefault();refresh(pinInput.value.trim());});
  window.addEventListener("pagehide",()=>{++localRevision;conceal();});
- window.addEventListener("pageshow",e=>{if(e.persisted)refresh();});
- refresh();
+ window.addEventListener("pageshow",e=>{if(e.persisted){if(/^\d{4}$/.test(remembered))refresh(remembered);else{showForm(true);button.disabled=false;pinInput.disabled=false;status.textContent="Test-PIN eingeben · kein Elternkonto erforderlich.";}}});
+ if(/^\d{4}$/.test(remembered))refresh(remembered);
 }
 
 document.addEventListener("click",event=>repairStoriesNavigation(document,window,event));

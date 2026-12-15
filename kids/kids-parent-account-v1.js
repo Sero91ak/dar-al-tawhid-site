@@ -226,25 +226,6 @@
         save(null);
         return { ok: true };
       },
-      // Only the isolated Creator host requests draft reading rows; RLS authorizes the owner.
-      loadCreatorReading: async function () {
-        if(typeof location==="undefined" || location.hostname!=="dar-al-tawhid-kids-creator.sero91ak.workers.dev") return {ok:false,error:"host"};
-        var t=await freshToken();
-        if(!t) return {ok:false,error:"session"};
-        var r;
-        try {
-          r=await f(url+"/rest/v1/kids_creator_reading_v1?select=position,payload&release_id=eq.017&order=position.asc",{
-            method:"GET",headers:{apikey:key,Authorization:"Bearer "+t},cache:"no-store"
-          });
-          if(r.status===401)return {ok:false,error:"session"};
-          if(r.status!==200)return {ok:false,error:"server"};
-          var rows=await r.json();
-          if(!Array.isArray(rows))return {ok:false,error:"server"};
-          if(!rows.length)return {ok:false,error:"owner"};
-          if(rows.length!==19||rows.some(function(row,i){return row.position!==i+1||!row.payload;}))return {ok:false,error:"incomplete"};
-          return {ok:true,items:rows.map(function(row){return row.payload;})};
-        }catch(e){return {ok:false,error:"network"};}
-      },
       listChildren: async function () {
         var r = await authed("GET", "/rest/v1/kids_children?select=id,display_name,avatar,age_band,created_at&order=created_at.asc");
         if (r.status === 401) return { ok: false, error: "session" };
