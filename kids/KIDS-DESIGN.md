@@ -1,3 +1,23 @@
+## KIDS_FOCUS_LEARNING_MODE — Meine Fokus-Lernzeit (14.12.2026)
+
+- Existing per-profile timer `kids.dailyTimer.v1436.*`, 5–20 minute selection and original read-only countdown inside the Lernen tab remain the sole timer.
+- Direct Academy entry below the hero plus focus controls in subject/lesson header; parent settings open the same setup and preserve selected duration. Only already accessible curriculum lessons may be chosen.
+- Every start, manual pause, resume, stop and reset uses a new existing parent-gate arithmetic challenge, without grace reuse. The arithmetic challenge is an app-level child gate, not a cryptographic PIN or OS lock.
+- Lock other app tabs and lesson/category exit until countdown ends or parent authorizes Stop. Pause keeps the lock and stops audio. Persist exact lesson ID, remaining seconds and manual-pause state locally by child profile; restore the Academy on reopen. Continue to honor existing lesson access and drafts. Do not mark lesson complete merely because time is up.
+- Count visible selected lesson time only; suspend when hidden, parental controls are open, or after 3 minutes without interaction unless recognized lesson audio is active. No wall-clock time outside the app; no claim to measure actual attention. Resume on renewed engagement. Parent recovery through Lernen remains available even if iframe fails.
+- Completion unlocks navigation, retains existing timer completion state, and presents a one-time boy/girl celebration with reduced-motion support: Mā šāʾ الله! Du hast dein Lernziel erreicht! Möge الله dir nützliches Wissen schenken und dein Wissen vermehren. Manual stop has no success celebration.
+- Do not restrict the OS, emergency functions, or app closing. No new cloud data, new timer, or changes to curriculum, existing age gates, story playback and profile records.
+- QA: `kids/tools/test-focus-learning-v1.cjs` plus actual browser, iOS/Android WebView, tablet/Fold portrait/landscape, parent gate, offline restart, keyboard and safe-area tests before publishing.
+
+## KIDS_GLOBAL_SCROLL_REACHABILITY_20261214 — alle Seiten, alle Bildschirmgrößen
+
+- Hochformat: vorhandene Höhe und Breite sinnvoll nutzen. Kein künstlicher Scrollweg, kein unnötiger Leerraum. Wenn der Inhalt nicht vollständig passt, bleibt er trotzdem scrollbar.
+- Querformat und Duo/Fold (geschlossen, geöffnet, Zwischenformat): Layout nach tatsächlich verfügbarer Breite **und** Höhe; dekorative Hero-Flächen und Abstände zuerst kompakt gestalten, Texte/CTA niemals abschneiden oder verstecken.
+- Genau ein vertikaler Scroll-Owner je normaler Ansicht (Haupttabs: `.shell`; eigenständige Modals und Akademie behalten ihren eigenen geprüften Scrollport). Horizontale Inhaltsleisten bleiben bedienbar.
+- Die untere bestehende Fünfernavigation bleibt sichtbar und zentriert. Der Scroll-Endabstand wird aus der tatsächlichen Unterkante des Scrollports und Oberkante des Docks gemessen; kein doppelter Safe-Area-Abzug.
+- Global keine abgeschnittenen Zurück-Buttons, keine verschobenen Hero-Bilder, keine halb verdeckten letzten Aktionen. Full-bleed aus den realen Shell-Gutters ableiten; eine symmetrische Safe-Area schützt ältere Zentrierformeln.
+- Abnahme für alle Tabs, Quiz/Fragen, Duʿāʾ-Detail/Erklärung/Lernen, Akademie, Geschichten, Eltern und Profile: bis zum tatsächlichen letzten CTA scrollen, seine Sichtbarkeit und Bedienbarkeit prüfen, kurze Seiten auf unnötigen Scrollweg prüfen und Drehung sowie Fold-Wechsel testen. Junge/Mädchen, iOS/WKWebView, Android/PWA, Tablet/iPad und Browser. Ein programmatisch bewegbarer Scrollport allein reicht nicht als Abnahme. Audio- und Profilzustände unverändert lassen. Kein Live-Release ohne die erforderlichen Prüfungen.
+
 ## KIDS_FAMILY_STRUCTURE_V1435 — Familienübersicht im vorhandenen Eltern-Design
 
 - **Nur Struktur aus der externen HTML-Vorschau übernehmen; niemals deren Farbwelt, Schrift, Navigation oder Mock-Daten importieren.** Die Kinder-Besucher-App besitzt eine bereits freigegebene eigenständige Jungen- und Mädchenoberfläche, inklusive sämtlicher Themes; bestehende CSS-Variablen von `#view-parents`, Original-Avatare und der originale `#profileCard` sind verbindlich.
@@ -545,3 +565,20 @@ In allen Kinderansichten bleibt der **konkrete Quellenbeleg als reiner, gut lesb
 - Start/Pause/Fortsetzen, Stopp, Zurücksetzen sowie die minutenabhängige große Zahl verbleiben ausschließlich in der Eltern-Lernzeitkarte. Verlassen/Hintergrund pausiert immer; Kinderprofile bleiben getrennt.
 - Die Elternseite gliedert sich klar in Verwaltung, Lernstand/Lernzeit und echte App-Aktivität. App-Aktivität kommt vom vorhandenen Hörverlauf und wird nicht als profilbezogen behauptet.
 - Jungen- und Mädchenprofil übernehmen weiter ihre vorhandenen `--kp-*`-Farbwerte. Keine Übernahme fremder Demo-Designfarben, Änderungen an Bildern, PDF-/Quiz-/Audio-Katalogen oder Erwachsenen-App.
+
+## KIDS_STORY_PLAYER_V2 – Mitlese-Player und Theme-Tokens (10.12.2026; Mini-Player in V3 entfernt)
+
+- **Farben nur über Theme-Tokens** (`kids-player-theme-v2.css`, `--kp-*`). Die Tokens leiten sich aus den bestehenden App-Variablen ab (`--gold`, `--aqua`, `--night`, `--ink`, `--kg1427-*`). `kids-player-theme-v2.js` kopiert diese Variablen von der aktiven `.app` auf alle Player-Wurzeln (`.kids-story-player`, `.kids-story-mini`, `.kids-follow-reader`, `.kids-album-entry`) und zieht beim Profilwechsel (`data-gender`) live nach. Keine fest eingetragenen Farben in Player-CSS.
+- **Mitlese-Player** (`story-follow-reader.js`, Klasse `kfr-v2`): Vollbild auf dem Handy, zentrierte Karte ab 760 px; Steuer-Dock unten über der Safe Area; Fortschritt per Ziehen und Tastatur; im Modus „Hören“ großes Cover. Die letzte CSS-Schicht liegt in `kids-player-theme-v2.css` (als letztes Stylesheet geladen).
+- Engine, Audio-Elemente pro Bibliothek, Media Session / Sperrbildschirm und Lesezeichen bleiben unverändert.
+
+## KIDS_HOERWELT_V3 – Geschichten-Player als eigener Bereich (10.12.2026)
+
+- **Kein angehefteter Player.** Es gibt keinen Mini-Player und keinen „Geschichtenplayer öffnen“-Button in Propheten, Ṣaḥābah, Ṣaḥābiyyāt, Salaf. `DARKidsStoryAlbum.mount()` leert und versteckt die alten Hosts (`[data-kids-album-host]`); die Bibliotheks-Dateien bleiben unverändert (Versionen im Deploy-Check fixiert). Auf der Detailseite bleibt „Hören & Mitlesen“ / „Hören“ (Mitlese-Player, nicht angeheftet).
+- **Einstieg:** Kachel `#kidsHoerweltTile` („Hörwelt · Geschichten-Player“) auf der Startseite direkt unter der Lernakademie, Hintergrundbild aus dem Muḥammad-Hero. Sie wird per JS eingefügt (`story-album-player.js`).
+- **Player-Seite** `#kidsStoryPlayer` (Vollbild, eigener Kopf mit Zurück): zuerst Albumauswahl (Cover-Karten), dann Album-Ansicht mit großem Cover, Fortschritt (ziehbar), Vor/Zurück, ±15 s, Play/Pause, Timer, Wiederholen und Geschichtenliste. Am Ende einer Geschichte läuft nach 5 s Einblendung („Als nächstes“, „Jetzt hören“) automatisch die nächste – durch das ganze Album.
+- **Hintergrund** = Bild (`hero`) der laufenden Geschichte, unscharf und abgedunkelt, mit weicher Überblendung (zwei Ebenen `.ksp-bg-layer`). Ohne laufende Geschichte: Bild des Albums.
+- **Sperrbildschirm:** Media Session mit Titel, Album („DĀR AL TAWḤĪD Kids · <Album>“), Artwork = Bild der aktuellen Geschichte; Handler play, pause, previoustrack, nexttrack, seekbackward/-forward, seekto. `window.DARKidsMediaOwner="album"` verhindert, dass der Mitlese-Player die Now-Playing-Daten überschreibt.
+- **Lebenszyklus:** Sperren / App in den Hintergrund pausiert **nicht** (`visibilitychange`/`pagehide` speichern nur). Die Player-Seite verlassen (Zurück aus der Albumauswahl, Escape, Browser-/System-Zurück über `popstate`, Öffnen einer Geschichte außerhalb) stoppt das Audio und leert Media Session und Native-Now-Playing. Zurück aus der Album-Ansicht zur Albumauswahl läuft weiter (noch im Player).
+- **Farben** nur über `--kp-*`-Tokens; Live-Wechsel Junge/Mädchen über `kids-player-theme-v2.js`.
+- Versionen: `story-album-player.js/.css?v=4`, Service-Worker-Cache v1492.

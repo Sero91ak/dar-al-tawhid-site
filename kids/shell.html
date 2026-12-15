@@ -2,12 +2,13 @@
 <html lang="de">
 <head>
 <meta name="dar-kids-quiz-release" content="v1466-v4-test-webkit-public-qa-locked">
-<!-- KIDS VISITOR iOS only · illustrated boot, same approved TEST artwork -->
-<script id="kids-visitor-boot-guard">(function(){var active=window.DAR_KIDS_IOS_APP===true;window.__DAR_KIDS_VISITOR_SPLASH_ACTIVE__=active;if(active){document.documentElement.classList.add("kids-visitor-booting");setTimeout(function(){if(!window.__KIDS_VISITOR_SPLASH_1__){document.documentElement.classList.remove("kids-visitor-booting");var e=document.getElementById("kids-visitor-boot");if(e)e.remove();}},10000);}})();</script>
+<!-- KIDS VISITOR global · illustrated boot, same approved TEST artwork -->
+<script id="kids-visitor-boot-guard">(function(){var active=true;window.__DAR_KIDS_VISITOR_SPLASH_ACTIVE__=active;if(active){document.documentElement.classList.add("kids-visitor-booting");setTimeout(function(){if(!window.__KIDS_VISITOR_SPLASH_1__){document.documentElement.classList.remove("kids-visitor-booting");var e=document.getElementById("kids-visitor-boot");if(e)e.remove();}},10000);}})();</script>
 <style id="kids-visitor-first-frame">
 html.kids-visitor-booting,html.kids-visitor-booting body{margin:0;background:#07152f!important;overflow:hidden!important;color-scheme:dark}
 html.kids-visitor-booting body>:not(#kids-visitor-boot):not(script){visibility:hidden!important}
 #kids-visitor-boot{display:none!important}
+#kids-visitor-boot.ktb-storybook,#kids-visitor-boot.ktb-soft-fallback{display:flex!important}
 #kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-20261017-v1.jpg");--ktb-ar:.5625;--ktb-bar-top:81.05%;--ktb-bar-w:86%;--ktb-tf:.031;--ktb-pf:.026;--ktb-ph:max(100dvh,calc(100vw / var(--ktb-ar)))}
 @media (min-aspect-ratio:62/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-tablet-20261128-v1.jpg");--ktb-ar:.75;--ktb-bar-top:81.5%;--ktb-bar-w:56%;--ktb-tf:.028;--ktb-pf:.024}}
 @media (min-aspect-ratio:85/100){#kids-visitor-boot{--ktb-art:url("/kids/assets/kids-splash-wide-20261128-v1.jpg");--ktb-ar:1.7778;--ktb-bar-top:85.8%;--ktb-bar-w:34%;--ktb-tf:.024;--ktb-pf:.020}}
@@ -22,15 +23,15 @@ html.kids-visitor-booting #kids-visitor-boot{position:fixed!important;inset:0!im
 #kids-visitor-boot .ktb-recover{display:none}
 </style>
 <link rel="preload" as="image" href="/kids/assets/kids-splash-20261017-v1.jpg">
-<link rel="stylesheet" href="/kids/splash-visitor-v1.css?v=20261128-bleed" media="print" onload="this.media='all'">
-<script defer src="/kids/splash-visitor-v1.js?v=20261018-1"></script>
+<link rel="stylesheet" href="/kids/splash-visitor-v1.css?v=20261214-global1" media="print" onload="this.media='all'">
+<script defer src="/kids/splash-visitor-v1.js?v=20261214-global1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c2636">
 <script src="/kids/kids-birth-month-v1431.js?v=1431"></script>
 <script src="/kids/kids-local-geocode-v1.js?v=1483"></script>
 <script src="/kids/kids-quran-audio-v1.js?v=1483"></script>
-<script src="/kids/kids-parent-gate-v1.js?v=1482&focus=20261214-v1&guide=20261214-v2"></script>
+<script src="/kids/kids-parent-gate-v1.js?v=1484&focus=20261214-v1&guide=20261214-v3"></script>
 <link rel="stylesheet" href="/kids/kids-birth-month-v1431.css?v=1431">
 <script id="kids-profile-first-paint-v1348">
 (function(){
@@ -3123,7 +3124,7 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority{
   <div class="kids-join-card">
     <div class="step on" data-step="hello">
       <h2>Willkommen</h2>
-      <p>Du kannst einfach spielen. Alles bleibt nur auf diesem Gerät. Es gibt keine Anmeldung und kein Konto.</p>
+      <p>Du kannst einfach spielen. Alles bleibt nur auf diesem Gerät. Für Kinder ist keine Anmeldung nötig. Eltern können freiwillig ein Eltern-Konto nutzen.</p>
       <button type="button" id="joinNextHello">Weiter</button>
       <a class="ghost kids-join-privacy" href="/kids/datenschutz.html" data-parent-gate="privacy" style="display:block;margin-top:10px;text-align:center;font-size:14px;color:inherit;opacity:.85;padding:12px 0;min-height:44px;box-sizing:border-box">Für Eltern: Datenschutz</a>
       <button type="button" class="ghost join-skip" style="margin-top:8px;width:100%">Überspringen</button>
@@ -3245,7 +3246,7 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority{
       <div class="big-choice-grid">
         <button class="choice story" data-go="stories">
           <span class="icon"></span>
-          <strong>Hörbücher</strong>
+          <strong>Hörgeschichten</strong>
           <small>Entdecken, hören und mitlesen</small>
           
         </button>
@@ -3285,7 +3286,7 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority{
       <header class="stories-world-head stories-hero" aria-labelledby="storiesHeroTitle">
         <div class="stories-hero-copy">
           <span class="stories-world-kicker">GESCHICHTEN · WISSEN · ĪMĀN</span>
-          <h2 id="storiesHeroTitle">Hörbücher</h2>
+          <h2 id="storiesHeroTitle">Hören</h2>
           <p>Propheten, Gefährtinnen, Gefährten und schöne Geschichten entdecken – zum Hören, Lesen und Mitlesen.</p>
         </div>
       </header>
@@ -3366,7 +3367,7 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority{
           <div class="parent-progress-stat"><strong id="parentQuizCorrect">0</strong><span>Quizfragen richtig</span></div>
           <div class="parent-progress-stat"><strong id="parentTodayDone">0/3</strong><span>Heute geschafft</span></div>
         </div>
-        <p class="parent-note">Der Lernstand bleibt auf diesem Gerät. Es gibt keine Konten und keine Übertragung.</p>
+        <p class="parent-note">Der Lernstand bleibt auf diesem Gerät. Ein Eltern-Konto per E-Mail ist freiwillig und überträgt keinen Lernstand.</p>
       </div>
 
 
@@ -3385,12 +3386,19 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority{
         <p class="kids-support-privacy">Support: dar.al.tauhid91@gmail.com · Bitte keine sensiblen Daten von Kindern per E-Mail senden.</p>
       </div>
 
+      <div class="parent-card" id="kidsParentEmail">
+        <div class="label-row"><strong>Eltern-Konto per E-Mail</strong><span style="color:var(--gold);font-size:12px">FREIWILLIG</span></div>
+        <p class="parent-note">Optional: Melde dich mit der E-Mail-Adresse der Eltern an, ohne Passwort, mit einem Code. Unter dem Konto lassen sich Kinderprofile anlegen. Die App funktioniert auch ohne Konto.</p>
+        <a class="kids-support-link kids-support-link-parent" href="/kids/eltern-konto.html" id="kidsParentEmailLink" aria-label="Eltern-Konto per E-Mail öffnen">Eltern-Konto per E-Mail</a>
+        <p class="parent-note">Keine Mail? Bitte auch im Spam-Ordner nachsehen.</p>
+      </div>
+
     </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Hauptnavigation">
     <button class="nav-btn active" data-target="today"><span class="ico"></span><span class="lab">Heute</span></button>
-    <button class="nav-btn" data-target="stories" aria-label="Hörbücher"><span class="ico"></span><span class="lab">Hörbücher</span></button>
+    <button class="nav-btn" data-target="stories"><span class="ico"></span><span class="lab">Hören</span></button>
     <button type="button" class="nav-btn kids-academy-tab" data-academy-open="1" aria-label="Lernakademie öffnen"><span class="ico" aria-hidden="true"></span><span class="lab">Lernen</span></button>
     <button class="nav-btn" data-target="dua" aria-label="Meine Duʿāʾ"><span class="ico"></span><span class="lab">Duʿāʾ</span></button>
     <button class="nav-btn" data-target="parents"><span class="ico"></span><span class="lab">Eltern</span></button>
@@ -3621,6 +3629,7 @@ var recitationWrong=-1;
 var recitationTranscript="";
 var recitationPermissionReady=false;
 var recitationStream=null;
+var recitationExitEpoch=0;
 var mediaRecorder=null;
 var recordingChunks=[];
 var recordingUrl="";
@@ -4045,6 +4054,7 @@ function stopPractice(keepRecording){
 }
 function stopQuran(){
   clearTimeout(speakAlongTimer);
+  quranAudio.onended=null;quranAudio.onerror=null;
   stopPractice(false);
   try{quranAudio.pause()}catch(e){}
   quranAudio.removeAttribute("src");
@@ -4460,7 +4470,9 @@ function stopRecordingCapture(){
   if(practiceActive)document.getElementById("micStateText").textContent="Mikrofon hört weiter";
 }
 function releaseMicStream(){
+  recitationExitEpoch++;
   stopPractice(false);
+  var playback=document.getElementById("recitationPlaybackAudio");if(playback)try{playback.pause()}catch(_){}
   if(recitationStream){
     recitationStream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});
   }
@@ -4577,7 +4589,12 @@ function ensureMicrophonePermission(){
   if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"){
     return Promise.resolve(microphoneUnavailable("Dieses Gerät stellt der App gerade kein Mikrofon bereit.", "Mikrofon nicht verfügbar"));
   }
+  var requestEpoch=recitationExitEpoch;
   return navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    if(requestEpoch!==recitationExitEpoch||document.hidden||!document.getElementById("quranModal")?.classList.contains("open")){
+      if(stream&&stream.getTracks)stream.getTracks().forEach(function(t){try{t.stop()}catch(_){}});
+      return false;
+    }
     var track=stream&&stream.getAudioTracks?stream.getAudioTracks()[0]:null;
     if(!track||track.readyState!=="live"){
       if(stream&&stream.getTracks)stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});
@@ -4602,6 +4619,7 @@ function ensureMicrophonePermission(){
     document.getElementById("micStateText").textContent="Mikrofon bereit";
     return true;
   }).catch(function(error){
+    if(requestEpoch!==recitationExitEpoch)return false;
     var name=String(error&&error.name||"");
     var message=name==="NotAllowedError"||name==="SecurityError"
       ?"Mikrofonzugriff ist nicht freigegeben. Erlaube das Mikrofon für diese App."
@@ -4990,7 +5008,9 @@ document.getElementById("speakAlong")?.addEventListener("click",function(){
   // bevor der asynchrone Mikrofon-Permission-Dialog zurückkehrt.
   primeWordAudioFromGesture();
 
+  var requestEpoch=recitationExitEpoch;
   ensureMicrophonePermission().then(function(ok){
+    if(requestEpoch!==recitationExitEpoch)return;
     if(!ok){
       btn.classList.remove("active","mic-live");
       btn.textContent=" SPRECHEN";
@@ -5318,6 +5338,7 @@ function openDailyDua(){
 }
 function stopDuaAudio(){
   duaAudioPlaying=false;
+  duaAudio.onended=null;duaAudio.onerror=null;
   try{duaAudio.pause()}catch(e){}
   try{duaAudio.removeAttribute("src");duaAudio.load()}catch(e2){}
   try{if(window.DARKidsOwnerVoice)window.DARKidsOwnerVoice.stop()}catch(e3){}
@@ -6180,6 +6201,7 @@ function renderQuizProgress(){
   }).join("");
 }
 function renderQuizQuestion(){
+  window.DARKidsLearningAudio?.stopQuiz();
   if(currentQuizIndex>=currentQuiz.length){(window.renderQuizFinish||renderQuizFinish)();return}
   renderKidsQuizAgePicker();
   saveKidsQuizSession();
@@ -6254,8 +6276,13 @@ function renderQuizQuestion(){
     window.DARKidsTermLearning?.stop?.();
     currentQuizIndex++;renderQuizQuestion();
   });
+  var questionNode=document.getElementById("quizQuestion");
+  var audioEpoch=window.DARKidsLearningAudio?.quizEpoch();
   setTimeout(function(){
-    if(currentQuiz[currentQuizIndex]!==q)return;
+    if(currentQuiz[currentQuizIndex]!==q||quizLocked||!document.getElementById("quizModal").classList.contains("open")||
+       document.getElementById("quizQuestion")!==questionNode||
+       (window.DARKidsLearningAudio&&window.DARKidsLearningAudio.quizEpoch()!==audioEpoch))return;
+    if(document.getElementById("quizModal").classList.contains("quiz-dashboard-mode")||document.getElementById("quizModal").classList.contains("quiz-library-mode"))return;
     refreshQuizListenState();
     quizSpeak(quizPrompt(q),{quizPrompt:true,source:"kids-quiz-question",quizId:q.id,quizQuestion:q,quizPart:"question"});
   },250);
@@ -6342,6 +6369,7 @@ function chooseQuizAnswer(index,button){
     function questionStillOpen(){
       var modal=document.getElementById("quizModal");
       return !!(modal&&modal.classList.contains("open")&&
+        !modal.classList.contains("quiz-dashboard-mode")&&!modal.classList.contains("quiz-library-mode")&&
         currentQuizIndex===answeredIndex&&currentQuiz[currentQuizIndex]===answeredQuestion);
     }
     // Keep term explanations visually available, but do not autoplay
@@ -7043,7 +7071,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
 </script>
 
 <script src="/kids/content-studio-feed.js?v=studio9"></script>
-<script src="/kids/owner-voice.js?v=20261210-t72-audio"></script>
+<script src="/kids/owner-voice.js?v=20261210-t72-audio&audioexit=20261214-v1"></script>
 <script src="/kids/dua-word-meanings-v1.js?v=2"></script>
 <script src="/kids/dua-phonetic-alignment-v1.js?v=1"></script>
 <script src="/kids/dua-smart-learn.js?v=1312"></script>
@@ -7084,7 +7112,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1512",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1514",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8112,7 +8140,7 @@ html[data-view="stories"] #view-stories > :last-child{
 </style>
 <link rel="stylesheet" href="/kids/dua-smart-learn.css?v=1261" data-kids-dua-smart="1">
 <link rel="stylesheet" href="/kids/quiz-library.css?v=20261026-premium1&artwork=20261204">
-<link rel="stylesheet" href="/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027">
+<link rel="stylesheet" href="/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027&topicart=20261214-v1">
 <link rel="stylesheet" href="/kids/kids-age-typography.css?v=5">
 <script src="/kids/screen-awake.js?v=1"></script>
 <script src="/kids/kids-player-theme-v2.js?v=1"></script>
@@ -8125,15 +8153,15 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/deen-lessons.js?v=14"></script>
 <script src="/kids/global-story-glow-v1216.js?v=1218-calm"></script>
 <script src="/kids/term-learning.js?v=1"></script>
-<script src="/kids/dua-hub-v1219.js?v=1421" data-kids-dua-hub="1259"></script>
+<script src="/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1" data-kids-dua-hub="1259"></script>
 <script src="/kids/story-hub.js?v=29"></script>
 <script src="/kids/kids-age-typography.js?v=3"></script>
 <script src="/kids/quiz-v4-bridge.js?v=20261013-academy1"></script>
 <script src="/kids/quiz-v4-approved-player.js?v=20261027-owner-v4"></script>
 <script src="/kids/quiz-v4-test-preview.js?v=20261026-audition1&recovery=20261027-v1&listen=20261027-v2&playback=20261027-v4"></script>
-<script>window.DARKidsQuizV4Approved&&window.DARKidsQuizV4Approved.load();</script>
-<script src="/kids/quiz-artwork-v1.js?v=20261204"></script>
-<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204"></script>
+<!-- Quiz V4 manifest is loaded on explicit Quiz entry by openKidsQuizHub. -->
+<script src="/kids/quiz-artwork-v1.js?v=20261204&preload=20261214-v1"></script>
+<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v2"></script>
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full" data-kids-section-heroes-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1148" data-kids-stories-home-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1138.css?v=1152" data-kids-stories-home-polish="1">
@@ -9877,7 +9905,7 @@ html[data-view="stories"] #view-stories > :last-child{
 </style>
 
 <script src="/kids/top-stability-v1.js?v=20261128-top1"></script>
-<script src="/kids/navigation-v1182.js?v=1425"></script>
+<script src="/kids/navigation-v1182.js?v=1425-scroll1510"></script>
 
 <style id="kids-home-cinema-v1185">
 #view-today{--home-v1185-deep:#061b26;--home-v1185-petrol:#082b37}
@@ -11876,7 +11904,7 @@ html body :is(
 <link rel="stylesheet" href="/kids/kids-nav-v1421.css?v=1422" data-kids-navigation-contract="v1421">
 <link rel="stylesheet" href="/kids/kids-academy-girl-seam-v1421.css?v=1422" data-kids-girl-account-portal="v1421">
 <link rel="stylesheet" href="/kids/kids-motion-v1422.css?v=1422" data-kids-motion="v1422">
-<script defer src="/kids/kids-academy-portal-v1421.js?v=1428-dock&focus=20261214-v1&guide=20261214-v2"></script>
+<script defer src="/kids/kids-academy-portal-v1421.js?v=1428-dock&audioexit=20261214-v2&focus=20261214-v1&guide=20261214-v3"></script>
 <style id="kids-home-priority-and-card-width-v1424">
 /* Home-first academy spotlight. The previous story resume stays in the DOM
    for the existing story resume logic but is not presented on the homepage. */
@@ -11995,17 +12023,184 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 }
 </style>
 <!-- KIDS_GIRL_PALETTE_AUTHORITY_V1427: LAST color layer, girl profile only; 3-ID Du'a audio selector guard -->
+<style id="kids-quiz-flow-20261213">
+/* KIDS_QUIZ_FLOW_20261213: one scroll owner; no stacked safe-area insets.
+   All quiz data, answer evaluation, theme tokens and audio gates stay intact. */
+html:root body #quizModal.modal.open{
+  position:fixed!important;inset:0!important;
+  width:100%!important;max-width:none!important;
+  height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:0!important;border:0!important;
+  border-radius:0!important;overflow:hidden!important;
+  background:var(--kqp-bg)!important;
+  animation:none!important;transform:none!important;
+  touch-action:pan-x pan-y!important;
+}
+html:root body #quizModal.open > .modal-shell{
+  --quiz-flow-side:max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  display:flex!important;flex-direction:column!important;
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  height:100%!important;min-height:0!important;max-height:100%!important;
+  margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;
+}
+html:root body #quizModal.open > .modal-shell > .modal-top{
+  display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;
+  grid-template-areas:"back title close"!important;align-items:center!important;
+  gap:8px!important;flex:0 0 auto!important;box-sizing:border-box!important;
+  width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;
+  padding:calc(env(safe-area-inset-top,0px) + 6px) var(--quiz-flow-side) 8px!important;
+  margin:0!important;border-radius:0!important;
+}
+html:root body #quizModal.open .modal-top > .quiz-global-back{
+  grid-area:back!important;width:44px!important;min-width:44px!important;
+  max-width:44px!important;height:44px!important;padding:0!important;
+  font-size:0!important;display:grid!important;place-items:center!important;
+}
+html:root body #quizModal.open .modal-top > .quiz-global-back::after{
+  content:"←";font-size:23px;line-height:1;
+}
+html:root body #quizModal.open .modal-top > .close-btn{
+  grid-area:close!important;width:44px!important;min-width:44px!important;height:44px!important;
+  padding:0!important;margin:0!important;
+}
+html:root body #quizModal.open .modal-top > .modal-title{
+  grid-area:title!important;min-width:0!important;width:100%!important;text-align:center!important;
+}
+html:root body #quizModal.open .modal-title :is(strong,small){
+  white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+  overflow-wrap:anywhere;line-height:1.25!important;
+}
+html:root body #quizModal.open .modal-title strong{font-size:clamp(14px,3.8vw,21px)!important}
+html:root body #quizModal.open > .modal-shell > #quizStage.quiz-stage{
+  display:flex!important;flex-direction:column!important;flex:1 1 0%!important;
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;
+  padding:12px var(--quiz-flow-side) calc(20px + env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;
+  overflow-anchor:none!important;scroll-behavior:auto!important;scrollbar-gutter:auto!important;
+  scroll-padding:12px 0 calc(20px + env(safe-area-inset-bottom,0px))!important;
+  -webkit-overflow-scrolling:touch;touch-action:pan-x pan-y!important;
+}
+html:root body #quizModal.open #quizStage > :is(#quizBody,.quiz-learning-dashboard,.quiz-library-panel){
+  flex:0 0 auto!important;box-sizing:border-box!important;width:100%!important;
+  max-width:1600px!important;min-width:0!important;height:auto!important;max-height:none!important;
+  min-height:0!important;overflow:visible!important;padding:0!important;
+  margin:0 auto!important;scroll-padding:0!important;
+}
+html:root body #quizModal.open #quizStage > :is(.quiz-library-toolbar,.quiz-progress,.quiz-age-pick){
+  flex:0 0 auto!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+}
+html:root body #quizModal.open .quiz-library-tools{
+  position:relative!important;top:auto!important;
+}
+html:root body #quizModal.open .quiz-library-categories{touch-action:pan-x pan-y!important}
+html:root body #quizModal.open .quiz-library-row{content-visibility:auto!important}
+html:root body #quizModal.open .quiz-library-open{white-space:normal!important}
+html:root body #quizModal.open .quiz-local-learning{
+  min-width:0!important;width:100%!important;max-width:none!important;
+  padding-bottom:0!important;overflow:visible!important;
+}
+html:root body #quizModal.open.quiz-round-mode #quizBody :is(.quiz-scene,.quiz-next){
+  position:relative!important;inset:auto!important;
+}
+html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-next.show:not(:disabled){
+  display:block!important;width:100%!important;max-width:none!important;
+  min-height:56px!important;margin:12px 0 0!important;z-index:auto!important;
+  scroll-margin-bottom:12px!important;
+}
+html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-next[disabled]{
+  display:none!important;
+}
+html:root body #quizModal.open.quiz-round-mode #quizBody :is(.quiz-question,.quiz-help,.quiz-feedback,.quiz-source,.quiz-lesson-card,.quiz-local-explanation){
+  min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;
+}
+html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-answer{
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-answer strong{
+  min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+html:root body #quizModal.open.quiz-round-mode #quizBody:has(>.quiz-finish){
+  display:block!important;max-width:760px!important;margin-inline:auto!important;
+}
+html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secondary){
+  min-height:48px!important;width:100%!important;white-space:normal!important;
+}
+@media(max-width:759px){
+  html:root body #quizModal.open.quiz-round-mode #quizBody{
+    display:block!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode .quiz-local-learning{
+    grid-template-columns:minmax(0,1fr)!important;grid-template-areas:none!important;
+    padding:12px 0 0!important;border:0!important;background:none!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode .quiz-local-learning > *{
+    grid-area:auto!important;grid-column:1!important;grid-row:auto!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-answers{
+    grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(56px,auto)!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-answer{
+    width:100%!important;min-height:64px!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-scene{
+    height:clamp(90px,18dvh,150px)!important;min-height:0!important;max-height:none!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-question{
+    font-size:clamp(20px,5.7vw,29px)!important;line-height:1.3!important;
+  }
+  html:root body #quizModal.open .quiz-premium-actions{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  }
+  html:root body #quizModal.open .quiz-premium-actions > button{width:100%!important}
+  html:root body #quizModal.open .quiz-topic-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html:root body #quizModal.open .quiz-library-list{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media(min-width:760px){
+  html:root body #quizModal.open.quiz-round-mode #quizBody:has(>#quizQuestion){
+    display:grid!important;grid-template-rows:auto!important;align-content:start!important;
+    grid-template-areas:"scene kicker" "scene question" "listen help" ". answers"
+      ". feedback" ". explanation" ". explainaudio" ". terms" ". source" ". next"!important;
+    row-gap:8px!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody > #quizExplanation{
+    grid-area:explanation!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody > #quizExplanationListen{
+    grid-area:explainaudio!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody > #quizTermLearning{
+    grid-area:terms!important;min-width:0!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody > .quiz-local-learning{
+    grid-column:1/-1!important;
+  }
+}
+@media(max-width:359px){
+  html:root body #quizModal.open .quiz-topic-grid{grid-template-columns:minmax(0,1fr)!important}
+  html:root body #quizModal.open .quiz-dash-head{grid-template-columns:minmax(0,1fr)!important}
+  html:root body #quizModal.open .quiz-review-actions{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
 <link rel="stylesheet" href="/kids/kids-girl-palette-authority-v1427.css?v=1428" data-kids-girl-palette="1427">
 <!-- KIDS_PARENTS_DASHBOARD_V1432: isolated parent administration, FINAL color layer -->
 <link rel="stylesheet" href="/kids/parents-dashboard-v1432.css?v=1435" data-kids-parents="1432">
 <script src="/kids/parents-dashboard-v1432.js?v=1441" defer></script>
 <!-- KIDS_PARENT_COMPACT_TIMER_V1436: inherits existing art, theme and five-tab navigation -->
-<link rel="stylesheet" href="/kids/parents-compact-timer-v1436.css?v=1440&focus=20261214-v1&guide=20261214-v2">
-<script src="/kids/parents-compact-timer-v1436.js?v=1440&focus=20261214-v1&guide=20261214-v2" defer></script>
+<link rel="stylesheet" href="/kids/parents-compact-timer-v1436.css?v=1440&focus=20261214-v1&guide=20261214-v3">
+<script src="/kids/parents-compact-timer-v1436.js?v=1440&focus=20261214-v1&guide=20261214-v3" defer></script>
 <!-- TAWḤĪD KIDS Visitor Settings v1: Parent notifications + Quick Qibla -->
 <link rel="stylesheet" href="/kids/parent-notifications-visitor-v1.css?v=1">
 <script src="/kids/parent-notifications-visitor-v1.js?v=1" defer></script>
 <script src="/kids/kids-push-v1.js?v=1" defer></script>
+<link rel="stylesheet" href="/kids/kids-ios-parent-rating-v1.css?v=3">
+<script src="/kids/kids-ios-parent-rating-v1.js?v=4" defer></script>
+<script src="/kids/kids-account-overlay-v1.js?v=1" defer></script>
 <script src="/kids/kids-prayer-push-v1.js?v=1" defer></script>
 <!-- KIDS_QIBLA_FOCUS_V1442: kids-only compact home CTA, real GPS and sensor-based compass, profile color authority -->
 <link rel="stylesheet" href="/kids/kids-qibla-focus-v1442.css?v=1448">
@@ -12014,8 +12209,133 @@ html body .app[data-gender="girl"] #view-today > #kidsAcademyPriority .kids-acad
 <link rel="stylesheet" href="/kids/kids-profile-layout-contract-v1447.css?v=1447">
 <link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
 <link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
-<link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=2">
-<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1488">
-<script src="/kids/kids-viewport-fit-v1.js?v=1"></script>
+<link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=4">
+<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1510-scroll">
+<script src="/kids/kids-viewport-fit-v1.js?v=3"></script>
 <link rel="stylesheet" href="/kids/kids-player-theme-v2.css?v=1">
+
+
+<script>
+/* KIDS_QUIZ_FLOW_20261213: reset only on real page/question changes,
+   never on feedback, audio readiness, timer or content re-render. */
+(function(){
+  "use strict";
+  var modal=document.getElementById("quizModal"),stage=document.getElementById("quizStage"),body=document.getElementById("quizBody");
+  if(!modal||!stage||!body||typeof MutationObserver!=="function")return;
+  var previous="closed",question=null,libraryScroll=0,returnToLibrary=false;
+  function state(){
+    if(!modal.classList.contains("open"))return "closed";
+    if(modal.classList.contains("quiz-dashboard-mode"))return "dashboard";
+    if(modal.classList.contains("quiz-library-mode"))return "library";
+    return "round";
+  }
+  function marker(){return body.querySelector("#quizQuestion,.quiz-local-learning > .quiz-question,.quiz-finish")}
+  function jump(y){stage.scrollTop=y;body.scrollTop=0;var panel=document.getElementById("quizLibraryPanel");if(panel)panel.scrollTop=0}
+  stage.addEventListener("scroll",function(){if(previous==="library"&&state()==="library")libraryScroll=stage.scrollTop},{passive:true});
+  function sync(){
+    var next=state(),node=next==="round"?marker():null;
+    if(next!==previous){
+      var old=previous;
+      if(next==="closed"||next==="dashboard"){libraryScroll=0;returnToLibrary=false;}
+      if(next==="round"&&old==="library")returnToLibrary=true;
+      if(next==="library"){
+        jump(old==="round"&&returnToLibrary?libraryScroll:0);
+        returnToLibrary=false;
+      }else if(next!=="closed")jump(0);
+    }else if(next==="round"&&node&&node!==question){jump(0);}
+    previous=next;question=node;
+  }
+  var observer=new MutationObserver(sync);
+  observer.observe(modal,{attributes:true,attributeFilter:["class"]});
+  observer.observe(body,{childList:true});
+  sync();
+})();
+</script>
+
+<script id="kids-learning-audio-lifecycle-v1">
+/* Only learning surfaces own this cancellation boundary. Story/album players
+   deliberately retain their own background playback contract. */
+(function(){
+  "use strict";
+  var epoch=0;
+  function call(fn){try{if(typeof fn==="function")fn()}catch(_){}}
+  function stopQuiz(){
+    epoch++;
+    call(function(){window.DARKidsQuizV4Approved?.stop?.()});
+    call(function(){window.DARKidsTermLearning?.stop?.()});
+  }
+  function stopVoice(){
+    call(function(){window.DARKidsOwnerVoice?.stop?.()});
+    call(function(){window.speechSynthesis?.cancel?.()});
+    call(function(){window.DARKidsTermLearning?.stop?.()});
+  }
+  function stopDua(){
+    call(function(){window.DARKidsDuaHub?.stop?.()});
+    call(function(){window.DARDuaSmartLearn?.stop?.()});
+    call(function(){if(typeof stopDuaAudio==="function")stopDuaAudio()});
+  }
+  function stopRecitation(){
+    call(function(){if(typeof stopQuran==="function")stopQuran()});
+    call(function(){if(typeof releaseMicStream==="function")releaseMicStream()});
+  }
+  function open(id,cls){var el=document.getElementById(id);return !!(el&&el.classList.contains(cls||"open"))}
+  function quizVisible(){return open("quizModal")&&!document.hidden}
+  var player=window.DARKidsQuizV4Approved;
+  if(player&&typeof player.play==="function"){
+    var play=player.play;
+    player.play=function(q,part,opts){
+      if(!quizVisible()||document.getElementById("quizModal").classList.contains("quiz-dashboard-mode"))return false;
+      return play.call(this,q,part,opts);
+    };
+  }
+  var speak=window.quizSpeak;
+  if(typeof speak==="function")window.quizSpeak=function(text,opts){
+    if(opts&&(opts.quizId||/^kids-quiz/.test(String(opts.source||"")))&&!quizVisible())return false;
+    return speak.apply(this,arguments);
+  };
+  window.DARKidsLearningAudio=Object.freeze({stopQuiz:stopQuiz,quizEpoch:function(){return epoch},leaveForAcademy:function(){
+    if(open("quizModal"))stopQuiz();
+    if(open("knowledgeModal"))stopVoice();
+    if(open("view-dua","active")||open("duaModal")||open("duaSmartLearn"))stopDua();
+    if(open("quranModal")||open("fullQuranModal"))stopRecitation();
+  }});
+  var surfaces=[
+    ["quizModal","open",stopQuiz],
+    ["knowledgeModal","open",stopVoice],
+    ["duaModal","open",stopDua],
+    ["view-dua","active",stopDua],
+    ["duaHubDetail","open",stopDua],
+    ["duaSmartLearn","open",function(){call(function(){window.DARDuaSmartLearn?.stop?.()})}],
+    ["quranModal","open",stopRecitation],
+    ["fullQuranModal","open",stopRecitation]
+  ];
+  var states=new Map(),observer=typeof MutationObserver==="function"?new MutationObserver(sync):null;
+  function sync(){
+    surfaces.forEach(function(s){
+      var el=document.getElementById(s[0]);if(!el)return;
+      var prev=states.get(s[0]),next=el.classList.contains(s[1]);
+      if(!prev||prev.el!==el){if(observer)observer.observe(el,{attributes:true,attributeFilter:["class"]})}
+      else if(prev.active&&!next)s[2]();
+      states.set(s[0],{el:el,active:next});
+    });
+  }
+  // Existing surface nodes only; lazy Du'a nodes are discovered on navigation,
+  // not by a global subtree observer or polling timer.
+  function afterNav(){queueMicrotask(sync)}
+  document.addEventListener("click",afterNav,true);
+  document.addEventListener("pointerup",afterNav,true);
+  if(observer)observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-view","class"]});
+  function stopVisible(){
+    surfaces.forEach(function(s){if(open(s[0],s[1]))s[2]()});
+    if(open("kidsAcademyPortal","is-open")){
+      var frame=document.getElementById("kidsAcademyPortalFrame");
+      call(function(){frame?.contentWindow?.stopAll?.()});
+      call(function(){frame?.contentWindow?.postMessage({type:"DAR_KIDS_ACADEMY_PAUSE_V1421"},location.origin)});
+    }
+  }
+  window.addEventListener("pagehide",stopVisible);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stopVisible();else sync()});
+  sync();
+})();
+</script>
 </html>

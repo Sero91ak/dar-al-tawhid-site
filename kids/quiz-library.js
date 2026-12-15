@@ -49,7 +49,7 @@
       var modal=byId("quizModal");
       if(modal&&modal.classList.contains("open")){
         if(mode==="dashboard")renderDashboard();
-        if(mode==="library")renderLibrary();
+        if(mode==="library"&&!directQuestion)renderLibrary();
       }
       return ok;
     });
@@ -267,6 +267,8 @@
   // Serhat master clips from the public manifest; private review clips stay hidden.
   // No old text-keyed Quiz/Flash catalog. Only exact V4 ID+part audio.
   function localQuizApprovedAudioText(){return "";}
+  function stopQuizAudio(){window.DARKidsLearningAudio?.stopQuiz();clearTimeout(searchTimer);clearTimeout(voiceRefreshTimer);}
+  function quizOpen(){var m=byId("quizModal");return !!(m&&m.classList.contains("open"));}
   function localQuizPlay(q,part,options){
     options=options||{};
     var v4=window.DARKidsQuizV4Approved;
@@ -319,6 +321,7 @@
     }
   });
   function renderLocalQuizQuestion(){
+    stopQuizAudio();
     var body=byId("quizBody"),progress=byId("quizProgress");
     if(!body)return;
     var q=localRound[localIndex];
@@ -349,7 +352,7 @@
           escapeHtml([q.sourceType,q.source].filter(Boolean).join(" · ")||"Quellenprüfung ausstehend")+'</p>'+
         '<button id="quizLocalExplainAudio" type="button" class="quiz-library-audio" disabled>Erklärung anhören</button>'+
       '</section>'+
-      '<button id="quizLocalNext" class="quiz-next" type="button" disabled aria-disabled="true" style="display:none">Nächste Frage ›</button>'+
+      '<button id="quizLocalNext" class="quiz-next" type="button" disabled aria-disabled="true" style="display:none">'+(directQuestion?'Zur Übersicht':localIndex===localRound.length-1?'Auswertung ansehen':'Nächste Frage ›')+'</button>'+
       '</section>';
     refreshLocalQuizListen(q);
     var listen=byId("quizLocalListen");
@@ -413,6 +416,7 @@
       try{window.DARKidsOwnerVoice&&window.DARKidsOwnerVoice.stop()}catch(_){}
       if(!localAnswered||this.disabled||localRound[localIndex]!==q)return;
       this.disabled=true;this.setAttribute("aria-disabled","true");
+      if(directQuestion){showLibrary();return}
       localIndex++;renderLocalQuizQuestion();
     });
   }
@@ -443,11 +447,13 @@
     renderLocalQuizQuestion();
   }
   function startRound(cat,roundMode){
+    stopQuizAudio();
     if(!canonicalItems().length){
       showDashboard();
+      var requestEpoch=window.DARKidsLearningAudio?.quizEpoch();
       ensureQuizData().then(function(ok){
         var modal=byId("quizModal");
-        if(ok&&modal&&modal.classList.contains("open"))startRound(cat,roundMode);
+        if(ok&&modal&&modal.classList.contains("open")&&mode==="dashboard"&&window.DARKidsLearningAudio?.quizEpoch()===requestEpoch)startRound(cat,roundMode);
       });
       return;
     }
@@ -530,7 +536,7 @@
           '<p class="quiz-premium-description">'+(bandId()==="4-6"?"Höre zu, überlege und sammle neue Sterne. Jede Frage macht dich ein Stück wissender.":bandId()==="7-8"?"Entdecke Tawḥīd, Qurʾān und gute Taten. Du lernst Schritt für Schritt, in deinem Tempo.":"Fordere dein Wissen heraus, erkenne Zusammenhänge und festige dein Verständnis von Tawḥīd, Qurʾān und Sunnah.")+'</p>'+
           '<div class="quiz-premium-actions"><button id="quizPremiumStart" type="button">✦ Quiz starten</button><button id="quizPremiumExplore" type="button">Themen entdecken</button></div>'+
         '</div>'+
-        '<div class="quiz-premium-mark" aria-hidden="true"><span class="quiz-premium-spark one">✦</span><span class="quiz-premium-geometry"><span>۞</span></span><span class="quiz-premium-spark two">✧</span></div>'+
+        /* No geometric emblem in the public quiz welcome artwork. */
       '</section>'+
       '<section class="quiz-dash-head">'+
         '<div class="quiz-dash-title"><span class="quiz-dash-eyebrow">'+escapeHtml(ageLabel())+' · aus den Einstellungen</span>'+
@@ -594,6 +600,7 @@
     modal.setAttribute("data-quiz-persona",value==="girl"?"girl":value==="boy"?"boy":"neutral");
   }
   function showDashboard(){
+    stopQuizAudio();
     ensureUi();
     mode="dashboard";directQuestion=false;category="all";updateModeButtons();
     var modal=byId("quizModal");
@@ -668,6 +675,7 @@
   function closeKidsQuiz(){
     var modal=byId("quizModal");
     if(!modal)return false;
+    stopQuizAudio();
     modal.classList.remove("open","quiz-dashboard-mode","quiz-library-mode","quiz-round-mode");
     modal.setAttribute("aria-hidden","true");
     modal.removeAttribute("aria-modal");
@@ -781,7 +789,7 @@
   }
   function scheduleVoiceRefresh(){
     clearTimeout(voiceRefreshTimer);
-    voiceRefreshTimer=setTimeout(function(){if(mode==="library"&&!directQuestion)renderList()},650);
+    voiceRefreshTimer=setTimeout(function(){if(quizOpen()&&mode==="library"&&!directQuestion)renderList()},650);
   }
   function renderList(){
     var list=byId("quizLibraryList"),meta=byId("quizLibraryResultCount"),more=byId("quizLibraryMore"),hint=byId("quizLibraryMetaHint");if(!list)return;
@@ -845,7 +853,8 @@
     }
   }
   function renderLibrary(){
-    ensureUi();mode="library";directQuestion=false;visibleLimit=PAGE_SIZE;updateModeButtons();
+    if(mode!=="library"||directQuestion)stopQuizAudio();
+    ensureUi();var keepLimit=mode==="library";mode="library";directQuestion=false;if(!keepLimit)visibleLimit=PAGE_SIZE;updateModeButtons();
     var modal=byId("quizModal"),panel=byId("quizLibraryPanel"),back=byId("quizLibraryBack");
     if(modal){syncPremiumGender(modal);modal.classList.add("quiz-library-mode");modal.classList.remove("quiz-dashboard-mode","quiz-round-mode");modal.setAttribute("data-quiz-band",bandId())}
     if(byId("quizLearningDashboard"))byId("quizLearningDashboard").classList.remove("show");
@@ -855,8 +864,9 @@
     var label=byId("quizAgeLabel");if(label)label.textContent=ageLabel()+" · alle Fragen";
     if(panel)panel.scrollTop=0;
   }
-  function showLibrary(){renderLibrary()}
+  function showLibrary(){stopQuizAudio();renderLibrary()}
   function openQuestion(q){
+    stopQuizAudio();
     mode="library";directQuestion=true;updateModeButtons();
     try{localStorage.removeItem("kids.quiz.session.v1")}catch(_){}
     var modal=byId("quizModal"),panel=byId("quizLibraryPanel"),back=byId("quizLibraryBack");
@@ -896,7 +906,7 @@
     window.fetchKidsQuiz=function(){
       var p=originalFetch.apply(this,arguments);
       return Promise.resolve(p).then(function(result){
-        setTimeout(function(){refreshSummary();if(mode==="dashboard")renderDashboard();if(mode==="library")renderLibrary()},0);
+        setTimeout(function(){refreshSummary();if(!quizOpen())return;if(mode==="dashboard")renderDashboard();if(mode==="library"&&!directQuestion)renderLibrary()},0);
         return result;
       });
     };
@@ -907,26 +917,23 @@
     // Load the bundled 450-question source before the first tile tap.
     if(!canonicalItems().length)ensureQuizData();
     try{localStorage.removeItem("kids.quiz.ageBand")}catch(_){}
-    var attempts=0;
-    (function waitForQuizData(){
-      refreshSummary();
-      if(canonicalItems().length>0){if(mode==="dashboard")renderDashboard();return}
-      attempts++;
-      if(attempts<24)setTimeout(waitForQuizData,250);
-    })();
+    refreshSummary();
+    // The local question pack is seeded synchronously; render only on entry or data events.
   }
   window.addEventListener("dar-kids-owner-voice-ready",function(){
     voiceRefreshAttempts=0;
-    if(mode==="library"&&!directQuestion)renderList();
+    if(quizOpen()&&mode==="library"&&!directQuestion)renderList();
   });
   window.addEventListener("dar-kids-quiz-error",function(){
+    if(!quizOpen())return;
     if(mode==="dashboard")renderDashboard();
-    if(mode==="library")renderLibrary();
+    if(mode==="library"&&!directQuestion)renderLibrary();
   });
   window.addEventListener("dar-kids-quiz-loaded",function(){
     refreshSummary();
+    if(!quizOpen())return;
     if(mode==="dashboard")renderDashboard();
-    if(mode==="library")renderLibrary();
+    if(mode==="library"&&!directQuestion)renderLibrary();
   });
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
   else init();

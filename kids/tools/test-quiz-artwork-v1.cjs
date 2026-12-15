@@ -3,15 +3,39 @@ const vm=require('vm');
 const assert=require('assert');
 const path=require('path');
 const source=fs.readFileSync('kids/quiz-artwork-v1.js','utf8');
-const sandbox={window:{},Image:function(){this.src='';}};
+const createdImages=[];
+const sandbox={window:{},Image:function(){createdImages.push(this);this.src='';}};
 vm.createContext(sandbox);vm.runInContext(source,sandbox);
 const map=sandbox.window.KidsQuizArtwork;
+// Repeated dashboard rendering must not create redundant Image objects.
+map.preload(['/test/a.webp','/test/a.webp','/test/b.webp']);
+map.preload(['/test/a.webp','/test/b.webp']);
+assert.equal(createdImages.length,2,'duplicate artwork preload');
+createdImages[0].onerror();
+map.preload(['/test/a.webp']);
+assert.equal(createdImages.length,3,'failed artwork must be retryable');
 const bank=JSON.parse(fs.readFileSync('kids/data/quiz-kids-public-450.json','utf8'));
 assert.equal(bank.items.length,450);
 const shells=['kids/index.html','kids/start.html','kids/shell.html'].map(file=>fs.readFileSync(file,'utf8'));
 assert.equal(shells[0],shells[1],'Kids entry shells differ');
 assert.equal(shells[1],shells[2],'Kids entry shells differ');
-assert.ok(shells[0].includes('var active=window.DAR_KIDS_IOS_APP===true;'),'native Kids app must activate the 0–100% startup screen');
+// The previously native-only gate was deliberately changed to a global
+// startup screen. Exercise its behavior, not an obsolete implementation string.
+const guard=shells[0].match(/<script id="kids-visitor-boot-guard">([\s\S]*?)<\/script>/);
+assert.ok(guard,'Kids startup guard missing');
+for(const [platform,flags,ua] of [
+  ['iOS',{DAR_KIDS_IOS_APP:true,DAR_KIDS_NATIVE_START:true},'DarAlTawhidKids-iOS'],
+  ['Android',{DAR_KIDS_NATIVE_START:true},'DarAlTawhidKids-Android'],
+  ['web',{},'Mozilla/5.0']
+]){
+  const classes=new Set(),timeouts=[];
+  const root={classList:{add:v=>classes.add(v),remove:v=>classes.delete(v)}};
+  const context={window:{...flags},navigator:{userAgent:ua},document:{documentElement:root,getElementById:()=>null},setTimeout:(fn,ms)=>timeouts.push({fn,ms})};
+  vm.runInNewContext(guard[1],context);
+  assert.strictEqual(context.window.__DAR_KIDS_VISITOR_SPLASH_ACTIVE__,true,platform+' startup screen must be active');
+  assert.ok(classes.has('kids-visitor-booting'),platform+' missing first-paint class');
+  assert.ok(timeouts.length,platform+' missing startup watchdog');
+}
 assert.ok(!shells[0].includes('window.DAR_KIDS_NATIVE_START;'),'native start flag must not suppress the startup screen');
 assert.ok(shells[0].includes('id="kids-visitor-boot"'),'Kids startup screen markup missing');
 assert.ok(shells[0].includes('/kids/splash-visitor-v1.js'),'Kids startup progress controller missing');

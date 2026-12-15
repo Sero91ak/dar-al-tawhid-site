@@ -55,8 +55,7 @@ html body .ms-modal,
 html body .ps-modal,
 html body #quizModal,
 html body #view-salaf > .salaf-wrap,
-body .lesson-topbar,
-body > .wrap{
+body .lesson-topbar{
   box-sizing:border-box;
   border-left:env(safe-area-inset-left,0px) solid transparent!important;
   border-right:env(safe-area-inset-right,0px) solid transparent!important;
@@ -86,4 +85,867 @@ html body #quizListen,
 html body #quizModal.quiz-round-mode #quizListen.quiz-listen{
   min-height:44px!important;
   box-sizing:border-box;
+}
+
+/* 7) Lernakademie in landscape with a side safe area (rotation fix 2026-12-10).
+   The header and the home/subject sections are full-bleed via
+   width:100vw + margin-left:calc(50% - 50vw). That is only exact when the
+   .wrap side insets are symmetric. With a notch/status area on ONE side the
+   wrap insets were asymmetric (plus the old transparent border), so the whole
+   page slid left (text cut off) or right, leaving an empty strip on the other
+   side. Symmetric wrap insets make the full-bleed maths exact; the sections
+   themselves keep the content clear of the safe area. Geometry only. */
+@media (orientation:landscape){
+  html body > .wrap{
+    border-left:0!important;
+    border-right:0!important;
+    padding-left:max(14px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))!important;
+    padding-right:max(14px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))!important;
+  }
+  html body .academy-header.kids-detail-appbar{
+    padding-left:max(16px,calc(env(safe-area-inset-left,0px) + 12px))!important;
+    padding-right:max(16px,calc(env(safe-area-inset-right,0px) + 12px))!important;
+  }
+  /* Symmetric section insets too: the hero/cover inside is centred with left:50% + translateX(-50%). */
+  html body:not([data-academy-view="lesson"]):not([data-embedded="true"]) > main.wrap > #academyHome.academy-home:not([hidden]){
+    --kx-home-side:max(var(--academy-scroll-inset-left,14px),var(--academy-scroll-inset-right,14px),calc((100vw - 1220px)/2 + var(--academy-scroll-inset-left,14px)),calc(env(safe-area-inset-left,0px) + 12px),calc(env(safe-area-inset-right,0px) + 12px));
+    padding-left:var(--kx-home-side)!important;
+    padding-right:var(--kx-home-side)!important;
+  }
+  html body:not([data-academy-view="lesson"]):not([data-embedded="true"]) > main.wrap > #academySubject.subject-detail:not([hidden]){
+    --kx-subject-side:max(var(--academy-scroll-inset-left,14px),var(--academy-scroll-inset-right,14px),calc((100vw - 980px)/2),calc(env(safe-area-inset-left,0px) + 12px),calc(env(safe-area-inset-right,0px) + 12px));
+    padding-left:var(--kx-subject-side)!important;
+    padding-right:var(--kx-subject-side)!important;
+  }
+  html body .academy-home > .overview-hero{
+    padding-left:max(22px,calc((100vw - 1160px)/2 + 28px),calc(env(safe-area-inset-left,0px) + 16px))!important;
+    padding-right:max(22px,calc((100vw - 1160px)/2 + 28px),calc(env(safe-area-inset-right,0px) + 16px))!important;
+  }
+  html body .subject-detail .subject-cover{
+    padding-left:max(22px,calc((100vw - 1100px)/2 + 22px),calc(env(safe-area-inset-left,0px) + 16px))!important;
+    padding-right:max(22px,calc((100vw - 1100px)/2 + 22px),calc(env(safe-area-inset-right,0px) + 16px))!important;
+  }
+}
+
+/* 8) Widescreen edge-to-edge (2026-12-11).
+   Duʿāʾ (and the same full-bleed pattern on other sections) used
+   width:100vw with margin-left:calc(50% - 50vw). That is exact only when the
+   shell is the layout viewport and both side paddings match. A shell left at
+   a smaller width (the 780px cap, or a stale --kids-viewport-width) sits on
+   the left; the 100vw hero then shifts further left, clips the title, and
+   leaves the page background as a dark strip on the right. 100vw is also
+   wider than the shell whenever a scrollbar is counted. Bleed by the shell
+   padding instead, and keep the app/shell on the full width of the fixed body. */
+html body .app{
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html body .app .shell{
+  --kids-edge-l:max(16px, env(safe-area-inset-left, 0px));
+  --kids-edge-r:max(16px, env(safe-area-inset-right, 0px));
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:var(--kids-edge-l)!important;
+  padding-right:var(--kids-edge-r)!important;
+  box-sizing:border-box!important;
+}
+@media (min-width:700px){
+  html body .app .shell{
+    --kids-edge-l:max(22px, env(safe-area-inset-left, 0px));
+    --kids-edge-r:max(22px, env(safe-area-inset-right, 0px));
+    padding-left:var(--kids-edge-l)!important;
+    padding-right:var(--kids-edge-r)!important;
+  }
+}
+@media (min-width:750px) and (min-height:620px) and (any-pointer:coarse){
+  html body .app .shell{
+    --kids-edge-l:var(--kids-tablet-pad-l, max(22px, env(safe-area-inset-left, 0px)));
+    --kids-edge-r:var(--kids-tablet-pad-r, max(22px, env(safe-area-inset-right, 0px)));
+    padding-left:var(--kids-edge-l)!important;
+    padding-right:var(--kids-edge-r)!important;
+  }
+}
+html body .app #view-dua .duahub-home{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html body .app #view-dua .duahub-head{
+  box-sizing:border-box!important;
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  width:calc(100% + var(--kids-edge-l, 16px) + var(--kids-edge-r, 16px))!important;
+  max-width:none!important;
+  margin-left:calc(-1 * var(--kids-edge-l, 16px))!important;
+  margin-right:calc(-1 * var(--kids-edge-r, 16px))!important;
+  border-radius:0!important;
+}
+html body .app #view-dua .duahub-head-copy{
+  left:max(18px, var(--kids-edge-l, 16px))!important;
+  right:max(18px, var(--kids-edge-r, 16px))!important;
+}
+/* Detail hero lives in the full-bleed scroll, so it fills that scroll
+   instead of applying a second 100vw shift. */
+html body .app #view-dua #duaHubDetail.open .duahub-detail-scroll{
+  box-sizing:border-box!important;
+  width:calc(100% + var(--kids-edge-l, 16px) + var(--kids-edge-r, 16px))!important;
+  max-width:none!important;
+  margin-left:calc(-1 * var(--kids-edge-l, 16px))!important;
+  margin-right:calc(-1 * var(--kids-edge-r, 16px))!important;
+}
+html body .app #view-dua #duaHubDetail.open .duahub-detail-hero{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+/* Landscape: keep the first Duʿāʾ actions above the floating dock. */
+@media (orientation:landscape) and (max-height:860px){
+  html body .app #view-dua .duahub-head{
+    min-height:min(240px, 42dvh)!important;
+    height:min(240px, 42dvh)!important;
+    max-height:min(240px, 42dvh)!important;
+  }
+  html body .app .bottom-nav{
+    max-width:min(560px, calc(100% - var(--kids-edge-l, 16px) - var(--kids-edge-r, 16px)))!important;
+  }
+}
+@media (orientation:landscape) and (max-height:500px){
+  html body .app #view-dua .duahub-head{
+    min-height:112px!important;
+    height:112px!important;
+    max-height:112px!important;
+  }
+  html body .app #view-dua .duahub-head-copy{
+    bottom:10px!important;
+  }
+  html body .app #view-dua .duahub-head-copy h2{
+    font-size:32px!important;
+  }
+  html body .app #view-dua .duahub-head-copy p{
+    margin-top:2px!important;
+    font-size:13px!important;
+  }
+  html body .app #view-dua .duahub-actions{
+    margin-top:8px!important;
+  }
+  html body .app #view-dua .duahub-action{
+    min-height:0!important;
+    height:auto!important;
+    padding-top:8px!important;
+    padding-bottom:8px!important;
+  }
+}
+
+/* 9) iPad / tablet, every pointer (2026-12-11).
+   The 100vw bleed and the 840px Duʿāʾ cap sit on the left when the shell
+   padding and the layout viewport disagree, which leaves a navy void on
+   the right and truncates card titles. Bleed with the shell padding, keep
+   search, chips and cards on that same width, and use two columns once
+   there is room. The last card must scroll clear of the floating dock. */
+@media (min-width:750px) and (min-height:620px){
+  /* Desktop-class iPad reports a fine pointer, so the 22px shell inset and
+     the ~20px tablet bleed no longer match. Use one inset for padding and
+     for the home bleed, including the higher-specificity iPad selectors. */
+  html body .app .shell,
+  html[data-view="today"] body .app .shell{
+    --kids-edge-l:var(--kids-tablet-pad-l, max(22px, env(safe-area-inset-left, 0px)));
+    --kids-edge-r:var(--kids-tablet-pad-r, max(22px, env(safe-area-inset-right, 0px)));
+    padding-left:var(--kids-edge-l)!important;
+    padding-right:var(--kids-edge-r)!important;
+    padding-bottom:calc(128px + env(safe-area-inset-bottom, 0px))!important;
+    scroll-padding-bottom:calc(128px + env(safe-area-inset-bottom, 0px))!important;
+  }
+  html body .app #view-today.view > .kids-salah-home-world,
+  html.kids-ios-app body .app #view-today.view > .kids-salah-home-world,
+  html.dar-ios-native-app body .app #view-today.view > .kids-salah-home-world,
+  html:not(.kids-ios-app):not(.dar-ios-native-app) body .app #view-today.view > .kids-salah-home-world{
+    width:auto!important;
+    max-width:none!important;
+    margin-left:calc(-1 * var(--kids-tablet-pad-l, var(--kids-edge-l, 22px)))!important;
+    margin-right:calc(-1 * var(--kids-tablet-pad-r, var(--kids-edge-r, 22px)))!important;
+    margin-top:0!important;
+  }
+  html body .app #view-today.view > :is(#kidsAcademyPriority,.big-choice-grid,.kids-salaf-feature,#knowledgeCard,.daily-journey){
+    width:100%!important;
+    max-width:none!important;
+    margin-inline:0!important;
+    box-sizing:border-box!important;
+  }
+  html body .app #view-dua :is(.duahub-home,.duahub-detail,.duahub-search,.duahub-chips,.duahub-actions,.duahub-grid,.duahub-library,.duahub-resume){
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    box-sizing:border-box!important;
+  }
+  html body .app #view-dua .duahub-grid{
+    display:grid!important;
+    grid-template-columns:repeat(2, minmax(0, 1fr))!important;
+  }
+  html body .app #view-dua .duahub-card-copy strong{
+    white-space:normal!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+  }
+}
+@media (orientation:landscape) and (min-width:1000px) and (min-height:620px){
+  html body .app #view-today.view .kids-salah-home-world > .hero,
+  html.kids-ios-app body .app #view-today.view .kids-salah-home-world > .hero,
+  html.dar-ios-native-app body .app #view-today.view .kids-salah-home-world > .hero{
+    height:auto!important;
+    min-height:clamp(260px, 36dvh, 360px)!important;
+    max-height:none!important;
+  }
+}
+
+/* 10) Fold cover, Duo front display, and phones narrower or shorter than
+   iPhone 17/18. The home photograph and the dock use the whole safe area.
+   A stale pixel width must not leave a navy strip, and the five prayer
+   times stay above the dock. */
+html:root body .app{
+  width:100%!important;
+  min-width:100%!important;
+  max-width:none!important;
+}
+@media (max-width:749px){
+  html body .app #view-today.view > .kids-salah-home-world{
+    box-sizing:border-box!important;
+    width:calc(100% + var(--kids-edge-l, 16px) + var(--kids-edge-r, 16px))!important;
+    max-width:none!important;
+    margin-left:calc(-1 * var(--kids-edge-l, 16px))!important;
+    margin-right:calc(-1 * var(--kids-edge-r, 16px))!important;
+    padding-left:max(12px, env(safe-area-inset-left, 0px))!important;
+    padding-right:max(12px, env(safe-area-inset-right, 0px))!important;
+  }
+  html body .app .bottom-nav{
+    left:max(8px, env(safe-area-inset-left, 0px))!important;
+    right:max(8px, env(safe-area-inset-right, 0px))!important;
+    width:auto!important;
+    max-width:none!important;
+    transform:none!important;
+  }
+}
+@media (max-width:430px), (max-width:749px) and (max-height:860px){
+  html body #view-today.view .kids-salah-home-world > .hero{
+    --kids-fold-hero:min(340px, max(156px, calc(100dvh - 500px)));
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-end!important;
+    align-items:center!important;
+    min-height:var(--kids-fold-hero)!important;
+    height:var(--kids-fold-hero)!important;
+    max-height:var(--kids-fold-hero)!important;
+    padding:8px 8px 6px!important;
+    overflow:hidden!important;
+  }
+  html body #view-today.view .kids-salah-home-world > .hero > :is(.kids-wordmark,.hero-copy){
+    position:relative!important;
+    inset:auto!important;
+    top:auto!important;
+    left:auto!important;
+    right:auto!important;
+    transform:none!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-wordmark > img.wm-dar-reference-v1222{
+    width:min(70vw, 300px)!important;
+    max-width:100%!important;
+  }
+  html body #view-today.view .kids-salah-home-world .wm-kids{
+    font-size:clamp(34px, 11vw, 58px)!important;
+    line-height:.95!important;
+    margin-top:-2px!important;
+  }
+  html body #view-today.view .kids-salah-home-world > .kids-salah-stage{
+    padding-top:4px!important;
+    padding-bottom:2px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-heading{
+    margin:0 auto 2px!important;
+    font-size:clamp(22px, 6.2vw, 32px)!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-now time,
+  html body #view-today.view .kids-salah-home-world .kids-salah-clock{
+    font-size:clamp(22px, 7.2vw, 34px)!important;
+    line-height:1.05!important;
+    padding-bottom:0!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-next{
+    margin:4px auto!important;
+    min-height:34px!important;
+    padding-top:4px!important;
+    padding-bottom:4px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-five{
+    padding-top:6px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-shortcuts{
+    margin-top:6px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-status:empty{
+    display:none!important;
+    margin:0!important;
+  }
+}
+/* Fold / Duo turned sideways: logo and prayer share one row above the dock. */
+@media (orientation:landscape) and (max-height:520px){
+  html body .app #view-today.view > .kids-salah-home-world{
+    display:grid!important;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;
+    align-items:start!important;
+    column-gap:10px!important;
+    max-height:calc(100dvh - 92px)!important;
+    overflow:hidden!important;
+    padding-top:max(4px, env(safe-area-inset-top, 0px))!important;
+    padding-bottom:4px!important;
+  }
+  html body #view-today.view .kids-salah-home-world > .hero{
+    --kids-fold-hero:calc(100dvh - 108px);
+    min-height:0!important;
+    height:auto!important;
+    max-height:calc(100dvh - 108px)!important;
+    padding:2px 8px!important;
+    overflow:visible!important;
+    justify-content:center!important;
+  }
+  html body #view-today.view .kids-salah-home-world > .kids-salah-stage{
+    max-height:calc(100dvh - 104px)!important;
+    overflow:hidden!important;
+    align-self:start!important;
+    padding-top:0!important;
+    padding-bottom:0!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-wordmark > img.wm-dar-reference-v1222{
+    width:min(34vw, 220px)!important;
+  }
+  html body #view-today.view .kids-salah-home-world .wm-kids{
+    font-size:clamp(26px, 7vh, 42px)!important;
+  }
+  html body #view-today.view .kids-salah-home-world .hero-copy{
+    font-size:13px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-top{
+    min-height:0!important;
+    margin:0 0 2px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-heading{
+    font-size:20px!important;
+    margin:0 auto 2px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-top{
+    height:28px!important;
+    max-height:28px!important;
+    overflow:hidden!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-heading{
+    height:22px!important;
+    max-height:22px!important;
+    overflow:hidden!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-time-pair{
+    margin:0!important;
+    min-height:0!important;
+    height:32px!important;
+    max-height:32px!important;
+    overflow:hidden!important;
+  }
+  html body .app .bottom-nav{
+    min-height:62px!important;
+    padding-top:3px!important;
+    padding-bottom:3px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-now time,
+  html body #view-today.view .kids-salah-home-world .kids-salah-clock{
+    font-size:20px!important;
+    line-height:1!important;
+    padding:0!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-next{
+    min-height:28px!important;
+    margin:2px auto!important;
+    padding-top:2px!important;
+    padding-bottom:2px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-five{
+    padding-top:2px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-shortcuts{
+    margin-top:4px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-shortcuts button,
+  html body #view-today.view .kids-salah-home-world .kids-salah-open-day{
+    min-height:36px!important;
+  }
+  html body #view-today.view .kids-salah-home-world .kids-salah-status{
+    display:none!important;
+  }
+}
+
+/* 11) Compact portrait / Duo cover: one physical viewport, one symmetric
+   content gutter and one full-bleed home image. Do not squeeze a logo into
+   a fixed-height box; allow the existing shell to scroll on short displays.
+   No wide/tablet/landscape, palette, player operation or prayer changes. */
+@media (orientation:portrait) and (max-width:430px),
+       (orientation:portrait) and (max-width:749px) and (max-height:860px) and (max-aspect-ratio:3/4){
+  html:root body .app{
+    --kids-cover-gutter:max(12px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+    box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    padding-inline:0!important;margin-inline:0!important;
+  }
+  html:root body .app > .shell,
+  html:root[data-view] body .app > .shell{
+    --kids-edge-l:var(--kids-cover-gutter);
+    --kids-edge-r:var(--kids-cover-gutter);
+    box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    padding-inline:var(--kids-cover-gutter)!important;
+    margin-inline:0!important;
+  }
+  html:root body .app > .shell:has(> #view-today.active),
+  html:root[data-view="today"] body .app > .shell{
+    padding-top:0!important;
+  }
+  html:root body .app > .shell > #view-today.view.active{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin-inline:0!important;padding-inline:0!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world{
+    box-sizing:border-box!important;
+    width:calc(100% + 2 * var(--kids-cover-gutter))!important;
+    max-width:none!important;min-width:0!important;
+    margin:0 calc(-1 * var(--kids-cover-gutter))!important;
+    padding:0 var(--kids-cover-gutter) 8px!important;
+    border-radius:0!important;
+    height:auto!important;max-height:none!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label]{
+    display:flex!important;flex-direction:column!important;
+    justify-content:flex-start!important;align-items:center!important;
+    box-sizing:border-box!important;
+    width:100%!important;max-width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;
+    padding:max(24px,calc(env(safe-area-inset-top,0px) + 10px)) 6px 12px!important;
+    gap:10px!important;
+    overflow:visible!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero > :is(.kids-wordmark,.hero-copy){
+    position:relative!important;inset:auto!important;transform:none!important;
+    flex:0 0 auto!important;
+    width:100%!important;max-width:100%!important;
+    min-width:0!important;height:auto!important;max-height:none!important;
+    margin:0!important;overflow:visible!important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world .kids-wordmark{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world .kids-wordmark > img.wm-dar-reference-v1222{
+    width:min(80%,320px)!important;max-width:100%!important;height:auto!important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world .wm-kids{
+    font-size:clamp(38px,12vw,66px)!important;line-height:1!important;
+  }
+  html:root body .app #view-today.view.active > .kids-salah-home-world > .kids-salah-stage{
+    width:100%!important;max-width:none!important;
+    margin-inline:0!important;
+    padding-inline:0!important;
+    height:auto!important;max-height:none!important;
+  }
+  /* All five dock cells and all main home entry capsules use the same
+     left/right edge, including the newer Hörwelt/Player tile. */
+  html:root body .app > .bottom-nav{
+    box-sizing:border-box!important;
+    left:var(--kids-cover-gutter)!important;right:var(--kids-cover-gutter)!important;
+    width:auto!important;min-width:0!important;max-width:none!important;
+    margin:0!important;transform:none!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    justify-items:stretch!important;align-items:stretch!important;
+  }
+  html:root body .app > .bottom-nav > .nav-btn{
+    box-sizing:border-box!important;width:100%!important;min-width:0!important;
+    max-width:none!important;min-height:62px!important;
+    padding-inline:0!important;justify-self:stretch!important;
+  }
+  html:root body .app > .bottom-nav > .nav-btn .ico{
+    width:clamp(28px,8vw,36px)!important;height:clamp(28px,8vw,36px)!important;
+    min-width:0!important;min-height:0!important;
+  }
+  html:root body .app #view-today.view.active > :is(#kidsAcademyPriority,.big-choice-grid,.kids-salaf-feature,#knowledgeCard,.daily-journey,.resume,.kids-hoerwelt-tile){
+    box-sizing:border-box!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    margin-inline:0!important;align-self:stretch!important;
+  }
+  html:root body .app #view-today.view.active > :is(.kids-hoerwelt-tile,.kids-salaf-feature),
+  html:root body .app #view-today.view.active > .big-choice-grid > .choice{
+    box-sizing:border-box!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    min-height:clamp(176px,44vw,205px)!important;
+    height:auto!important;max-height:none!important;
+    border-radius:clamp(23px,5vw,30px)!important;
+  }
+}
+
+/* KIDS_FULL_VIEWPORT_V1506: a single, full dynamic WebView surface.
+   Never subtract the dock or a transient visual viewport from the scrollport.
+   Only interactive controls respect the safe area; the background and scroll
+   surface extend to every edge. The floating dock belongs to this same app. */
+html:root:has(body > .app){
+  height:100%!important;height:100dvh!important;min-height:0!important;
+  max-height:none!important;overflow:hidden!important;
+}
+html:root body:has(> .app){
+  position:fixed!important;inset:0!important;width:100%!important;
+  height:100%!important;height:100dvh!important;min-height:0!important;
+  max-height:none!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;
+}
+html:root body .app{
+  position:relative!important;box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:100%!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+}
+html:root body .app > .shell,
+html:root[data-view] body .app > .shell{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  max-width:none!important;height:100%!important;min-height:0!important;
+  max-height:none!important;margin:0!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  padding-bottom:var(--kids-dock-scroll-clearance,calc(100px + env(safe-area-inset-bottom,0px)))!important;
+  scroll-padding-bottom:var(--kids-dock-scroll-clearance,calc(100px + env(safe-area-inset-bottom,0px)))!important;
+}
+html:root body .app > .bottom-nav,
+html:root[data-view] body .app > .bottom-nav{
+  position:absolute!important;top:auto!important;
+  bottom:max(8px,env(safe-area-inset-bottom,0px))!important;
+  left:max(8px,env(safe-area-inset-left,0px))!important;
+  right:max(8px,env(safe-area-inset-right,0px))!important;
+  width:auto!important;min-width:0!important;max-width:none!important;
+  box-sizing:border-box!important;margin:0!important;transform:none!important;
+  padding-bottom:6px!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+@media (orientation:landscape) and (max-height:520px){
+  html:root body .app > .bottom-nav,
+  html:root[data-view] body .app > .bottom-nav{padding-bottom:3px!important;}
+}
+
+/* KIDS_ADAPTIVE_SURFACES_V1507 — independent of device names and zoom.
+   Full-width active pages; a single safe gutter; content determines hero height.
+   Override the old absolute-position/height locks only on the shared home surface. */
+html:root body .app > .shell,
+html:root[data-view] body .app > .shell{
+  --kids-edge-l:max(clamp(10px,2vw,24px),env(safe-area-inset-left,0px));
+  --kids-edge-r:max(clamp(10px,2vw,24px),env(safe-area-inset-right,0px));
+  padding-inline:var(--kids-edge-l) var(--kids-edge-r)!important;
+  padding-bottom:var(--kids-dock-scroll-clearance,calc(112px + env(safe-area-inset-bottom,0px)))!important;
+  scroll-padding-bottom:var(--kids-dock-scroll-clearance,calc(112px + env(safe-area-inset-bottom,0px)))!important;
+}
+html:root body .app > .shell > .view.active{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin-inline:0!important;padding-inline:0!important;
+}
+html:root body .app > .shell > #view-today.view.active{
+  display:block!important;
+}
+html:root body .app > .shell:has(> #view-today.view.active),
+html:root[data-view="today"] body .app > .shell{padding-top:0!important}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world{
+  box-sizing:border-box!important;
+  width:calc(100% + var(--kids-edge-l) + var(--kids-edge-r))!important;
+  max-width:none!important;min-width:0!important;
+  margin:0 calc(-1 * var(--kids-edge-r)) 0 calc(-1 * var(--kids-edge-l))!important;
+  padding:max(10px,env(safe-area-inset-top,0px)) var(--kids-edge-r) 12px var(--kids-edge-l)!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto!important;align-items:start!important;gap:12px!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;border-radius:0!important;
+}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label]{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;gap:12px!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:clamp(10px,2vw,24px) 4px 8px!important;overflow:visible!important;
+  grid-column:auto!important;grid-row:auto!important;
+}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] > :is(.kids-wordmark,.hero-copy){
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;align-self:stretch!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;text-align:center!important;
+}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] > .kids-wordmark > img.wm-dar-reference-v1222{
+  width:min(88%,460px)!important;max-width:100%!important;height:auto!important;flex:none!important;
+}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] > .kids-wordmark > .wm-kids{
+  position:relative!important;inset:auto!important;transform:none!important;translate:none!important;
+  width:auto!important;max-width:100%!important;height:auto!important;
+  margin:0!important;font-size:clamp(36px,9vw,76px)!important;line-height:1.04!important;
+}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] > .hero-copy > :is(.hero-salam,.hero-kicker,h1,p){
+  position:relative!important;inset:auto!important;transform:none!important;
+  max-width:100%!important;min-width:0!important;white-space:normal!important;
+  overflow-wrap:normal!important;word-break:normal!important;
+}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .kids-salah-stage{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+  margin:0!important;grid-column:auto!important;grid-row:auto!important;
+}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world .kids-salah-time-pair{
+  height:auto!important;max-height:none!important;overflow:visible!important;
+}
+html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world :is(.kids-salah-top,.kids-salah-heading){
+  height:auto!important;max-height:none!important;overflow:visible!important;
+}
+html:root body .app > .shell > #view-today.view.active > :is(#kidsAcademyPriority,.big-choice-grid,.kids-salaf-feature,#knowledgeCard,.daily-journey,.resume,.kids-hoerwelt-tile){
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin-inline:0!important;align-self:stretch!important;
+}
+html:root body .app > .shell > #view-stories.view.active{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;
+  gap:clamp(10px,2vw,20px)!important;align-content:start!important;
+}
+html:root body .app > .shell > #view-stories.view.active > :is(.stories-world-head,.kids-listening-shortcuts){
+  grid-column:1/-1!important;
+}
+html:root body .app > .shell > #view-stories.view.active > :is(.stories-world-head,.kids-listening-shortcuts,.deen-entry,.ps-entry,.ms-entry,.sy-entry){
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin-inline:0!important;
+}
+html:root body .app > .shell > #view-dua.view.active :is(.duahub-home,.duahub-actions,.duahub-library,.duahub-grid,.duahub-resume,.duahub-search,.duahub-chips){
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin-inline:0!important;padding-inline:0!important;
+}
+html:root body .app > .shell > #view-dua.view.active :is(.duahub-actions,.duahub-grid){
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))!important;
+  gap:12px!important;align-items:stretch!important;
+}
+html:root body .app > .shell > #view-dua.view.active .duahub-action{
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:clamp(44px,11vw,72px) minmax(0,1fr) 32px!important;
+  grid-template-rows:auto auto!important;gap:5px 10px!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  min-height:84px!important;height:auto!important;max-height:none!important;
+  margin:0!important;padding:10px!important;align-content:center!important;
+}
+html:root body .app > .shell > #view-dua.view.active .duahub-action > .duahub-action-art{
+  grid-column:1!important;grid-row:1/3!important;width:100%!important;height:auto!important;aspect-ratio:1!important;
+}
+html:root body .app > .shell > #view-dua.view.active .duahub-action > strong{
+  grid-column:2!important;grid-row:1!important;
+}
+html:root body .app > .shell > #view-dua.view.active .duahub-action > span:not(.duahub-action-art):not(.duahub-3d){
+  grid-column:2!important;grid-row:2!important;
+}
+html:root body .app > .shell > #view-dua.view.active .duahub-action > .duahub-arrow{
+  grid-column:3!important;grid-row:1/3!important;align-self:center!important;
+}
+html:root body .app > .shell > #view-dua.view.active .duahub-card{
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:clamp(48px,12vw,80px) minmax(0,1fr) 32px!important;gap:10px!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:auto!important;max-height:none!important;min-height:82px!important;
+  padding:10px!important;margin:0!important;
+}
+html:root body .app > .shell > #view-dua.view.active .duahub-card-art{
+  width:100%!important;height:auto!important;aspect-ratio:1!important;
+}
+html:root body .app > .shell > #view-dua.view.active :is(.duahub-action strong,.duahub-action > span:not(.duahub-action-art),.duahub-card-copy,.duahub-card-copy strong){
+  min-width:0!important;max-width:100%!important;width:auto!important;
+  white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+  writing-mode:horizontal-tb!important;text-overflow:clip!important;
+}
+html:root body .app > .bottom-nav,
+html:root[data-view] body .app > .bottom-nav{
+  left:max(8px,env(safe-area-inset-left,0px))!important;
+  right:max(8px,env(safe-area-inset-right,0px))!important;
+  width:auto!important;max-width:none!important;transform:none!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+}
+html:root body .app > .bottom-nav > .nav-btn{
+  width:100%!important;min-width:0!important;max-width:none!important;justify-self:stretch!important;
+}
+html:root body #quizModal.open .quiz-premium-welcome{
+  grid-template-columns:minmax(0,1fr)!important;
+}
+html:root body #quizModal.open .quiz-premium-mark{display:none!important}
+html:root body #quizModal.open .quiz-premium-copy{width:100%!important;min-width:0!important}
+@media(min-width:700px) and (orientation:landscape){
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:center!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] > .kids-wordmark > .wm-kids{
+    font-size:clamp(32px,5vw,65px)!important;
+  }
+}
+@media(max-height:520px) and (orientation:landscape){
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label]{
+    gap:6px!important;padding-block:4px!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] > .kids-wordmark > img.wm-dar-reference-v1222{
+    width:min(88%,260px)!important;
+  }
+  html:root body .app > .shell > #view-today.view.active > .kids-salah-home-world > .hero[aria-label] > .kids-wordmark > .wm-kids{
+    font-size:clamp(30px,5vw,48px)!important;
+  }
+}
+/* Duʿāʾ detail has an in-flow reader, not an independent vertical scroller.
+   Restore the existing shell scroll owner; horizontal overflow stays clipped. */
+html:root.duahub-detail-open body .app > .shell{overflow-y:auto!important;overflow-x:hidden!important}
+
+/* KIDS_SUBPAGE_GEOMETRY_20261214
+   Narrow subpages only: use the existing shell's actual gutters, not a
+   second viewport or an image's intrinsic aspect-ratio width. No changes
+   to Home, dock, wide/tablet grids, colors, art crops or audio lifecycle. */
+@media (max-width:759px) {
+  /* A definite scene height plus aspect-ratio can resolve an auto width
+     independently of its grid/block slot. Keep both quiz paths aligned. */
+  html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-scene {
+    box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    margin-inline:0!important;justify-self:stretch!important;
+  }
+  html:root body #quizModal.open.quiz-round-mode #quizBody .quiz-local-learning > #quizLocalNext {
+    position:relative!important;inset:auto!important;
+    box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+    margin-inline:0!important;
+  }
+  html:root body #quizModal.open > .modal-shell > #quizStage > #quizLibraryToolbar,
+  html:root body #quizModal.open #quizLibraryPanel > :is(#quizLibraryHero,.quiz-library-tools,#quizLibraryList) {
+    box-sizing:border-box!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;margin-inline:0!important;
+  }
+}
+@media (max-width:430px) {
+  /* A single symmetric gutter for the quiz header and scroll surface;
+     safe-area values still win, including the cover-display notch. */
+  html:root body #quizModal.open > .modal-shell {
+    --quiz-flow-side:max(8px,2vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  }
+  html:root body #quizModal.open #quizLibraryToolbar .quiz-library-modes {
+    box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+  }
+  html:root body #quizModal.open #quizLibraryToolbar .quiz-library-modes > button {
+    min-width:0!important;white-space:normal!important;overflow-wrap:break-word;
+  }
+}
+@media (max-width:699px) {
+  /* The dynamically inserted prophet entry is .ps-prophet-entry, not
+     .ps-entry. Match the same grid edge and gap as its sibling capsules. */
+  html:root body .app > .shell > #view-stories.view.active > .ps-prophet-entry {
+    box-sizing:border-box!important;width:100%!important;min-width:0!important;
+    max-width:none!important;margin:0!important;justify-self:stretch!important;
+  }
+}
+@media (max-width:749px), (orientation:landscape) and (max-height:520px) {
+  /* Salaf's old centered 100vw formula assumes equal side insets. The
+     shell already exposes the physical left and right gutters; subtract
+     each separately so full-bleed headers cannot drift on rotation. */
+  html:root body .app > .shell > #view-salaf.view.active > :is(.salaf-hero,.salaf-wrap,#salafTopicAppbar) {
+    box-sizing:border-box!important;
+    width:calc(100% + var(--kids-edge-l) + var(--kids-edge-r))!important;
+    max-width:none!important;min-width:0!important;
+    margin-left:calc(-1 * var(--kids-edge-l))!important;
+    margin-right:calc(-1 * var(--kids-edge-r))!important;
+  }
+  /* The topic stage is already inside the expanded wrapper; do not
+     expand it to a second viewport across the wrapper's safe border. */
+  html:root body .app > .shell > #view-salaf.view.active[data-topic-open="true"] .salaf-topic-stage.kids-detail-hero {
+    box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+    margin-inline:0!important;
+  }
+}
+
+/* KIDS_GLOBAL_SCROLL_REACHABILITY_20261214
+   All main tabs use one layout scrollport, independent of orientation.
+   Symmetric safe gutters also make legacy centered full-bleed formulas safe.
+   No changes to player state, imagery, themes, or navigation destinations. */
+html:root body .app > .shell,
+html:root[data-view] body .app > .shell {
+  --kids-edge-l:max(clamp(10px,2vw,24px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --kids-edge-r:var(--kids-edge-l);
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  scroll-padding-bottom:var(--kids-dock-scroll-clearance,calc(112px + env(safe-area-inset-bottom,0px)))!important;
+}
+/* Real in-flow content must contribute to shell.scrollHeight. The single
+   measured dock reserve belongs to .shell, not to an arbitrary reader. */
+html:root body .app > .shell > .view.active {
+  height:auto!important;min-height:0!important;max-height:none!important;
+}
+html:root body .app > .shell > #view-dua.view.active:has(#duaHubDetail.open),
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open {
+  position:relative!important;
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin-inline:0!important;padding-bottom:0!important;
+  overflow:visible!important;
+}
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open > .duahub-detail-scroll {
+  box-sizing:border-box!important;
+  width:calc(100% + var(--kids-edge-l) + var(--kids-edge-r))!important;
+  min-width:0!important;max-width:none!important;
+  margin-left:calc(-1 * var(--kids-edge-l))!important;
+  margin-right:calc(-1 * var(--kids-edge-r))!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;flex:0 0 auto!important;
+}
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open .duahub-textcard {
+  flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+  justify-content:flex-start!important;overflow:visible!important;
+}
+/* Header backgrounds bleed to the shell edges; back buttons and copy
+   stay inside the safe area. Do not apply a second viewport-relative shift. */
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open > .kids-detail-appbar,
+html:root body .app > .shell > .view.active.kids-detail-page > .kids-detail-appbar,
+html:root body .app > .shell > .view.active.kids-detail-page > .kids-detail-hero {
+  box-sizing:border-box!important;
+  width:calc(100% + var(--kids-edge-l) + var(--kids-edge-r))!important;
+  min-width:0!important;max-width:none!important;
+  margin-left:calc(-1 * var(--kids-edge-l))!important;
+  margin-right:calc(-1 * var(--kids-edge-r))!important;
+}
+html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open > .kids-detail-appbar,
+html:root body .app > .shell > .view.active.kids-detail-page > .kids-detail-appbar {
+  padding-left:max(12px,env(safe-area-inset-left,0px))!important;
+  padding-right:max(12px,env(safe-area-inset-right,0px))!important;
+}
+html:root body > .kids-detail-appbar.kids-portal-appbar {
+  box-sizing:border-box!important;
+  left:0!important;right:0!important;width:auto!important;min-width:0!important;max-width:none!important;
+  margin-inline:0!important;
+}
+html:root body .app > .bottom-nav,
+html:root[data-view] body .app > .bottom-nav {
+  --kids-dock-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  left:var(--kids-dock-side)!important;right:var(--kids-dock-side)!important;
+  inset-inline:var(--kids-dock-side)!important;
+  width:auto!important;max-width:none!important;margin-inline:0!important;transform:none!important;
+}
+/* Height, not device name, determines the landscape layout. Compact the
+   decorative stage before text; allow scrolling rather than truncation. */
+@media (orientation:landscape) and (max-height:900px) {
+  html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open .duahub-detail-hero {
+    height:auto!important;min-height:clamp(96px,22dvh,180px)!important;
+    max-height:none!important;aspect-ratio:auto!important;
+  }
+  html:root body .app > .shell > #view-dua.view.active #duaHubDetail.open .duahub-detail-hero #duaHubDetailTitle {
+    font-size:clamp(23px,4.6dvh,36px)!important;
+  }
 }

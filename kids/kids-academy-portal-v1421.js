@@ -19,6 +19,42 @@ function dockClearance(){
  var viewportHeight=window.innerHeight||document.documentElement.clientHeight||0;
  return rect&&rect.height>0 ? Math.max(96,Math.ceil(viewportHeight-rect.top+GAP)) : 128;
 }
+var focusSafeProbe=null,focusSafeObserver=null;
+function measureFocusSafeArea(root){
+ if(!frame||!root)return;
+ if(!focusSafeProbe){
+  focusSafeProbe=document.createElement("span");
+  focusSafeProbe.setAttribute("aria-hidden","true");
+  focusSafeProbe.style.cssText="position:fixed;inset:auto;top:0;left:0;display:block;width:0;height:0;box-sizing:content-box;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+  document.body.append(focusSafeProbe);
+  if(typeof ResizeObserver==="function"){
+   focusSafeObserver=new ResizeObserver(function(){requestAnimationFrame(measure)});
+   focusSafeObserver.observe(focusSafeProbe,{box:"border-box"});
+  }
+ }
+ var cs=getComputedStyle(focusSafeProbe),rect=frame.getBoundingClientRect();
+ var visual=window.visualViewport;
+ var viewportWidth=document.documentElement.clientWidth||window.innerWidth;
+ var viewportHeight=window.innerHeight||document.documentElement.clientHeight;
+ var ua=navigator.userAgent||"";
+ var nativeApple=!!(window.DAR_IOS_NATIVE_APP||window.DAR_OFFICIAL_IOS_APP||/DarAlTawhidKids-iOS/i.test(ua));
+ var safeTop=parseFloat(cs.paddingTop)||0,safeLeft=parseFloat(cs.paddingLeft)||0,safeRight=parseFloat(cs.paddingRight)||0,safeBottom=parseFloat(cs.paddingBottom)||0;
+ // An embedded iOS document can report zero while the native status bar is visible.
+ if(nativeApple&&viewportHeight>viewportWidth&&safeTop===0)safeTop=viewportWidth>=600?28:59;
+ var visibleTop=Math.max(0,visual?.offsetTop||0),visibleLeft=Math.max(0,visual?.offsetLeft||0);
+ var visibleBottom=Math.min(viewportHeight,visibleTop+(visual?.height||viewportHeight));
+ var visibleRight=Math.min(viewportWidth,visibleLeft+(visual?.width||viewportWidth));
+ var navRect=dock()?.getBoundingClientRect();
+ var bottomLimit=Math.min(visibleBottom,viewportHeight-safeBottom,navRect&&navRect.height>0?navRect.top:viewportHeight);
+ var values={
+  "--kids-focus-safe-top":Math.max(0,Math.max(safeTop,visibleTop)-rect.top),
+  "--kids-focus-safe-left":Math.max(0,Math.max(safeLeft,visibleLeft)-rect.left),
+  "--kids-focus-safe-right":Math.max(0,rect.right-Math.min(viewportWidth-safeRight,visibleRight)),
+  "--kids-focus-safe-bottom":Math.max(0,rect.bottom-bottomLimit),
+  "--kids-focus-viewport-height":rect.height
+ };
+ if(rect.height>0)for(var key in values)root.style.setProperty(key,Math.ceil(values[key])+"px");
+}
 function measure(){
  if(!modal||modal.hidden)return;
  // One full-viewport Academy canvas. The real floating dock stays on top;
@@ -34,7 +70,7 @@ function measure(){
  if(keyboardVisible)modal.style.setProperty("--kids-academy-portal-height",Math.max(220,Math.min(viewportHeight,visibleHeight))+"px");
  try{
    var root=frame&&frame.contentDocument&&frame.contentDocument.documentElement;
-   if(root)root.style.setProperty("--kids-academy-dock-clearance",clearance+"px");
+   if(root){root.style.setProperty("--kids-academy-dock-clearance",clearance+"px");measureFocusSafeArea(root);}
  }catch(_){}
 }
 function selectLearn(){
@@ -90,6 +126,7 @@ function create(){
  frame.setAttribute("allow","microphone; autoplay");
  frame.addEventListener("load",function(){
    ready=true;
+   if(modal.hidden||modal.style.pointerEvents==="none")pauseFrame();
    measure();
    requestAnimationFrame(function(){if(modal)modal.classList.add("is-ready")});
  });
@@ -120,6 +157,7 @@ function open(event){
  if(closingTimer){clearTimeout(closingTimer);closingTimer=null}
  modal.style.pointerEvents="";
  var wasOpen=!modal.hidden&&modal.classList.contains("is-open");
+ if(!wasOpen)window.DARKidsLearningAudio?.leaveForAcademy?.();
  var token=++openToken;
  modal.hidden=false;
  document.documentElement.classList.add("kids-academy-portal-active");
@@ -140,6 +178,10 @@ function open(event){
    try{frame.contentWindow.postMessage({type:"DAR_KIDS_ACADEMY_RESUME_V1421"},location.origin)}catch(_){}
  }
 }
+function pauseFrame(){
+ try{frame?.contentWindow?.stopAll?.()}catch(_){}
+ try{frame?.contentWindow?.postMessage({type:"DAR_KIDS_ACADEMY_PAUSE_V1421"},location.origin)}catch(_){}
+}
 function close(keepNewTab){
  if(window.DARKidsFocusLearning?.snapshot().locked){
    try{
@@ -151,7 +193,7 @@ function close(keepNewTab){
  if(!modal||modal.hidden)return;
  ++openToken;
  academyTextInputFocused=false;
- try{frame.contentWindow.postMessage({type:"DAR_KIDS_ACADEMY_PAUSE_V1421"},location.origin)}catch(_){}
+ pauseFrame();
  modal.classList.remove("is-open");
  modal.style.pointerEvents="none";
  if(keepNewTab){
@@ -178,7 +220,7 @@ function init(){
  // The underlying global tabs stay clickable while the Academy is visible.
  // The original handlers then select Today/Hören/Du'a/Eltern normally.
  document.addEventListener("click",function(event){
-   if(!modal||modal.hidden||!modal.classList.contains("is-open"))return;
+   if(!modal||modal.hidden||modal.style.pointerEvents==="none")return;
    var button=event.target.closest(".bottom-nav .nav-btn");
    if(button&& !button.classList.contains("kids-academy-tab")){
      if(window.DARKidsFocusLearning?.snapshot().locked){event.preventDefault();event.stopImmediatePropagation();return;}
@@ -208,8 +250,7 @@ function init(){
    if(event.key==="Escape"&&modal&&!modal.hidden){event.preventDefault();close(false)}
  });
  window.DARKidsAcademyPortalV1421=Object.freeze({open,close,measure});
- // KIDS TEST native direct-entry route (same origin, no privilege bypass).
- if(location.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"&&new URLSearchParams(location.search).get("focusAcademy")==="1"){
+ if(["dar-al-tawhid.de","www.dar-al-tawhid.de","dar-al-tawhid-kids-creator.sero91ak.workers.dev"].includes(location.hostname)&&new URLSearchParams(location.search).get("focusAcademy")==="1"){
    requestAnimationFrame(function(){open();});
  }
 }

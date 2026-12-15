@@ -1,4 +1,4 @@
-/* KIDS VISITOR iOS only. Actual readiness checkpoints; no synthetic 100% or blocking all lessons. */
+/* KIDS VISITOR global. Actual readiness checkpoints; no synthetic 100% or blocking all lessons. */
 (function(){
  "use strict";
  if(window.__DAR_KIDS_VISITOR_SPLASH_ACTIVE__!==true||window.__KIDS_VISITOR_SPLASH_1__)return;
@@ -14,7 +14,7 @@
      /* Visitor v1 has no separate native loading overlay; web splash is authoritative. */
    }catch(e){}
  }
- var posterURL="/kids/assets/kids-splash-20261017-v1.jpg";
+ var posterURL=window.matchMedia("(min-aspect-ratio:85/100)").matches?"/kids/assets/kids-splash-wide-20261128-v1.jpg":window.matchMedia("(min-aspect-ratio:62/100)").matches?"/kids/assets/kids-splash-tablet-20261128-v1.jpg":"/kids/assets/kids-splash-20261017-v1.jpg";
  var homeURL="/kids/assets/kids-salah-v1272/hero-home.png?v=1274";
  function bind(){
    root=document.getElementById("kids-visitor-boot");

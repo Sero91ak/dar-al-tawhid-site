@@ -6,6 +6,7 @@
   var entryPriority={};
   var loaded=false;
   var pending=null;
+  var playbackEpoch=0;
   var player=new Audio();
   var playerAttached=false;
   var preloadCache=new Map();
@@ -88,9 +89,10 @@
     }catch(e){}
   }
   function stop(){
+    playbackEpoch++;
     pending=null;
     stopNativeSpeech();
-    try{player.pause();player.onloadedmetadata=null;player.removeAttribute("src");player.load()}catch(e){}
+    try{player.onended=null;player.onerror=null;player.pause();player.onloadedmetadata=null;player.removeAttribute("src");player.load()}catch(e){}
   }
   function playNow(text,options){
     options=options||{};
@@ -106,8 +108,10 @@
     try{player.pause()}catch(e){}
     player.muted=false;
     player.volume=1;
-    player.onended=typeof options.onended==="function"?options.onended:null;
+    var token=++playbackEpoch;
+    player.onended=function(){if(token===playbackEpoch&&typeof options.onended==="function")options.onended()};
     player.onerror=function(){
+      if(token!==playbackEpoch)return;
       emitMissing(key,options.source||"asset-error");
       if(typeof options.onerror==="function")options.onerror(new Error("owner-voice-playback"));
     };
@@ -140,6 +144,7 @@
       return false;
     }
     if(p&&typeof p.catch==="function")p.catch(function(err){
+      if(token!==playbackEpoch)return;
       if(typeof options.onerror==="function")options.onerror(err);
     });
     return true;

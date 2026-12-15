@@ -111,8 +111,16 @@
     if(!nav)return;
     var rect=nav.getBoundingClientRect();
     if(!rect.height)return;
-    var viewport=window.innerHeight||document.documentElement.clientHeight||0;
-    root.style.setProperty("--kids-dock-scroll-clearance",Math.max(92,Math.ceil(viewport-rect.top+12))+"px");
+    var scrollport=q(".app > .shell");
+    if(!scrollport)return;
+    var bounds=scrollport.getBoundingClientRect();
+    // Use the actual layout scrollport, not a transient keyboard/zoom viewport.
+    // The safe-area gap is already included by measuring the dock's top edge.
+    var clearance=Math.max(0,Math.ceil(bounds.bottom-rect.top+12));
+    if(clearance>bounds.height)return;
+    var value=clearance+"px";
+    if(root.style.getPropertyValue("--kids-dock-scroll-clearance")!==value)
+      root.style.setProperty("--kids-dock-scroll-clearance",value);
   }
   function watchDockScrollClearance(){
     measureDockScrollClearance();
@@ -120,6 +128,8 @@
     if(nav&&typeof ResizeObserver==="function"){
       var observer=new ResizeObserver(function(){requestAnimationFrame(measureDockScrollClearance)});
       observer.observe(nav);
+      var scrollport=q(".app > .shell");
+      if(scrollport)observer.observe(scrollport);
     }
     window.addEventListener("resize",measureDockScrollClearance,{passive:true});
     window.addEventListener("orientationchange",function(){setTimeout(measureDockScrollClearance,250)},{passive:true});
