@@ -35,6 +35,16 @@ async function validate(p){
  }
  return sortRows(result);
 }
+// Test-only fallback for rebuilt navigation nodes whose original click handler is missing.
+// Never bypass a focus lock, an inert modal background, or a cancelled event.
+function repairStoriesNavigation(doc,win,event){
+ const button=event?.target?.closest?.('.bottom-nav .nav-btn[data-target="stories"]');
+ if(!button||event.defaultPrevented||button.disabled||button.closest("[inert]")||button.getAttribute("aria-disabled")==="true"||win.DARKidsFocusLearning?.snapshot?.()?.locked)return false;
+ const view=doc.getElementById("view-stories");
+ if(!view||view.classList.contains("active")||typeof win.showTab!=="function")return false;
+ win.showTab("stories");
+ return view.classList.contains("active");
+}
 function database(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE);};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 async function storage(op,value){const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,op==="get"?"readonly":"readwrite");const store=tx.objectStore(STORE),request=op==="get"?store.get(KEY):op==="put"?store.put(value,KEY):store.delete(KEY);let result;request.onsuccess=()=>{result=request.result};tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Speicherung abgebrochen."));});}finally{db.close();}}
 function close(){page.classList.remove("open");page.setAttribute("aria-hidden","true");if(prior){if(prior.inert===false)$(".app")?.removeAttribute("inert");if(prior.aria===null)$(".app")?.removeAttribute("aria-hidden");else $(".app")?.setAttribute("aria-hidden",prior.aria);prior=null;}document.documentElement.classList.remove("ms-library-open");(entry?.hidden?button:entry)?.focus();}
@@ -51,6 +61,7 @@ function mount(){const anchor=$("#msEntry");if(!anchor)return;if(entry){attachAf
  clear.addEventListener("click",async()=>{++localRevision;button.disabled=true;clear.disabled=true;try{await storage("delete");if(page.classList.contains("open"))close();apply([]);status.textContent="Lokale Testinhalte entfernt.";}catch(e){status.textContent="Nicht entfernt: "+e.message;}finally{button.disabled=false;clear.disabled=false;}});
  const revision=localRevision;storage("get").then(async p=>{if(p&&revision===localRevision){const next=await validate(p);if(revision===localRevision){apply(next);status.textContent="Lokales Testpaket wiederhergestellt.";}}}).catch(e=>{if(revision===localRevision)status.textContent="Lokaler Bestand nicht geladen: "+e.message;});}
 
+document.addEventListener("click",event=>repairStoriesNavigation(document,window,event));
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});
 })();

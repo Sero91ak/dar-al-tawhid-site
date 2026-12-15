@@ -25,6 +25,33 @@ anchor.nextElementSibling={id:"replacement"};
 assert.equal(attach(anchor,holder),true);
 assert.equal(mounts,2);
 assert.equal(anchor.nextElementSibling,holder);
+function testNavigation(repair){
+ const cases=[
+ ["missing handler",{},true],
+ ["already active",{active:true},false],
+ ["focus lock",{locked:true},false],
+ ["inert background",{inert:true},false],
+ ["cancelled",{cancelled:true},false],
+ ["disabled",{disabled:true},false],
+ ["aria disabled",{aria:true},false],
+ ["wrong button",{wrong:true},false],
+ ["missing view",{noView:true},false],
+ ["missing tab API",{noApi:true},false]
+ ];
+ return cases.map(([name,flags,expected])=>{
+ let active=!!flags.active,calls=0;
+ const view={classList:{contains:()=>active}};
+ const button={disabled:!!flags.disabled,closest:()=>flags.inert?{}:null,getAttribute:()=>flags.aria?"true":null};
+ const event={defaultPrevented:!!flags.cancelled,target:{closest:()=>flags.wrong?null:button}};
+ const doc={getElementById:()=>flags.noView?null:view};
+ const win={DARKidsFocusLearning:{snapshot:()=>({locked:!!flags.locked})},showTab:flags.noApi?undefined:key=>{if(key!=="stories")throw Error("wrong route");calls++;active=true;}};
+ const actual=repair(doc,win,event);
+ return {name,pass:actual===expected&&calls===(expected?1:0)};
+ });
+}
+const repairSrc=s.slice(s.indexOf("function repairStoriesNavigation("),s.indexOf("function database()"));
+const repair=new Function(repairSrc+"\nreturn repairStoriesNavigation;")();
+for(const r of testNavigation(repair))assert.ok(r.pass,r.name);
 const pure=s.slice(s.indexOf("const norm="),s.indexOf("function database()"));
 const KEY="sahaba-additional";
 const fetch=async url=>({ok:true,json:async()=>url.includes("deen-curriculum")?{categories:[{lessons:[{id:"old-deen",masterStoryText:"Already there"}]}]}:{items:url.includes("salaf")?[{id:"existing-abu",person:"Abū Hurayrah ad-Dawsī"}]:[]}});

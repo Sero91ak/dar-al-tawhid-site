@@ -227,7 +227,11 @@ struct KidsWebAppView: UIViewRepresentable {
             let target = key == "home" ? "today" : key
             let onHome = page.url?.host?.lowercased() == "dar-al-tawhid-kids-creator.sero91ak.workers.dev"
                 && ["/kids/start", "/kids/start.html", "/kids/", "/kids"].contains(page.url?.path ?? "")
-            if onHome {
+            if onHome && page.isLoading {
+                // didFinish consumes the requested tab after the new DOM exists.
+                pendingCreatorTab = target
+            } else if onHome {
+                pendingCreatorTab = nil
                 activateCreatorTab(target, in: page)
             } else {
                 pendingCreatorTab = target
@@ -243,6 +247,16 @@ struct KidsWebAppView: UIViewRepresentable {
                 // The Test host's JS loads its genuine V4 review manifest and
                 // provides independent touch controls for all four segments.
                 query = "try{if(window.openKidsQuizHub){window.openKidsQuizHub()}else{document.getElementById('openQuizButton')?.click()}}catch(e){document.getElementById('openQuizButton')?.click()}"
+            } else if key == "stories" {
+                // Verify the tab, rather than silently accepting a synthetic click.
+                // Focus-learning and inert backgrounds retain their existing restrictions.
+                query = """
+                (()=>{const b=document.querySelector('.bottom-nav .nav-btn[data-target="stories"]');
+                if(!b||b.disabled||b.closest("[inert]")||b.getAttribute("aria-disabled")==="true"||window.DARKidsFocusLearning?.snapshot?.()?.locked)return false;
+                b.click();const v=document.getElementById("view-stories");
+                if(v&&!v.classList.contains("active")&&typeof window.showTab==="function")window.showTab("stories");
+                return !!v?.classList.contains("active");})()
+                """
             } else if key == "dua" {
                 query = "document.getElementById('openDuaButton')?.click()"
             } else {

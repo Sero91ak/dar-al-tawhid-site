@@ -491,6 +491,10 @@ self.addEventListener("fetch",function(event){
     event.respondWith(cacheFirst(request));return;
   }
   if(!isKidsRequest(url))return;
+  // Creator-only: never serve an older local reader or stale duplicate-check catalogs online.
+  if(url.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"&&(url.pathname==="/kids/creator-readonly-sahaba-v1.js"||/^\/kids\/data\/(?:mubashshirun-stories|sahabiyyat-stories|salaf-library-v1|prophet-stories|stories-authentic|short-stories-voice|deen-lessons|deen-curriculum-v1)\.json$/.test(url.pathname))){
+    event.respondWith(networkFirst(request));return;
+  }
   // KIDS_QUIZ_HOME_ENTRY_V1450: fetch the current interaction script online,
   // and use the previous cached version only when the child is offline.
   // Academy answer-choice projection must refresh online and remain available offline.
