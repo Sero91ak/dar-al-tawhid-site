@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "totalVerifiedEntries": 4862,
+  "totalVerifiedEntries": 4865,
   "files": [
     {
       "path": "entries.json",
@@ -2109,6 +2109,10 @@
     {
       "path": "entries-gap-06-282.json",
       "count": 1
+    },
+    {
+      "path": "entries-gap-06-283.json",
+      "count": 3
     }
   ],
   "mergeRule": "Index all entries by exact reference Sūrah:Āyah. Duplicate references are invalid unless a future schema explicitly supports multiple reviewed entries per verse.",
