@@ -53,7 +53,7 @@ letzter Gap-Fill-Batch: entries-gap-06-283.json
 nächster Gap-Fill-Batch: entries-gap-06-284.json
 ```
 
-Seit der Dedupe-Basis `4190` sind damit `672` eindeutige Referenzen registriert.
+Seit der Dedupe-Basis `4190` sind damit `675` zusätzliche eindeutige Referenzen registriert.
 
 ## Warum kein `entries-batch-05z-117.json`?
 
