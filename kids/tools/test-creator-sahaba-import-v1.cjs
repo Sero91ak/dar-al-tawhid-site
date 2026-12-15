@@ -3,6 +3,14 @@
 const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const s=fs.readFileSync(path.resolve(__dirname,"../creator-readonly-sahaba-v1.js"),"utf8");
 new vm.Script(s);
+const fitSrc=s.slice(s.indexOf("function fitCharacter("),s.indexOf("function showList("));
+const fit=new Function(fitSrc+"\nreturn fitCharacter;")();
+const style={values:{},setProperty(k,v,priority){this.values[k]=[v,priority];}};
+fit({style});
+assert.deepEqual(style.values["object-fit"],["contain","important"]);
+assert.deepEqual(style.values["box-sizing"],["border-box","important"]);
+assert.ok(s.includes("if(r.episodePeriod)"));
+assert.ok(s.includes("character-draft-replacement-required"));
 const pure=s.slice(s.indexOf("const norm="),s.indexOf("function database()"));
 const KEY="sahaba-additional";
 const fetch=async url=>({ok:true,json:async()=>url.includes("deen-curriculum")?{categories:[{lessons:[{id:"old-deen",masterStoryText:"Already there"}]}]}:{items:url.includes("salaf")?[{id:"existing-abu",person:"Abū Hurayrah ad-Dawsī"}]:[]}});
