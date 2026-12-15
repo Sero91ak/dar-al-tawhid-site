@@ -785,3 +785,8 @@ Sechs geprüfte offene Referenzen aus sechs Sūren wurden ergänzt: 9:36 (Ṣa�
 ### Quellenpräzisierung 06-286 — 4:106
 
 Der Matn von Ǧāmiʿ at-Tirmiḏī 3036 zitiert nach 4:105 ausdrücklich وَاسْتَغْفِرِ اللَّهَ (4:106) und erläutert den Einschub mit أَىْ مِمَّا قُلْتَ لِقَتَادَةَ. Sprecherzuweisung dieses erklärenden Einschubs und Aussage des Ṣaḥābī werden auseinandergehalten. Der Batch umfasst damit sechs einzeln im Matn nachweisbare Versreferenzen aus diesem Bericht: 4:105, 4:106, 4:107, 4:111, 4:113 und 4:116. Die divergierende Bewertung bleibt sichtbar: at-Tirmiḏī nennt den Bericht gharīb und weist auf mursal-Überlieferungen hin; Dārussalām bewertet die vorliegende Ausgabe als ḥasan. Neuer automatisierter Zählstand nach Katalog- und Gap-Neuberechnung: 4.879 Einträge, 531 Dateien, 1.357 offene Verse.
+
+
+### Gap-Report-Nachlauf 06-286
+
+Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-references.report.json` mit dem unveränderten Repository-Generator abgeglichen. Der erste Auditlauf bestätigte den vollständigen Katalog, die Eintragszahlen, Gap-Zahlen, Meilensteine, Duplikat- und Referenzprüfungen; nur die vorgeschlagene 200er-Liste des gespeicherten Gap-Berichts war noch um 6:29 veraltet. Der Report enthält nun 6:29 als neue letzte Referenz der nächsten 200 offenen Verse (Commit `cf54a3f15411c0ea821018cf8690ab50dd5b837b`). Endstand: 4.879 Einträge, 531 Dateien, 1.357 offene Verse. Der erneute Audit-/Deploylauf nach dieser Korrektur ist noch zu verifizieren.
