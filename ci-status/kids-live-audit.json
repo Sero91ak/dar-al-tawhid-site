@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-15T10:33:44Z",
+  "timestamp": "2026-12-15T11:06:30Z",
   "trigger": "workflow_run",
   "finishedDeployConclusion": "cancelled",
-  "finishedDeployRun": "49519521507",
+  "finishedDeployRun": "49525481416",
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
@@ -90,57 +90,57 @@
   "lastDeployRuns": [
     {
       "conclusion": null,
-      "created_at": "2026-12-15T10:33:36Z",
-      "head_sha": "d453b9a944e3edd81c8e5822da9adc2dfda87340",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49519808078",
-      "id": 49519808078,
+      "created_at": "2026-12-15T11:05:20Z",
+      "head_sha": "9e308f9f4cf9baf608f0d56365bce300d100b2ef",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49525488185",
+      "id": 49525488185,
       "status": "pending",
-      "updated_at": "2026-12-15T10:33:37Z"
+      "updated_at": "2026-12-15T11:05:21Z"
     },
     {
       "conclusion": "cancelled",
-      "created_at": "2026-12-15T10:32:01Z",
-      "head_sha": "1d07cde5af52ccfd34be71d01eca0deab2155104",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49519521507",
-      "id": 49519521507,
+      "created_at": "2026-12-15T11:05:19Z",
+      "head_sha": "6791821790191c13375f4b0f8afff3c77aa82bfa",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49525481416",
+      "id": 49525481416,
       "status": "completed",
-      "updated_at": "2026-12-15T10:33:38Z"
+      "updated_at": "2026-12-15T11:05:21Z"
     },
     {
       "conclusion": "cancelled",
-      "created_at": "2026-12-15T10:31:59Z",
-      "head_sha": "69ba2fd2b29489eaf5ebfdd5cda049df3ef44d05",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49519516367",
-      "id": 49519516367,
+      "created_at": "2026-12-15T11:05:17Z",
+      "head_sha": "2cb39182b30f8aef0aa7170ca0a9d1eb9ec45937",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49525474857",
+      "id": 49525474857,
       "status": "completed",
-      "updated_at": "2026-12-15T10:32:02Z"
+      "updated_at": "2026-12-15T11:05:20Z"
     },
     {
       "conclusion": "cancelled",
-      "created_at": "2026-12-15T10:31:35Z",
-      "head_sha": "ca52f67b59be6d7710205878994e254fd3e94a0e",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49519445292",
-      "id": 49519445292,
+      "created_at": "2026-12-15T11:05:15Z",
+      "head_sha": "53dc54e89cce21c6a799552c783b2126552abb9d",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49525470270",
+      "id": 49525470270,
       "status": "completed",
-      "updated_at": "2026-12-15T10:32:00Z"
+      "updated_at": "2026-12-15T11:05:18Z"
     },
     {
       "conclusion": null,
-      "created_at": "2026-12-15T10:30:21Z",
-      "head_sha": "cdcffe1866e058365308791dd35d6afd80b841f7",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49519209677",
-      "id": 49519209677,
+      "created_at": "2026-12-15T11:05:12Z",
+      "head_sha": "0e8f9068466e21eb7df4b9b148452166008de75c",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49525464949",
+      "id": 49525464949,
       "status": "in_progress",
-      "updated_at": "2026-12-15T10:32:50Z"
+      "updated_at": "2026-12-15T11:05:17Z"
     },
     {
-      "conclusion": "cancelled",
-      "created_at": "2026-12-15T10:28:59Z",
-      "head_sha": "4de3abdba0b174b6d00ef76cc31639e0925ef762",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49518961023",
-      "id": 49518961023,
+      "conclusion": "success",
+      "created_at": "2026-12-15T10:34:53Z",
+      "head_sha": "4a14006875cad145e99ed13a39784a048c66c5bb",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/49520041304",
+      "id": 49520041304,
       "status": "completed",
-      "updated_at": "2026-12-15T10:30:25Z"
+      "updated_at": "2026-12-15T10:42:47Z"
     }
   ]
 }
