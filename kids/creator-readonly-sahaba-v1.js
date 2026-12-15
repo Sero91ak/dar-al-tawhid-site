@@ -20,16 +20,17 @@ async function validate(p){
  if(p?.schema!=="kids-creator-private-reading-v1"||p?.category?.id!==KEY||!Array.isArray(p.items)||!p.items.length||p.items.length>100)throw Error("Ungültiges Testpaket.");
  const urls=["mubashshirun-stories.json","sahabiyyat-stories.json","salaf-library-v1.json","prophet-stories.json","stories-authentic.json","short-stories-voice.json","deen-lessons.json","deen-curriculum-v1.json"];
  const known=(await Promise.all(urls.map(async path=>{const r=await fetch("/kids/data/"+path,{cache:"no-store"});if(!r.ok)throw Error("Bestandsprüfung nicht verfügbar: "+path);return knownRows(await r.json());}))).flat();
- const ids=new Set(known.map(x=>norm(x.id))),names=new Set(known.flatMap(keysFor)),texts=new Set(known.map(x=>norm(textFor(x))).filter(Boolean));
+ const keys=new Set(known.flatMap(x=>[norm(x.id),...keysFor(x)]).filter(Boolean)),texts=new Set(known.map(x=>norm(textFor(x))).filter(Boolean)),images=new Set();
  const result=[];
  for(const x of p.items){
   const n=norm(x.name),a=norm(x.nameAr),k=norm(x.id),t=String(x.masterStoryText||"").trim(),tn=norm(t),aliases=keysFor(x);
   if(!/^[a-z0-9-]+$/.test(x.id)||!n||!t.startsWith(salute)||!t.endsWith(outro)||t.split(salute).length!==3||!Array.isArray(x.sourceRefs)||!x.sourceRefs.length||x.sourceRefs.some(v=>typeof v!=="string"||!v.trim())||x.audioStatus!=="not-produced"||x.readOnly!==true||x.audio||x.audioUrl||x.audioMaster)throw Error("Text-/Quellen-/Audio-Regel verletzt: "+(x.name||x.id));
   if(x.storyType==="biography"&&t.split(/\s+/).length<850)throw Error("Biografie unter 850 Wörtern: "+x.name);
-  if(ids.has(k)||aliases.some(v=>names.has(v))||texts.has(tn)||[k,n,a,...aliases].some(v=>["abuhurayrah","abuhurayrahaddawsi","abuhuraira","أبوهريرة","ابوهريرة"].includes(v)))throw Error("Duplikat: "+x.name);
-  if(x.sourceLinks!==undefined&&(!Array.isArray(x.sourceLinks)||x.sourceLinks.some(v=>!v||typeof v.label!=="string"||!v.label.trim()||!safeSourceURL(v.url))))throw Error("Ungültiger Quellenlink: "+x.name);
-  if(x.artworkData&&!safeImg(x.artworkData))throw Error("Ungültiges Bild: "+x.name);
-  ids.add(k);aliases.forEach(v=>names.add(v));texts.add(tn);
+  if(keys.has(k)||aliases.some(v=>keys.has(v))||texts.has(tn)||[k,n,a,...aliases].some(v=>["abuhurayrah","abuhurayrahaddawsi","abuhuraira","أبوهريرة","ابوهريرة"].includes(v)))throw Error("Duplikat: "+x.name);
+  if(!Array.isArray(x.sourceLinks)||!x.sourceLinks.length||x.sourceLinks.some(v=>!v||typeof v.label!=="string"||!v.label.trim()||!safeSourceURL(v.url)))throw Error("Ungültiger Quellenlink: "+x.name);
+  if(!safeImg(x.artworkData))throw Error("Fehlendes oder ungültiges Bild: "+x.name);
+  if(images.has(x.artworkData))throw Error("Doppeltes Bild: "+x.name);
+  keys.add(k);aliases.forEach(v=>keys.add(v));texts.add(tn);images.add(x.artworkData);
   result.push(x);
  }
  return sortRows(result);
