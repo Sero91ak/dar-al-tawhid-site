@@ -1,5 +1,10 @@
 > **Status:** verbindlich (verbindliche Regel, abgelegt auf ausdrücklichen Auftrag des Eigentümers)
 
+### Gemeinsames Effektregister · 15.12.2026
+
+**Eine gemeinsame Produktion für Sarah und Serhat: DĀR AL TAWḤĪD | CINEMA.** Das globale Cinema-Effektregister ist die gemeinsame Referenz. Es enthält zwei Einsatzlisten: eine für CINEMA und eine für CINEMA SHORTS. Beide gelten für Sarah und Serhat; keine getrennten Personen-Register. Das zuständige Format und die projektbezogene Ausführung bleiben maßgeblich (Farbwelt, Sprachspur, Untertitel, Safe Areas). Originalnummer, Dateiquelle und Code-/Preset-ID getrennt führen. Ältere Tests, Reserve und nicht bestätigte Quellen nicht als Standards anwenden. KIDS bleibt getrennt.
+
+
 ## Gemeinsame Cinema-Bildsprache · verbindlich ab 15.12.2026
 
 **Geltung:** DĀR AL TAWḤĪD | CINEMA und CINEMA SHORTS, für Sarah und Serhat. Gleiche gestalterische Handschrift in den jeweils nativ gestalteten Formaten. Projektfarbwelten, Sprecherstimmen, formatspezifische Safe Areas und freigegebene Endkarte bleiben getrennt und unverändert. KIDS ist nicht betroffen.
