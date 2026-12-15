@@ -62,10 +62,17 @@ export default {
       headers.set("Cache-Control", "private, no-store, max-age=0");
       headers.set("CDN-Cache-Control", "no-store");
     }
-    return new Response(request.method === "HEAD" ? null : asset.body, {
+    const response = new Response(request.method === "HEAD" ? null : asset.body, {
       status: asset.status,
       statusText: asset.statusText,
       headers
     });
+    // Only the creator Worker mounts the local reader. Drafts never enter assets.
+    if (request.method === "GET" && asset.status === 200 && /^\/kids\/(?:start|index|shell)\.html$/.test(path)) {
+      return new HTMLRewriter().on("body", { element(e) {
+        e.append('<script src="/kids/creator-readonly-sahaba-v1.js" defer></script>', { html: true });
+      } }).transform(response);
+    }
+    return response;
   }
 };
