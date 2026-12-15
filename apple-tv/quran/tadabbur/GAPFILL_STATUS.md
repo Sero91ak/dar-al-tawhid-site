@@ -6,8 +6,8 @@ Letzter Voll-Audit: 24.09.2026
 
 ## Aktueller Live-Nachtrag · 15.12.2026
 
-- Vollständiger Live-Audit aus allen 528 Katalogdateien auf `main`: **4.865 eindeutige Tadabbur-Referenzen**, **1.371 offene Versreferenzen**; Duplikate, ungültige Referenzen und Datei-Zählabweichungen: 0. Der Eintragsindex wurde aus den tatsächlich geladenen Batchdateien abgeleitet; jede Katalogdatei ist genau einmal gelistet.
-- Inhaltliche Live-Bestände umfassen den sūrenübergreifenden Batch 05c (4:30, 4:74, 4:87, 9:24, 9:100) und die Gap-Fill-Dateien 06-281 (4:23, 4:114) sowie 06-282 (2:263); die vorherigen Ergänzungen 4:80 und 5:8 bleiben erhalten. Arabische Originale, deutsche Wiedergaben und Quellenangaben stehen in den jeweiligen Datensätzen.
+- Vollständiger Live-Audit aus allen 529 Katalogdateien auf `main`: **4.871 eindeutige Tadabbur-Referenzen**, **1.365 offene Versreferenzen**; Duplikate, ungültige Referenzen und Datei-Zählabweichungen: 0. Der Eintragsindex wurde aus den tatsächlich geladenen Batchdateien abgeleitet; jede Katalogdatei ist genau einmal gelistet.
+- Inhaltliche Live-Bestände umfassen Batch 05c (4:30, 4:74, 4:87, 9:24, 9:100), 06-281 (4:23, 4:114), 06-282 (2:263), 06-283 (3:104, 8:61, 16:125) und 06-284 (9:36, 9:104, 9:108, 10:64, 18:54, 19:96); 4:80 und 5:8 bleiben erhalten. Arabische Matn, deutsche Wiedergaben und Quellen stehen in den Datensätzen.
 - Der kanonische Katalog wird gemeinsam von Web, iOS, Android und Apple TV verwendet. Das Web/iOS/Android-Player-Skript lädt denselben Katalogpfad; tvOS liest denselben Katalog nativ.
 
 ## Aktueller auditfester Stand
@@ -49,8 +49,8 @@ firstMissingReference: 2:82
 lastMissingReference: 19:98
 letzter fortlaufender Batch: entries-batch-05z-116.json
 letzter fortlaufender Vers: 114:6
-letzter Gap-Fill-Batch: entries-gap-06-283.json
-nächster Gap-Fill-Batch: entries-gap-06-284.json
+letzter Gap-Fill-Batch: entries-gap-06-284.json
+nächster Gap-Fill-Batch: entries-gap-06-285.json
 ```
 
 Seit der Dedupe-Basis `4190` sind damit `675` zusätzliche eindeutige Referenzen registriert.
@@ -770,3 +770,8 @@ Vollständiger Prüflauf über alle 527 im Katalog gelisteten Quellen: 4862 Date
 ## Live-Batch 06-283 — 2026-12-15
 
 Drei sūrenübergreifende offene Versreferenzen wurden anhand authentischer Primärüberlieferungen ergänzt: 3:104 (Ṣaḥīḥ Muslim 49), 8:61 (Ṣaḥīḥ al-Buḫārī 2731–2732) und 16:125 (Ṣaḥīḥ al-Buḫārī 69). Arabischer Matn, deutsche Wiedergabe, Erzähler, Quellen-URL und Abgrenzung zum sabab an-nuzūl stehen im Batch. Die zwölf zuvor zurückgestellten Fälle blieben übersprungen. Neuer Sollstand nach Dateiindex: 4.865 Einträge, 1.371 offene Verse; technische Rückleseprüfung folgt.
+
+
+## Live-Batch 06-284 — 2026-12-15
+
+Sechs geprüfte offene Referenzen aus sechs Sūren wurden ergänzt: 9:36 (Ṣaḥīḥ al-Buḫārī 4662), 9:104 (Ṣaḥīḥ al-Buḫārī 1410 und Muslim 1014a), 9:108 (Ṣaḥīḥ Muslim 1398a), 10:64 (Sunan Ibn Māǧah 3898, ḥasan), 18:54 (Ṣaḥīḥ al-Buḫārī 1127) und 19:96 (Ǧāmiʿ at-Tirmiḏī 3161, ḥasan ṣaḥīḥ). Die direkte Verszuordnung von at-Tirmiḏī 662 für 9:104 blieb wegen einer kritisierten Überliefererkette ungenutzt; der Eintrag verwendet stattdessen den authentischen thematischen Parallelbeleg. Der vorhandene Auditlauf über alle 529 Katalogdateien ergibt 4.871 eindeutige Einträge, 1.365 offene Verse sowie null Duplikate, ungültige Referenzen und Zählabweichungen. Die zwölf zuvor zurückgestellten Fälle blieben ausgespart.
