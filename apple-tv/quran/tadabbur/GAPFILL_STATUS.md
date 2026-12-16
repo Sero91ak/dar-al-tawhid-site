@@ -803,3 +803,9 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 
 - Neuer geprüfter Datensatz in `entries-gap-06-288.json`: Abū Ṭalḥahs eigene Anwendung von 9:41, berichtet von Anas ibn Mālik; als mawqūf Āṯar klassifiziert, nicht als prophetischer Hadith oder Offenbarungsanlass.
 - Nach Katalog- und Gap-Audit: 4.881 eindeutige Einträge, 533 Katalogdateien, 1.355 offene Versreferenzen, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen. Quelle: Ṣaḥīḥ Ibn Ḥibbān 7184 (al-Arnaʾūṭ 16/152; andere Zählung 7192).
+
+
+### Nachtrag 16.12.2026 · al-Kahf 18:110
+
+- `entries-gap-06-289.json`: Ṣaḥīḥ Muslim 2985 (Abū Hurayrah), thematisch auf 18:110 bezogen. Der Hadith qudsī wird ausdrücklich weder als direkte Versauslegung noch als Offenbarungsanlass klassifiziert.
+- Nach vollständigem Katalog- und Gap-Audit: 4.882 eindeutige Einträge, 534 Dateien, 1.354 offene Referenzen, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.

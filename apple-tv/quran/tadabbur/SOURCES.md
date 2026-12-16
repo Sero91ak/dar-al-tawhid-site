@@ -36,3 +36,8 @@ https://www.islamweb.net/ar/library/content/50/2751/
 ## Ergänzung 2026-12-16 · at-Tawbah 9:41
 
 - Ṣaḥīḥ Ibn Ḥibbān, Nr. 7184 (Ausgabe al-Arnaʾūṭ, 16/152; andere Zählung 7192): mawqūf über Anas ibn Mālik von Abū Ṭalḥah. Der Bericht ist ein authentischer Āṯar zum direkten Versbezug; kein Offenbarungsanlass und keine marfūʿ-Zuschreibung. [Quellenprüfung](https://ablibrary.net/book_content/b/18959/152?lang=ar).
+
+
+## Ergänzung 2026-12-16 · al-Kahf 18:110
+
+- Ṣaḥīḥ Muslim, Nr. 2985 (Buch 55, Hadith 58): Abū Hurayrah überliefert den Hadith qudsī über die Ablehnung einer Handlung, in der Allah ein Teilhaber beigesellt wird. Ṣaḥīḥ; thematischer Versbezug zu 18:110, keine direkte Tafsīr-Zuschreibung und kein Offenbarungsanlass. [Primärtext](https://sunnah.com/muslim/55/58).
