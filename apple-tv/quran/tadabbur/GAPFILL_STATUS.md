@@ -797,3 +797,9 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 - 10:87 ergänzt mit einem frühen direkten Tafsīr-Athar von Ibrāhīm an-Naḫaʿī (Tābiʿī), Saʿīd ibn Manṣūr Nr. 1073. Die Kette ist bis Ibrāhīm als ṣaḥīḥ ausgewiesen; sie wird nicht als Prophetenüberlieferung oder authentifizierter Offenbarungshintergrund ausgegeben.
 - Index, Katalogpfade, Gap-Bericht und Status gemeinsam aktualisiert: 4.880 eindeutige Einträge, 532 indexierte Katalogdateien, 1.356 offene Referenzen. 2:244 und 3:20 bleiben für die Recherche zurückgestellt.
 - Änderung basiert auf dem unmittelbar vorher abgerufenen main-Head a0b12ba5d45a3c24c73f2a44383613ad534c05c1. Veröffentlichungsprüfungen und Live-Rücklesen folgen nach dem Commit.
+
+
+### Nachtrag 16.12.2026 · at-Tawbah 9:41
+
+- Neuer geprüfter Datensatz in `entries-gap-06-288.json`: Abū Ṭalḥahs eigene Anwendung von 9:41, berichtet von Anas ibn Mālik; als mawqūf Āṯar klassifiziert, nicht als prophetischer Hadith oder Offenbarungsanlass.
+- Nach Katalog- und Gap-Audit: 4.881 eindeutige Einträge, 533 Katalogdateien, 1.355 offene Versreferenzen, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen. Quelle: Ṣaḥīḥ Ibn Ḥibbān 7184 (al-Arnaʾūṭ 16/152; andere Zählung 7192).
