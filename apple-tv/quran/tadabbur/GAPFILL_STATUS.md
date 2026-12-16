@@ -790,3 +790,10 @@ Der Matn von Ǧāmiʿ at-Tirmiḏī 3036 zitiert nach 4:105 ausdrücklich وَا
 ### Gap-Report-Nachlauf 06-286
 
 Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-references.report.json` mit dem unveränderten Repository-Generator abgeglichen. Der erste Auditlauf bestätigte den vollständigen Katalog, die Eintragszahlen, Gap-Zahlen, Meilensteine, Duplikat- und Referenzprüfungen; nur die vorgeschlagene 200er-Liste des gespeicherten Gap-Berichts war noch um 6:29 veraltet. Der Report enthält nun 6:29 als neue letzte Referenz der nächsten 200 offenen Verse (Commit `cf54a3f15411c0ea821018cf8690ab50dd5b837b`). Endstand: 4.879 Einträge, 531 Dateien, 1.357 offene Verse. Der erneute Audit-/Deploylauf nach dieser Korrektur ist noch zu verifizieren.
+
+
+## Live-Nachtrag · 16.12.2026 · Batch 06-287
+
+- 10:87 ergänzt mit einem frühen direkten Tafsīr-Athar von Ibrāhīm an-Naḫaʿī (Tābiʿī), Saʿīd ibn Manṣūr Nr. 1073. Die Kette ist bis Ibrāhīm als ṣaḥīḥ ausgewiesen; sie wird nicht als Prophetenüberlieferung oder authentifizierter Offenbarungshintergrund ausgegeben.
+- Index, Katalogpfade, Gap-Bericht und Status gemeinsam aktualisiert: 4.880 eindeutige Einträge, 532 indexierte Katalogdateien, 1.356 offene Referenzen. 2:244 und 3:20 bleiben für die Recherche zurückgestellt.
+- Änderung basiert auf dem unmittelbar vorher abgerufenen main-Head a0b12ba5d45a3c24c73f2a44383613ad534c05c1. Veröffentlichungsprüfungen und Live-Rücklesen folgen nach dem Commit.
