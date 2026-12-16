@@ -4,11 +4,11 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Live-Nachtrag · 15.12.2026
+## Aktueller Live-Nachtrag · 16.12.2026
 
-- Vollständiger Live-Audit aus allen 531 Katalogdateien auf `main`: **4.878 eindeutige Tadabbur-Referenzen**, **1.358 offene Versreferenzen**; Duplikate, ungültige Referenzen und Datei-Zählabweichungen: 0. Der Eintragsindex wurde aus den tatsächlich geladenen Batchdateien abgeleitet; jede Katalogdatei ist genau einmal gelistet.
-- Inhaltliche Live-Bestände umfassen Batch 05c (4:30, 4:74, 4:87, 9:24, 9:100), 06-281 (4:23, 4:114), 06-282 (2:263), 06-283 (3:104, 8:61, 16:125) und 06-284 (9:36, 9:104, 9:108, 10:64, 18:54, 19:96) sowie 06-285 (3:151, 3:157) und 06-286 (4:105, 4:107, 4:111, 4:113, 4:116); 4:80 und 5:8 bleiben erhalten. Arabische Matn, deutsche Wiedergaben und Quellen stehen in den Datensätzen.
-- Der kanonische Katalog wird gemeinsam von Web, iOS, Android und Apple TV verwendet. Der vollständige strenge Prüfer, die Gap-Neuberechnung, der Meilensteinprüfer und die gespeicherte Report-Aktualitätsprüfung bestanden für Commit `7767adfb29d867548b6b17ced9bb1a8c29356b8`. Das Web/iOS/Android-Player-Skript lädt denselben Katalogpfad; tvOS liest denselben Katalog nativ.
+- Dynamisch von `main` gelesen: `catalog.json` meldet **4.880** Einträge; `entries-index.json` listet **532** Katalogdateien und 4.880 Einträge; `missing-references.report.json` meldet **1.356** offene Referenzen, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen. Der Fehlstellenbericht und Index führen `entries-gap-06-287.json` mit einem Eintrag für **10:87**.
+- 10:87: Ibrāhīm an-Naḫaʿī, Tābiʿī; Sunan Saʿīd ibn Manṣūr 1073. Die Quellenbewertung lautet nur `isnād ṣaḥīḥ bis Ibrāhīm`; der Bericht zur Vorgeschichte ist mursal/maqṭūʿ und wird nicht als verbundene Prophetenüberlieferung ausgegeben. Aṭ-Ṭabarī, Jāmiʿ al-bayān 12/257 führt parallele Wege an.
+- Die bereits indexierten Gap-Fills 06-284 bis 06-286 bleiben erhalten. 2:244 und 3:20 sind weiterhin zurückgestellt. Der gemeinsame Katalogpfad bleibt die Inhaltsquelle für Web, iOS/iPadOS, Android/PWA und Apple TV; dieser Statusnachtrag belegt keine separate Geräte-Laufzeitabnahme.
 
 ## Aktueller auditfester Stand
 
@@ -32,15 +32,15 @@ duplicate-review-archive.json
 
 archiviert. Die jeweils erste registrierte Referenz bleibt kanonisch.
 
-Nach Dedupe-Reparatur und den im Live-Katalog gelisteten Gap-Fill-Batches gilt nach erneutem Voll-Audit:
+Aktueller Live-Stand aus dem zentralen Katalog, Index und Gap-Bericht:
 
 ```text
 Qurʾān-Gesamtverse: 6236
-catalog entriesCount: 4878
-index totalVerifiedEntries: 4878
-loaded entries across 531 catalog files: 4878
-uniqueVerifiedReferences: 4878
-missingCount: 1358
+catalog entriesCount: 4880
+index totalVerifiedEntries: 4880
+loaded entries across 532 catalog files: 4880
+uniqueVerifiedReferences: 4880
+missingCount: 1356
 duplicateCount: 0
 invalidCount: 0
 per-file count mismatches: 0
@@ -49,11 +49,11 @@ firstMissingReference: 2:82
 lastMissingReference: 19:98
 letzter fortlaufender Batch: entries-batch-05z-116.json
 letzter fortlaufender Vers: 114:6
-letzter Gap-Fill-Batch: entries-gap-06-286.json
-nächster Gap-Fill-Batch: entries-gap-06-287.json
+letzter Gap-Fill-Batch: entries-gap-06-287.json
+nächster Gap-Fill-Batch: entries-gap-06-288.json
 ```
 
-Seit der Dedupe-Basis `4190` sind damit `688` zusätzliche eindeutige Referenzen registriert.
+Seit der Dedupe-Basis `4190` sind damit `690` zusätzliche eindeutige Referenzen registriert. Die Zähler stammen aus dem aktuellen Live-Katalog, Index und Report; der ursprüngliche Voll-Audit bleibt als historischer Prüfschritt dokumentiert.
 
 ## Warum kein `entries-batch-05z-117.json`?
 
