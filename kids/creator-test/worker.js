@@ -70,7 +70,7 @@ export default {
     // Only the creator Worker mounts the local reader. Drafts never enter assets.
     if (request.method === "GET" && asset.status === 200 && /^\/kids\/(?:start|index|shell)\.html$/.test(path)) {
       return new HTMLRewriter().on("body", { element(e) {
-        e.append('<script src="/kids/creator-readonly-sahaba-v1.js?release=017-library" defer></script>', { html: true });
+        e.append('<script src="/kids/creator-readonly-sahaba-v1.js?release=025-library" defer></script><script src="/kids/creator-readonly-sahaba-v1.js?release=025-library&amp;collection=sahabiyyat" data-kids-collection="sahabiyyat-additional" defer></script>', { html: true });
       } }).transform(response);
     }
     return response;

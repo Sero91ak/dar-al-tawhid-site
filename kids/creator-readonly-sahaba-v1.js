@@ -2,9 +2,12 @@
 (() => {
 "use strict";
 if(location.hostname!=="dar-al-tawhid-kids-creator.sero91ak.workers.dev")return;
-if(window.__kidsCreatorReadOnlyV1)return;window.__kidsCreatorReadOnlyV1=true;
-const $=s=>document.querySelector(s), id="kidsCreatorReadOnly";
-const DB="kids-creator-private-reading-v1", STORE="packages", KEY="sahaba-additional";
+const female=document.currentScript?.dataset.kidsCollection==="sahabiyyat-additional";
+const KEY=female?"sahabiyyat-additional":"sahaba-additional",expected=female?6:19;
+const prefix=female?"creatorSahabiyyat":"creatorSahaba",guard=female?"__kidsCreatorReadOnlyWomenV1":"__kidsCreatorReadOnlyV1";
+if(window[guard])return;window[guard]=true;
+const $=s=>document.querySelector(s), id=prefix+"Access";
+const DB="kids-creator-private-reading-v1", STORE="packages";
 let records=[],entry,button,page,body,heading,sub,back,holder,detail,detailScroll,detailBack,prior=null,current=null,returnScroll=0,localRevision=0;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const norm=s=>String(s||"").normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z\p{Script=Arabic}0-9]/gu,"");
@@ -48,27 +51,28 @@ function repairStoriesNavigation(doc,win,event){
 async function fetchPinCollection(pin,fetcher){
  if(typeof pin!=="string"||!/^\d{4}$/.test(pin))return {ok:false,error:"pin"};
  try{
-  const r=await fetcher("https://djyfkttjbdraynuxrzno.supabase.co/functions/v1/kids-creator-reading-pin-v1",{
+  const endpoint=KEY==="sahabiyyat-additional"?"kids-creator-sahabiyyat-pin-v1":"kids-creator-reading-pin-v1";
+  const r=await fetcher("https://djyfkttjbdraynuxrzno.supabase.co/functions/v1/"+endpoint,{
     method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({pin}),cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"
   });
   if(r.status===403||r.status===401)return {ok:false,error:"pin"};
   if(!r.ok)return {ok:false,error:"server"};
-  const pkg=await r.json();if(pkg?.schema!=="kids-creator-private-reading-v1"||pkg?.category?.id!==KEY||!Array.isArray(pkg.items)||pkg.items.length!==19)return {ok:false,error:"incomplete"};
+  const pkg=await r.json();if(pkg?.schema!=="kids-creator-private-reading-v1"||pkg?.category?.id!==KEY||!Array.isArray(pkg.items)||pkg.items.length!==(KEY==="sahabiyyat-additional"?6:19))return {ok:false,error:"incomplete"};
   return {ok:true,pkg};
  }catch{return {ok:false,error:"network"};}
 }
 function database(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE);};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 async function storage(op,value){const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,op==="get"?"readonly":"readwrite");const store=tx.objectStore(STORE),request=op==="get"?store.get(KEY):op==="put"?store.put(value,KEY):store.delete(KEY);let result;request.onsuccess=()=>{result=request.result};tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error("Speicherung abgebrochen."));});}finally{db.close();}}
-function closeDetail(){if(!detail?.classList.contains("open"))return;detail.classList.remove("open");detail.setAttribute("aria-hidden","true");detailScroll.replaceChildren();page.removeAttribute("inert");page.setAttribute("aria-hidden","false");document.documentElement.classList.remove("ms-modal-open");const previous=current;current=null;body.scrollTop=returnScroll;Array.from(body.querySelectorAll("[data-creator-sahaba-id]")).find(b=>b.dataset.creatorSahabaId===previous?.id)?.focus();}
+function closeDetail(){if(!detail?.classList.contains("open"))return;detail.classList.remove("open");detail.setAttribute("aria-hidden","true");detailScroll.replaceChildren();page.removeAttribute("inert");page.setAttribute("aria-hidden","false");document.documentElement.classList.remove("ms-modal-open");const previous=current;current=null;body.scrollTop=returnScroll;Array.from(body.querySelectorAll(female?"[data-creator-sahabiyyat-id]":"[data-creator-sahaba-id]")).find(b=>b.dataset[female?"creatorSahabiyyatId":"creatorSahabaId"]===previous?.id)?.focus();}
 function close(){closeDetail();page.classList.remove("open");page.setAttribute("aria-hidden","true");if(prior){if(prior.inert===false)$(".app")?.removeAttribute("inert");if(prior.aria===null)$(".app")?.removeAttribute("aria-hidden");else $(".app")?.setAttribute("aria-hidden",prior.aria);prior=null;}document.documentElement.classList.remove("ms-library-open");entry?.focus();}
 function fitCharacter(img){img.style.setProperty("object-fit","contain","important");img.style.setProperty("object-position","center","important");img.style.setProperty("padding","8px","important");img.style.setProperty("box-sizing","border-box","important");}
 function showList(restore=false){
- current=null;heading.textContent="Weitere Gefährten";sub.textContent=records.length+" Geschichten · nur Lesen";body.replaceChildren();
+ current=null;heading.textContent=female?"Weitere Ṣaḥābiyyāt":"Weitere Gefährten";sub.textContent=records.length+" Geschichten · nur Lesen";body.replaceChildren();
  let list=null,lastEra=null;
  for(const r of records){
-  const era=r.eraLabel||"Historische Einordnung in Prüfung";
+  const era=r.eraLabel||(female?"Ausgewählte authentisch belegte Erlebnisse":"Historische Einordnung in Prüfung");
   if(era!==lastEra){body.append(el("h3","ms-row-kicker",era));list=el("div","ms-list");body.append(list);lastEra=era;}
-  const b=el("button","ms-story-row");b.type="button";b.dataset.creatorSahabaId=r.id;
+  const b=el("button","ms-story-row");b.type="button";b.dataset[female?"creatorSahabiyyatId":"creatorSahabaId"]=r.id;
   const art=el("span","ms-row-visual");art.setAttribute("aria-hidden","true");
   const img=el("img");img.src=r.artworkData;img.alt="";img.loading="lazy";img.decoding="async";fitCharacter(img);art.append(img);
   const copy=el("span","ms-row-copy"),arabic=el("span","ms-row-ar",[r.nameAr,r.honorific].filter(Boolean).join(" "));arabic.dir="rtl";
@@ -83,7 +87,7 @@ function showStory(r){
  const hero=el("header","ms-detail-hero"),img=el("img","ms-detail-image");img.src=r.artworkData;img.alt="Historische Lernillustration, kein belegtes Porträt";fitCharacter(img);hero.append(img,el("span","ms-detail-shade"));
  const copy=el("div","ms-detail-copy"),ar=el("div","ms-ar",[r.nameAr,r.honorific].filter(Boolean).join(" "));ar.dir="rtl";
  const meta=el("div","ms-meta");meta.append(el("span","","Lesezeit ca. "+Math.max(1,Math.ceil(r.masterStoryText.split(/\s+/).length/120))+" Min."),el("span","","Noch nicht vertont"));
- copy.append(el("div","ms-detail-kicker","ṢAḤĀBĪ · AUSGEWÄHLTE ERLEBNISSE"),el("h2","",r.name),ar,el("p","",r.summary||r.title),meta);hero.append(copy);
+ copy.append(el("div","ms-detail-kicker",female?"ṢAḤĀBIYYAH · AUSGEWÄHLTE ERLEBNISSE":"ṢAḤĀBĪ · AUSGEWÄHLTE ERLEBNISSE"),el("h2","",r.name),ar,el("p","",r.summary||r.title),meta);hero.append(copy);
  const content=el("div","ms-body");content.append(el("div","ms-visual-disclaimer",r.visualDisclaimer||"Historische Illustration, kein belegtes Porträt."));
  const modes=el("div","ms-detail-modes"),read=el("button","active","Lesen");read.type="button";read.setAttribute("aria-pressed","true");read.addEventListener("click",()=>article.scrollIntoView({block:"start"}));modes.append(read);content.append(modes);
  const grid=el("div","ms-profile-grid");
@@ -104,7 +108,7 @@ function open(){
 }
 function attachAfter(anchor,node){if(!anchor||!node||anchor.nextElementSibling===node)return false;anchor.insertAdjacentElement("afterend",node);return true;}
 function mount(){
- const anchor=$("#syEntry")||$("#msEntry");if(!anchor)return;
+ const anchor=female?$("#creatorSahabaAccess"):($("#syEntry")||$("#msEntry"));if(!anchor)return;
  if(entry){attachAfter(anchor,entry);attachAfter(entry,holder);if(page&&!page.isConnected)document.body.append(page);if(detail&&!detail.isConnected)document.body.append(detail);return;}
  holder=el("div");holder.id=id;
  const form=el("form");form.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0";
@@ -112,22 +116,22 @@ function mount(){
  const pinInput=el("input");pinInput.id=id+"Pin";pinInput.type="password";pinInput.inputMode="numeric";pinInput.autocomplete="off";pinInput.maxLength=4;pinInput.minLength=4;pinInput.pattern="[0-9]{4}";pinInput.required=true;pinInput.placeholder="PIN";pinInput.setAttribute("aria-label","Test-PIN");pinInput.style.cssText="min-height:44px;width:92px;max-width:100%;border:1px solid currentColor;border-radius:12px;padding:8px;font-size:16px;background:transparent;color:inherit";
  button=el("button","ms-back","Öffnen");button.type="submit";button.style.cssText="width:auto;height:auto;min-height:44px;padding:8px 14px";form.append(label,pinInput,button);
  const status=el("p","ms-visual-disclaimer","Test-PIN eingeben · kein Elternkonto erforderlich.");status.setAttribute("aria-live","polite");
- entry=el("button","ms-entry");entry.id="creatorSahabaEntry";entry.type="button";
- const art=el("span","ms-entry-bg"),img=el("img");img.alt="";img.src="/kids/assets/stories-home/sahaba-v1133.webp?v=1136";art.append(img);
- const copy=el("span","ms-entry-copy");copy.append(el("span","ms-entry-kicker","KIDS TEST · LESEN"),el("strong","","Weitere Gefährten des Propheten ﷺ"));const count=el("span","","19 Geschichten · Testzugang");copy.append(count);entry.append(art,copy);entry.addEventListener("click",()=>{if(records.length)open();else{holder.hidden=false;pinInput.focus();}});
+ entry=el("button",female?"ms-entry sy-entry":"ms-entry");entry.id=prefix+"Entry";entry.type="button";
+ const art=el("span","ms-entry-bg"),img=el("img");img.alt="";img.src=female?"/kids/assets/stories-home/sahabiyyat-v1133.webp?v=1136":"/kids/assets/stories-home/sahaba-v1133.webp?v=1136";art.append(img);
+ const copy=el("span","ms-entry-copy");copy.append(el("span","ms-entry-kicker","KIDS TEST · LESEN"),el("strong","",female?"Weitere Ṣaḥābiyyāt":"Weitere Gefährten des Propheten ﷺ"));const count=el("span","",expected+" Geschichten · Testzugang");copy.append(count);entry.append(art,copy);entry.addEventListener("click",()=>{if(records.length)open();else{holder.hidden=false;pinInput.focus();}});
  holder.hidden=true;holder.append(form,status);attachAfter(anchor,entry);attachAfter(entry,holder);
- page=el("section","ms-library-page");page.id="creatorSahabaLibraryPage";page.setAttribute("aria-hidden","true");page.setAttribute("role","dialog");page.setAttribute("aria-modal","true");page.style.zIndex="125";
- const nav=el("div","ms-library-nav");back=el("button","ms-back","‹");back.id="creatorSahabaBack";back.type="button";back.addEventListener("click",close);const copy2=el("div");heading=el("strong");sub=el("span");copy2.append(heading,sub);nav.append(back,copy2);body=el("div","ms-library-scroll");body.style.flex="1";body.style.minHeight="0";page.append(nav,body);document.body.append(page);
- detail=el("div","ms-modal");detail.id="creatorSahabaModal";detail.setAttribute("aria-hidden","true");const sheet=el("div","ms-sheet");sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");detailBack=el("button","ms-close","‹");detailBack.id="creatorSahabaClose";detailBack.type="button";detailBack.setAttribute("aria-label","Zurück zur Sammlung");detailBack.addEventListener("click",closeDetail);detailScroll=el("div","ms-scroll");sheet.append(detailBack,detailScroll);detail.append(sheet);document.body.append(detail);
+ page=el("section",female?"ms-library-page sy-library-page":"ms-library-page");page.id=prefix+"LibraryPage";page.setAttribute("aria-hidden","true");page.setAttribute("role","dialog");page.setAttribute("aria-modal","true");page.style.zIndex="125";
+ const nav=el("div","ms-library-nav");back=el("button","ms-back","‹");back.id=prefix+"Back";back.type="button";back.addEventListener("click",close);const copy2=el("div");heading=el("strong");sub=el("span");copy2.append(heading,sub);nav.append(back,copy2);body=el("div","ms-library-scroll");body.style.flex="1";body.style.minHeight="0";page.append(nav,body);document.body.append(page);
+ detail=el("div","ms-modal");detail.id=prefix+"Modal";detail.setAttribute("aria-hidden","true");const sheet=el("div","ms-sheet");sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");detailBack=el("button","ms-close","‹");detailBack.id=prefix+"Close";detailBack.type="button";detailBack.setAttribute("aria-label","Zurück zur Sammlung");detailBack.addEventListener("click",closeDetail);detailScroll=el("div","ms-scroll");sheet.append(detailBack,detailScroll);detail.append(sheet);document.body.append(detail);
  page.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();close();}});detail.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();closeDetail();}});
- function apply(next){records=next;count.textContent=records.length?records.length+" Geschichten · nur Lesen":"19 Geschichten · Testzugang";}
+ function apply(next){records=next;count.textContent=records.length?records.length+" Geschichten · nur Lesen":expected+" Geschichten · Testzugang";}
  function conceal(){if(page.classList.contains("open"))close();body.replaceChildren();heading.textContent="";sub.textContent="";current=null;apply([]);}
  const PIN_KEY="dar-kids-creator-preview-pin-017";
  let remembered="";
  try{remembered=sessionStorage.getItem(PIN_KEY)||"";}catch{}
  function remember(pin){remembered=pin;try{if(pin)sessionStorage.setItem(PIN_KEY,pin);else sessionStorage.removeItem(PIN_KEY);}catch{}}
  function showForm(show){form.hidden=!show;form.style.display=show?"flex":"none";}
- async function refresh(pin){
+ async function refresh(pin,manual=false){
   const rev=++localRevision;conceal();holder.hidden=false;showForm(true);button.disabled=true;pinInput.disabled=true;status.textContent="Testgeschichten werden geladen …";
   try{
    const result=await fetchPinCollection(pin,fetch);if(rev!==localRevision)return;
@@ -138,19 +142,25 @@ function mount(){
    }
    const next=await validate(result.pkg);
    if(rev!==localRevision)return;
-   if(next.length!==19)throw Error("Sammlung unvollständig.");
-   remember(pin);apply(next);showForm(false);holder.hidden=true;status.textContent="19 Geschichten · noch nicht vertont.";
+   if(next.length!==expected)throw Error("Sammlung unvollständig.");
+   remember(pin);apply(next);showForm(false);holder.hidden=true;status.textContent=expected+" Geschichten · noch nicht vertont.";
+   if(manual){window.dispatchEvent(new CustomEvent("dar-kids-creator-pin-ready",{detail:{collection:KEY}}));open();}
   }catch(e){if(rev===localRevision){conceal();status.textContent="Testgeschichten nicht geladen: "+e.message;}}
   finally{if(rev===localRevision){button.disabled=false;pinInput.disabled=false;pinInput.value="";}}
  }
- form.addEventListener("submit",e=>{e.preventDefault();refresh(pinInput.value.trim());});
+ form.addEventListener("submit",e=>{e.preventDefault();refresh(pinInput.value.trim(),true);});
+ window.addEventListener("dar-kids-creator-pin-ready",e=>{
+  if(e.detail?.collection===KEY||records.length)return;
+  let pin="";try{pin=sessionStorage.getItem(PIN_KEY)||"";}catch{}
+  if(/^\d{4}$/.test(pin))refresh(pin);
+ });
  window.addEventListener("pagehide",()=>{++localRevision;conceal();});
  window.addEventListener("pageshow",e=>{if(e.persisted){if(/^\d{4}$/.test(remembered))refresh(remembered);else{showForm(true);button.disabled=false;pinInput.disabled=false;status.textContent="Test-PIN eingeben · kein Elternkonto erforderlich.";}}});
- window.DARKidsCreatorSahaba={id:"sahaba-additional",openLibrary:()=>entry.click(),open:(id)=>{const item=records.find(r=>r.id===id);if(!item)return false;open();if(!page.classList.contains("open"))return false;showStory(item);return true;}};
+ window[female?"DARKidsCreatorSahabiyyat":"DARKidsCreatorSahaba"]={id:KEY,openLibrary:()=>entry.click(),open:(id)=>{const item=records.find(r=>r.id===id);if(!item)return false;open();if(!page.classList.contains("open"))return false;showStory(item);return true;}};
  if(/^\d{4}$/.test(remembered))refresh(remembered);
 }
 
-document.addEventListener("click",event=>repairStoriesNavigation(document,window,event));
+if(!female)document.addEventListener("click",event=>repairStoriesNavigation(document,window,event));
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
 new MutationObserver(mount).observe(document.documentElement,{childList:true,subtree:true});
 })();

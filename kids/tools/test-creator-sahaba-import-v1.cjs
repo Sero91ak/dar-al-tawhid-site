@@ -68,5 +68,10 @@ assert.equal((await fetchPinCollection("1234",api)).ok,true);assert.equal(apiCal
 assert.equal((await fetchPinCollection("1234",async()=>({status:403,ok:false}))).error,"pin");
 assert.equal((await fetchPinCollection("1234",async()=>({status:200,ok:true,json:async()=>pkg([item])}))).error,"incomplete");
 assert.equal((await fetchPinCollection("1234",async()=>{throw Error("offline")})).error,"network");
-console.log("KIDS Creator Sahaba PIN, presentation and source URL guards PASS.");
+const women=new Function("KEY","fetch",pure+"\nreturn {fetchPinCollection,validate};")("sahabiyyat-additional",fetch);
+const womenPkg={schema:"kids-creator-private-reading-v1",category:{id:"sahabiyyat-additional"},items:Array.from({length:6},(_,i)=>({...item,id:"mock-w-"+i}))};
+assert.equal((await women.fetchPinCollection("1234",async(url,opts)=>{assert.match(url,/kids-creator-sahabiyyat-pin-v1$/);assert.equal(JSON.parse(opts.body).pin,"1234");return {status:200,ok:true,json:async()=>womenPkg};})).ok,true);
+assert.equal((await women.fetchPinCollection("1234",async()=>({status:200,ok:true,json:async()=>({...womenPkg,items:womenPkg.items.slice(1)})}))).error,"incomplete");
+assert.equal((await women.fetchPinCollection("1234",async()=>({status:200,ok:true,json:async()=>({...womenPkg,category:{id:"sahaba-additional"}})}))).error,"incomplete");
+console.log("KIDS Creator Sahaba and Sahabiyyat PIN, presentation and source URL guards PASS.");
 })().catch(e=>{console.error(e);process.exitCode=1;});
