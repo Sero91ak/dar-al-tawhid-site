@@ -48,11 +48,6 @@ body.desktop-overhaul-v18 #darV8TopWelcome #darV8WelcomeSummary{
 #darV8TopWelcome #darV8WelcomeSummary strong{color:#f9efdc!important;font-weight:580}
 #darFamilyApps{display:block;position:relative;min-width:0;margin:26px 8% 24px 0;color:#fffbf0;text-decoration:none;isolation:isolate}
 [dir=rtl] #darFamilyApps{margin:26px 0 24px 8%}
-#darFamilyApps:before,#darFamilyApps:after{
- content:"";position:absolute;top:40%;left:50%;width:67%;aspect-ratio:1;border:1px solid #fbd39132;z-index:-1;
- transform:translate(-50%,-50%) rotate(45deg);pointer-events:none
-}
-#darFamilyApps:after{transform:translate(-50%,-50%)}
 .dar-stage-art{display:block;position:relative;aspect-ratio:1.72;direction:ltr}
 #darFamilyApps .dar-stage-art img,#darFamilyApps .dar-stage-kids{display:block;position:absolute;box-sizing:border-box;height:auto;max-width:none}
 #darFamilyApps .dar-stage-tv,#darFamilyApps .dar-stage-ios,#darFamilyApps .dar-stage-kids{
@@ -73,7 +68,7 @@ body.desktop-overhaul-v18 #darV8TopWelcome #darV8WelcomeSummary{
  #darV8TopWelcome #darFamilyApps{display:flex;gap:5%;align-items:center;border-top:1px solid #ebcc942e;margin:0;padding:18px 20px;background:#0002}
  #darFamilyApps .dar-stage-art{width:34%;flex:none}
  #darFamilyApps .dar-stage-ios,#darFamilyApps .dar-stage-kids,#darFamilyApps .dar-stage-tv{border-width:1px}
- #darFamilyApps:before,#darFamilyApps:after,.dar-stage-caption small{display:none}
+ .dar-stage-caption small{display:none}
  .dar-stage-caption{margin-top:0;flex:1}
  .dar-stage-caption strong{font-size:17px}
 }
