@@ -37,8 +37,8 @@ em{color:var(--gold)}
 .text,footer a,header a{display:inline-flex;align-items:center}
 .text{border-bottom:1px solid var(--line)}
 .gallery{position:relative;min-width:0;isolation:isolate}
-.gallery:before,.gallery:after{content:"";position:absolute;top:44%;left:50%;width:min(57%,380px);aspect-ratio:1;border:1px solid #ffe4b329;box-shadow:0 0 0 5px #fff0cf02,0 0 0 6px #ffe4b310;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
-.gallery:after{transform:translate(-50%,-50%) rotate(45deg)}
+
+
 .screens{display:grid;place-items:center;perspective:1500px;touch-action:pan-y pinch-zoom}
 .screen{width:100%;display:grid;place-items:center;cursor:zoom-in}
 .device{display:block;position:relative;box-shadow:0 30px 38px -14px #000b,0 0 0 1px #e6d4ad99;overflow:hidden}
@@ -76,7 +76,7 @@ html:has(dialog[open]){overflow:hidden}
  .mark{font-size:.68rem}
  .intro{line-height:1.55;margin-bottom:0}
  .actions{margin-top:18px;gap:12px}
- .gallery:before,.gallery:after{width:min(60%,300px)}
+
  .brand{font-size:.89rem;letter-spacing:.02em;gap:6px}
  .brand img{width:32px;height:32px}
  header .wrap,footer{font-size:.75rem;flex-wrap:wrap;gap:3px;padding-block:9px}
