@@ -17,7 +17,7 @@ small{font-weight:650;font-size:.74rem;letter-spacing:.16em;text-transform:upper
 .hero small,em{color:var(--light)}
 h1,h2{font:400 clamp(2.4rem,5.1vw,4.75rem)/1.08 var(--book);margin:18px 0;letter-spacing:-.035em;text-wrap:balance}
 h2{font-size:clamp(1.95rem,3.8vw,3.3rem)}
-p{max-width:52ch;color:var(--muted)}
+p{max-width:32rem;color:var(--muted)}
 .hero p{color:#e2ece4;font-size:1.08rem}
 .jump{justify-content:start;margin-top:24px}
 .jump a{padding:10px 18px;border:1px solid var(--light);border-radius:30px;font-weight:600;font-size:.92rem}
@@ -31,7 +31,7 @@ p{max-width:52ch;color:var(--muted)}
 .picker,article,.help{border-bottom:1px solid var(--line)}
 .picker,.help{padding:24px 0}
 label{font:1.45rem var(--book)}
-select{font:inherit;color:inherit;background:var(--paper);padding:10px 15px;min-height:46px;border:1px solid var(--gold);border-radius:10px;max-width:100%}
+select{font:1rem Arial,sans-serif;color:inherit;background:var(--paper);padding:10px 15px;min-height:46px;border:1px solid var(--gold);border-radius:10px;max-width:100%}
 .links{display:grid;gap:9px}
 .links a{background:var(--deep);color:white;padding:13px 18px;border-radius:12px;font-weight:600}
 .links a:hover{background:#275846}
