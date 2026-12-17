@@ -1,0 +1,126 @@
+/* Public browser shell. Keep app themes, readers and native entry points independent. */
+body.desktop-overhaul-v18 {
+ --dar-book:Georgia,"Times New Roman",serif;
+ --dar-hair:color-mix(in srgb,var(--v8-gold) 34%,var(--v8-line));
+ --dar-ease:cubic-bezier(.22,.72,.24,1);
+}
+#darV8Sidebar .dar-v8-side-links{gap:3px}
+#darV8Sidebar .dar-v8-side-link,#darV8Sidebar .dar-app-nav{
+ min-height:clamp(44px,5.7vh,56px);padding:6px 13px;gap:14px;border-radius:12px;
+ font-size:15px;font-weight:550;box-sizing:border-box
+}
+#darV8Sidebar .dar-v8-navcaption{margin-block:14px 10px;letter-spacing:.18em}
+#darV8Sidebar .dar-rule{display:block;height:1px;background:var(--dar-hair);margin:7px 12px}
+#darV8Sidebar .dar-v8-side-link[aria-current]{
+ background:color-mix(in srgb,var(--v8-ink) 9%,var(--v8-paper));box-shadow:inset 3px 0 var(--v8-gold);font-weight:740
+}
+#darV8Sidebar .dar-v8-side-footer{margin-top:16px}
+#darV8Sidebar .dar-app-nav,#darV8MoreSheet .dar-app-nav{
+ display:flex;align-items:center;text-decoration:none;color:var(--v8-ink);border:1px solid var(--dar-hair);gap:10px
+}
+#darV8Sidebar .dar-app-nav{margin-top:6px}
+.dar-app-nav span{margin-inline-start:auto;color:var(--v8-gold)}
+#darV8MobileDock [aria-current]{box-shadow:inset 0 -2px var(--v8-gold)}
+#darV8Workspace .dar-v8-topbar{border-color:var(--dar-hair)}
+#darV8Workspace .dar-v8-top-search{min-height:44px;background:var(--v8-paper)}
+#darV8Workspace .dar-v8-brand-name{font-family:var(--dar-book);letter-spacing:.065em}
+body.desktop-overhaul-v18 #darV8TopWelcome{
+ background:radial-gradient(ellipse at 92% 20%,#74533070,transparent 58%),linear-gradient(120deg,#0d2928,#10262d 63%,#091920);
+ border:1px solid #97754566;padding:0;overflow:hidden;position:relative;
+ box-shadow:0 12px 30px #132f2410
+}
+body.desktop-overhaul-v18 #darV8TopWelcome .v8-welcome-body{
+ display:grid;grid-template-columns:1.28fr 1fr;gap:0;align-items:center
+}
+body.desktop-overhaul-v18 #darV8TopWelcome .v8-copy{min-width:0;padding:clamp(22px,3.8cqw,56px);box-sizing:border-box;text-align:start}
+body.desktop-overhaul-v18 #darV8TopWelcome .v8-copy h1{
+ font:400 clamp(26px,3.6cqw,54px)/1.13 var(--dar-book)!important;
+ color:#fff9e9!important;text-wrap:balance;letter-spacing:-.025em;margin:0 0 20px;overflow-wrap:anywhere
+}
+body.desktop-overhaul-v18 #darV8TopWelcome .v8-copy h1 span:last-child{color:#edce95!important;white-space:normal}
+body.desktop-overhaul-v18 #darV8TopWelcome #darV8WelcomeTitle{
+ color:#fdf8e8!important;font:400 clamp(17px,1.8cqw,23px)/1.4 var(--dar-book)!important;letter-spacing:0;margin:0 0 8px
+}
+#darV8TopWelcome #darV8WelcomeTitle strong{color:inherit!important}
+body.desktop-overhaul-v18 #darV8TopWelcome #darV8WelcomeSummary{
+ color:#d5e0dc!important;font:400 clamp(14px,1.41cqw,17px)/1.62 system-ui,sans-serif!important;margin:0;max-width:36rem
+}
+#darV8TopWelcome #darV8WelcomeSummary strong{color:#f9efdc!important;font-weight:580}
+#darFamilyApps{display:block;position:relative;min-width:0;margin:26px 8% 24px 0;color:#fffbf0;text-decoration:none;isolation:isolate}
+[dir=rtl] #darFamilyApps{margin:26px 0 24px 8%}
+#darFamilyApps:before,#darFamilyApps:after{
+ content:"";position:absolute;top:40%;left:50%;width:67%;aspect-ratio:1;border:1px solid #fbd39132;z-index:-1;
+ transform:translate(-50%,-50%) rotate(45deg);pointer-events:none
+}
+#darFamilyApps:after{transform:translate(-50%,-50%)}
+.dar-stage-art{display:block;position:relative;aspect-ratio:1.72;direction:ltr}
+#darFamilyApps .dar-stage-art img,#darFamilyApps .dar-stage-kids{display:block;position:absolute;box-sizing:border-box;height:auto;max-width:none}
+#darFamilyApps .dar-stage-tv,#darFamilyApps .dar-stage-ios,#darFamilyApps .dar-stage-kids{
+ border:3px solid #101010;box-shadow:0 0 0 1px #b19d79,0 16px 25px #0007
+}
+#darFamilyApps .dar-stage-tv{width:85%;top:3%;left:7.5%;border-radius:5px}
+#darFamilyApps .dar-stage-ios,#darFamilyApps .dar-stage-kids{width:21%;bottom:0;border-radius:15% / 7%;overflow:hidden}
+#darFamilyApps .dar-stage-ios{left:1%}
+#darFamilyApps .dar-stage-kids{right:1%;aspect-ratio: .46}
+#darFamilyApps .dar-stage-kids img{width:136%;top:-36%;left:-18%}
+.dar-stage-caption{display:flex;position:relative;justify-content:space-between;align-items:center;gap:8px;margin-top:18px}
+.dar-stage-caption strong{display:block;font:400 clamp(18px,2.1cqw,27px)/1.3 var(--dar-book);color:#fff8e9}
+.dar-stage-caption small{color:#e9c88d;font:600 clamp(10px,1cqw,13px)/1.5 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.dar-stage-caption i{display:grid;place-items:center;min-width:44px;height:44px;font:22px system-ui;border-radius:50%;background:#efd099;color:#14282a}
+@container(max-width:720px){
+ body.desktop-overhaul-v18 #darV8TopWelcome .v8-welcome-body{grid-template-columns:1fr}
+ body.desktop-overhaul-v18 #darV8TopWelcome .v8-copy{padding:22px}
+ #darV8TopWelcome #darFamilyApps{display:flex;gap:5%;align-items:center;border-top:1px solid #ebcc942e;margin:0;padding:18px 20px;background:#0002}
+ #darFamilyApps .dar-stage-art{width:34%;flex:none}
+ #darFamilyApps .dar-stage-ios,#darFamilyApps .dar-stage-kids,#darFamilyApps .dar-stage-tv{border-width:1px}
+ #darFamilyApps:before,#darFamilyApps:after,.dar-stage-caption small{display:none}
+ .dar-stage-caption{margin-top:0;flex:1}
+ .dar-stage-caption strong{font-size:17px}
+}
+@container(max-width:325px){.dar-stage-caption i{display:none}}
+body.desktop-overhaul-v18 #pageRoot .dar-v8-route-hero{
+
+ border:1px solid #d6b57452;box-shadow:0 12px 30px #132f2410
+}
+body.desktop-overhaul-v18 #pageRoot .dar-v8-route-copy h1{font:400 clamp(29px,4.2vw,58px)/1.1 var(--dar-book);letter-spacing:-.025em;text-wrap:balance}
+body.desktop-overhaul-v18 #pageRoot .dar-v8-route-copy p{font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.65;max-width:42rem}
+#pageRoot .dar-v8-route-eyebrow{letter-spacing:.14em;color:#ebcb91!important}
+#pageRoot .dar-v8-route-related{border-top:1px solid #efd19940}
+#pageRoot .dar-v8-route-link{min-height:44px}
+#darV8Workspace .v8-real-prayer,#darV8Workspace .v8-real-player{border-color:var(--dar-hair)}
+body.desktop-overhaul-v18 :is(#darFamilyApps,.dar-app-nav,.dar-v8-route-link):focus-visible{outline:3px solid #ce973e;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ body.desktop-overhaul-v18 :is(.dar-v8-side-link,.dar-app-nav,.dar-v8-mobile-dock a,.dar-v8-top-icon,.dar-v8-route-link,.dar-v8-top-search,.dar-stage-caption i,.dar-stage-ios,.dar-stage-kids){
+ transition:translate .32s var(--dar-ease),scale .25s,background-color .28s,box-shadow .3s
+ }
+ body.desktop-overhaul-v18 :is(button:not(:disabled),a[href]):active{scale:.97}
+ #darV8MoreSheet:not([hidden]){animation:dar-rise .3s var(--dar-ease)}
+ @media(hover:hover){
+  #darFamilyApps:hover :is(.dar-stage-ios,.dar-stage-kids){translate:0 -6px}
+  #darFamilyApps:hover .dar-stage-caption i{translate:2px -3px}
+  #darV8Sidebar a:hover{translate:3px 0}
+  #darV8Workspace :is(.dar-v8-route-link,.dar-v8-top-icon,.dar-v8-top-search):hover{translate:0 -2px}
+ }
+ @keyframes dar-rise{from{opacity:.4;translate:0 12px}}
+}
+@media(forced-colors:active){#darFamilyApps{border:1px solid LinkText}}
+
+#darV8TopWelcome .dar-edition-search{
+ display:flex;align-items:center;gap:6px;margin:18px 0 0;padding:4px 5px 4px 14px;background:#ffffff0d;
+ border:1px solid #e8cfa977;border-radius:28px;max-width:31rem;min-width:0;box-sizing:border-box
+}
+#darV8TopWelcome .dar-edition-search:focus-within{outline:2px solid #edce95;outline-offset:3px}
+#darV8TopWelcome .dar-edition-search input[type=search]{
+ min-width:0;flex:1;background:none;color:#fff9e9;box-shadow:none;padding:0;outline:none;border:none;font:16px/1.35 system-ui,sans-serif
+}
+#darV8TopWelcome .dar-edition-search input::placeholder{color:#dbe4dc;opacity:1}
+#darV8TopWelcome .dar-edition-search button{
+ display:grid;place-items:center;min-width:44px;width:44px;height:44px;min-height:44px;background:#efcf97;color:#102926;border:0;border-radius:50%;cursor:pointer;padding:0
+}
+#darV8TopWelcome .dar-edition-search button:focus-visible{outline:2px solid white;outline-offset:2px}
+#darV8TopWelcome .dar-stage-caption i{background:transparent;color:#efcf97;border:1px solid #efcf97a8;box-sizing:border-box}
+#darV8TopWelcome .dar-stage-caption i svg{display:block;color:inherit}
+#darV8TopWelcome .dar-welcome-pyramid-line{white-space:normal!important;text-wrap:pretty}
+#darV8TopWelcome #darV8WelcomeSummary{overflow-wrap:anywhere}
+@media(max-width:350px){#darV8TopWelcome .dar-edition-search input::placeholder{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){#darV8TopWelcome .dar-edition-search{transition:background .3s}#darV8TopWelcome .dar-edition-search:focus-within{background:#ffffff1a}}
