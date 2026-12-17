@@ -430,11 +430,11 @@
       "#kidsSalahDailyPage:not([hidden]) #kidsSalahDayBack",
       ".kids-follow-reader.open .kfr-close",
       "#psModal.open #psClose","#msModal.open #msClose","#syModal.open #syClose","#dlModal.open #dlClose",
-      "#creatorSahabaModal.open #creatorSahabaClose","#creatorSahabiyyatModal.open #creatorSahabiyyatClose",
+      "#creatorSahabaModal.open #creatorSahabaClose","#creatorSahabiyyatModal.open #creatorSahabiyyatClose","#creatorSalafModal.open #creatorSalafClose",
       "#ghPlayer.open #ghPlayerBack",
       ".modal.open [data-close]","#duaHubDetail.open #duaHubBack",
       "#psLibraryPage.open #psLibraryBack","#msLibraryPage.open #msBack","#syLibraryPage.open #syBack","#dlLibraryPage.open #dlBack",
-      "#creatorSahabaLibraryPage.open #creatorSahabaBack","#creatorSahabiyyatLibraryPage.open #creatorSahabiyyatBack",
+      "#creatorSahabaLibraryPage.open #creatorSahabaBack","#creatorSahabiyyatLibraryPage.open #creatorSahabiyyatBack","#creatorSalafLibraryPage.open #creatorSalafBack",
       "#ghWorld.open #ghBack"
     ];
     for(var i=0;i<selectors.length;i++){

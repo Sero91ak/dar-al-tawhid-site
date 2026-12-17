@@ -370,6 +370,7 @@ function modernApi(cat){
     sahaba:{api:window.DARKidsMubashshirun,card:"data-ms-id",kind:"sahabi"},
     "sahaba-additional":location.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"?{api:window.DARKidsCreatorSahaba,card:"data-creator-sahaba-id",kind:"sahaba-additional"}:null,
     "sahabiyyat-additional":location.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"?{api:window.DARKidsCreatorSahabiyyat,card:"data-creator-sahabiyyat-id",kind:"sahabiyyat-additional"}:null,
+    "salaf-additional":location.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"?{api:window.DARKidsCreatorSalaf,card:"data-creator-salaf-id",kind:"salaf-additional"}:null,
     sahabiyyat:{api:window.DARKidsSahabiyyat,card:"data-sy-id",kind:"sahabiyyah"},
     deen:{api:window.DARKidsDeenLessons,card:"data-dl-id",kind:"deen"},
     salaf:{api:window.DARKidsSalafLibrary,card:"data-story-id",kind:"salaf"}
@@ -382,7 +383,7 @@ function openCategory(cat){
 }
 function openExternalStory(cat,id,_legacyTime=0){
   const key=String(cat||""),target=String(id||"");if(!target)return openCategory(key);
-  if(["sahaba-additional","sahabiyyat-additional"].includes(key)&&location.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"){openCategory(key);modernApi(key)?.api?.open?.(target);return;}
+  if(["sahaba-additional","sahabiyyat-additional","salaf-additional"].includes(key)&&location.hostname==="dar-al-tawhid-kids-creator.sero91ak.workers.dev"){openCategory(key);modernApi(key)?.api?.open?.(target);return;}
   if(!modernApi(key))return openCategory("prophets");
   openCategory(key);
   let tries=0;
