@@ -62,7 +62,7 @@ let prayerWatch=null,menuBound=false;
 function updateNav(key){
  document.body.dataset.v8Route=key;
  document.querySelectorAll("[data-v8-route]").forEach(el=>{
-  const k=el.getAttribute("data-v8-route"),active=k===key||k==="mehr"&&["frauen","hadith","bibliothek","gebetszeiten","dua","quiz","quellen","einstellungen","downloads","propheten"].includes(key);
+  const k=el.getAttribute("data-v8-route"),active=k===key||el.closest("#darV8MobileDock")&&k==="mehr"&&["frauen","hadith","bibliothek","gebetszeiten","dua","quiz","quellen","einstellungen","downloads","propheten"].includes(key);
   el.classList.toggle("active",active);
   if(active)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");
  });
