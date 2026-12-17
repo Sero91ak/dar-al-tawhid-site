@@ -25,7 +25,7 @@
     section.innerHTML=
       '<header class="dar-promo-head"><span class="dar-promo-kicker">DĀR AL TAWḤĪD · UNSERE APPS</span>'+
         '<h2>Wissen auf jedem Bildschirm.</h2>'+
-        '<p>Entdecke unsere Angebote für das Wohnzimmer und die ganze Familie.</p></header>'+
+        '<p>Entdecke unsere Angebote für das Wohnzimmer und die ganze Familie.</p><a href="/apps/" style="display:inline-flex;align-items:center;min-height:44px;text-decoration:underline">Alle Apps und Geräte ansehen ↗</a></header>'+
       '<div class="dar-promo-cards" style="display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;width:100%!important;min-width:0!important">'+
         '<article class="dar-promo-card dar-promo-tv" style="box-sizing:border-box!important;position:relative!important;display:block!important;overflow:hidden!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;padding:0!important;margin:0!important;border-radius:clamp(14px,3vw,30px)!important;aspect-ratio:808/376!important" aria-label="DĀR AL TAWḤĪD auf Apple TV, jetzt verfügbar">'+
           '<img src="'+photo+'" style="position:absolute!important;display:block!important;left:-3.465347%!important;width:106.930693%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:unset!important;object-position:unset!important;border:0!important;border-radius:0!important;pointer-events:none!important;top:-128.191489%!important" alt="" aria-hidden="true" width="864" height="1536" loading="lazy" decoding="async">'+
