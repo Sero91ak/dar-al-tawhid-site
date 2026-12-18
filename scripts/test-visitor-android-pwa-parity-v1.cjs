@@ -57,11 +57,11 @@ const headerRevision=shell.match(/headers\.set\("X-Dar-PWA-Revision",\s*"(visito
 const bootRevision=shell.match(/window\.__DAR_PWA_VISITOR_RELEASE="(visitor-android-\d{8}-v\d+)"/);
 assert.ok(headerRevision&&bootRevision,"Android response header and boot revision are required");
 assert.equal(headerRevision[1],bootRevision[1],"Android release must match its cached shell");
-assert.ok(Number(headerRevision[1].split("-v")[1])>=11,"Android reader release must not revert to v10");
+assert.ok(Number(headerRevision[1].split("-v")[1])>=13,"Android reader release must not revert to v10");
 const companion=get("pwa/companion.js");
 new vm.Script(companion,{filename:"pwa/companion.js"});
 for(const name of ["companion.js","companion.css"]){
-  const url="/pwa/"+name+"?v=2";
+  const url="/pwa/"+name+"?v=3";
   assert.ok(shell.includes(url)&&sw.includes(url),url+" missing from shell or offline cache");
 }
 assert.ok(companion.includes("__DAR_PWA_DEDICATED_APP"));
