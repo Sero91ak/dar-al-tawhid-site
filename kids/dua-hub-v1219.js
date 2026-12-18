@@ -797,6 +797,11 @@
       activeQuery = e.target.value || "";
       renderLibrary();
     });
+    q("#duaHubSearch")?.addEventListener("keydown", e => {
+      if(e.key==="Escape" && e.target.value){
+        e.preventDefault();e.stopPropagation();e.target.value="";activeQuery="";renderLibrary();
+      }
+    });
     q("#duaHubBack")?.addEventListener("click", () => closeDetail());
     q("#duaHubListen")?.addEventListener("click", () => {
       if (q("#duaHubListen")?.classList.contains("is-playing")) stopAudio();

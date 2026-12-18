@@ -209,6 +209,12 @@
       clearTimeout(searchTimer);
       searchTimer=setTimeout(renderList,90);
     });
+    byId("quizLibrarySearch").addEventListener("keydown",function(event){
+      if(event.key==="Escape"&&this.value){
+        event.preventDefault();event.stopPropagation();this.value="";query="";
+        visibleLimit=PAGE_SIZE;clearTimeout(searchTimer);renderList();
+      }
+    });
     byId("quizLibraryMore").addEventListener("click",function(){
       visibleLimit+=PAGE_SIZE;
       renderList();
