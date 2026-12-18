@@ -1775,7 +1775,7 @@ export default {
       headers.set("Cloudflare-CDN-Cache-Control", "no-store");
       headers.set("Pragma", "no-cache");
       headers.set("X-Dar-Surface", "android-pwa-app");
-      headers.set("X-Dar-PWA-Revision", "visitor-android-20261030-v10");
+      headers.set("X-Dar-PWA-Revision", "visitor-android-20261218-v11");
       headers.delete("ETag");
       headers.delete("Content-Length");
       headers.delete("Content-Encoding");
@@ -1833,14 +1833,26 @@ export default {
           'var nativeApp=/DarAlTawhid-iOS|DarAlTawhidOfficialIOS|DarAlTawhidAndroid/i.test(u)||window.DAR_IOS_NATIVE_APP===true;' +
           'if(apple&&!nativeApp){document.documentElement.setAttribute("data-ios-website-only","1");location.replace("/")}' +
           '}catch(e){}})();<\/script>';
+        // Only the Android surface needs this adapter. Feed export already
+        // loads html2canvas on demand, and the worker warms it for offline use.
+        html = html.replace('<script src="/assets/html2canvas.min.js" defer></script>', '');
+        const icons = '<script src="/assets/dar-noble-3d-icons.js?v=20261030-android-global-parity-v8"></script>';
+        if (html.includes(icons + '<!-- DAR_NOBLE_3D_HEAD -->'))
+          html = html.replace(icons + '<!-- DAR_NOBLE_3D_LIVE -->', '');
+        html = html.replace('/assets/dar-quran-player.js?v=1111', '/assets/dar-quran-player.js?v=1111-pwa1');
+        // Keep the normal data loader on other routes without competing with first paint.
+        html = html.replace('<link rel="preload" href="/data/prophets/index.json" as="fetch" crossorigin>', '')
+          .replace('DARProphets.prefetch();', 'setTimeout(function(){if(!navigator.connection?.saveData)DARProphets.prefetch()},6000);');
         const pwaHead =
           '<base href="/">' +
+          '<link rel="stylesheet" href="/pwa/companion.css?v=1">' +
+          '<script defer src="/pwa/companion.js?v=1"></script>' +
           '<link rel="stylesheet" id="darPwaReleaseNoticeCssV1" href="/assets/dar-pwa-release-notice-v1.css?v=20261030-android-v8">' +
           '<script defer id="darPwaReleaseNoticeJsV1" src="/assets/dar-pwa-release-notice-v1.js?v=20261030-android-v8"></' + 'script>' +
           '<script id="darDedicatedPwaBootV2">' +
           'window.__DAR_PWA_STANDARD_BOOT=true;' +
           'window.__DAR_PWA_DEDICATED_APP=true;' +
-          'window.__DAR_PWA_VISITOR_RELEASE="visitor-android-20261030-v10";' +
+          'window.__DAR_PWA_VISITOR_RELEASE="visitor-android-20261218-v11";' +
           'window.__DAR_PWA_LAUNCH_MARKER=true;' +
           'try{sessionStorage.setItem("dar_pwa_launch_session_v1","1")}catch(e){}' +
           // Ask Chrome to retain offline cache only after the PWA has loaded.

@@ -6079,7 +6079,7 @@
     }
   }
   function onPlayEv() {
-    if (!isAppleTvApp() && !isQuranArea()) {
+    if (!isAppleTvApp() && !isQuranArea() && !pwaListening()) {
       try { audioEl().pause(); } catch (ePlayLeave) {}
       persistCurrent("blocked-play-off-quran");
       state.playing = false;
@@ -6204,6 +6204,11 @@
     if (view && view.querySelector("[data-qrc-ayah-play], .qrc-ayah-list")) return true;
     return false;
   }
+  // Only an explicitly continued recitation in the isolated Android PWA.
+  function pwaListening() {
+    return !!(window.__DAR_PWA_DEDICATED_APP && state.sessionActive &&
+      window.darPwaListening && window.darPwaListening());
+  }
   function isQuranArea() {
     if (isReaderRoute()) return true;
     var name = quranRouteName();
@@ -6277,6 +6282,11 @@
     }
     if (isReaderRoute()) {
       applyLearnChrome();
+      return;
+    }
+    if (pwaListening()) {
+      applyLearnChrome();
+      paintMini();
       return;
     }
     persistCurrent("route-leave-quran");
@@ -7704,7 +7714,7 @@
   }
   function togglePlay(forcePlay) {
     if (forcePlay === true) setLearnUiClosed(false);
-    if (!isAppleTvApp() && !isQuranArea()) {
+    if (!isAppleTvApp() && !isQuranArea() && !pwaListening()) {
       cleanupLearningPlayerOnRouteLeave();
       return;
     }
