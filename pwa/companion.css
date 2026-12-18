@@ -30,7 +30,7 @@ body.pwa-has-audio #appView,body.pwa-has-audio #darHomeHtmlParityV1{margin-botto
   background:#102f2c;color:#fff9e9;box-shadow:0 10px 24px #0003;border:1px solid #bc9f67;border-radius:22px
 }
 html body #darPwaListening button{background:transparent!important;color:#fff9e9!important;box-shadow:none!important;border:0!important;font-size:.94rem;padding:6px;min-width:44px}
-html body #darPwaListening button:nth-child(2){background:#f4dfae!important;color:#17302b!important;padding-inline:12px}
+html body #darPwaListening button:nth-child(3){background:#f4dfae!important;color:#17302b!important;padding-inline:12px}
 #darPwaListening button:last-child{font-size:1.5rem}
 html body :is(.pwa-options,.pwa-resume,#darPwaListening) :focus-visible{outline:2px solid currentColor!important;outline-offset:2px!important}
 @media(max-width:359px){
@@ -43,4 +43,28 @@ html body :is(.pwa-options,.pwa-resume,#darPwaListening) :focus-visible{outline:
   #bottomNav .bottom-nav-btn .nav-icon,.pwa-resume button,#darPwaListening button,#pwaPackButton{transition:scale .16s ease,filter .23s ease}
   #bottomNav .bottom-nav-btn.active .nav-icon{filter:drop-shadow(0 2px 6px #c9a46450)}
   #bottomNav .bottom-nav-btn:active .nav-icon,.pwa-resume button:active,#darPwaListening button:active,#pwaPackButton:active{scale:.96}
+}
+
+#darPwaListening{direction:ltr}
+html body #darPwaListening button:not(:first-child){font-size:1.28rem;padding:4px;flex:0 0 44px}
+@media(max-width:355px){#darPwaListening{flex-wrap:wrap;justify-content:center}#darPwaListening button:first-child{width:100%}}
+#qrcAyahMenuBackdrop .qrc-sheet:has(.pwa-study){display:block!important;max-height:80dvh!important;overflow-y:auto!important;overscroll-behavior:contain}
+.pwa-study,.pwa-notes{margin:8px 0;border-block:1px solid color-mix(in srgb,currentColor 16%,transparent);line-height:1.5}
+.pwa-study summary,.pwa-notes summary{padding:12px 6px;font-weight:600;cursor:pointer}
+.pwa-study>button{float:inline-end}
+.pwa-study details{clear:none}
+.pwa-study details[open] small{display:block;clear:both}
+.pwa-study textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:14px;padding:12px;margin:6px 0}
+#qrcAyahMenuBackdrop .pwa-study button,#pwaCheck,#darHomeHtmlParityV1 .pwa-notes button{min-height:44px;border-radius:14px;padding:8px 12px;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 24%,transparent);font:inherit}
+#qrcAyahMenuBackdrop .pwa-study button[aria-pressed=true]{background:#19423a!important;color:#fff4d8!important}
+.pwa-study button[aria-pressed=true]::before{content:'✓ '}
+.pwa-study output{display:block;font-size:.88rem;margin-block:6px}
+#pwaCheck,.pwa-notes button{width:100%;margin-block:5px}
+.pwa-notes button{display:flex;align-items:center;gap:12px}
+.pwa-notes span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body #appView .qrc-body .quran-ayah.pwa-reading-here{box-shadow:inset 3px 0 #b69956!important;background:color-mix(in srgb,currentColor 5%,transparent)!important}
+@media(prefers-reduced-motion:no-preference){
+ .qrc-body .quran-ayah.pwa-reading-here{transition:background-color .2s ease}
+ #darPwaListening,.pwa-notes[open] button,.pwa-study details[open] textarea{animation:pwaReveal .18s ease-out}
+ @keyframes pwaReveal{from{opacity:.55;translate:0 4px}to{opacity:1;translate:0 0}}
 }

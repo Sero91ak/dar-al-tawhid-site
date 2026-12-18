@@ -61,7 +61,7 @@ assert.ok(Number(headerRevision[1].split("-v")[1])>=11,"Android reader release m
 const companion=get("pwa/companion.js");
 new vm.Script(companion,{filename:"pwa/companion.js"});
 for(const name of ["companion.js","companion.css"]){
-  const url="/pwa/"+name+"?v=1";
+  const url="/pwa/"+name+"?v=2";
   assert.ok(shell.includes(url)&&sw.includes(url),url+" missing from shell or offline cache");
 }
 assert.ok(companion.includes("__DAR_PWA_DEDICATED_APP"));
