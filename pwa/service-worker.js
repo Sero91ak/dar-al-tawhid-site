@@ -56,8 +56,8 @@ function freshShellWithOfflineFallback(request,event){
 // Small background package for the first offline visit. Never prefetch
 // streaming media, whole libraries or gigabytes of application projects.
 const CORE_OFFLINE_URLS=[
-  '/pwa/companion.js?v=1',
-  '/pwa/companion.css?v=1',
+  '/pwa/companion.js?v=2',
+  '/pwa/companion.css?v=2',
   '/assets/app-soft-boot.css?v=668',
   '/assets/app-soft-boot.js?v=678',
   '/watermark-my-logo-full.png',
@@ -114,7 +114,7 @@ async function ensureReader(cache){
     await storeShell(shell,null);
   }
   for(const path of [
-    '/pwa/companion.js?v=1','/pwa/companion.css?v=1',
+    '/pwa/companion.js?v=2','/pwa/companion.css?v=2',
     '/assets/app-soft-boot.css?v=668','/assets/app-soft-boot.js?v=678',
     '/assets/dar-fuzzy-search-core-visitor.js?v=20261030-test-parity-v1',
     '/assets/dar-fuzzy-search-api-visitor.js?v=20261030-test-parity-v1',
@@ -175,13 +175,25 @@ async function prepareReading(source,data){
     report(source,'OFFLINE_PREPARE_DONE',{...progress,ok:total>0&&loaded===total});
   }
 }
+function textPaths(){return ['/content/quran/surahs.json',...Array.from({length:114},(_,i)=>'/content/quran/'+String(i+1).padStart(3,'0')+'.json?v=laut-1')];}
 self.addEventListener('message',event=>{
   const data=event.data||{};
+  if(data.type==='DAR_TEXT_CHECK'){
+    const port=event.ports?.[0];
+    if(!port||!event.source?.url?.startsWith(self.location.origin+'/pwa/'))return;
+    event.waitUntil((async()=>{
+      const cache=await caches.open(CACHE_VERSION);
+      let count=0;
+      for(const path of textPaths())if(await validText(path,await cache.match(path)))count++;
+      port.postMessage({count});
+    })().catch(()=>port.postMessage({count:null})));
+    return;
+  }
   if(data.type==='DAR_QURAN_TEXT_V1'){
     const port=event.ports?.[0];
     if(!port||!event.source?.url?.startsWith(self.location.origin+'/pwa/'))return;
     if(preparation){report(port,'OFFLINE_PREPARE_DONE',{ok:false,total:115});return}
-    const urls=['/content/quran/surahs.json',...Array.from({length:114},(_,i)=>'/content/quran/'+String(i+1).padStart(3,'0')+'.json?v=laut-1')];
+    const urls=textPaths();
     preparation=prepareReading(port,{urls,textOnly:true}).catch(()=>{}).finally(()=>{preparation=null;progress=null});
     event.waitUntil(preparation);return;
   }

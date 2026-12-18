@@ -73,12 +73,16 @@
       });
       const play=button('',()=>audio().paused?window.DARQuranAudio.resume():window.DARQuranAudio.pause());
       const close=button('×',()=>{pinned=false;window.DARQuranPlayer.stop();refreshPlayer()});
-      close.setAttribute('aria-label',t[9]);bar.append(open,play,close);
+      close.setAttribute('aria-label',t[9]);const prev=button('‹',()=>window.DARQuranAudio.previousAyah());
+      const next=button('›',()=>window.DARQuranAudio.nextAyah());
+      prev.setAttribute('aria-label',lex()[6]);next.setAttribute('aria-label',lex()[7]);
+      bar.append(open,prev,play,next,close);
       document.body.append(bar);document.body.classList.add('pwa-has-audio');
     }
     bar.style.bottom=Math.max(12,innerHeight-($('#bottomNav')?.getBoundingClientRect().top||innerHeight)+8)+'px';
     bar.children[0].textContent='Qurʾān · '+info.currentSurah+':'+info.currentAyah;
-    bar.children[1].textContent=audio().paused?t[8]:t[7];
+    bar.children[2].textContent=audio().paused?'▶':'Ⅱ';
+    bar.children[2].setAttribute('aria-label',audio().paused?t[8]:t[7]);
   }
   function updatePack(){
     const message=$('#pwaPackStatus'),b=$('#pwaPackButton');
@@ -133,7 +137,21 @@
     if('serviceWorker' in navigator){
       const b=button(t[3],savePack);b.id='pwaPackButton';
       const out=document.createElement('output');out.id='pwaPackStatus';
-      panel.append(b,out);
+      const check=button(lex()[8],async()=>{
+        if(pack?.busy)return;
+        check.disabled=true;
+        const worker=navigator.serviceWorker.controller;
+        if(!worker){check.disabled=false;out.textContent=t[10];return}
+        const channel=new MessageChannel();
+        const done=count=>{
+          channel.port1.close();check.disabled=false;
+          if(!pack?.busy)out.textContent=count===null?t[10]:(count===115?t[11]+' · ':'')+count+' / 115';
+        };
+        const timeout=setTimeout(()=>done(null),30000);
+        channel.port1.onmessage=e=>{clearTimeout(timeout);done(e.data.count)};
+        worker.postMessage({type:'DAR_TEXT_CHECK'},[channel.port2]);
+      });
+      check.id='pwaCheck';panel.append(b,check,out);
     }
     panel.ontoggle=()=>{if(panel.open)storageInfo()};
     shell.insertBefore(panel,shell.querySelector(':scope > .dsh-note'));updatePack();
@@ -166,6 +184,112 @@
       return hits;
     };
   }
+  const readerWords={
+    de:'Meine Notizen|Nur auf diesem Gerät|Speichern|Gespeichert|Speichern fehlgeschlagen|Lesehilfe|Vorige Āya|Nächste Āya|Offline prüfen|Notiz entfernen',
+    en:'My notes|On this device only|Save|Saved|Save failed|Reading guide|Previous verse|Next verse|Check offline files|Remove note',
+    ar:'ملاحظاتي|على هذا الجهاز فقط|حفظ|تم الحفظ|تعذر الحفظ|دليل القراءة|الآية السابقة|الآية التالية|فحص الملفات المحفوظة|حذف الملاحظة',
+    tr:'Notlarım|Yalnız bu cihazda|Kaydet|Kaydedildi|Kayıt başarısız|Okuma kılavuzu|Önceki ayet|Sonraki ayet|Çevrimdışı dosyaları denetle|Notu sil',
+    fr:'Mes notes|Sur cet appareil uniquement|Enregistrer|Enregistré|Échec de l’enregistrement|Guide de lecture|Verset précédent|Verset suivant|Vérifier hors ligne|Supprimer la note',
+    bs:'Moje bilješke|Samo na ovom uređaju|Sačuvaj|Sačuvano|Greška pri spremanju|Vodič za čitanje|Prethodni ajet|Sljedeći ajet|Provjeri preuzeto|Obriši bilješku',
+    es:'Mis notas|Solo en este dispositivo|Guardar|Guardado|Error al guardar|Guía de lectura|Aleya anterior|Aleya siguiente|Verificar sin conexión|Borrar nota',
+    ku:'Notên min|Tenê li ser vê amûrê|Tomar bike|Tomar bû|Tomar nebû|Rêbera xwendinê|Ayeta berê|Ayeta din|Pelan kontrol bike|Notê jê bibe',
+    ckb:'تێبینییەکانم|تەنها لەم ئامێرە|پاشەکەوتکردن|پاشەکەوت کرا|پاشەکەوت نەکرا|ڕێبەری خوێندنەوە|ئایەتی پێشوو|ئایەتی دواتر|پشکنینی فایلەکان|سڕینەوەی تێبینی'
+  };
+  const lex=()=> (readerWords[document.documentElement.lang.split('-')[0]]||readerWords.de).split('|');
+  const noteKey='dar.pwa.note.';
+  function notes(){
+    try{return Object.keys(localStorage).filter(k=>k.startsWith(noteKey))
+      .map(k=>k.slice(noteKey.length)).filter(k=>/^\d{1,3}:\d{1,3}$/.test(k)&&valid(...k.split(':')))
+      .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))}catch{return []}
+  }
+  function noteList(){
+    const section=$('#darHomeHtmlParityV1 .dhp-quran-section');
+    if(!section||section.querySelector('.pwa-notes'))return;
+    const refs=notes();
+    if(!refs.length)return;
+    const list=document.createElement('details'),head=document.createElement('summary');
+    list.className='pwa-notes';head.textContent=lex()[0]+' · '+refs.length;list.append(head);
+    list.ontoggle=()=>{
+      list.replaceChildren(head);
+      if(!list.open)return;
+      for(const ref of refs){
+        const [s,a]=ref.split(':').map(Number);
+        const b=button(ref,async()=>{
+          await window.loadQuranIndex();
+          if(!list.isConnected||!list.open)return;
+          window.openQuranSurah(s,a);
+        });
+        b.dir='ltr';
+        const snippet=document.createElement('span');snippet.dir='auto';
+        snippet.textContent=(localStorage.getItem(noteKey+ref)||'').slice(0,100);
+        b.append(snippet);list.append(b);
+      }
+    };
+    section.append(list);
+  }
+  let guide,activeVerse,observedList,menuMount;
+  function setGuide(){
+    guide?.disconnect();
+    activeVerse?.classList.remove('pwa-reading-here');
+    activeVerse=null;
+    if(!observedList||!pref('guide'))return;
+    const visible=new Set();
+    const line=Math.round(innerHeight*.38);
+    guide=new IntersectionObserver(entries=>{
+      for(const e of entries)e.isIntersecting?visible.add(e.target):visible.delete(e.target);
+      const next=[...visible].find(el=>el.getBoundingClientRect().bottom>=line);
+      if(next===activeVerse)return;
+      activeVerse?.classList.remove('pwa-reading-here');
+      activeVerse=next;next?.classList.add('pwa-reading-here');
+    },{rootMargin:'-'+line+'px 0px -'+Math.max(0,innerHeight-line-24)+'px 0px'});
+    observedList.querySelectorAll('.quran-ayah').forEach(el=>guide.observe(el));
+  }
+  function decorateMenu(){
+    const sheet=$('#qrcAyahMenuBackdrop .qrc-sheet'),ref=$('#qrcAyahMenuTitle')?.textContent.trim();
+    if(!sheet||sheet.querySelector('.pwa-study')||!/^\d{1,3}:\d{1,3}$/.test(ref)||!valid(...ref.split(':')))return;
+    const t=lex(),key=noteKey+ref;
+    const box=document.createElement('div'),editor=document.createElement('details'),head=document.createElement('summary');
+    const area=document.createElement('textarea'),status=document.createElement('output');
+    box.className='pwa-study';area.dir='auto';area.maxLength=2000;area.rows=4;
+    area.placeholder=t[1];area.setAttribute('aria-label',t[0]+' · '+ref);
+    try{area.value=localStorage.getItem(key)||''}catch{status.textContent=t[4]}
+    const label=()=>{head.textContent=t[0]+' · '+ref+(area.value?' ✓':'')};
+    label();
+    const submit=button(t[2],()=>{
+      if(!area.value.trim())return;
+      try{localStorage.setItem(key,area.value);saved()}catch{status.textContent=t[4]}
+    });
+    const del=button(t[9],()=>{
+      if(!confirm(t[9]+' · '+ref+'?'))return;
+      try{localStorage.removeItem(key);area.value='';saved()}catch{status.textContent=t[4]}
+    });
+    function saved(){
+      status.textContent=t[3];label();del.hidden=!area.value;
+      $('.pwa-notes')?.remove();
+    }
+    del.hidden=!area.value;
+    area.oninput=()=>{status.textContent='';submit.disabled=!area.value.trim()};
+    const hint=document.createElement('small');hint.textContent=t[1];
+    editor.append(head,hint,area,submit,del,status);
+    editor.ontoggle=()=>{if(editor.open)area.focus()};
+    const toggle=button(t[5],()=>{
+      try{localStorage.setItem('dar.pwa.guide',pref('guide')?'0':'1')}catch{ return }
+      toggle.setAttribute('aria-pressed',String(pref('guide')));setGuide();
+    });
+    toggle.setAttribute('aria-pressed',String(pref('guide')));
+    box.append(toggle,editor);sheet.querySelector('.qrc-ayah-menu-head').after(box);
+  }
+  const menuObserver=new MutationObserver(decorateMenu);
+  function bindStudy(){
+    const mount=reader()?$('#qrcAyahMenuMount'):null;
+    if(mount!==menuMount){
+      menuObserver.disconnect();menuMount=mount;
+      if(mount){menuObserver.observe(mount,{childList:true});decorateMenu()}
+    }
+    const list=reader()?$('.qrc-ayah-list'):null;
+    if(list!==observedList){observedList=list;setGuide()}
+  }
+  window.addEventListener('resize',()=>{if(observedList)setGuide()},{passive:true});
   function refresh(){
     pending=false;
     const field=$('#dhpSearch');
@@ -181,7 +305,8 @@
       }
     }
     const current=route();
-    if(current==='home'||current==='start')resumeSection();
+    bindStudy();
+    if(current==='home'||current==='start'){resumeSection();noteList()}
     if(current==='settings')settings();
     if(excluded()&&pinned){pinned=false;audio()?.pause()}
     refreshPlayer();
