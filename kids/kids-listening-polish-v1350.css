@@ -199,3 +199,6 @@
   #view-stories .kl-find button{transition:transform .14s ease}
   #view-stories .kl-find button:active{transform:scale(.982)}
 }
+
+#view-today .kids-home-listening[hidden]{display:none!important}
+#view-today .kids-home-listening{width:100%;text-align:start}

@@ -80,20 +80,45 @@
     small.textContent=label;strong.textContent=title;strong.dir="auto";
     button.replaceChildren(small,strong);
   }
+  function lastListening(){
+    try{
+      const last=JSON.parse(localStorage.getItem("kids.storyNowPlaying.v2"));
+      if(!last?.key)return null;
+      const saved=JSON.parse(localStorage.getItem("kids.storyAudioProgress.v2."+last.key));
+      const time=Number(saved?.time),duration=Number(saved?.duration);
+      if(!Number.isFinite(time)||time<0.5||(duration>0&&time>=duration-1.5))return null;
+      const row=library().find(x=>x.key===last.key&&x.url);
+      return row?{row,time}:null;
+    }catch(_){return null}
+  }
+  function timeLabel(time){return Math.floor(time/60)+":"+String(Math.floor(time%60)).padStart(2,"0")}
   function refresh(){
     if(!visible())return;
     resume.hidden=true;resume.onclick=null;
-    try{
-      const last=JSON.parse(localStorage.getItem("kids.storyNowPlaying.v2"));
-      if(!last?.key)return;
-      const saved=JSON.parse(localStorage.getItem("kids.storyAudioProgress.v2."+last.key));
-      const time=Number(saved?.time),duration=Number(saved?.duration);
-      if(!Number.isFinite(time)||time<0.5||(duration>0&&time>=duration-1.5))return;
-      const row=library().find(x=>x.key===last.key&&x.url);
-      if(!row)return;
-      fill(resume,"Weiterhören · "+row.label+" · "+Math.floor(time/60)+":"+String(Math.floor(time%60)).padStart(2,"0"),row.title);
-      resume.onclick=()=>open(row);resume.hidden=false;
-    }catch(_){/* Storage may be disabled. Search remains usable. */}
+    const last=lastListening();
+    if(!last)return;
+    fill(resume,"Weiterhören · "+last.row.label+" · "+timeLabel(last.time),last.row.title);
+    resume.onclick=()=>open(last.row);resume.hidden=false;
+  }
+  // Home uses the same validated catalog and the existing profile-local reader state.
+  const home=document.getElementById("view-today");
+  const homeAnchor=document.getElementById("resumeButton");
+  const homeButton=document.createElement("button");
+  homeButton.type="button";homeButton.className="resume kids-home-listening";homeButton.hidden=true;
+  if(homeAnchor)homeAnchor.after(homeButton);
+  function refreshHome(){
+    if(!home||!homeAnchor)return;
+    const last=lastListening();homeButton.hidden=!last;
+    if(!last)return;
+    const copy=document.createElement("span"),label=document.createElement("small"),title=document.createElement("strong"),detail=document.createElement("span");
+    copy.className="resume-copy";label.className="resume-kicker";label.textContent="DEIN HÖRBUCH";
+    title.textContent="Weiterhören";detail.textContent=last.row.title+" · "+last.row.label+" · "+timeLabel(last.time);
+    copy.append(label,title,detail);homeButton.replaceChildren(copy);
+    homeButton.onclick=()=>{
+      const current=lastListening();if(!current){refreshHome();return}
+      document.querySelector('.nav-btn[data-target="stories"]')?.click();
+      setTimeout(()=>{if(visible())open(current.row)},0);
+    };
   }
   function search(){
     hits.replaceChildren();status.textContent="";clear.hidden=!input.value;
@@ -145,12 +170,13 @@
   }
   new MutationObserver(enter).observe(view,{attributes:true,attributeFilter:["class"]});
   new MutationObserver(enter).observe(document.querySelector(".app"),{attributes:true,attributeFilter:["data-age","inert"]});
-  window.addEventListener("pageshow",enter);
+  window.addEventListener("pageshow",()=>{enter();refreshHome();setTimeout(refreshHome,1800)});
   let lastRefresh=0;
   window.addEventListener("dar-kids-story-resume",()=>{
+    refreshHome();
     if(!visible())return;
     const now=Date.now();
     if(resume.hidden||now-lastRefresh>=1500){lastRefresh=now;refresh()}
   });
-  enter();
+  enter();refreshHome();
 })();
