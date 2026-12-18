@@ -1,0 +1,5884 @@
+[
+  {
+    "id": "DAT-0001",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Allāh",
+    "arabic_vocalized": "الله",
+    "ipa_draft": "ʔalːaːh",
+    "search_alias": "Allah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0002",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Tawḥīd",
+    "arabic_vocalized": "تَوْحِيد",
+    "ipa_draft": "tawħiːd",
+    "search_alias": "Tawhid",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0003",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "ʿAqīdah",
+    "arabic_vocalized": "عَقِيدَة",
+    "ipa_draft": "ʕaqiːda",
+    "search_alias": "Aqidah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0004",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Īmān",
+    "arabic_vocalized": "إِيمَان",
+    "ipa_draft": "iːmaːn",
+    "search_alias": "Iman",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0005",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Islām",
+    "arabic_vocalized": "إِسْلَام",
+    "ipa_draft": "islaːm",
+    "search_alias": "Islam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0006",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Iḥsān",
+    "arabic_vocalized": "إِحْسَان",
+    "ipa_draft": "iħsaːn",
+    "search_alias": "Ihsan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0007",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Iḫlāṣ",
+    "arabic_vocalized": "إِخْلَاص",
+    "ipa_draft": "ixlaːsˤ",
+    "search_alias": "Ihlas",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0008",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Širk",
+    "arabic_vocalized": "شِرْك",
+    "ipa_draft": "ʃirk",
+    "search_alias": "Sirk",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0009",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Kufr",
+    "arabic_vocalized": "كُفْر",
+    "ipa_draft": "kufr",
+    "search_alias": "Kufr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0010",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Nifāq",
+    "arabic_vocalized": "نِفَاق",
+    "ipa_draft": "nifaːq",
+    "search_alias": "Nifaq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0011",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Zindīq",
+    "arabic_vocalized": "زِنْدِيق",
+    "ipa_draft": "zindiːq",
+    "search_alias": "Zindiq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0012",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Zandaqah",
+    "arabic_vocalized": "زَنْدَقَة",
+    "ipa_draft": "zandaqa",
+    "search_alias": "Zandaqah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0013",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Bidʿah",
+    "arabic_vocalized": "بِدْعَة",
+    "ipa_draft": "bidʕa",
+    "search_alias": "Bidah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0014",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Sunnah",
+    "arabic_vocalized": "سُنَّة",
+    "ipa_draft": "sunːa",
+    "search_alias": "Sunnah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0015",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Salaf",
+    "arabic_vocalized": "سَلَف",
+    "ipa_draft": "salaf",
+    "search_alias": "Salaf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0016",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Tawakkul",
+    "arabic_vocalized": "تَوَكُّل",
+    "ipa_draft": "tawakːul",
+    "search_alias": "Tawakkul",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0017",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Taqwā",
+    "arabic_vocalized": "تَقْوَى",
+    "ipa_draft": "taqwaː",
+    "search_alias": "Taqwa",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0018",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Ḫawf",
+    "arabic_vocalized": "خَوْف",
+    "ipa_draft": "xawf",
+    "search_alias": "Hawf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0019",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Raǧāʾ",
+    "arabic_vocalized": "رَجَاء",
+    "ipa_draft": "radʒaːʔ",
+    "search_alias": "Raga",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0020",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Maḥabbah",
+    "arabic_vocalized": "مَحَبَّة",
+    "ipa_draft": "maħabːa",
+    "search_alias": "Mahabbah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0021",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Ḫušūʿ",
+    "arabic_vocalized": "خُشُوع",
+    "ipa_draft": "xuʃuːʕ",
+    "search_alias": "Husu",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0022",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Ṣabr",
+    "arabic_vocalized": "صَبْر",
+    "ipa_draft": "sˤabr",
+    "search_alias": "Sabr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0023",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Šukr",
+    "arabic_vocalized": "شُكْر",
+    "ipa_draft": "ʃukr",
+    "search_alias": "Sukr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0024",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Tawbah",
+    "arabic_vocalized": "تَوْبَة",
+    "ipa_draft": "tawba",
+    "search_alias": "Tawbah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0025",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Istiġfār",
+    "arabic_vocalized": "اِسْتِغْفَار",
+    "ipa_draft": "istiɣfaːr",
+    "search_alias": "Istigfar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0026",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "ʿIbādah",
+    "arabic_vocalized": "عِبَادَة",
+    "ipa_draft": "ʕibaːda",
+    "search_alias": "Ibadah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0027",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Rubūbiyyah",
+    "arabic_vocalized": "رُبُوبِيَّة",
+    "ipa_draft": "rubuːbijja",
+    "search_alias": "Rububiyyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0028",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Ulūhiyyah",
+    "arabic_vocalized": "أُلُوهِيَّة",
+    "ipa_draft": "uluːhijja",
+    "search_alias": "Uluhiyyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0029",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Asmāʾ",
+    "arabic_vocalized": "أَسْمَاء",
+    "ipa_draft": "asmaːʔ",
+    "search_alias": "Asma",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0030",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Ṣifāt",
+    "arabic_vocalized": "صِفَات",
+    "ipa_draft": "sˤifaːt",
+    "search_alias": "Sifat",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0031",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Qadar",
+    "arabic_vocalized": "قَدَر",
+    "ipa_draft": "qadar",
+    "search_alias": "Qadar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0032",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Qaḍāʾ",
+    "arabic_vocalized": "قَضَاء",
+    "ipa_draft": "qadˤaːʔ",
+    "search_alias": "Qada",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0033",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Āḫirah",
+    "arabic_vocalized": "آخِرَة",
+    "ipa_draft": "aːxira",
+    "search_alias": "Ahirah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0034",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Barzaḫ",
+    "arabic_vocalized": "بَرْزَخ",
+    "ipa_draft": "barzax",
+    "search_alias": "Barzah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0035",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Ǧannah",
+    "arabic_vocalized": "جَنَّة",
+    "ipa_draft": "dʒanːa",
+    "search_alias": "Gannah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0036",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Ǧahannam",
+    "arabic_vocalized": "جَهَنَّم",
+    "ipa_draft": "dʒahanːam",
+    "search_alias": "Gahannam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0037",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Mīzān",
+    "arabic_vocalized": "مِيزَان",
+    "ipa_draft": "miːzaːn",
+    "search_alias": "Mizan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0038",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Ṣirāṭ",
+    "arabic_vocalized": "صِرَاط",
+    "ipa_draft": "sˤiraːtˤ",
+    "search_alias": "Sirat",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0039",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Šafāʿah",
+    "arabic_vocalized": "شَفَاعَة",
+    "ipa_draft": "ʃafaːʕa",
+    "search_alias": "Safaah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0040",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Takfīr",
+    "arabic_vocalized": "تَكْفِير",
+    "ipa_draft": "takfiːr",
+    "search_alias": "Takfir",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0041",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Taʾwīl",
+    "arabic_vocalized": "تَأْوِيل",
+    "ipa_draft": "taʔwiːl",
+    "search_alias": "Tawil",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0042",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Taʿṭīl",
+    "arabic_vocalized": "تَعْطِيل",
+    "ipa_draft": "taʕtˤiːl",
+    "search_alias": "Tatil",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0043",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Tašbīh",
+    "arabic_vocalized": "تَشْبِيه",
+    "ipa_draft": "taʃbiːh",
+    "search_alias": "Tasbih",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0044",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Takyīf",
+    "arabic_vocalized": "تَكْيِيف",
+    "ipa_draft": "takjiːf",
+    "search_alias": "Takyif",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0045",
+    "category": "ʿAqīdah und Tawḥīd",
+    "display": "Taḥrīf",
+    "arabic_vocalized": "تَحْرِيف",
+    "ipa_draft": "taħriːf",
+    "search_alias": "Tahrif",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0046",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Qurʾān",
+    "arabic_vocalized": "قُرْآن",
+    "ipa_draft": "qurʔaːn",
+    "search_alias": "Quran",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0047",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Sūrah",
+    "arabic_vocalized": "سُورَة",
+    "ipa_draft": "suːra",
+    "search_alias": "Surah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0048",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Āyah",
+    "arabic_vocalized": "آيَة",
+    "ipa_draft": "aːja",
+    "search_alias": "Ayah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0049",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Tafsīr",
+    "arabic_vocalized": "تَفْسِير",
+    "ipa_draft": "tafsiːr",
+    "search_alias": "Tafsir",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0050",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Tadabbur",
+    "arabic_vocalized": "تَدَبُّر",
+    "ipa_draft": "tadabːur",
+    "search_alias": "Tadabbur",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0051",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Taǧwīd",
+    "arabic_vocalized": "تَجْوِيد",
+    "ipa_draft": "tadʒwiːd",
+    "search_alias": "Tagwid",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0052",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Tilāwah",
+    "arabic_vocalized": "تِلَاوَة",
+    "ipa_draft": "tilaːwa",
+    "search_alias": "Tilawah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0053",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Qirāʾah",
+    "arabic_vocalized": "قِرَاءَة",
+    "ipa_draft": "qiraːʔa",
+    "search_alias": "Qiraah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0054",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Muṣḥaf",
+    "arabic_vocalized": "مُصْحَف",
+    "ipa_draft": "musˤħaf",
+    "search_alias": "Mushaf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0055",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Waḥy",
+    "arabic_vocalized": "وَحْي",
+    "ipa_draft": "waħj",
+    "search_alias": "Wahy",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0056",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Nuzūl",
+    "arabic_vocalized": "نُزُول",
+    "ipa_draft": "nuzuːl",
+    "search_alias": "Nuzul",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0057",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Muḥkam",
+    "arabic_vocalized": "مُحْكَم",
+    "ipa_draft": "muħkam",
+    "search_alias": "Muhkam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0058",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Mutašābih",
+    "arabic_vocalized": "مُتَشَابِه",
+    "ipa_draft": "mutaʃaːbih",
+    "search_alias": "Mutasabih",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0059",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Nāsiḫ",
+    "arabic_vocalized": "نَاسِخ",
+    "ipa_draft": "naːsix",
+    "search_alias": "Nasih",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0060",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Mansūḫ",
+    "arabic_vocalized": "مَنْسُوخ",
+    "ipa_draft": "mansuːx",
+    "search_alias": "Mansuh",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0061",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Makkī",
+    "arabic_vocalized": "مَكِّيّ",
+    "ipa_draft": "makːiː",
+    "search_alias": "Makki",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0062",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Madanī",
+    "arabic_vocalized": "مَدَنِيّ",
+    "ipa_draft": "madaniː",
+    "search_alias": "Madani",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0063",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Ḥifẓ",
+    "arabic_vocalized": "حِفْظ",
+    "ipa_draft": "ħifðˤ",
+    "search_alias": "Hifz",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0064",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Qāriʾ",
+    "arabic_vocalized": "قَارِئ",
+    "ipa_draft": "qaːriʔ",
+    "search_alias": "Qari",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0065",
+    "category": "Qurʾān und Wissenschaften",
+    "display": "Maḫraǧ",
+    "arabic_vocalized": "مَخْرَج",
+    "ipa_draft": "maxradʒ",
+    "search_alias": "Mahrag",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0066",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Ḥadīṯ",
+    "arabic_vocalized": "حَدِيث",
+    "ipa_draft": "ħadiːθ",
+    "search_alias": "Hadit",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0067",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Aḥādīṯ",
+    "arabic_vocalized": "أَحَادِيث",
+    "ipa_draft": "aħaːdiːθ",
+    "search_alias": "Ahadit",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0068",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Aṯar",
+    "arabic_vocalized": "أَثَر",
+    "ipa_draft": "aθar",
+    "search_alias": "Atar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0069",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Āṯār",
+    "arabic_vocalized": "آثَار",
+    "ipa_draft": "aːθaːr",
+    "search_alias": "Atar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0070",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Isnād",
+    "arabic_vocalized": "إِسْنَاد",
+    "ipa_draft": "isnaːd",
+    "search_alias": "Isnad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0071",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Sanad",
+    "arabic_vocalized": "سَنَد",
+    "ipa_draft": "sanad",
+    "search_alias": "Sanad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0072",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Matn",
+    "arabic_vocalized": "مَتْن",
+    "ipa_draft": "matn",
+    "search_alias": "Matn",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0073",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Rāwī",
+    "arabic_vocalized": "رَاوِي",
+    "ipa_draft": "raːwiː",
+    "search_alias": "Rawi",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0074",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Riwāyah",
+    "arabic_vocalized": "رِوَايَة",
+    "ipa_draft": "riwaːja",
+    "search_alias": "Riwayah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0075",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Dirāyah",
+    "arabic_vocalized": "دِرَايَة",
+    "ipa_draft": "diraːja",
+    "search_alias": "Dirayah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0076",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Ṣaḥīḥ",
+    "arabic_vocalized": "صَحِيح",
+    "ipa_draft": "sˤaħiːħ",
+    "search_alias": "Sahih",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0077",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Ḥasan",
+    "arabic_vocalized": "حَسَن",
+    "ipa_draft": "ħasan",
+    "search_alias": "Hasan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0078",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Ḍaʿīf",
+    "arabic_vocalized": "ضَعِيف",
+    "ipa_draft": "dˤaʕiːf",
+    "search_alias": "Daif",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0079",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Mawḍūʿ",
+    "arabic_vocalized": "مَوْضُوع",
+    "ipa_draft": "mawdˤuːʕ",
+    "search_alias": "Mawdu",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0080",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Mutawātir",
+    "arabic_vocalized": "مُتَوَاتِر",
+    "ipa_draft": "mutawaːtir",
+    "search_alias": "Mutawatir",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0081",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Āḥād",
+    "arabic_vocalized": "آحَاد",
+    "ipa_draft": "aːħaːd",
+    "search_alias": "Ahad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0082",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Mursal",
+    "arabic_vocalized": "مُرْسَل",
+    "ipa_draft": "mursal",
+    "search_alias": "Mursal",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0083",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Munqaṭiʿ",
+    "arabic_vocalized": "مُنْقَطِع",
+    "ipa_draft": "munqatˤiʕ",
+    "search_alias": "Munqati",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0084",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Muʿḍal",
+    "arabic_vocalized": "مُعْضَل",
+    "ipa_draft": "muʕdˤal",
+    "search_alias": "Mudal",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0085",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Muʿallaq",
+    "arabic_vocalized": "مُعَلَّق",
+    "ipa_draft": "muʕalːaq",
+    "search_alias": "Muallaq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0086",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Marfūʿ",
+    "arabic_vocalized": "مَرْفُوع",
+    "ipa_draft": "marfuːʕ",
+    "search_alias": "Marfu",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0087",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Mawqūf",
+    "arabic_vocalized": "مَوْقُوف",
+    "ipa_draft": "mawquːf",
+    "search_alias": "Mawquf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0088",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Maqṭūʿ",
+    "arabic_vocalized": "مَقْطُوع",
+    "ipa_draft": "maqtˤuːʕ",
+    "search_alias": "Maqtu",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0089",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Mudallas",
+    "arabic_vocalized": "مُدَلَّس",
+    "ipa_draft": "mudalːas",
+    "search_alias": "Mudallas",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0090",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Tadlīs",
+    "arabic_vocalized": "تَدْلِيس",
+    "ipa_draft": "tadliːs",
+    "search_alias": "Tadlis",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0091",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Ǧarḥ",
+    "arabic_vocalized": "جَرْح",
+    "ipa_draft": "dʒarħ",
+    "search_alias": "Garh",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0092",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Taʿdīl",
+    "arabic_vocalized": "تَعْدِيل",
+    "ipa_draft": "taʕdiːl",
+    "search_alias": "Tadil",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0093",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Ṯiqah",
+    "arabic_vocalized": "ثِقَة",
+    "ipa_draft": "θiqa",
+    "search_alias": "Tiqah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0094",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "ʿIllah",
+    "arabic_vocalized": "عِلَّة",
+    "ipa_draft": "ʕilːa",
+    "search_alias": "Illah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0095",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Šāḏḏ",
+    "arabic_vocalized": "شَاذّ",
+    "ipa_draft": "ʃaːðː",
+    "search_alias": "Sadd",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0096",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Taḫrīǧ",
+    "arabic_vocalized": "تَخْرِيج",
+    "ipa_draft": "taxriːdʒ",
+    "search_alias": "Tahrig",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0097",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Šarḥ",
+    "arabic_vocalized": "شَرْح",
+    "ipa_draft": "ʃarħ",
+    "search_alias": "Sarh",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0098",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Fiqh",
+    "arabic_vocalized": "فِقْه",
+    "ipa_draft": "fiqh",
+    "search_alias": "Fiqh",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0099",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Uṣūl",
+    "arabic_vocalized": "أُصُول",
+    "ipa_draft": "usˤuːl",
+    "search_alias": "Usul",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0100",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Iǧmāʿ",
+    "arabic_vocalized": "إِجْمَاع",
+    "ipa_draft": "idʒmaːʕ",
+    "search_alias": "Igma",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0101",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Qiyās",
+    "arabic_vocalized": "قِيَاس",
+    "ipa_draft": "qijaːs",
+    "search_alias": "Qiyas",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0102",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Iǧtihād",
+    "arabic_vocalized": "اِجْتِهَاد",
+    "ipa_draft": "idʒtihaːd",
+    "search_alias": "Igtihad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0103",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Taqlīd",
+    "arabic_vocalized": "تَقْلِيد",
+    "ipa_draft": "taqliːd",
+    "search_alias": "Taqlid",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0104",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Fatwā",
+    "arabic_vocalized": "فَتْوَى",
+    "ipa_draft": "fatwaː",
+    "search_alias": "Fatwa",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0105",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Muftī",
+    "arabic_vocalized": "مُفْتِي",
+    "ipa_draft": "muftiː",
+    "search_alias": "Mufti",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0106",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Dalīl",
+    "arabic_vocalized": "دَلِيل",
+    "ipa_draft": "daliːl",
+    "search_alias": "Dalil",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0107",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Ḥuǧǧah",
+    "arabic_vocalized": "حُجَّة",
+    "ipa_draft": "ħudʒːa",
+    "search_alias": "Huggah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0108",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Maqāṣid",
+    "arabic_vocalized": "مَقَاصِد",
+    "ipa_draft": "maqaːsˤid",
+    "search_alias": "Maqasid",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0109",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Maṣlaḥah",
+    "arabic_vocalized": "مَصْلَحَة",
+    "ipa_draft": "masˤlaħa",
+    "search_alias": "Maslahah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0110",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Mafsadah",
+    "arabic_vocalized": "مَفْسَدَة",
+    "ipa_draft": "mafsada",
+    "search_alias": "Mafsadah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0111",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Istiṣḥāb",
+    "arabic_vocalized": "اِسْتِصْحَاب",
+    "ipa_draft": "istisˤħaːb",
+    "search_alias": "Istishab",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0112",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Istiḥsān",
+    "arabic_vocalized": "اِسْتِحْسَان",
+    "ipa_draft": "istiħsaːn",
+    "search_alias": "Istihsan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0113",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "ʿUrf",
+    "arabic_vocalized": "عُرْف",
+    "ipa_draft": "ʕurf",
+    "search_alias": "Urf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0114",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "ʿĀmm",
+    "arabic_vocalized": "عَامّ",
+    "ipa_draft": "ʕaːmː",
+    "search_alias": "Amm",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0115",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Ḫāṣṣ",
+    "arabic_vocalized": "خَاصّ",
+    "ipa_draft": "xaːsˤː",
+    "search_alias": "Hass",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0116",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Muṭlaq",
+    "arabic_vocalized": "مُطْلَق",
+    "ipa_draft": "mutˤlaq",
+    "search_alias": "Mutlaq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0117",
+    "category": "Ḥadīṯ und Uṣūl",
+    "display": "Muqayyad",
+    "arabic_vocalized": "مُقَيَّد",
+    "ipa_draft": "muqajjad",
+    "search_alias": "Muqayyad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0118",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Ḥalāl",
+    "arabic_vocalized": "حَلَال",
+    "ipa_draft": "ħalaːl",
+    "search_alias": "Halal",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0119",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Ḥarām",
+    "arabic_vocalized": "حَرَام",
+    "ipa_draft": "ħaraːm",
+    "search_alias": "Haram",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0120",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Farḍ",
+    "arabic_vocalized": "فَرْض",
+    "ipa_draft": "fardˤ",
+    "search_alias": "Fard",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0121",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Wāǧib",
+    "arabic_vocalized": "وَاجِب",
+    "ipa_draft": "waːdʒib",
+    "search_alias": "Wagib",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0122",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Mustaḥabb",
+    "arabic_vocalized": "مُسْتَحَبّ",
+    "ipa_draft": "mustaħabː",
+    "search_alias": "Mustahabb",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0123",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Mandūb",
+    "arabic_vocalized": "مَنْدُوب",
+    "ipa_draft": "manduːb",
+    "search_alias": "Mandub",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0124",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Mubāḥ",
+    "arabic_vocalized": "مُبَاح",
+    "ipa_draft": "mubaːħ",
+    "search_alias": "Mubah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0125",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Makrūh",
+    "arabic_vocalized": "مَكْرُوه",
+    "ipa_draft": "makruːh",
+    "search_alias": "Makruh",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0126",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Rukn",
+    "arabic_vocalized": "رُكْن",
+    "ipa_draft": "rukn",
+    "search_alias": "Rukn",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0127",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Šarṭ",
+    "arabic_vocalized": "شَرْط",
+    "ipa_draft": "ʃartˤ",
+    "search_alias": "Sart",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0128",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Sabab",
+    "arabic_vocalized": "سَبَب",
+    "ipa_draft": "sabab",
+    "search_alias": "Sabab",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0129",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Māniʿ",
+    "arabic_vocalized": "مَانِع",
+    "ipa_draft": "maːniʕ",
+    "search_alias": "Mani",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0130",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Bāṭil",
+    "arabic_vocalized": "بَاطِل",
+    "ipa_draft": "baːtˤil",
+    "search_alias": "Batil",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0131",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Fāsid",
+    "arabic_vocalized": "فَاسِد",
+    "ipa_draft": "faːsid",
+    "search_alias": "Fasid",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0132",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Ruḫṣah",
+    "arabic_vocalized": "رُخْصَة",
+    "ipa_draft": "ruxsˤa",
+    "search_alias": "Ruhsah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0133",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "ʿAzīmah",
+    "arabic_vocalized": "عَزِيمَة",
+    "ipa_draft": "ʕaziːma",
+    "search_alias": "Azimah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0134",
+    "category": "Fiqh – Rechtskategorien",
+    "display": "Niyyah",
+    "arabic_vocalized": "نِيَّة",
+    "ipa_draft": "nijja",
+    "search_alias": "Niyyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0135",
+    "category": "Reinheit und Gebet",
+    "display": "Ṭahārah",
+    "arabic_vocalized": "طَهَارَة",
+    "ipa_draft": "tˤahaːra",
+    "search_alias": "Taharah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0136",
+    "category": "Reinheit und Gebet",
+    "display": "Naǧāsah",
+    "arabic_vocalized": "نَجَاسَة",
+    "ipa_draft": "nadʒaːsa",
+    "search_alias": "Nagasah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0137",
+    "category": "Reinheit und Gebet",
+    "display": "Wuḍūʾ",
+    "arabic_vocalized": "وُضُوء",
+    "ipa_draft": "wudˤuːʔ",
+    "search_alias": "Wudu",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0138",
+    "category": "Reinheit und Gebet",
+    "display": "Ġusl",
+    "arabic_vocalized": "غُسْل",
+    "ipa_draft": "ɣusl",
+    "search_alias": "Gusl",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0139",
+    "category": "Reinheit und Gebet",
+    "display": "Tayammum",
+    "arabic_vocalized": "تَيَمُّم",
+    "ipa_draft": "tajamːum",
+    "search_alias": "Tayammum",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0140",
+    "category": "Reinheit und Gebet",
+    "display": "Ḥadaṯ",
+    "arabic_vocalized": "حَدَث",
+    "ipa_draft": "ħadaθ",
+    "search_alias": "Hadat",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0141",
+    "category": "Reinheit und Gebet",
+    "display": "Ǧanābah",
+    "arabic_vocalized": "جَنَابَة",
+    "ipa_draft": "dʒanaːba",
+    "search_alias": "Ganabah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0142",
+    "category": "Reinheit und Gebet",
+    "display": "Ḥayḍ",
+    "arabic_vocalized": "حَيْض",
+    "ipa_draft": "ħajdˤ",
+    "search_alias": "Hayd",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0143",
+    "category": "Reinheit und Gebet",
+    "display": "Nifās",
+    "arabic_vocalized": "نِفَاس",
+    "ipa_draft": "nifaːs",
+    "search_alias": "Nifas",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0144",
+    "category": "Reinheit und Gebet",
+    "display": "Istiḥāḍah",
+    "arabic_vocalized": "اِسْتِحَاضَة",
+    "ipa_draft": "istiħaːdˤa",
+    "search_alias": "Istihadah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0145",
+    "category": "Reinheit und Gebet",
+    "display": "Maḏy",
+    "arabic_vocalized": "مَذْي",
+    "ipa_draft": "maðj",
+    "search_alias": "Mady",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0146",
+    "category": "Reinheit und Gebet",
+    "display": "Wady",
+    "arabic_vocalized": "وَدْي",
+    "ipa_draft": "wadj",
+    "search_alias": "Wady",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0147",
+    "category": "Reinheit und Gebet",
+    "display": "Manīy",
+    "arabic_vocalized": "مَنِيّ",
+    "ipa_draft": "manijː",
+    "search_alias": "Maniy",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0148",
+    "category": "Reinheit und Gebet",
+    "display": "Istinǧāʾ",
+    "arabic_vocalized": "اِسْتِنْجَاء",
+    "ipa_draft": "istindʒaːʔ",
+    "search_alias": "Istinga",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0149",
+    "category": "Reinheit und Gebet",
+    "display": "Istinšāq",
+    "arabic_vocalized": "اِسْتِنْشَاق",
+    "ipa_draft": "istinʃaːq",
+    "search_alias": "Istinsaq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0150",
+    "category": "Reinheit und Gebet",
+    "display": "Maḍmaḍah",
+    "arabic_vocalized": "مَضْمَضَة",
+    "ipa_draft": "madˤmadˤa",
+    "search_alias": "Madmadah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0151",
+    "category": "Reinheit und Gebet",
+    "display": "Masḥ",
+    "arabic_vocalized": "مَسْح",
+    "ipa_draft": "masħ",
+    "search_alias": "Mash",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0152",
+    "category": "Reinheit und Gebet",
+    "display": "Ḫuff",
+    "arabic_vocalized": "خُفّ",
+    "ipa_draft": "xufː",
+    "search_alias": "Huff",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0153",
+    "category": "Reinheit und Gebet",
+    "display": "Ṣalāh",
+    "arabic_vocalized": "صَلَاة",
+    "ipa_draft": "sˤalaː",
+    "search_alias": "Salah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0154",
+    "category": "Reinheit und Gebet",
+    "display": "Aḏān",
+    "arabic_vocalized": "أَذَان",
+    "ipa_draft": "aðaːn",
+    "search_alias": "Adan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0155",
+    "category": "Reinheit und Gebet",
+    "display": "Iqāmah",
+    "arabic_vocalized": "إِقَامَة",
+    "ipa_draft": "iqaːma",
+    "search_alias": "Iqamah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0156",
+    "category": "Reinheit und Gebet",
+    "display": "Qiblah",
+    "arabic_vocalized": "قِبْلَة",
+    "ipa_draft": "qibla",
+    "search_alias": "Qiblah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0157",
+    "category": "Reinheit und Gebet",
+    "display": "Rakʿah",
+    "arabic_vocalized": "رَكْعَة",
+    "ipa_draft": "rakʕa",
+    "search_alias": "Rakah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0158",
+    "category": "Reinheit und Gebet",
+    "display": "Qiyām",
+    "arabic_vocalized": "قِيَام",
+    "ipa_draft": "qijaːm",
+    "search_alias": "Qiyam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0159",
+    "category": "Reinheit und Gebet",
+    "display": "Rukūʿ",
+    "arabic_vocalized": "رُكُوع",
+    "ipa_draft": "rukuːʕ",
+    "search_alias": "Ruku",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0160",
+    "category": "Reinheit und Gebet",
+    "display": "Suǧūd",
+    "arabic_vocalized": "سُجُود",
+    "ipa_draft": "sudʒuːd",
+    "search_alias": "Sugud",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0161",
+    "category": "Reinheit und Gebet",
+    "display": "Tašahhud",
+    "arabic_vocalized": "تَشَهُّد",
+    "ipa_draft": "taʃahːud",
+    "search_alias": "Tasahhud",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0162",
+    "category": "Reinheit und Gebet",
+    "display": "Taslīm",
+    "arabic_vocalized": "تَسْلِيم",
+    "ipa_draft": "tasliːm",
+    "search_alias": "Taslim",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0163",
+    "category": "Reinheit und Gebet",
+    "display": "Takbīr",
+    "arabic_vocalized": "تَكْبِير",
+    "ipa_draft": "takbiːr",
+    "search_alias": "Takbir",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0164",
+    "category": "Reinheit und Gebet",
+    "display": "Fātiḥah",
+    "arabic_vocalized": "فَاتِحَة",
+    "ipa_draft": "faːtiħa",
+    "search_alias": "Fatihah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0165",
+    "category": "Reinheit und Gebet",
+    "display": "Qunūt",
+    "arabic_vocalized": "قُنُوت",
+    "ipa_draft": "qunuːt",
+    "search_alias": "Qunut",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0166",
+    "category": "Reinheit und Gebet",
+    "display": "Witr",
+    "arabic_vocalized": "وِتْر",
+    "ipa_draft": "witr",
+    "search_alias": "Witr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0167",
+    "category": "Reinheit und Gebet",
+    "display": "Faǧr",
+    "arabic_vocalized": "فَجْر",
+    "ipa_draft": "fadʒr",
+    "search_alias": "Fagr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0168",
+    "category": "Reinheit und Gebet",
+    "display": "Ẓuhr",
+    "arabic_vocalized": "ظُهْر",
+    "ipa_draft": "ðˤuhr",
+    "search_alias": "Zuhr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0169",
+    "category": "Reinheit und Gebet",
+    "display": "ʿAṣr",
+    "arabic_vocalized": "عَصْر",
+    "ipa_draft": "ʕasˤr",
+    "search_alias": "Asr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0170",
+    "category": "Reinheit und Gebet",
+    "display": "Maġrib",
+    "arabic_vocalized": "مَغْرِب",
+    "ipa_draft": "maɣrib",
+    "search_alias": "Magrib",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0171",
+    "category": "Reinheit und Gebet",
+    "display": "ʿIšāʾ",
+    "arabic_vocalized": "عِشَاء",
+    "ipa_draft": "ʕiʃaːʔ",
+    "search_alias": "Isa",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0172",
+    "category": "Reinheit und Gebet",
+    "display": "Ǧumuʿah",
+    "arabic_vocalized": "جُمُعَة",
+    "ipa_draft": "dʒumuʕa",
+    "search_alias": "Gumuah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0173",
+    "category": "Reinheit und Gebet",
+    "display": "Ǧanāzah",
+    "arabic_vocalized": "جَنَازَة",
+    "ipa_draft": "dʒanaːza",
+    "search_alias": "Ganazah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0174",
+    "category": "Reinheit und Gebet",
+    "display": "Sahw",
+    "arabic_vocalized": "سَهْو",
+    "ipa_draft": "sahw",
+    "search_alias": "Sahw",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0175",
+    "category": "Reinheit und Gebet",
+    "display": "Sutrah",
+    "arabic_vocalized": "سُتْرَة",
+    "ipa_draft": "sutra",
+    "search_alias": "Sutrah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0176",
+    "category": "Reinheit und Gebet",
+    "display": "Qaṣr",
+    "arabic_vocalized": "قَصْر",
+    "ipa_draft": "qasˤr",
+    "search_alias": "Qasr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0177",
+    "category": "Reinheit und Gebet",
+    "display": "Ǧamʿ",
+    "arabic_vocalized": "جَمْع",
+    "ipa_draft": "dʒamʕ",
+    "search_alias": "Gam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0178",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ṣawm",
+    "arabic_vocalized": "صَوْم",
+    "ipa_draft": "sˤawm",
+    "search_alias": "Sawm",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0179",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ṣiyām",
+    "arabic_vocalized": "صِيَام",
+    "ipa_draft": "sˤijaːm",
+    "search_alias": "Siyam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0180",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ramaḍān",
+    "arabic_vocalized": "رَمَضَان",
+    "ipa_draft": "ramadˤaːn",
+    "search_alias": "Ramadan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0181",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Suḥūr",
+    "arabic_vocalized": "سُحُور",
+    "ipa_draft": "suħuːr",
+    "search_alias": "Suhur",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0182",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ifṭār",
+    "arabic_vocalized": "إِفْطَار",
+    "ipa_draft": "iftˤaːr",
+    "search_alias": "Iftar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0183",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Iʿtikāf",
+    "arabic_vocalized": "اِعْتِكَاف",
+    "ipa_draft": "iʕtikaːf",
+    "search_alias": "Itikaf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0184",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Kaffārah",
+    "arabic_vocalized": "كَفَّارَة",
+    "ipa_draft": "kafːaːra",
+    "search_alias": "Kaffarah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0185",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Fidyah",
+    "arabic_vocalized": "فِدْيَة",
+    "ipa_draft": "fidja",
+    "search_alias": "Fidyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0186",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Zakāh",
+    "arabic_vocalized": "زَكَاة",
+    "ipa_draft": "zakaː",
+    "search_alias": "Zakah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0187",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Niṣāb",
+    "arabic_vocalized": "نِصَاب",
+    "ipa_draft": "nisˤaːb",
+    "search_alias": "Nisab",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0188",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ḥawl",
+    "arabic_vocalized": "حَوْل",
+    "ipa_draft": "ħawl",
+    "search_alias": "Hawl",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0189",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ṣadaqah",
+    "arabic_vocalized": "صَدَقَة",
+    "ipa_draft": "sˤadaqa",
+    "search_alias": "Sadaqah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0190",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Fiṭr",
+    "arabic_vocalized": "فِطْر",
+    "ipa_draft": "fitˤr",
+    "search_alias": "Fitr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0191",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ḥaǧǧ",
+    "arabic_vocalized": "حَجّ",
+    "ipa_draft": "ħadʒː",
+    "search_alias": "Hagg",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0192",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "ʿUmrah",
+    "arabic_vocalized": "عُمْرَة",
+    "ipa_draft": "ʕumra",
+    "search_alias": "Umrah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0193",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Iḥrām",
+    "arabic_vocalized": "إِحْرَام",
+    "ipa_draft": "iħraːm",
+    "search_alias": "Ihram",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0194",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Mīqāt",
+    "arabic_vocalized": "مِيقَات",
+    "ipa_draft": "miːqaːt",
+    "search_alias": "Miqat",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0195",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ṭawāf",
+    "arabic_vocalized": "طَوَاف",
+    "ipa_draft": "tˤawaːf",
+    "search_alias": "Tawaf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0196",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Saʿy",
+    "arabic_vocalized": "سَعْي",
+    "ipa_draft": "saʕj",
+    "search_alias": "Say",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0197",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Talbiyah",
+    "arabic_vocalized": "تَلْبِيَة",
+    "ipa_draft": "talbija",
+    "search_alias": "Talbiyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0198",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "ʿArafah",
+    "arabic_vocalized": "عَرَفَة",
+    "ipa_draft": "ʕarafa",
+    "search_alias": "Arafah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0199",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Muzdalifah",
+    "arabic_vocalized": "مُزْدَلِفَة",
+    "ipa_draft": "muzdalifa",
+    "search_alias": "Muzdalifah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0200",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Minā",
+    "arabic_vocalized": "مِنَى",
+    "ipa_draft": "minaː",
+    "search_alias": "Mina",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0201",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ḥalq",
+    "arabic_vocalized": "حَلْق",
+    "ipa_draft": "ħalq",
+    "search_alias": "Halq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0202",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Taqṣīr",
+    "arabic_vocalized": "تَقْصِير",
+    "ipa_draft": "taqsˤiːr",
+    "search_alias": "Taqsir",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0203",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Hady",
+    "arabic_vocalized": "هَدْي",
+    "ipa_draft": "hadj",
+    "search_alias": "Hady",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0204",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Uḍḥiyah",
+    "arabic_vocalized": "أُضْحِيَة",
+    "ipa_draft": "udˤħija",
+    "search_alias": "Udhiyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0205",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Tamattuʿ",
+    "arabic_vocalized": "تَمَتُّع",
+    "ipa_draft": "tamatːuʕ",
+    "search_alias": "Tamattu",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0206",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Qirān",
+    "arabic_vocalized": "قِرَان",
+    "ipa_draft": "qiraːn",
+    "search_alias": "Qiran",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0207",
+    "category": "Fasten, Zakāt und Ḥaǧǧ",
+    "display": "Ifrād",
+    "arabic_vocalized": "إِفْرَاد",
+    "ipa_draft": "ifraːd",
+    "search_alias": "Ifrad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0208",
+    "category": "Familie und Handel",
+    "display": "Nikāḥ",
+    "arabic_vocalized": "نِكَاح",
+    "ipa_draft": "nikaːħ",
+    "search_alias": "Nikah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0209",
+    "category": "Familie und Handel",
+    "display": "Mahr",
+    "arabic_vocalized": "مَهْر",
+    "ipa_draft": "mahr",
+    "search_alias": "Mahr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0210",
+    "category": "Familie und Handel",
+    "display": "Walī",
+    "arabic_vocalized": "وَلِيّ",
+    "ipa_draft": "waliː",
+    "search_alias": "Wali",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0211",
+    "category": "Familie und Handel",
+    "display": "Walīmah",
+    "arabic_vocalized": "وَلِيمَة",
+    "ipa_draft": "waliːma",
+    "search_alias": "Walimah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0212",
+    "category": "Familie und Handel",
+    "display": "Ṭalāq",
+    "arabic_vocalized": "طَلَاق",
+    "ipa_draft": "tˤalaːq",
+    "search_alias": "Talaq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0213",
+    "category": "Familie und Handel",
+    "display": "Ḫulʿ",
+    "arabic_vocalized": "خُلْع",
+    "ipa_draft": "xulʕ",
+    "search_alias": "Hul",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0214",
+    "category": "Familie und Handel",
+    "display": "ʿIddah",
+    "arabic_vocalized": "عِدَّة",
+    "ipa_draft": "ʕidːa",
+    "search_alias": "Iddah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0215",
+    "category": "Familie und Handel",
+    "display": "Raǧʿah",
+    "arabic_vocalized": "رَجْعَة",
+    "ipa_draft": "radʒʕa",
+    "search_alias": "Ragah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0216",
+    "category": "Familie und Handel",
+    "display": "Nafaqah",
+    "arabic_vocalized": "نَفَقَة",
+    "ipa_draft": "nafaqa",
+    "search_alias": "Nafaqah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0217",
+    "category": "Familie und Handel",
+    "display": "Ḥaḍānah",
+    "arabic_vocalized": "حَضَانَة",
+    "ipa_draft": "ħadˤaːna",
+    "search_alias": "Hadanah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0218",
+    "category": "Familie und Handel",
+    "display": "Raḍāʿah",
+    "arabic_vocalized": "رَضَاعَة",
+    "ipa_draft": "radˤaːʕa",
+    "search_alias": "Radaah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0219",
+    "category": "Familie und Handel",
+    "display": "Mīrāṯ",
+    "arabic_vocalized": "مِيرَاث",
+    "ipa_draft": "miːraːθ",
+    "search_alias": "Mirat",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0220",
+    "category": "Familie und Handel",
+    "display": "Waṣiyyah",
+    "arabic_vocalized": "وَصِيَّة",
+    "ipa_draft": "wasˤijja",
+    "search_alias": "Wasiyyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0221",
+    "category": "Familie und Handel",
+    "display": "Waqf",
+    "arabic_vocalized": "وَقْف",
+    "ipa_draft": "waqf",
+    "search_alias": "Waqf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0222",
+    "category": "Familie und Handel",
+    "display": "Bayʿ",
+    "arabic_vocalized": "بَيْع",
+    "ipa_draft": "bajʕ",
+    "search_alias": "Bay",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0223",
+    "category": "Familie und Handel",
+    "display": "Ribā",
+    "arabic_vocalized": "رِبَا",
+    "ipa_draft": "ribaː",
+    "search_alias": "Riba",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0224",
+    "category": "Familie und Handel",
+    "display": "Ġarar",
+    "arabic_vocalized": "غَرَر",
+    "ipa_draft": "ɣarar",
+    "search_alias": "Garar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0225",
+    "category": "Familie und Handel",
+    "display": "Maysir",
+    "arabic_vocalized": "مَيْسِر",
+    "ipa_draft": "majsir",
+    "search_alias": "Maysir",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0226",
+    "category": "Familie und Handel",
+    "display": "Muḍārabah",
+    "arabic_vocalized": "مُضَارَبَة",
+    "ipa_draft": "mudˤaːraba",
+    "search_alias": "Mudarabah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0227",
+    "category": "Familie und Handel",
+    "display": "Murābaḥah",
+    "arabic_vocalized": "مُرَابَحَة",
+    "ipa_draft": "muraːbaħa",
+    "search_alias": "Murabahah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0228",
+    "category": "Familie und Handel",
+    "display": "Mušārakah",
+    "arabic_vocalized": "مُشَارَكَة",
+    "ipa_draft": "muʃaːraka",
+    "search_alias": "Musarakah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0229",
+    "category": "Familie und Handel",
+    "display": "Iǧārah",
+    "arabic_vocalized": "إِجَارَة",
+    "ipa_draft": "idʒaːra",
+    "search_alias": "Igarah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0230",
+    "category": "Familie und Handel",
+    "display": "Qarḍ",
+    "arabic_vocalized": "قَرْض",
+    "ipa_draft": "qardˤ",
+    "search_alias": "Qard",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0231",
+    "category": "Familie und Handel",
+    "display": "Dayn",
+    "arabic_vocalized": "دَيْن",
+    "ipa_draft": "dajn",
+    "search_alias": "Dayn",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0232",
+    "category": "Familie und Handel",
+    "display": "Rahn",
+    "arabic_vocalized": "رَهْن",
+    "ipa_draft": "rahn",
+    "search_alias": "Rahn",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0233",
+    "category": "Familie und Handel",
+    "display": "Wakālah",
+    "arabic_vocalized": "وَكَالَة",
+    "ipa_draft": "wakaːla",
+    "search_alias": "Wakalah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0234",
+    "category": "Familie und Handel",
+    "display": "Kafālah",
+    "arabic_vocalized": "كَفَالَة",
+    "ipa_draft": "kafaːla",
+    "search_alias": "Kafalah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0235",
+    "category": "Familie und Handel",
+    "display": "Hibah",
+    "arabic_vocalized": "هِبَة",
+    "ipa_draft": "hiba",
+    "search_alias": "Hibah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0236",
+    "category": "Familie und Handel",
+    "display": "Amānah",
+    "arabic_vocalized": "أَمَانَة",
+    "ipa_draft": "amaːna",
+    "search_alias": "Amanah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0237",
+    "category": "Familie und Handel",
+    "display": "Luqaṭah",
+    "arabic_vocalized": "لُقَطَة",
+    "ipa_draft": "luqatˤa",
+    "search_alias": "Luqatah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0238",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Duʿāʾ",
+    "arabic_vocalized": "دُعَاء",
+    "ipa_draft": "duʕaːʔ",
+    "search_alias": "Dua",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0239",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ḏikr",
+    "arabic_vocalized": "ذِكْر",
+    "ipa_draft": "ðikr",
+    "search_alias": "Dikr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0240",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Tasbīḥ",
+    "arabic_vocalized": "تَسْبِيح",
+    "ipa_draft": "tasbiːħ",
+    "search_alias": "Tasbih",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0241",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Taḥmīd",
+    "arabic_vocalized": "تَحْمِيد",
+    "ipa_draft": "taħmiːd",
+    "search_alias": "Tahmid",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0242",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Tahlīl",
+    "arabic_vocalized": "تَهْلِيل",
+    "ipa_draft": "tahliːl",
+    "search_alias": "Tahlil",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0243",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ḥawqalah",
+    "arabic_vocalized": "حَوْقَلَة",
+    "ipa_draft": "ħawqala",
+    "search_alias": "Hawqalah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0244",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Adab",
+    "arabic_vocalized": "أَدَب",
+    "ipa_draft": "adab",
+    "search_alias": "Adab",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0245",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Aḫlāq",
+    "arabic_vocalized": "أَخْلَاق",
+    "ipa_draft": "axlaːq",
+    "search_alias": "Ahlaq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0246",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ḥayāʾ",
+    "arabic_vocalized": "حَيَاء",
+    "ipa_draft": "ħajaːʔ",
+    "search_alias": "Haya",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0247",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ḥilm",
+    "arabic_vocalized": "حِلْم",
+    "ipa_draft": "ħilm",
+    "search_alias": "Hilm",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0248",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Raḥmah",
+    "arabic_vocalized": "رَحْمَة",
+    "ipa_draft": "raħma",
+    "search_alias": "Rahmah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0249",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "ʿAdl",
+    "arabic_vocalized": "عَدْل",
+    "ipa_draft": "ʕadl",
+    "search_alias": "Adl",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0250",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ẓulm",
+    "arabic_vocalized": "ظُلْم",
+    "ipa_draft": "ðˤulm",
+    "search_alias": "Zulm",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0251",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ġībah",
+    "arabic_vocalized": "غِيبَة",
+    "ipa_draft": "ɣiːba",
+    "search_alias": "Gibah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0252",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Namīmah",
+    "arabic_vocalized": "نَمِيمَة",
+    "ipa_draft": "namiːma",
+    "search_alias": "Namimah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0253",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Buhtān",
+    "arabic_vocalized": "بُهْتَان",
+    "ipa_draft": "buhtaːn",
+    "search_alias": "Buhtan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0254",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ḥasad",
+    "arabic_vocalized": "حَسَد",
+    "ipa_draft": "ħasad",
+    "search_alias": "Hasad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0255",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Riyāʾ",
+    "arabic_vocalized": "رِيَاء",
+    "ipa_draft": "rijaːʔ",
+    "search_alias": "Riya",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0256",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Kibr",
+    "arabic_vocalized": "كِبْر",
+    "ipa_draft": "kibr",
+    "search_alias": "Kibr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0257",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "ʿUǧb",
+    "arabic_vocalized": "عُجْب",
+    "ipa_draft": "ʕudʒb",
+    "search_alias": "Ugb",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0258",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Fitnah",
+    "arabic_vocalized": "فِتْنَة",
+    "ipa_draft": "fitna",
+    "search_alias": "Fitnah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0259",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ḥiǧāb",
+    "arabic_vocalized": "حِجَاب",
+    "ipa_draft": "ħidʒaːb",
+    "search_alias": "Higab",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0260",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ḫimār",
+    "arabic_vocalized": "خِمَار",
+    "ipa_draft": "ximaːr",
+    "search_alias": "Himar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0261",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Ǧilbāb",
+    "arabic_vocalized": "جِلْبَاب",
+    "ipa_draft": "dʒilbaːb",
+    "search_alias": "Gilbab",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0262",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "Maḥram",
+    "arabic_vocalized": "مَحْرَم",
+    "ipa_draft": "maħram",
+    "search_alias": "Mahram",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0263",
+    "category": "Charakter, Duʿāʾ und Alltag",
+    "display": "ʿAwrah",
+    "arabic_vocalized": "عَوْرَة",
+    "ipa_draft": "ʕawra",
+    "search_alias": "Awrah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0264",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Sīrah",
+    "arabic_vocalized": "سِيرَة",
+    "ipa_draft": "siːra",
+    "search_alias": "Sirah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0265",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Hiǧrah",
+    "arabic_vocalized": "هِجْرَة",
+    "ipa_draft": "hidʒra",
+    "search_alias": "Higrah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0266",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ṣaḥābah",
+    "arabic_vocalized": "صَحَابَة",
+    "ipa_draft": "sˤaħaːba",
+    "search_alias": "Sahabah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0267",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Tābiʿūn",
+    "arabic_vocalized": "تَابِعُون",
+    "ipa_draft": "taːbiʕuːn",
+    "search_alias": "Tabiun",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0268",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Anṣār",
+    "arabic_vocalized": "أَنْصَار",
+    "ipa_draft": "ansˤaːr",
+    "search_alias": "Ansar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0269",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Muhāǧirūn",
+    "arabic_vocalized": "مُهَاجِرُون",
+    "ipa_draft": "muhaːdʒiruːn",
+    "search_alias": "Muhagirun",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0270",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ḫalīfah",
+    "arabic_vocalized": "خَلِيفَة",
+    "ipa_draft": "xaliːfa",
+    "search_alias": "Halifah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0271",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Imām",
+    "arabic_vocalized": "إِمَام",
+    "ipa_draft": "imaːm",
+    "search_alias": "Imam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0272",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Muḥammad",
+    "arabic_vocalized": "مُحَمَّد",
+    "ipa_draft": "muħamːad",
+    "search_alias": "Muhammad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0273",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Aḥmad",
+    "arabic_vocalized": "أَحْمَد",
+    "ipa_draft": "aħmad",
+    "search_alias": "Ahmad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0274",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ādam",
+    "arabic_vocalized": "آدَم",
+    "ipa_draft": "aːdam",
+    "search_alias": "Adam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0275",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Nūḥ",
+    "arabic_vocalized": "نُوح",
+    "ipa_draft": "nuːħ",
+    "search_alias": "Nuh",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0276",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ibrāhīm",
+    "arabic_vocalized": "إِبْرَاهِيم",
+    "ipa_draft": "ibraːhiːm",
+    "search_alias": "Ibrahim",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0277",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ismāʿīl",
+    "arabic_vocalized": "إِسْمَاعِيل",
+    "ipa_draft": "ismaːʕiːl",
+    "search_alias": "Ismail",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0278",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Isḥāq",
+    "arabic_vocalized": "إِسْحَاق",
+    "ipa_draft": "isħaːq",
+    "search_alias": "Ishaq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0279",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Yaʿqūb",
+    "arabic_vocalized": "يَعْقُوب",
+    "ipa_draft": "jaʕquːb",
+    "search_alias": "Yaqub",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0280",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Yūsuf",
+    "arabic_vocalized": "يُوسُف",
+    "ipa_draft": "juːsuf",
+    "search_alias": "Yusuf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0281",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Mūsā",
+    "arabic_vocalized": "مُوسَى",
+    "ipa_draft": "muːsaː",
+    "search_alias": "Musa",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0282",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Hārūn",
+    "arabic_vocalized": "هَارُون",
+    "ipa_draft": "haːruːn",
+    "search_alias": "Harun",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0283",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Dāwūd",
+    "arabic_vocalized": "دَاوُود",
+    "ipa_draft": "daːwuːd",
+    "search_alias": "Dawud",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0284",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Sulaymān",
+    "arabic_vocalized": "سُلَيْمَان",
+    "ipa_draft": "sulajmaːn",
+    "search_alias": "Sulayman",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0285",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "ʿĪsā",
+    "arabic_vocalized": "عِيسَى",
+    "ipa_draft": "ʕiːsaː",
+    "search_alias": "Isa",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0286",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Yaḥyā",
+    "arabic_vocalized": "يَحْيَى",
+    "ipa_draft": "jaħjaː",
+    "search_alias": "Yahya",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0287",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Zakariyyā",
+    "arabic_vocalized": "زَكَرِيَّا",
+    "ipa_draft": "zakarijjaː",
+    "search_alias": "Zakariyya",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0288",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ayyūb",
+    "arabic_vocalized": "أَيُّوب",
+    "ipa_draft": "ajjuːb",
+    "search_alias": "Ayyub",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0289",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Yūnus",
+    "arabic_vocalized": "يُونُس",
+    "ipa_draft": "juːnus",
+    "search_alias": "Yunus",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0290",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Hūd",
+    "arabic_vocalized": "هُود",
+    "ipa_draft": "huːd",
+    "search_alias": "Hud",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0291",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ṣāliḥ",
+    "arabic_vocalized": "صَالِح",
+    "ipa_draft": "sˤaːliħ",
+    "search_alias": "Salih",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0292",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Šuʿayb",
+    "arabic_vocalized": "شُعَيْب",
+    "ipa_draft": "ʃuʕajb",
+    "search_alias": "Suayb",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0293",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Lūṭ",
+    "arabic_vocalized": "لُوط",
+    "ipa_draft": "luːtˤ",
+    "search_alias": "Lut",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0294",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Idrīs",
+    "arabic_vocalized": "إِدْرِيس",
+    "ipa_draft": "idriːs",
+    "search_alias": "Idris",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0295",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ilyās",
+    "arabic_vocalized": "إِلْيَاس",
+    "ipa_draft": "iljaːs",
+    "search_alias": "Ilyas",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0296",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ilyasaʿ",
+    "arabic_vocalized": "إِلْيَسَع",
+    "ipa_draft": "iljasaʕ",
+    "search_alias": "Ilyasa",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0297",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Abū Bakr",
+    "arabic_vocalized": "أَبُو بَكْر",
+    "ipa_draft": "abuː bakr",
+    "search_alias": "Abu Bakr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0298",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "ʿUmar",
+    "arabic_vocalized": "عُمَر",
+    "ipa_draft": "ʕumar",
+    "search_alias": "Umar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0299",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "ʿUṯmān",
+    "arabic_vocalized": "عُثْمَان",
+    "ipa_draft": "ʕuθmaːn",
+    "search_alias": "Utman",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0300",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "ʿAlī",
+    "arabic_vocalized": "عَلِيّ",
+    "ipa_draft": "ʕaliː",
+    "search_alias": "Ali",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0301",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ḫālid",
+    "arabic_vocalized": "خَالِد",
+    "ipa_draft": "xaːlid",
+    "search_alias": "Halid",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0302",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Bilāl",
+    "arabic_vocalized": "بِلَال",
+    "ipa_draft": "bilaːl",
+    "search_alias": "Bilal",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0303",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ḥamzah",
+    "arabic_vocalized": "حَمْزَة",
+    "ipa_draft": "ħamza",
+    "search_alias": "Hamzah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0304",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Salmān",
+    "arabic_vocalized": "سَلْمَان",
+    "ipa_draft": "salmaːn",
+    "search_alias": "Salman",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0305",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "ʿĀʾišah",
+    "arabic_vocalized": "عَائِشَة",
+    "ipa_draft": "ʕaːʔiʃa",
+    "search_alias": "Aisah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0306",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ḫadīǧah",
+    "arabic_vocalized": "خَدِيجَة",
+    "ipa_draft": "xadiːdʒa",
+    "search_alias": "Hadigah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0307",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Fāṭimah",
+    "arabic_vocalized": "فَاطِمَة",
+    "ipa_draft": "faːtˤima",
+    "search_alias": "Fatimah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0308",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ḥafṣah",
+    "arabic_vocalized": "حَفْصَة",
+    "ipa_draft": "ħafsˤa",
+    "search_alias": "Hafsah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0309",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Maryam",
+    "arabic_vocalized": "مَرْيَم",
+    "ipa_draft": "marjam",
+    "search_alias": "Maryam",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0310",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Makkah",
+    "arabic_vocalized": "مَكَّة",
+    "ipa_draft": "makːa",
+    "search_alias": "Makkah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0311",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Madīnah",
+    "arabic_vocalized": "مَدِينَة",
+    "ipa_draft": "madiːna",
+    "search_alias": "Madinah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0312",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Badr",
+    "arabic_vocalized": "بَدْر",
+    "ipa_draft": "badr",
+    "search_alias": "Badr",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0313",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Uḥud",
+    "arabic_vocalized": "أُحُد",
+    "ipa_draft": "uħud",
+    "search_alias": "Uhud",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0314",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Muʾtah",
+    "arabic_vocalized": "مُؤْتَة",
+    "ipa_draft": "muʔta",
+    "search_alias": "Mutah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0315",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ḥudaybiyyah",
+    "arabic_vocalized": "حُدَيْبِيَّة",
+    "ipa_draft": "ħudajbijja",
+    "search_alias": "Hudaybiyyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0316",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ḫandaq",
+    "arabic_vocalized": "خَنْدَق",
+    "ipa_draft": "xandaq",
+    "search_alias": "Handaq",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0317",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ḫaybar",
+    "arabic_vocalized": "خَيْبَر",
+    "ipa_draft": "xajbar",
+    "search_alias": "Haybar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0318",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Ṭāʾif",
+    "arabic_vocalized": "طَائِف",
+    "ipa_draft": "tˤaːʔif",
+    "search_alias": "Taif",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0319",
+    "category": "Geschichte, Propheten und Personen",
+    "display": "Baġdād",
+    "arabic_vocalized": "بَغْدَاد",
+    "ipa_draft": "baɣdaːd",
+    "search_alias": "Bagdad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0320",
+    "category": "Imāme und Werke",
+    "display": "Abū Ḥanīfah",
+    "arabic_vocalized": "أَبُو حَنِيفَة",
+    "ipa_draft": "abuː ħaniːfa",
+    "search_alias": "Abu Hanifah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0321",
+    "category": "Imāme und Werke",
+    "display": "Mālik",
+    "arabic_vocalized": "مَالِك",
+    "ipa_draft": "maːlik",
+    "search_alias": "Malik",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0322",
+    "category": "Imāme und Werke",
+    "display": "aš-Šāfiʿī",
+    "arabic_vocalized": "الشَّافِعِيّ",
+    "ipa_draft": "aʃ-ʃaːfiʕiː",
+    "search_alias": "as-Safii",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0323",
+    "category": "Imāme und Werke",
+    "display": "Aḥmad ibn Ḥanbal",
+    "arabic_vocalized": "أَحْمَد بْن حَنْبَل",
+    "ipa_draft": "aħmad ibn ħanbal",
+    "search_alias": "Ahmad ibn Hanbal",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0324",
+    "category": "Imāme und Werke",
+    "display": "al-Buḫārī",
+    "arabic_vocalized": "البُخَارِيّ",
+    "ipa_draft": "al-buxaːriː",
+    "search_alias": "al-Buhari",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0325",
+    "category": "Imāme und Werke",
+    "display": "Muslim",
+    "arabic_vocalized": "مُسْلِم",
+    "ipa_draft": "muslim",
+    "search_alias": "Muslim",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0326",
+    "category": "Imāme und Werke",
+    "display": "Abū Dāwūd",
+    "arabic_vocalized": "أَبُو دَاوُود",
+    "ipa_draft": "abuː daːwuːd",
+    "search_alias": "Abu Dawud",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0327",
+    "category": "Imāme und Werke",
+    "display": "at-Tirmiḏī",
+    "arabic_vocalized": "التِّرْمِذِيّ",
+    "ipa_draft": "at-tirmiðiː",
+    "search_alias": "at-Tirmidi",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0328",
+    "category": "Imāme und Werke",
+    "display": "an-Nasāʾī",
+    "arabic_vocalized": "النَّسَائِيّ",
+    "ipa_draft": "an-nasaːʔiː",
+    "search_alias": "an-Nasai",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0329",
+    "category": "Imāme und Werke",
+    "display": "Ibn Māǧah",
+    "arabic_vocalized": "ابْن مَاجَه",
+    "ipa_draft": "ibn maːdʒah",
+    "search_alias": "Ibn Magah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0330",
+    "category": "Imāme und Werke",
+    "display": "ad-Dārimī",
+    "arabic_vocalized": "الدَّارِمِيّ",
+    "ipa_draft": "ad-daːrimiː",
+    "search_alias": "ad-Darimi",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0331",
+    "category": "Imāme und Werke",
+    "display": "aṭ-Ṭabarī",
+    "arabic_vocalized": "الطَّبَرِيّ",
+    "ipa_draft": "atˤ-tˤabariː",
+    "search_alias": "at-Tabari",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0332",
+    "category": "Imāme und Werke",
+    "display": "Ibn Kaṯīr",
+    "arabic_vocalized": "ابْن كَثِير",
+    "ipa_draft": "ibn kaθiːr",
+    "search_alias": "Ibn Katir",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0333",
+    "category": "Imāme und Werke",
+    "display": "Ibn Taymiyyah",
+    "arabic_vocalized": "ابْن تَيْمِيَّة",
+    "ipa_draft": "ibn tajmijja",
+    "search_alias": "Ibn Taymiyyah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0334",
+    "category": "Imāme und Werke",
+    "display": "Ibn al-Qayyim",
+    "arabic_vocalized": "ابْن القَيِّم",
+    "ipa_draft": "ibn al-qajjim",
+    "search_alias": "Ibn al-Qayyim",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0335",
+    "category": "Imāme und Werke",
+    "display": "an-Nawawī",
+    "arabic_vocalized": "النَّوَوِيّ",
+    "ipa_draft": "an-nawawiː",
+    "search_alias": "an-Nawawi",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0336",
+    "category": "Imāme und Werke",
+    "display": "Ibn Ḥaǧar",
+    "arabic_vocalized": "ابْن حَجَر",
+    "ipa_draft": "ibn ħadʒar",
+    "search_alias": "Ibn Hagar",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0337",
+    "category": "Imāme und Werke",
+    "display": "al-Awzāʿī",
+    "arabic_vocalized": "الأَوْزَاعِيّ",
+    "ipa_draft": "al-awzaːʕiː",
+    "search_alias": "al-Awzai",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0338",
+    "category": "Imāme und Werke",
+    "display": "Sufyān aṯ-Ṯawrī",
+    "arabic_vocalized": "سُفْيَان الثَّوْرِيّ",
+    "ipa_draft": "sufjaːn aθ-θawriː",
+    "search_alias": "Sufyan at-Tawri",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0339",
+    "category": "Imāme und Werke",
+    "display": "Sufyān ibn ʿUyaynah",
+    "arabic_vocalized": "سُفْيَان بْن عُيَيْنَة",
+    "ipa_draft": "sufjaːn ibn ʕujajna",
+    "search_alias": "Sufyan ibn Uyaynah",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0340",
+    "category": "Imāme und Werke",
+    "display": "Muwaṭṭaʾ",
+    "arabic_vocalized": "مُوَطَّأ",
+    "ipa_draft": "muwatˤːaʔ",
+    "search_alias": "Muwatta",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0341",
+    "category": "Imāme und Werke",
+    "display": "Musnad",
+    "arabic_vocalized": "مُسْنَد",
+    "ipa_draft": "musnad",
+    "search_alias": "Musnad",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0342",
+    "category": "Imāme und Werke",
+    "display": "Sunan",
+    "arabic_vocalized": "سُنَن",
+    "ipa_draft": "sunan",
+    "search_alias": "Sunan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0343",
+    "category": "Imāme und Werke",
+    "display": "Ṣaḥīḥān",
+    "arabic_vocalized": "صَحِيحَان",
+    "ipa_draft": "sˤaħiːħaːn",
+    "search_alias": "Sahihan",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0344",
+    "category": "Imāme und Werke",
+    "display": "Muṣannaf",
+    "arabic_vocalized": "مُصَنَّف",
+    "ipa_draft": "musˤanːaf",
+    "search_alias": "Musannaf",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0345",
+    "category": "Imāme und Werke",
+    "display": "Kitāb",
+    "arabic_vocalized": "كِتَاب",
+    "ipa_draft": "kitaːb",
+    "search_alias": "Kitab",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  },
+  {
+    "id": "DAT-0346",
+    "category": "Imāme und Werke",
+    "display": "Bāb",
+    "arabic_vocalized": "بَاب",
+    "ipa_draft": "baːb",
+    "search_alias": "Bab",
+    "target_language_modes": [
+      "de",
+      "ar",
+      "tr"
+    ],
+    "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+    "model": "eleven_v4",
+    "status": "REVIEW_REQUIRED",
+    "audio_path": null
+  }
+]

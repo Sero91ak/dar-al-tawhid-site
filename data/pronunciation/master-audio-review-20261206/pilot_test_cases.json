@@ -1,0 +1,152 @@
+{
+  "arabic_only": [
+    {
+      "id": "DAT-0002",
+      "category": "ʿAqīdah und Tawḥīd",
+      "display": "Tawḥīd",
+      "arabic_vocalized": "تَوْحِيد",
+      "ipa_draft": "tawħiːd",
+      "search_alias": "Tawhid",
+      "target_language_modes": [
+        "de",
+        "ar",
+        "tr"
+      ],
+      "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+      "model": "eleven_v4",
+      "status": "REVIEW_REQUIRED",
+      "audio_path": null
+    },
+    {
+      "id": "DAT-0003",
+      "category": "ʿAqīdah und Tawḥīd",
+      "display": "ʿAqīdah",
+      "arabic_vocalized": "عَقِيدَة",
+      "ipa_draft": "ʕaqiːda",
+      "search_alias": "Aqidah",
+      "target_language_modes": [
+        "de",
+        "ar",
+        "tr"
+      ],
+      "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+      "model": "eleven_v4",
+      "status": "REVIEW_REQUIRED",
+      "audio_path": null
+    },
+    {
+      "id": "DAT-0011",
+      "category": "ʿAqīdah und Tawḥīd",
+      "display": "Zindīq",
+      "arabic_vocalized": "زِنْدِيق",
+      "ipa_draft": "zindiːq",
+      "search_alias": "Zindiq",
+      "target_language_modes": [
+        "de",
+        "ar",
+        "tr"
+      ],
+      "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+      "model": "eleven_v4",
+      "status": "REVIEW_REQUIRED",
+      "audio_path": null
+    },
+    {
+      "id": "DAT-0098",
+      "category": "Ḥadīṯ und Uṣūl",
+      "display": "Fiqh",
+      "arabic_vocalized": "فِقْه",
+      "ipa_draft": "fiqh",
+      "search_alias": "Fiqh",
+      "target_language_modes": [
+        "de",
+        "ar",
+        "tr"
+      ],
+      "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+      "model": "eleven_v4",
+      "status": "REVIEW_REQUIRED",
+      "audio_path": null
+    },
+    {
+      "id": "DAT-0137",
+      "category": "Reinheit und Gebet",
+      "display": "Wuḍūʾ",
+      "arabic_vocalized": "وُضُوء",
+      "ipa_draft": "wudˤuːʔ",
+      "search_alias": "Wudu",
+      "target_language_modes": [
+        "de",
+        "ar",
+        "tr"
+      ],
+      "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+      "model": "eleven_v4",
+      "status": "REVIEW_REQUIRED",
+      "audio_path": null
+    },
+    {
+      "id": "DAT-0153",
+      "category": "Reinheit und Gebet",
+      "display": "Ṣalāh",
+      "arabic_vocalized": "صَلَاة",
+      "ipa_draft": "sˤalaː",
+      "search_alias": "Salah",
+      "target_language_modes": [
+        "de",
+        "ar",
+        "tr"
+      ],
+      "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+      "model": "eleven_v4",
+      "status": "REVIEW_REQUIRED",
+      "audio_path": null
+    },
+    {
+      "id": "DAT-0191",
+      "category": "Fasten, Zakāt und Ḥaǧǧ",
+      "display": "Ḥaǧǧ",
+      "arabic_vocalized": "حَجّ",
+      "ipa_draft": "ħadʒː",
+      "search_alias": "Hagg",
+      "target_language_modes": [
+        "de",
+        "ar",
+        "tr"
+      ],
+      "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+      "model": "eleven_v4",
+      "status": "REVIEW_REQUIRED",
+      "audio_path": null
+    },
+    {
+      "id": "DAT-0251",
+      "category": "Charakter, Duʿāʾ und Alltag",
+      "display": "Ġībah",
+      "arabic_vocalized": "غِيبَة",
+      "ipa_draft": "ɣiːba",
+      "search_alias": "Gibah",
+      "target_language_modes": [
+        "de",
+        "ar",
+        "tr"
+      ],
+      "voice_id": "DkU7j9uO4ZEtLD2iRZSH",
+      "model": "eleven_v4",
+      "status": "REVIEW_REQUIRED",
+      "audio_path": null
+    }
+  ],
+  "german_context": [
+    "Der Begriff Zindīq wird erläutert.",
+    "Heute sprechen wir über Tawḥīd.",
+    "Wir lernen die Grundlagen des Fiqh.",
+    "Nur Nūr ist hier ein Eigenname."
+  ],
+  "turkish_context": [
+    "Zindīq terimini açıklıyoruz.",
+    "Bugün Tawḥīd konusunu ele alıyoruz.",
+    "Fiqh hakkında konuşuyoruz."
+  ],
+  "policy": "Contexts for listening checks, not automatic production. Use language-isolated rendering and verified joins; keep canonical display text unchanged."
+}
