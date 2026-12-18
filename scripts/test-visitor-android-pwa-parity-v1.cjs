@@ -53,7 +53,19 @@ assert.match(sw,/cache\.match\(request\)/);
 assert.match(sw,/DAR_PWA_VISITOR_SHELL_UPDATED/,"Existing Android app must receive visitor release notification");
 assert.match(sw,/X-Dar-PWA-Revision/,"Scoped Android PWA needs a revision-aware shell cache");
 assert.match(sw,/new URL\(client\.url\)\.pathname\.startsWith\('\/pwa'\)/,"Updates must never affect browser/Kids clients");
-assert.match(shell,/visitor-android-20261030-v10/,"Revision header missing from Android app response");
+const headerRevision=shell.match(/headers\.set\("X-Dar-PWA-Revision",\s*"(visitor-android-\d{8}-v\d+)"\)/);
+const bootRevision=shell.match(/window\.__DAR_PWA_VISITOR_RELEASE="(visitor-android-\d{8}-v\d+)"/);
+assert.ok(headerRevision&&bootRevision,"Android response header and boot revision are required");
+assert.equal(headerRevision[1],bootRevision[1],"Android release must match its cached shell");
+assert.ok(Number(headerRevision[1].split("-v")[1])>=11,"Android reader release must not revert to v10");
+const companion=get("pwa/companion.js");
+new vm.Script(companion,{filename:"pwa/companion.js"});
+for(const name of ["companion.js","companion.css"]){
+  const url="/pwa/"+name+"?v=1";
+  assert.ok(shell.includes(url)&&sw.includes(url),url+" missing from shell or offline cache");
+}
+assert.ok(companion.includes("__DAR_PWA_DEDICATED_APP"));
+assert.ok(companion.includes("DAR_QURAN_TEXT_V1")&&sw.includes("DAR_QURAN_TEXT_V1"),"Offline reader protocol mismatch");
 assert.match(shell,/darPwaReleaseNoticeJsV1/,"Android release notice must load at boot");
 assert.match(shell,/darPwaReleaseNoticeCssV1/,"Android release notice styling missing");
 const notice=get("assets/dar-pwa-release-notice-v1.js");
