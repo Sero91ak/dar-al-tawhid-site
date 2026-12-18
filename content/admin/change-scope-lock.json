@@ -164,7 +164,6 @@
       ],
       "expiresAt": "2026-12-18T23:59:59.000Z"
     },
-
     {
       "id": "kids-public-install-unlock-20261211",
       "at": "2026-12-11T18:00:00.000Z",
@@ -10241,6 +10240,16 @@
         "content/admin/change-scope-lock.json"
       ],
       "expiresAt": "2027-06-30T23:59:59+01:00"
+    },
+    {
+      "id": "android-reader-release-20261218",
+      "at": "2026-12-18T09:00:00+01:00",
+      "approvedBy": "owner-serhat-explicit-android-reader-push-live-20261218",
+      "reason": "Owner explicitly directed global live release of Android PWA reader v12. Narrowly authorize the revised read-only parity regression contract needed by the production deploy lock. This does not unlock secrets, Worker scope, OneSignal, Kids, or any unrelated protected path.",
+      "paths": [
+        "scripts/test-visitor-android-pwa-parity-v1.cjs"
+      ],
+      "expiresAt": "2026-12-18T23:59:59+01:00"
     }
   ],
   "enabled": true
