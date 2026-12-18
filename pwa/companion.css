@@ -1,0 +1,46 @@
+/* Scoped to the dedicated Android visitor shell. Inherit each visitor theme. */
+#darHomeHtmlParityV1 #dhpSearch{min-width:0!important;font-size:16px!important;text-overflow:ellipsis}
+#darHomeHtmlParityV1 .pwa-resume{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:10px}
+#darHomeHtmlParityV1 .pwa-resume button{
+  display:flex;flex:1 1 144px;align-items:center;justify-content:space-between;gap:6px;
+  min-height:46px;min-width:0;padding:9px 14px;border:1px solid var(--dhp-line);border-radius:18px;
+  color:var(--dhp-ink);background:var(--dhp-paper);font:inherit;font-weight:600;font-size:.92rem;
+  overflow-wrap:anywhere;cursor:pointer
+}
+#darHomeHtmlParityV1 .pwa-resume bdi{color:var(--dhp-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+#appView .pwa-options{
+  margin:12px 0;padding:5px 16px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);
+  background:var(--card,transparent);color:var(--text,inherit);border-radius:20px;line-height:1.45;overflow-wrap:anywhere
+}
+#appView .pwa-options summary{padding-block:13px;font-weight:650;cursor:pointer}
+#appView .pwa-options label{display:flex;align-items:center;min-height:48px;gap:12px;cursor:pointer}
+#appView .pwa-options input{flex:none;width:21px;height:21px;accent-color:var(--gold2,#976a30)}
+#appView .pwa-options :is(output,div){display:block;font-size:.88rem;margin-block:10px;font-variant-numeric:tabular-nums}
+#pwaPackButton,#darPwaListening button{
+  border-radius:16px;min-height:44px;background:transparent;color:inherit;
+  font:inherit;font-weight:600;padding:8px 12px;border:1px solid;cursor:pointer;overflow-wrap:anywhere
+}
+#pwaPackButton{width:100%}
+#pwaPackButton:disabled{opacity:.68;cursor:progress}
+body.pwa-has-audio #appView,body.pwa-has-audio #darHomeHtmlParityV1{margin-bottom:98px!important}
+#darPwaListening{
+  position:fixed;left:50%;transform:translateX(-50%);z-index:1100;
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  width:min(520px,calc(100vw - 28px));box-sizing:border-box;padding:6px 8px;
+  background:#102f2c;color:#fff9e9;box-shadow:0 10px 24px #0003;border:1px solid #bc9f67;border-radius:22px
+}
+html body #darPwaListening button{background:transparent!important;color:#fff9e9!important;box-shadow:none!important;border:0!important;font-size:.94rem;padding:6px;min-width:44px}
+html body #darPwaListening button:nth-child(2){background:#f4dfae!important;color:#17302b!important;padding-inline:12px}
+#darPwaListening button:last-child{font-size:1.5rem}
+html body :is(.pwa-options,.pwa-resume,#darPwaListening) :focus-visible{outline:2px solid currentColor!important;outline-offset:2px!important}
+@media(max-width:359px){
+  html body #darHomeHtmlParityV1 .dhp-library{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:740px){
+  html body #darHomeHtmlParityV1 .dhp-library{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))!important;gap:14px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  #bottomNav .bottom-nav-btn .nav-icon,.pwa-resume button,#darPwaListening button,#pwaPackButton{transition:scale .16s ease,filter .23s ease}
+  #bottomNav .bottom-nav-btn.active .nav-icon{filter:drop-shadow(0 2px 6px #c9a46450)}
+  #bottomNav .bottom-nav-btn:active .nav-icon,.pwa-resume button:active,#darPwaListening button:active,#pwaPackButton:active{scale:.96}
+}
