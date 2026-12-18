@@ -127,7 +127,7 @@ const CORE_PRECACHE=[
   "/kids/sahabiyyat-stories.js?v=1416&outrofix=20261017",
   "/kids/story-follow-reader.css?v=11",
   "/kids/screen-awake.js?v=1",
-  "/kids/story-follow-reader.js?v=1515",
+  "/kids/story-follow-reader.js?v=21-player-v2-profile1",
   "/kids/story-hub.css?v=12",
   "/kids/kids-player-theme-v2.css?v=1",
   "/kids/story-album-player.css?v=4",
