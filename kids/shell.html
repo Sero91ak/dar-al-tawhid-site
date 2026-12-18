@@ -7127,7 +7127,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1518",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1519",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8165,7 +8165,7 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/prophet-stories.js?v=45&outrofix=20261017"></script>
 <script src="/kids/mubashshirun-stories.js?v=1416&outrofix=20261017"></script>
 <script src="/kids/sahabiyyat-stories.js?v=1416&outrofix=20261017"></script>
-<script src="/kids/deen-lessons.js?v=1515"></script>
+<script src="/kids/deen-lessons.js?v=14&search=1519"></script>
 <script src="/kids/global-story-glow-v1216.js?v=1218-calm"></script>
 <script src="/kids/term-learning.js?v=1"></script>
 <script src="/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1&search=20261218-keyboard1" data-kids-dua-hub="1259"></script>
