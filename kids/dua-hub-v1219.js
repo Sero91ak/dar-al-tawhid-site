@@ -233,7 +233,7 @@
         '<section class="duahub-resume" id="duaHubResume"></section>' +
         '<section class="duahub-library" id="duaHubLibrary">' +
           '<div class="duahub-section-title"><div><small>DEINE BIBLIOTHEK</small><h3>Duʿāʾ auswählen</h3></div><span id="duaHubCount"></span></div>' +
-          '<label class="duahub-search"><span aria-hidden="true"></span><input id="duaHubSearch" type="search" inputmode="search" autocomplete="off" placeholder="Welche Duʿāʾ suchst du?"></label>' +
+          '<label class="duahub-search"><span aria-hidden="true"></span><input id="duaHubSearch" aria-label="Duʿāʾ suchen" type="search" inputmode="search" autocomplete="off" placeholder="Welche Duʿāʾ suchst du?"></label>' +
           '<div class="duahub-chips" id="duaHubChips"></div>' +
           '<div class="duahub-grid" id="duaHubGrid"><div class="duahub-loading">Duʿāʾ werden geladen …</div></div>' +
         '</section>' +
@@ -362,13 +362,14 @@
     }, true);
   }
 
+  function kidsSearchFold(value){return String(value||"").toLocaleLowerCase("de").replace(/ǧ/g,"j").replace(/ḫ/g,"kh").normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0670ـ]/g,"").replace(/ß/g,"ss").replace(/ى/g,"ي").replace(/[^\p{L}\p{N}]+/gu," ").trim()}
   function filteredLibrary() {
-    const query = activeQuery.trim().toLocaleLowerCase("de");
+    const query = kidsSearchFold(activeQuery);
     return availableItems().filter(d => {
       if (activeCategory !== "all" && categoryOf(d) !== activeCategory) return false;
       if (!query) return true;
-      return [d.title, d.childPrompt, d.meaning, d.transliteration, d.source]
-        .join(" ").toLocaleLowerCase("de").includes(query);
+      const hay = kidsSearchFold([d.title, d.childPrompt, d.meaning, d.transliteration, d.source, d.arabic].join(" "));
+      return query.split(/\s+/).every(word => hay.includes(word));
     });
   }
 
