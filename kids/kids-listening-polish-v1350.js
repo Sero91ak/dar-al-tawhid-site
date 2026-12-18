@@ -27,10 +27,11 @@
   panel.setAttribute("aria-label","Deine Hörbücher");
   panel.innerHTML='<button type="button" hidden class="kl-resume"></button>'+
     '<input type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" aria-label="Geschichten und Lektionen suchen" placeholder="Name oder Thema suchen">'+
+    '<button type="button" class="kl-clear" hidden>Suche leeren</button>'+
     '<div role="status" aria-live="polite"></div><div class="kl-hits"></div>';
   hero.after(panel);
   const input=panel.querySelector("input"),hits=panel.lastElementChild;
-  const status=hits.previousElementSibling,resume=panel.firstElementChild;
+  const status=hits.previousElementSibling,resume=panel.firstElementChild,clear=panel.querySelector(".kl-clear");
   const sources=[
     ["prophet","Propheten","DARKidsProphetStories","data-ps-id"],
     ["sahabi","Ṣaḥābah","DARKidsMubashshirun","data-ms-id"],
@@ -95,7 +96,7 @@
     }catch(_){/* Storage may be disabled. Search remains usable. */}
   }
   function search(){
-    hits.replaceChildren();status.textContent="";
+    hits.replaceChildren();status.textContent="";clear.hidden=!input.value;
     const terms=input.value.trim().split(/\s+/).map(fold).filter(Boolean);
     if(!terms.length)return;
     const rows=library().filter(r=>terms.every(t=>r.words.includes(t)));
@@ -117,12 +118,16 @@
     }
     more();
   }
+  clear.addEventListener("click",()=>{input.value="";enter();input.focus()});
+  input.addEventListener("keydown",event=>{
+    if(event.key==="Escape"&&input.value){event.preventDefault();event.stopPropagation();input.value="";enter()}
+  });
   input.addEventListener("input",enter);
   input.addEventListener("focus",search);
   let retry;
   function enter(){
     clearTimeout(retry);
-    if(!visible()){input.value="";hits.replaceChildren();status.textContent="";return}
+    if(!visible()){input.value="";clear.hidden=true;hits.replaceChildren();status.textContent="";return}
     refresh();search();
     // Libraries register asynchronously on cold starts.
     let attempts=0;
