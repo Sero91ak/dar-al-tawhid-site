@@ -141,6 +141,11 @@
   new MutationObserver(enter).observe(view,{attributes:true,attributeFilter:["class"]});
   new MutationObserver(enter).observe(document.querySelector(".app"),{attributes:true,attributeFilter:["data-age","inert"]});
   window.addEventListener("pageshow",enter);
-  window.addEventListener("dar-kids-story-resume",()=>{if(visible()&&resume.hidden)refresh()});
+  let lastRefresh=0;
+  window.addEventListener("dar-kids-story-resume",()=>{
+    if(!visible())return;
+    const now=Date.now();
+    if(resume.hidden||now-lastRefresh>=1500){lastRefresh=now;refresh()}
+  });
   enter();
 })();
