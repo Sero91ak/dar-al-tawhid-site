@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1514";
+const CACHE_NAME="dar-al-tawhid-kids-v1518";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -99,7 +99,7 @@ const CORE_PRECACHE=[
   "/kids/deen-lessons.css?v=2",
   "/kids/deen-curriculum-v1.css?v=1",
   "/kids/data/deen-curriculum-v1.json?v=20261126-v4-fill",
-  "/kids/deen-lessons.js?v=14",
+  "/kids/deen-lessons.js?v=1515",
   "/kids/global-detail-dock-v1247.css?v=1428",
   "/kids/global-hero-seam-v1412.css?v=1413",
   "/kids/girls-profile-deep-fix-v1339.css?v=1339",
@@ -127,7 +127,7 @@ const CORE_PRECACHE=[
   "/kids/sahabiyyat-stories.js?v=1416&outrofix=20261017",
   "/kids/story-follow-reader.css?v=11",
   "/kids/screen-awake.js?v=1",
-  "/kids/story-follow-reader.js?v=21-player-v2",
+  "/kids/story-follow-reader.js?v=21-player-v2-profile1",
   "/kids/story-hub.css?v=12",
   "/kids/kids-player-theme-v2.css?v=1",
   "/kids/story-album-player.css?v=4",
@@ -140,7 +140,7 @@ const CORE_PRECACHE=[
   "/kids/stories-home-v1138.css?v=1152",
   "/kids/story-hub.js?v=29",
   "/kids/kids-player-theme-v2.js?v=1",
-  "/kids/story-album-player.js?v=5",
+  "/kids/story-album-player.js?v=1515",
   "/kids/global-story-glow-v1216.css?v=1218-calm",
   "/kids/global-story-glow-v1216.js?v=1218-calm",
   "/kids/dua-hub-v1219.css?v=1278",
@@ -185,7 +185,7 @@ const CORE_PRECACHE=[
   "/kids/assets/kids-term-audio/shayatin-deep-88325399338e.m4a",
     // KIDS_TERM_AUDIO_PRECACHE_END
   "/kids/dua-hub-v1219.js?v=1422",
-  "/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1",
+  "/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1&search=20261218-keyboard1",
   "/kids/assets/profile-avatars/boy-kufi-v1235.svg",
   "/kids/assets/profile-avatars/girl-hijab-pink-v1235.svg",
   "/kids/assets/dua-premium/hero-v1222.jpg?v=1233",
@@ -283,7 +283,7 @@ const PRECACHE=CORE_PRECACHE.concat([
   "/kids/data/dua-audio.json",
   "/kids/data/owner-voice-audio.json",
   "/kids/quiz-library.css?v=20261026-premium1&artwork=20261204",
-  "/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v2",
+  "/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v2&search=20261218-keyboard1",
   "/kids/quiz-v4-bridge.js?v=20261013-academy1",
   "/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027&topicart=20261214-v1",
   "/kids/quiz-premium-v1.css?v=20261026-premium1&responsive=20261027-v2&lesson=20261027-v1&smart=v1460&retry=v1462&v4owner=20261027",
@@ -343,7 +343,7 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/start",
   "/kids/start.html",
   "/kids/index.html",
-  "/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1",
+  "/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1&search=20261218-keyboard1",
   "/kids/dua-hub-v1219.css?v=1278",
   "/kids/assets/profile-avatars/boy-kufi-v1235.svg",
   "/kids/assets/profile-avatars/girl-hijab-pink-v1235.svg",
@@ -361,8 +361,8 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/offline-library-v1.js?v=1",
   "/kids/offline-library-v1.css?v=1",
   "/kids/salaf-library-v1.js?v=1443",
-  "/kids/kids-listening-polish-v1350.css?v=1350",
-  "/kids/kids-listening-polish-v1350.js?v=1350",
+  "/kids/kids-listening-polish-v1350.css?v=1516",
+  "/kids/kids-listening-polish-v1350.js?v=1518",
   "/kids/assets/kids-icons/library-real-v12.png?v=cut1",
   "/kids/assets/kids-icons/dua-real-v12.png?v=cut1",
   "/kids/salaf-library-v1.css?v=1",

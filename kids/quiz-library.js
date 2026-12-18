@@ -209,6 +209,12 @@
       clearTimeout(searchTimer);
       searchTimer=setTimeout(renderList,90);
     });
+    byId("quizLibrarySearch").addEventListener("keydown",function(event){
+      if(event.key==="Escape"&&this.value){
+        event.preventDefault();event.stopPropagation();this.value="";query="";
+        visibleLimit=PAGE_SIZE;clearTimeout(searchTimer);renderList();
+      }
+    });
     byId("quizLibraryMore").addEventListener("click",function(){
       visibleLimit+=PAGE_SIZE;
       renderList();
@@ -772,12 +778,13 @@
       box.appendChild(b);
     });
   }
+  function kidsSearchFold(value){return String(value||"").toLocaleLowerCase("de").replace(/ǧ/g,"j").replace(/ḫ/g,"kh").normalize("NFKD").replace(/[\u0300-\u036f\u064b-\u065f\u0670ـ]/g,"").replace(/ß/g,"ss").replace(/ى/g,"ي").replace(/[^\p{L}\p{N}]+/gu," ").trim()}
   function matches(q){
     if(category!=="all"&&String(q.category||"")!==category)return false;
-    var needle=String(query||"").trim().toLowerCase();
+    var needle=kidsSearchFold(query);
     if(!needle)return true;
-    var hay=[q.number,q.question,q.topic,q.category,q.source,q.sourceType].join(" ").toLowerCase();
-    return hay.indexOf(needle)>=0;
+    var hay=kidsSearchFold([q.number,q.question,q.topic,q.category,q.source,q.sourceType].join(" "));
+    return needle.split(/\s+/).every(function(word){return hay.indexOf(word)>=0});
   }
   function voiceState(q){
     var v4=window.DARKidsQuizV4Approved;

@@ -6845,6 +6845,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     var save=document.getElementById("joinSave");
     if(save){save.disabled=joinBusy}
   }
+  function isListeningKey(k){return /^kids\.(storyAudioProgress\.v2|storyNowPlaying\.v2|storyAlbum\.v2|storyHub\.last|(?:prophetStory|mubashshirunStory|sahabiyyatStory|deenLesson)\.done|quiz\.(?:progress|mastery|correct|session)|dua|duaHub|daily)\./.test(k+".")}
   function submitJoin(){
     if(joinBusy)return;
     var raw=(document.getElementById("joinName").value||"").replace(/[<>&"']/g,"").trim().slice(0,24);
@@ -6856,12 +6857,21 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
       if(app)app.setAttribute("data-gender",draft.gender);
       var ageBtn=document.querySelector('.age-tabs [data-age="'+draft.age+'"]');
       if(ageBtn)ageBtn.click();
-      var p={id:String(Date.now()),name:name,pass:"",gender:draft.gender,age:draft.age,data:bag()};
+      var initial=bag(),additional=load().length>0;
+      // Preserve the guest's own bookmarks on first registration only.
+      if(additional)Object.keys(initial).filter(isListeningKey).forEach(function(k){delete initial[k]});
+      var p={id:String(Date.now()),name:name,pass:"",gender:draft.gender,age:draft.age,data:initial};
       if(draft.birthMonth)window.DARKidsBirthMonth?.set(p.id,draft.birthMonth);
-      var list=load();list.push(p);save(list);localStorage.setItem(ACTIVE,p.id);
+      var list=load();list.push(p);save(list);
+      if(additional){
+        window.kidsProfileLeaving=true;
+        applyBag(initial);
+      }
+      localStorage.setItem(ACTIVE,p.id);
       /* The previous child's auto-age cannot override the new child's age. */
       if(window.DARKidsApplyAgeGroup)window.DARKidsApplyAgeGroup(draft.age);
       closeJoin();renderList();
+      if(additional)location.reload();
     }catch(e){joinFeedback("Speichern auf diesem Gerät ist nicht möglich.","error")}
     finally{joinPending(false)}
   }
@@ -6924,6 +6934,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     return load().find(function(x){return x.id===id})||null;
   }
   function rememberCurrent(){
+    if(window.kidsProfileLeaving)return;
     var p=currentProfile();
     if(!p)return;
     var newData=bag();
@@ -6966,6 +6977,9 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     /* Child privacy: erase birth-month metadata when profile is removed. */
     window.DARKidsBirthMonth?.clear(id);
     if(localStorage.getItem(ACTIVE)===id){
+      window.kidsProfileLeaving=true;
+      if(list[0])applyBag(list[0].data);
+      else Object.keys(bag()).filter(isListeningKey).forEach(function(k){localStorage.removeItem(k)});
       if(list[0])localStorage.setItem(ACTIVE,list[0].id);
       else localStorage.removeItem(ACTIVE);
     }
@@ -6974,6 +6988,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     var p=load().find(function(x){return x.id===id});
     if(!p||id===localStorage.getItem(ACTIVE))return;
     rememberCurrent();
+    window.kidsProfileLeaving=true;
     applyBag(p.data);localStorage.setItem(ACTIVE,p.id);applyProfile(p);
     try{sessionStorage.setItem("kids.profile.restoreTab","view-parents")}catch(e){}
     location.reload();
@@ -7038,7 +7053,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     removeLocal(askId);
     document.getElementById("profileAsk").hidden=true;
     renderList();
-    if(!localStorage.getItem(ACTIVE))location.reload();
+    if(window.kidsProfileLeaving)location.reload();
   });
   var active=localStorage.getItem(ACTIVE);
   var known=load().find(function(p){return p.id===active});
@@ -7112,7 +7127,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1514",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1518",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -8144,16 +8159,16 @@ html[data-view="stories"] #view-stories > :last-child{
 <link rel="stylesheet" href="/kids/kids-age-typography.css?v=5">
 <script src="/kids/screen-awake.js?v=1"></script>
 <script src="/kids/kids-player-theme-v2.js?v=1"></script>
-<script src="/kids/story-follow-reader.js?v=21-player-v2"></script>
-<script src="/kids/story-album-player.js?v=5"></script>
+<script src="/kids/story-follow-reader.js?v=21-player-v2-profile1"></script>
+<script src="/kids/story-album-player.js?v=1515"></script>
 <script src="/kids/story-policy.js?v=2"></script>
 <script src="/kids/prophet-stories.js?v=45&outrofix=20261017"></script>
 <script src="/kids/mubashshirun-stories.js?v=1416&outrofix=20261017"></script>
 <script src="/kids/sahabiyyat-stories.js?v=1416&outrofix=20261017"></script>
-<script src="/kids/deen-lessons.js?v=14"></script>
+<script src="/kids/deen-lessons.js?v=1515"></script>
 <script src="/kids/global-story-glow-v1216.js?v=1218-calm"></script>
 <script src="/kids/term-learning.js?v=1"></script>
-<script src="/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1" data-kids-dua-hub="1259"></script>
+<script src="/kids/dua-hub-v1219.js?v=1422&audioexit=20261214-v1&search=20261218-keyboard1" data-kids-dua-hub="1259"></script>
 <script src="/kids/story-hub.js?v=29"></script>
 <script src="/kids/kids-age-typography.js?v=3"></script>
 <script src="/kids/quiz-v4-bridge.js?v=20261013-academy1"></script>
@@ -8161,7 +8176,7 @@ html[data-view="stories"] #view-stories > :last-child{
 <script src="/kids/quiz-v4-test-preview.js?v=20261026-audition1&recovery=20261027-v1&listen=20261027-v2&playback=20261027-v4"></script>
 <!-- Quiz V4 manifest is loaded on explicit Quiz entry by openKidsQuizHub. -->
 <script src="/kids/quiz-artwork-v1.js?v=20261204&preload=20261214-v1"></script>
-<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v2"></script>
+<script src="/kids/quiz-library.js?v=20261026-premium1&owner-v4=20261027&v4only=20261027&lesson=20261027-v1&smart=v1460&retry=v1462&ui=20261203&artwork=20261204&flow=20261213-v1&layout=20261214-v2&audioexit=20261214-v2&search=20261218-keyboard1"></script>
 <link rel="stylesheet" href="/kids/section-heroes-v1095.css?v=1256-parent-hero-full" data-kids-section-heroes-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1133.css?v=1148" data-kids-stories-home-late="1">
 <link rel="stylesheet" href="/kids/stories-home-v1138.css?v=1152" data-kids-stories-home-polish="1">
@@ -11850,8 +11865,8 @@ html body .app:has(#view-parents.view.active) .shell{
 <!-- KIDS_SALAH_STAGE_V1261: placed after hero, before continue-listening -->
 <script defer src="/kids/prayer-stage-v1261.js?v=1342" data-kids-salah-stage="1275"></script>
 <!-- KIDS_LISTENING_POLISH_V1350: sub-home & listening-only CSS; nav icons and geometry preserved -->
-<link rel="stylesheet" href="/kids/kids-listening-polish-v1350.css?v=1350">
-<script defer src="/kids/kids-listening-polish-v1350.js?v=1350"></script>
+<link rel="stylesheet" href="/kids/kids-listening-polish-v1350.css?v=1516">
+<script defer src="/kids/kids-listening-polish-v1350.js?v=1518"></script>
 <!-- KIDS_TOUCH_SELECTION_POLICY_V1354: UI controls never show native text-selection handles; educational text stays selectable. -->
 <style id="kids-touch-selection-policy-v1354">
 /* Scoped to actionable chrome. Do NOT apply to body, .app, reading text, Qur'an verses, Du'a or lessons. */
