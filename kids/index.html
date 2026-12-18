@@ -7127,7 +7127,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1517",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1518",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -11866,7 +11866,7 @@ html body .app:has(#view-parents.view.active) .shell{
 <script defer src="/kids/prayer-stage-v1261.js?v=1342" data-kids-salah-stage="1275"></script>
 <!-- KIDS_LISTENING_POLISH_V1350: sub-home & listening-only CSS; nav icons and geometry preserved -->
 <link rel="stylesheet" href="/kids/kids-listening-polish-v1350.css?v=1516">
-<script defer src="/kids/kids-listening-polish-v1350.js?v=1516"></script>
+<script defer src="/kids/kids-listening-polish-v1350.js?v=1518"></script>
 <!-- KIDS_TOUCH_SELECTION_POLICY_V1354: UI controls never show native text-selection handles; educational text stays selectable. -->
 <style id="kids-touch-selection-policy-v1354">
 /* Scoped to actionable chrome. Do NOT apply to body, .app, reading text, Qur'an verses, Du'a or lessons. */

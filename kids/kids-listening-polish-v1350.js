@@ -153,7 +153,7 @@
   function enter(){
     clearTimeout(retry);
     if(!visible()){input.value="";clear.hidden=true;hits.replaceChildren();status.textContent="";return}
-    refresh();search();
+    refresh();refreshHome();search();
     // Libraries register asynchronously on cold starts.
     let attempts=0;
     function retryPending(){
@@ -170,7 +170,20 @@
   }
   new MutationObserver(enter).observe(view,{attributes:true,attributeFilter:["class"]});
   new MutationObserver(enter).observe(document.querySelector(".app"),{attributes:true,attributeFilter:["data-age","inert"]});
-  window.addEventListener("pageshow",()=>{enter();refreshHome();setTimeout(refreshHome,1800)});
+  let homeRetry;
+  function refreshHomeWhenReady(){
+    clearTimeout(homeRetry);refreshHome();
+    if(!homeButton.hidden||!pending)return;
+    try{if(!localStorage.getItem("kids.storyNowPlaying.v2"))return}catch(_){return}
+    let attempts=0;
+    function retry(){
+      refreshHome();
+      if(homeButton.hidden&&pending&&++attempts<4)homeRetry=setTimeout(retry,1200*attempts);
+    }
+    homeRetry=setTimeout(retry,1200);
+  }
+  window.addEventListener("pageshow",()=>{enter();refreshHomeWhenReady()});
+  window.addEventListener("pagehide",()=>clearTimeout(homeRetry));
   let lastRefresh=0;
   window.addEventListener("dar-kids-story-resume",()=>{
     refreshHome();
