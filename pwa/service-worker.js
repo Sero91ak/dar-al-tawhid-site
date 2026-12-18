@@ -56,8 +56,8 @@ function freshShellWithOfflineFallback(request,event){
 // Small background package for the first offline visit. Never prefetch
 // streaming media, whole libraries or gigabytes of application projects.
 const CORE_OFFLINE_URLS=[
-  '/pwa/companion.js?v=2',
-  '/pwa/companion.css?v=2',
+  '/pwa/companion.js?v=3',
+  '/pwa/companion.css?v=3',
   '/assets/app-soft-boot.css?v=668',
   '/assets/app-soft-boot.js?v=678',
   '/watermark-my-logo-full.png',
@@ -114,7 +114,7 @@ async function ensureReader(cache){
     await storeShell(shell,null);
   }
   for(const path of [
-    '/pwa/companion.js?v=2','/pwa/companion.css?v=2',
+    '/pwa/companion.js?v=3','/pwa/companion.css?v=3',
     '/assets/app-soft-boot.css?v=668','/assets/app-soft-boot.js?v=678',
     '/assets/dar-fuzzy-search-core-visitor.js?v=20261030-test-parity-v1',
     '/assets/dar-fuzzy-search-api-visitor.js?v=20261030-test-parity-v1',

@@ -10245,9 +10245,13 @@
       "id": "android-reader-release-20261218",
       "at": "2026-12-18T09:00:00+01:00",
       "approvedBy": "owner-serhat-explicit-android-reader-push-live-20261218",
-      "reason": "Owner explicitly directed global live release of Android PWA reader v12. Narrowly authorize the revised read-only parity regression contract needed by the production deploy lock. This does not unlock secrets, Worker scope, OneSignal, Kids, or any unrelated protected path.",
+      "reason": "Owner expressly directs immediate global live delivery of Android reader v12. Narrow one-time release unlock for the four Android PWA assets and the read-only version-contract test. No push delivery, notifications, Kids, iOS app, secrets or unrelated paths.",
       "paths": [
-        "scripts/test-visitor-android-pwa-parity-v1.cjs"
+        "scripts/test-visitor-android-pwa-parity-v1.cjs",
+        "pwa/companion.js",
+        "pwa/companion.css",
+        "pwa/service-worker.js",
+        "cloudflare/site-router.js"
       ],
       "expiresAt": "2026-12-18T23:59:59+01:00"
     }

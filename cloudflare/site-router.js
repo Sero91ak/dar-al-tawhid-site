@@ -1775,7 +1775,7 @@ export default {
       headers.set("Cloudflare-CDN-Cache-Control", "no-store");
       headers.set("Pragma", "no-cache");
       headers.set("X-Dar-Surface", "android-pwa-app");
-      headers.set("X-Dar-PWA-Revision", "visitor-android-20261218-v12");
+      headers.set("X-Dar-PWA-Revision", "visitor-android-20261218-v13");
       headers.delete("ETag");
       headers.delete("Content-Length");
       headers.delete("Content-Encoding");
@@ -1845,14 +1845,14 @@ export default {
           .replace('DARProphets.prefetch();', 'setTimeout(function(){if(!navigator.connection?.saveData)DARProphets.prefetch()},6000);');
         const pwaHead =
           '<base href="/">' +
-          '<link rel="stylesheet" href="/pwa/companion.css?v=2">' +
-          '<script defer src="/pwa/companion.js?v=2"></script>' +
+          '<link rel="stylesheet" href="/pwa/companion.css?v=3">' +
+          '<script defer src="/pwa/companion.js?v=3"></script>' +
           '<link rel="stylesheet" id="darPwaReleaseNoticeCssV1" href="/assets/dar-pwa-release-notice-v1.css?v=20261030-android-v8">' +
           '<script defer id="darPwaReleaseNoticeJsV1" src="/assets/dar-pwa-release-notice-v1.js?v=20261030-android-v8"></' + 'script>' +
           '<script id="darDedicatedPwaBootV2">' +
           'window.__DAR_PWA_STANDARD_BOOT=true;' +
           'window.__DAR_PWA_DEDICATED_APP=true;' +
-          'window.__DAR_PWA_VISITOR_RELEASE="visitor-android-20261218-v12";' +
+          'window.__DAR_PWA_VISITOR_RELEASE="visitor-android-20261218-v13";' +
           'window.__DAR_PWA_LAUNCH_MARKER=true;' +
           'try{sessionStorage.setItem("dar_pwa_launch_session_v1","1")}catch(e){}' +
           // Ask Chrome to retain offline cache only after the PWA has loaded.
