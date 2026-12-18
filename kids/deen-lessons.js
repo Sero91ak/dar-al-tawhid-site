@@ -311,5 +311,15 @@ async function init(){
   }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
-window.DARKidsDeenLessons={open:openStory,openLibrary,closeLibrary,stop:stopAudio};
+function readyLessons(){return (groups.length?allLessons:items).filter(isReady)}
+function openReadyLesson(id){
+  const lesson=readyLessons().find(item=>item.id===id);
+  if(!lesson)return;
+  openLibrary();
+  if(lesson.categoryId)openCategory(lesson.categoryId);
+  setTimeout(()=>openStory(id),0);
+}
+window.DARKidsDeenLessons={
+  getItems:()=>readyLessons().map(item=>({id:item.id,title:item.title||item.name,summary:item.summary,url:audioMeta(item)?.url||""})),
+  openReadyLesson,open:openStory,openLibrary,closeLibrary,stop:stopAudio};
 })();

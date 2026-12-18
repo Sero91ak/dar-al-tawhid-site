@@ -15,3 +15,132 @@
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind,{once:true});
   else bind();
 })();
+
+/* Search only the current child libraries. No index, query log or network requests. */
+(function(){
+  "use strict";
+  const view=document.getElementById("view-stories");
+  const hero=view?.querySelector(".stories-world-head");
+  if(!hero||view.querySelector(".kl-find"))return;
+  const panel=document.createElement("section");
+  panel.className="kl-find";
+  panel.setAttribute("aria-label","Deine Hörbücher");
+  panel.innerHTML='<button type="button" hidden class="kl-resume"></button>'+
+    '<input type="search" enterkeyhint="search" maxlength="80" autocomplete="off" spellcheck="false" aria-label="Geschichten und Lektionen suchen" placeholder="Name oder Thema suchen">'+
+    '<div role="status" aria-live="polite"></div><div class="kl-hits"></div>';
+  hero.after(panel);
+  const input=panel.querySelector("input"),hits=panel.lastElementChild;
+  const status=hits.previousElementSibling,resume=panel.firstElementChild;
+  const sources=[
+    ["prophet","Propheten","DARKidsProphetStories","data-ps-id"],
+    ["sahabi","Ṣaḥābah","DARKidsMubashshirun","data-ms-id"],
+    ["sahabiyyah","Ṣaḥābiyyāt","DARKidsSahabiyyat","data-sy-id"],
+    ["deen","Dīn","DARKidsDeenLessons"],
+    ["salaf","Schätze der Salaf","DARKidsSalafLibrary"]
+  ];
+  function fold(value){
+    return String(value||"").toLowerCase().replace(/ǧ/g,"j").replace(/ḫ/g,"kh").normalize("NFKD").replace(/\p{M}|ـ/gu,"")
+      .replace(/ß/g,"ss").replace(/ى/g,"ي").replace(/[^\p{L}\p{N}]+/gu,"");
+  }
+  function age(){return (document.querySelector(".app")?.dataset.age||"6–8").replace("–","-")}
+  let pending=false;
+  function library(){
+    pending=false;
+    const rows=[];
+    for(const [kind,label,name,attr] of sources){
+      const api=window[name];
+      if(!api?.getItems){pending=true;continue}
+      const cards=attr?new Map(Array.from(document.querySelectorAll("button["+attr+"]"),b=>[b.getAttribute(attr),b])):null;
+      const items=api.getItems();
+      if(!items.length)pending=true;
+      for(const item of items){
+        const id=String(item.id||""),title=item.title||item.name;
+        if(!id||!title||(cards&&!cards.has(id))||(kind==="salaf"&&!item.url))continue;
+        if((age()==="4-5"&&!item.url)||item.hidden||item.draft||/^(draft|retired|blocked|unpublished)$/i.test(item.status))continue;
+        const key=kind+":"+id+(kind==="salaf"?"":":"+age());
+        rows.push({kind,id,key,title,label,url:item.url,api,
+          words:fold([title,id,item.nameAr,item.person,item.summary,label].join(" "))});
+      }
+    }
+    return rows;
+  }
+  function visible(){return view.classList.contains("active")&&!view.closest("[inert]")}
+  function open(row){
+    if(!visible())return;
+    const fresh=library().find(x=>x.key===row.key);
+    if(!fresh){search();refresh();return}
+    input.blur();
+    if(fresh.kind==="salaf")fresh.api.openStory(fresh.id);
+    else if(fresh.kind==="deen")fresh.api.openReadyLesson(fresh.id);
+    else{fresh.api.openLibrary();setTimeout(()=>fresh.api.open(fresh.id),0)}
+  }
+  function fill(button,label,title){
+    const small=document.createElement("small"),strong=document.createElement("strong");
+    small.textContent=label;strong.textContent=title;strong.dir="auto";
+    button.replaceChildren(small,strong);
+  }
+  function refresh(){
+    if(!visible())return;
+    resume.hidden=true;resume.onclick=null;
+    try{
+      const last=JSON.parse(localStorage.getItem("kids.storyNowPlaying.v2"));
+      if(!last?.key)return;
+      const saved=JSON.parse(localStorage.getItem("kids.storyAudioProgress.v2."+last.key));
+      const time=Number(saved?.time),duration=Number(saved?.duration);
+      if(!Number.isFinite(time)||time<0.5||(duration>0&&time>=duration-1.5))return;
+      const row=library().find(x=>x.key===last.key&&x.url);
+      if(!row)return;
+      fill(resume,"Weiterhören · "+row.label+" · "+Math.floor(time/60)+":"+String(Math.floor(time%60)).padStart(2,"0"),row.title);
+      resume.onclick=()=>open(row);resume.hidden=false;
+    }catch(_){/* Storage may be disabled. Search remains usable. */}
+  }
+  function search(){
+    hits.replaceChildren();status.textContent="";
+    const terms=input.value.trim().split(/\s+/).map(fold).filter(Boolean);
+    if(!terms.length)return;
+    const rows=library().filter(r=>terms.every(t=>r.words.includes(t)));
+    rows.sort((a,b)=>Number(fold(b.title).startsWith(terms[0]))-Number(fold(a.title).startsWith(terms[0])));
+    status.textContent=rows.length?rows.length+" Treffer":"Noch nichts gefunden. Versuche einen kürzeren Namen.";
+    let index=0;
+    function more(){
+      const start=index;
+      for(const row of rows.slice(index,index+6)){
+        const button=document.createElement("button");button.type="button";
+        fill(button,row.label+" · "+(row.url?"Hören":"Lesen"),row.title);
+        button.onclick=()=>open(row);hits.append(button);index++;
+      }
+      if(start)hits.children[start]?.focus();
+      if(index<rows.length){
+        const next=document.createElement("button");next.type="button";next.textContent="Mehr zeigen";
+        next.onclick=()=>{next.remove();more()};hits.append(next);
+      }
+    }
+    more();
+  }
+  input.addEventListener("input",enter);
+  input.addEventListener("focus",search);
+  let retry;
+  function enter(){
+    clearTimeout(retry);
+    if(!visible()){input.value="";hits.replaceChildren();status.textContent="";return}
+    refresh();search();
+    // Libraries register asynchronously on cold starts.
+    let attempts=0;
+    function retryPending(){
+      if(!visible())return;
+      refresh();
+      if(input.value&&!hits.contains(document.activeElement))search();
+      if(pending&&++attempts<4)retry=setTimeout(retryPending,600*2**attempts);
+    }
+    if(!pending)return;
+    if(!input.value){
+      try{if(!resume.hidden||!localStorage.getItem("kids.storyNowPlaying.v2"))return}catch(_){return}
+    }
+    retry=setTimeout(retryPending,600);
+  }
+  new MutationObserver(enter).observe(view,{attributes:true,attributeFilter:["class"]});
+  new MutationObserver(enter).observe(document.querySelector(".app"),{attributes:true,attributeFilter:["data-age","inert"]});
+  window.addEventListener("pageshow",enter);
+  window.addEventListener("dar-kids-story-resume",()=>{if(visible()&&resume.hidden)refresh()});
+  enter();
+})();

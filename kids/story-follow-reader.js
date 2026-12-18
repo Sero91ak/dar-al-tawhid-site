@@ -31,9 +31,10 @@ function safeJsonRead(key){
   try{const value=JSON.parse(localStorage.getItem(key)||"null");return value&&typeof value==="object"?value:null}catch(_){return null}
 }
 function safeJsonWrite(key,value){
+  if(window.kidsProfileLeaving)return;
   try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}
 }
-function safeRemove(key){try{localStorage.removeItem(key)}catch(_){}}
+function safeRemove(key){if(window.kidsProfileLeaving)return;try{localStorage.removeItem(key)}catch(_){}}
 let nativeNowPlayingAt=0;
 /* Solange die Hörwelt läuft (und kurz nach ihrem Ende), schreibt der Reader keine Now-Playing-Daten. */
 function albumOwnsMedia(){return window.DARKidsMediaOwner==="album"||Date.now()-(Number(window.DARKidsMediaReleasedAt)||0)<900}

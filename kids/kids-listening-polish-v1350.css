@@ -182,3 +182,20 @@
 @media(prefers-reduced-motion:reduce){
   #view-stories .kids-listen-shortcut,#view-today .kids-salaf-feature{transition:none!important}
 }
+
+#view-stories .kl-find{width:100%;min-width:0;grid-column:1/-1;margin:12px auto;box-sizing:border-box}
+#view-stories .kl-find :is(input,button){
+  display:block;width:100%;box-sizing:border-box;min-height:50px;margin:8px 0;
+  background:var(--kl-pane);color:var(--kl-ink);border:1px solid var(--kl-line);
+  border-radius:20px;padding:12px 16px;font:inherit;font-size:max(16px,1em);
+  text-align:start;overflow-wrap:anywhere;line-height:1.35
+}
+#view-stories .kl-find input::placeholder{color:var(--kl-ink);opacity:.83}
+#view-stories .kl-find small{display:block;color:var(--kl-accent);font-weight:700}
+#view-stories .kl-find [hidden]{display:none!important}
+#view-stories .kl-find [role=status]{color:var(--kl-ink)}
+#view-stories .kl-find :focus-visible{outline:2px solid var(--kl-accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+  #view-stories .kl-find button{transition:transform .14s ease}
+  #view-stories .kl-find button:active{transform:scale(.982)}
+}

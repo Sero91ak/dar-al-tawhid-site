@@ -44,7 +44,7 @@
   function labelOf(id){const adapter=adapters.get(id);return adapter?.label||labels[id]||"Geschichten"}
   function remainingMs(){if(!session||session.remainingMs==null)return null;if(session.deadline&&(session.running||session.transitioning))return Math.max(0,session.deadline-Date.now());return Math.max(0,session.remainingMs)}
   function selectedCategory(){return player?.dataset.category||adapters.keys().next().value||"prophets"}
-  function save(force=false){if(!session)return;const now=Date.now();if(!force&&now-lastPersist<1600)return;lastPersist=now;if(audio&&audio===adapters.get(session.category)?.audio&&!session.transitioning&&!session.priming)session.time=Math.max(0,Number(audio.currentTime)||0);session.remainingMs=remainingMs();const index=session.transitioning&&session.pendingIndex!=null?session.pendingIndex:session.index;const storyId=session.playlist[index]||session.storyId;const time=session.transitioning?0:session.time;try{localStorage.setItem(KEY+session.category,JSON.stringify({category:session.category,storyId,index,time,repeat:session.repeat,durationMinutes:session.durationMinutes,remainingMs:session.remainingMs,completed:!!session.completed,timerExpired:!!session.timerExpired,updatedAt:now}))}catch(_){}}
+  function save(force=false){if(!session||window.kidsProfileLeaving)return;const now=Date.now();if(!force&&now-lastPersist<1600)return;lastPersist=now;if(audio&&audio===adapters.get(session.category)?.audio&&!session.transitioning&&!session.priming)session.time=Math.max(0,Number(audio.currentTime)||0);session.remainingMs=remainingMs();const index=session.transitioning&&session.pendingIndex!=null?session.pendingIndex:session.index;const storyId=session.playlist[index]||session.storyId;const time=session.transitioning?0:session.time;try{localStorage.setItem(KEY+session.category,JSON.stringify({category:session.category,storyId,index,time,repeat:session.repeat,durationMinutes:session.durationMinutes,remainingMs:session.remainingMs,completed:!!session.completed,timerExpired:!!session.timerExpired,updatedAt:now}))}catch(_){}}
   function setIcon(button,running){if(!button)return;const state=running?"pause":"play";if(button.dataset.icon!==state){button.innerHTML=running?ICON.pause:ICON.play;button.dataset.icon=state}}
   function status(text){const node=$("[data-ksp-status]",player);if(node)node.textContent=text||""}
 
@@ -289,7 +289,7 @@
   function closeAndStop(){if(session)stopSession(true);clearMedia();if(historyPushed&&history.state&&history.state.kidsHoerwelt){historyPushed=false;try{history.back()}catch(_){}}historyPushed=false;visible(false)}
   function stopSession(keepBookmark=true,options={}){
     if(!session)return;if(!session.transitioning)session.time=Math.max(0,Number(audio?.currentTime)||session.time);if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;session.active=false;session.running=false;
-    const adapter=adapters.get(session.category);if(keepBookmark)save(true);else try{localStorage.removeItem(KEY+session.category)}catch(_){}
+    const adapter=adapters.get(session.category);if(keepBookmark)save(true);else if(!window.kidsProfileLeaving)try{localStorage.removeItem(KEY+session.category)}catch(_){}
     cancelAdvance();stopTick();
     try{audio.pause()}catch(_){}try{adapter?.stop()}catch(_){}
     session=null;hideIntro();if(!options.keepMedia)clearMedia();if(viewOpen)renderAll();
