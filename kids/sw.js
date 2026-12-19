@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1524";
+const CACHE_NAME="dar-al-tawhid-kids-v1525";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -131,8 +131,8 @@ const CORE_PRECACHE=[
   "/kids/story-hub.css?v=12",
   "/kids/kids-player-theme-v2.css?v=1",
   "/kids/story-album-player.css?v=5",
-  "/kids/kids-ipad-wide-v1.css?v=4",
-  "/kids/kids-layout-fixes-v1488.css?v=1521-home",
+  "/kids/kids-ipad-wide-v1.css?v=5",
+  "/kids/kids-layout-fixes-v1488.css?v=1522-home",
   "/kids/kids-layout-fixes-v1488.css?v=1507-adaptive",
   "/kids/kids-layout-fixes-v1488.css?v=1504-scroll1510",
   "/kids/kids-viewport-fit-v1.js?v=3",
@@ -361,8 +361,8 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/offline-library-v1.js?v=1",
   "/kids/offline-library-v1.css?v=1",
   "/kids/salaf-library-v1.js?v=1443",
-  "/kids/kids-listening-polish-v1350.css?v=1521",
-  "/kids/kids-listening-polish-v1350.js?v=1524",
+  "/kids/kids-listening-polish-v1350.css?v=1525",
+  "/kids/kids-listening-polish-v1350.js?v=1525",
   "/kids/assets/kids-icons/library-real-v12.png?v=cut1",
   "/kids/assets/kids-icons/dua-real-v12.png?v=cut1",
   "/kids/salaf-library-v1.css?v=1",

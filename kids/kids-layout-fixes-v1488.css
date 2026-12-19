@@ -721,10 +721,10 @@ html:root body .app > .shell > #view-stories.view.active{
   display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;
   gap:clamp(10px,2vw,20px)!important;align-content:start!important;
 }
-html:root body .app > .shell > #view-stories.view.active > :is(.stories-world-head,.kids-listening-shortcuts){
+html:root body .app > .shell > #view-stories.view.active > :is(.stories-world-head,.kl-find,.kids-listening-shortcuts){
   grid-column:1/-1!important;
 }
-html:root body .app > .shell > #view-stories.view.active > :is(.stories-world-head,.kids-listening-shortcuts,.deen-entry,.ps-entry,.ms-entry,.sy-entry){
+html:root body .app > .shell > #view-stories.view.active > :is(.stories-world-head,.kl-find,.kids-listening-shortcuts,.deen-entry,.ps-entry,.ms-entry,.sy-entry){
   box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin-inline:0!important;
 }
 html:root body .app > .shell > #view-dua.view.active :is(.duahub-home,.duahub-actions,.duahub-library,.duahub-grid,.duahub-resume,.duahub-search,.duahub-chips){
