@@ -202,3 +202,14 @@
 
 #view-today .kids-home-listening[hidden]{display:none!important}
 #view-today .kids-home-listening{width:100%;text-align:start}
+html body #view-today .kids-hoerwelt-tile{margin-bottom:0!important}
+html body #view-today .resume.kids-home-listening:not([hidden]){
+  margin-top:14px!important;
+  grid-template-columns:56px minmax(0,1fr)!important;
+}
+#view-today .kids-home-listening .resume-icon{
+  grid-column:1;
+  width:56px;height:56px;
+  background-image:url("/kids/assets/kids-icons/headphones-real-v12.png?v=cut1")!important;
+  background-size:76%!important;background-repeat:no-repeat!important;background-position:center!important;
+}

@@ -949,3 +949,9 @@ html:root[data-view] body .app > .bottom-nav {
     font-size:clamp(23px,4.6dvh,36px)!important;
   }
 }
+/* iPad portrait/split: three squeezed Hörwelt columns clip titles such as Hörgeschichten. */
+@media (min-width:700px) and (max-width:979px){
+  html body .app #view-today.view > .big-choice-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
