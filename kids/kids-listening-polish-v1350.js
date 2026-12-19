@@ -66,15 +66,73 @@
     return rows;
   }
   function visible(){return view.classList.contains("active")&&!view.closest("[inert]")}
+  /* Weiterhören skips the usual Bereich → Liste path. Remember the origin
+     so one Zurück returns there instead of walking the skipped layers. */
+  let resumeOrigin=null;
+  const STORY_BACK="#psClose,#msClose,#syClose,#dlClose,.salaf-back";
+  const LIBRARY_APIS=["DARKidsProphetStories","DARKidsMubashshirun","DARKidsSahabiyyat","DARKidsDeenLessons"];
+  function storyOpen(){
+    return !!(document.querySelector("#psModal.open,#msModal.open,#syModal.open,#dlModal.open")||
+      document.querySelector("#salafDetail[data-open='yes'],.salaf-detail[data-open='yes']"));
+  }
+  function followReaderOpen(){return !!document.querySelector(".kids-follow-reader.open")}
+  function closeResumeLibraries(){
+    for(const name of LIBRARY_APIS){
+      try{window[name]?.closeLibrary?.()}catch(_){}
+    }
+  }
+  function goResumeOrigin(origin){
+    const tab=origin==="today"?"today":origin==="parents"?"parents":"stories";
+    document.querySelector('.nav-btn[data-target="'+tab+'"]')?.click();
+  }
+  function finishResumeReturn(){
+    if(!resumeOrigin||storyOpen()||followReaderOpen())return;
+    const origin=resumeOrigin;
+    clearResume();
+    closeResumeLibraries();
+    goResumeOrigin(origin);
+  }
+  let openingResume=false;
+  function armResume(origin){resumeOrigin=origin||"stories"}
+  function clearResume(){resumeOrigin=null}
+  function openSalaf(id){
+    openingResume=true;
+    try{
+      if(!document.getElementById("view-salaf")?.classList.contains("active")){
+        const go=document.querySelector('[data-go="salaf"]');
+        if(go)go.click();
+      }
+      return window.DARKidsSalafLibrary?.openStory?.(id);
+    }finally{openingResume=false}
+  }
   function open(row){
-    if(!visible())return;
+    if(!visible()){clearResume();return}
     const fresh=library().find(x=>x.key===row.key);
-    if(!fresh){search();refresh();return}
+    if(!fresh){clearResume();search();refresh();return}
     input.blur();
-    if(fresh.kind==="salaf")fresh.api.openStory(fresh.id);
+    if(fresh.kind==="salaf")openSalaf(fresh.id);
     else if(fresh.kind==="deen")fresh.api.openReadyLesson(fresh.id);
     else{fresh.api.openLibrary();setTimeout(()=>fresh.api.open(fresh.id),0)}
   }
+  document.addEventListener("click",event=>{
+    const target=event.target;
+    if(!target||!target.closest)return;
+    if(openingResume||target.closest(".kids-home-listening,.kl-resume,#kidsParentResumeOpen"))return;
+    if(target.closest("#psProphetEntry,#msEntry,#syEntry,#deenEntry,[data-ps-id],[data-ms-id],[data-sy-id],[data-dl-id],[data-dl-lesson],[data-story-id],[data-go='salaf']")){
+      clearResume();
+    }
+  },true);
+  document.addEventListener("click",event=>{
+    if(!resumeOrigin||!event.target?.closest?.(STORY_BACK))return;
+    setTimeout(finishResumeReturn,0);
+  },true);
+  document.addEventListener("keydown",event=>{
+    if(event.key!=="Escape"||!resumeOrigin||followReaderOpen()||!storyOpen())return;
+    setTimeout(finishResumeReturn,0);
+  },true);
+  document.addEventListener("click",event=>{
+    if(event.target?.closest?.("#kidsParentResumeOpen"))armResume("parents");
+  },true);
   function fill(button,label,title){
     const small=document.createElement("small"),strong=document.createElement("strong");
     small.textContent=label;strong.textContent=title;strong.dir="auto";
@@ -98,7 +156,7 @@
     const last=lastListening();
     if(!last)return;
     fill(resume,"Weiterhören · "+last.row.label+" · "+timeLabel(last.time),last.row.title);
-    resume.onclick=()=>open(last.row);resume.hidden=false;
+    resume.onclick=()=>{armResume("stories");open(last.row)};resume.hidden=false;
   }
   // Home uses the same validated catalog and the existing profile-local reader state.
   const home=document.getElementById("view-today");
@@ -118,8 +176,9 @@
     homeButton.setAttribute("data-resume-kind","story");
     homeButton.onclick=()=>{
       const current=lastListening();if(!current){refreshHome();return}
+      armResume("today");
       document.querySelector('.nav-btn[data-target="stories"]')?.click();
-      setTimeout(()=>{if(visible())open(current.row)},0);
+      setTimeout(()=>{if(visible())open(current.row);else clearResume()},0);
     };
   }
   function search(){
