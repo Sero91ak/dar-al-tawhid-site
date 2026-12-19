@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1519";
+const CACHE_NAME="dar-al-tawhid-kids-v1521";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -130,9 +130,9 @@ const CORE_PRECACHE=[
   "/kids/story-follow-reader.js?v=21-player-v2-profile1",
   "/kids/story-hub.css?v=12",
   "/kids/kids-player-theme-v2.css?v=1",
-  "/kids/story-album-player.css?v=4",
+  "/kids/story-album-player.css?v=5",
   "/kids/kids-ipad-wide-v1.css?v=4",
-  "/kids/kids-layout-fixes-v1488.css?v=1510-scroll",
+  "/kids/kids-layout-fixes-v1488.css?v=1521-home",
   "/kids/kids-layout-fixes-v1488.css?v=1507-adaptive",
   "/kids/kids-layout-fixes-v1488.css?v=1504-scroll1510",
   "/kids/kids-viewport-fit-v1.js?v=3",
@@ -140,7 +140,7 @@ const CORE_PRECACHE=[
   "/kids/stories-home-v1138.css?v=1152",
   "/kids/story-hub.js?v=29",
   "/kids/kids-player-theme-v2.js?v=1",
-  "/kids/story-album-player.js?v=1515",
+  "/kids/story-album-player.js?v=1521",
   "/kids/global-story-glow-v1216.css?v=1218-calm",
   "/kids/global-story-glow-v1216.js?v=1218-calm",
   "/kids/dua-hub-v1219.css?v=1278",
@@ -361,8 +361,8 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/offline-library-v1.js?v=1",
   "/kids/offline-library-v1.css?v=1",
   "/kids/salaf-library-v1.js?v=1443",
-  "/kids/kids-listening-polish-v1350.css?v=1516",
-  "/kids/kids-listening-polish-v1350.js?v=1518",
+  "/kids/kids-listening-polish-v1350.css?v=1521",
+  "/kids/kids-listening-polish-v1350.js?v=1521",
   "/kids/assets/kids-icons/library-real-v12.png?v=cut1",
   "/kids/assets/kids-icons/dua-real-v12.png?v=cut1",
   "/kids/salaf-library-v1.css?v=1",

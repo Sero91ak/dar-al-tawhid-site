@@ -244,7 +244,7 @@
   function playStory(category,id){const list=itemsFor(category),index=list.findIndex(item=>item.id===String(id));if(index<0)return false;cancelAdvance();return startAlbum(category,{index})}
   function startAlbum(category,options={}){
     const adapter=adapters.get(category),list=itemsFor(category);if(!adapter||!list.length)return false;
-    if(session)stopSession(true,{keepMedia:true});stopOtherAudio(category);audio=adapter.audio;
+    if(session)handoffSession();stopOtherAudio(category);audio=adapter.audio;
     const saved=options.resume?readSaved(category):null;let index=Number.isInteger(options.index)?options.index:(saved?list.findIndex(item=>item.id===saved.storyId):0);if(index<0||index>=list.length)index=0;
     const minutes=Math.max(0,Math.min(30,Number($("[data-ksp-timer]",player)?.value)||0));
     session={category,playlist:list.map(item=>item.id),index,storyId:list[index].id,time:saved?Math.max(0,Number(saved.time)||0):0,repeat:$("[data-ksp-repeat]",player)?.value==="repeat",durationMinutes:minutes,remainingMs:minutes?minutes*60000:null,deadline:null,running:false,transitioning:false,priming:false,pendingIndex:null,active:true,completed:false,timerExpired:false};
@@ -275,14 +275,43 @@
     if(pending&&typeof pending.then==="function")pending.then(finish,()=>{el.muted=false;if(session)session.priming=false});
     else finish();
   }
+  function handoffSession(){
+    if(!session)return;
+    if(!session.transitioning)session.time=Math.max(0,Number(audio?.currentTime)||session.time);
+    if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());
+    session.deadline=null;save(true);cancelAdvance();stopTick();
+    const el=audio;session=null;hideIntro();
+    try{if(el&&!el.paused)el.pause()}catch(_){}
+  }
+  function waitUntilPlayable(el,gen){
+    return new Promise(resolve=>{
+      if(!el||gen!==playGen){resolve(false);return}
+      if(Number(el.readyState)>=2&&(el.currentSrc||el.src)){resolve(true);return}
+      let settled=false;
+      const done=ok=>{if(settled)return;settled=true;el.removeEventListener("canplay",onReady);el.removeEventListener("loadeddata",onReady);el.removeEventListener("error",onFail);resolve(!!ok&&gen===playGen)};
+      const onReady=()=>done(true),onFail=()=>done(false);
+      el.addEventListener("canplay",onReady);el.addEventListener("loadeddata",onReady);el.addEventListener("error",onFail);
+      setTimeout(()=>done(Number(el.readyState)>=1),1800);
+    });
+  }
   async function play(){
     if(!session)return;const adapter=adapters.get(session.category);if(!adapter)return;audio=adapter.audio;
     if(session.timerExpired){session.timerExpired=false;const m=session.durationMinutes;session.remainingMs=m?m*60000:null}
     const gen=++playGen;session.priming=false;audio.muted=false;
     try{audio.setAttribute("playsinline","");audio.setAttribute("webkit-playsinline","")}catch(_){}
+    if(!(audio.currentSrc||audio.src)&&currentItem()?.url){audio.preload="auto";audio.src=currentItem().url}
     if(session.time===0){try{if(audio.ended||audio.currentTime>0.05)audio.currentTime=0}catch(_){}}
-    try{const pending=audio.play();if(pending&&typeof pending.then==="function")await pending;if(gen!==playGen||!session)return}
-    catch(_){if(gen!==playGen||!session)return;session.running=false;status("Die Aufnahme konnte nicht gestartet werden. Tippe noch einmal auf Play.");save(true);renderTrack()}
+    const start=async()=>{const pending=audio.play();if(pending&&typeof pending.then==="function")await pending};
+    try{await start();if(gen!==playGen||!session)return}
+    catch(error){
+      if(gen!==playGen||!session)return;
+      const retry=error&&(error.name==="AbortError"||error.name==="NotSupportedError"||error.name==="NotAllowedError");
+      if(retry&&await waitUntilPlayable(audio,gen)){
+        if(gen!==playGen||!session)return;
+        try{audio.muted=false;await start();if(gen!==playGen||!session)return;return}catch(_){}
+      }
+      if(gen!==playGen||!session)return;session.running=false;status("Die Aufnahme konnte nicht gestartet werden. Tippe noch einmal auf Play.");save(true);renderTrack()
+    }
   }
   function pause(){cancelAdvance();if(audio&&!audio.paused)audio.pause();if(session){session.running=false;if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;save(true);updateMedia(false);if(viewOpen)renderTrack()}}
   function togglePlayback(){const id=selectedCategory();if(!session||session.category!==id){const saved=readSaved(id);startAlbum(id,{resume:!!(saved&&saved.storyId&&!saved.completed)});return}if(session.transitioning){beginNext();return}if(session.running)pause();else{session.active=true;void play()}}
@@ -355,7 +384,7 @@
       if(session.running&&d>1&&el.currentTime>=d-0.12)onEnded();
     });
     adapter.audio.addEventListener("play",()=>{if(session&&session.category!==adapter.id&&session.running)pause();if(!isCurrent()||session.transitioning||session.priming)return;session.running=true;session.active=true;session.completed=false;if(session.remainingMs!=null&&!session.deadline)session.deadline=Date.now()+session.remainingMs;installMedia();updateMedia(true);setTimeout(()=>{if(isCurrent()&&session.running)updateMedia(true)},60);save(true);if(viewOpen)renderAll()});
-    adapter.audio.addEventListener("pause",()=>{if(!isCurrent()||session.transitioning||session.priming)return;if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;session.running=false;save(true);updateMedia(false);if(viewOpen)renderAll()});
+    adapter.audio.addEventListener("pause",()=>{if(!isCurrent()||session.transitioning||session.priming)return;if(!adapter.audio.paused)return;if(session.deadline)session.remainingMs=Math.max(0,session.deadline-Date.now());session.deadline=null;session.running=false;save(true);updateMedia(false);if(viewOpen)renderAll()});
     adapter.audio.addEventListener("ended",()=>{if(isCurrent()&&!session.transitioning&&!session.priming)onEnded()});
     adapter.audio.addEventListener("error",()=>{if(!isCurrent())return;session.running=false;status("Diese Aufnahme ist gerade nicht verfügbar. Deine Hörposition bleibt gespeichert.");save(true)});
   }

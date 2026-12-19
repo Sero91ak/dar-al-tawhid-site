@@ -110,10 +110,12 @@
     if(!home||!homeAnchor)return;
     const last=lastListening();homeButton.hidden=!last;
     if(!last)return;
-    const copy=document.createElement("span"),label=document.createElement("small"),title=document.createElement("strong"),detail=document.createElement("span");
+    const icon=document.createElement("div"),copy=document.createElement("span"),label=document.createElement("small"),title=document.createElement("strong"),detail=document.createElement("span");
+    icon.className="resume-icon";icon.setAttribute("aria-hidden","true");
     copy.className="resume-copy";label.className="resume-kicker";label.textContent="DEIN HÖRBUCH";
     title.textContent="Weiterhören";detail.textContent=last.row.title+" · "+last.row.label+" · "+timeLabel(last.time);
-    copy.append(label,title,detail);homeButton.replaceChildren(copy);
+    copy.append(label,title,detail);homeButton.replaceChildren(icon,copy);
+    homeButton.setAttribute("data-resume-kind","story");
     homeButton.onclick=()=>{
       const current=lastListening();if(!current){refreshHome();return}
       document.querySelector('.nav-btn[data-target="stories"]')?.click();

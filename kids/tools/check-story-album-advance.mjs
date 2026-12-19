@@ -238,5 +238,19 @@ assert(delay > 0 && delay <= 5000, "auto-advance delay must be at most 5 seconds
   assert(!sandbox.DARKidsStoryAlbum.isActive("prophets"), "closing clears the active session");
 }
 
+{
+  const {sandbox, audio} = boot();
+  sandbox.DARKidsStoryAlbum.start("prophets", {index: 0});
+  assert(!audio.paused, "the first story starts");
+  const loadsBefore = audio.loadCalls;
+  sandbox.DARKidsStoryAlbum.start("prophets", {index: 2});
+  await Promise.resolve();
+  assert(audio.currentSrc.endsWith("/ibrahim/story.mp3"), "choosing another story swaps the source");
+  assert(!audio.paused, "the newly chosen story plays immediately");
+  assert(audio.currentTime === 0, "the newly chosen story starts at 0:00");
+  assert(audio.loadCalls === loadsBefore, "switching stories must not tear the element down with load()");
+  sandbox.DARKidsStoryAlbum.close();
+}
+
 console.log("story album advance checks passed", delay);
 process.exit(0);
