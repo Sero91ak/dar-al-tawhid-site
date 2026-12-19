@@ -91,10 +91,10 @@
     align-content: start;
     gap: var(--kids-tablet-gap);
   }
-  html body .app #view-stories.view.active > :is(.stories-world-head,.kids-listening-shortcuts) {
+  html body .app #view-stories.view.active > :is(.stories-world-head,.kl-find,.kids-listening-shortcuts) {
     grid-column: 1 / -1;
   }
-  html body .app #view-stories.view.active > :is(.stories-world-head,.kids-listening-shortcuts,.deen-entry,.ps-entry,.ms-entry,.sy-entry) {
+  html body .app #view-stories.view.active > :is(.stories-world-head,.kl-find,.kids-listening-shortcuts,.deen-entry,.ps-entry,.ms-entry,.sy-entry) {
     width: 100% !important;
     max-width: none !important;
     margin-inline: 0 !important;

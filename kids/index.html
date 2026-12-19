@@ -7127,7 +7127,7 @@ if("requestIdleCallback" in window)requestIdleCallback(laterKids,{timeout:6000})
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kidsRecoverStaleShell()});
     window.addEventListener("pageshow",kidsRecoverStaleShell);
     window.addEventListener("load",function(){
-      navigator.serviceWorker.register("/kids/sw.js?v=1521",{scope:"/kids/",updateViaCache:"none"})
+      navigator.serviceWorker.register("/kids/sw.js?v=1522",{scope:"/kids/",updateViaCache:"none"})
         .then(function(reg){return reg.update().catch(function(){})})
         .catch(function(){});
     },{once:true});
@@ -11865,7 +11865,7 @@ html body .app:has(#view-parents.view.active) .shell{
 <!-- KIDS_SALAH_STAGE_V1261: placed after hero, before continue-listening -->
 <script defer src="/kids/prayer-stage-v1261.js?v=1342" data-kids-salah-stage="1275"></script>
 <!-- KIDS_LISTENING_POLISH_V1350: sub-home & listening-only CSS; nav icons and geometry preserved -->
-<link rel="stylesheet" href="/kids/kids-listening-polish-v1350.css?v=1521">
+<link rel="stylesheet" href="/kids/kids-listening-polish-v1350.css?v=1522">
 <script defer src="/kids/kids-listening-polish-v1350.js?v=1521"></script>
 <!-- KIDS_TOUCH_SELECTION_POLICY_V1354: UI controls never show native text-selection handles; educational text stays selectable. -->
 <style id="kids-touch-selection-policy-v1354">
@@ -12224,8 +12224,8 @@ html:root body #quizModal.open #quizBody .quiz-finish :is(button,.primary,.secon
 <link rel="stylesheet" href="/kids/kids-profile-layout-contract-v1447.css?v=1447">
 <link rel="stylesheet" href="/kids/kids-responsive-architecture-v1478.css?v=1482">
 <link rel="stylesheet" href="/kids/kids-release-polish.css?v=20261203">
-<link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=4">
-<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1521-home">
+<link rel="stylesheet" href="/kids/kids-ipad-wide-v1.css?v=5">
+<link rel="stylesheet" href="/kids/kids-layout-fixes-v1488.css?v=1522-home">
 <script src="/kids/kids-viewport-fit-v1.js?v=3"></script>
 <link rel="stylesheet" href="/kids/kids-player-theme-v2.css?v=1">
 

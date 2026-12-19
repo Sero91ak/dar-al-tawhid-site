@@ -183,21 +183,55 @@
   #view-stories .kids-listen-shortcut,#view-today .kids-salaf-feature{transition:none!important}
 }
 
-#view-stories .kl-find{width:100%;min-width:0;grid-column:1/-1;margin:12px auto;box-sizing:border-box}
-#view-stories .kl-find :is(input,button){
-  display:block;width:100%;box-sizing:border-box;min-height:50px;margin:8px 0;
-  background:var(--kl-pane);color:var(--kl-ink);border:1px solid var(--kl-line);
-  border-radius:20px;padding:12px 16px;font:inherit;font-size:max(16px,1em);
-  text-align:start;overflow-wrap:anywhere;line-height:1.35
+/* Resume + search belong under the Hören hero. Default order:0 lifted them
+   above the hero (order:1) into the iOS status bar, because the stories
+   shell is edge-to-edge and only the hero carries the top safe area. */
+#view-stories.ps-stories-home > .kl-find,
+#view-stories .kl-find{
+  order:2!important;
+  grid-column:1/-1;
+  box-sizing:border-box;
+  width:var(--story-shell,min(calc(100% - 24px),860px));
+  max-width:100%;
+  min-width:0;
+  margin:2px auto 16px;
+  padding:0 max(0px,env(safe-area-inset-right,0px)) 0 max(0px,env(safe-area-inset-left,0px));
+  display:grid;
+  gap:10px;
 }
+#view-stories .kl-find :is(input,button){
+  display:block;width:100%;box-sizing:border-box;min-height:56px;margin:0;
+  background:var(--kl-pane);color:var(--kl-ink);border:1px solid var(--kl-line);
+  border-radius:22px;padding:12px 16px;
+  font-family:"Fredoka","SF Pro Rounded",system-ui,sans-serif;
+  font-size:max(16px,1em);font-weight:650;
+  text-align:start;overflow-wrap:anywhere;line-height:1.3
+}
+#view-stories .kl-find .kl-resume{
+  min-height:68px;padding:12px 18px;
+}
+#view-stories .kl-find input{min-height:56px;padding-inline:18px}
 #view-stories .kl-find input::placeholder{color:var(--kl-ink);opacity:.83}
-#view-stories .kl-find small{display:block;color:var(--kl-accent);font-weight:700}
+#view-stories .kl-find small{
+  display:block;color:var(--kl-accent);font-weight:800;
+  font-size:clamp(12px,3.1vw,14px);letter-spacing:.02em;line-height:1.25
+}
+#view-stories .kl-find strong{
+  display:block;color:var(--kl-ink);font-weight:850;
+  font-size:clamp(17px,4.5vw,22px);line-height:1.2;margin-top:3px
+}
 #view-stories .kl-find [hidden]{display:none!important}
-#view-stories .kl-find [role=status]{color:var(--kl-ink)}
-#view-stories .kl-find :focus-visible{outline:2px solid var(--kl-accent);outline-offset:2px}
+#view-stories .kl-find [role=status]{color:var(--kl-ink);min-height:0}
+#view-stories .kl-find [role=status]:empty{display:none}
+#view-stories .kl-find .kl-hits{display:grid;gap:8px}
+#view-stories .kl-find :focus-visible{outline:3px solid var(--kl-accent);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){
   #view-stories .kl-find button{transition:transform .14s ease}
   #view-stories .kl-find button:active{transform:scale(.982)}
+}
+@media (min-width:760px){
+  #view-stories.ps-stories-home > .kl-find,
+  #view-stories .kl-find{width:min(calc(100% - 36px),860px);margin-bottom:20px}
 }
 
 #view-today .kids-home-listening[hidden]{display:none!important}
