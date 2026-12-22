@@ -809,3 +809,16 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 
 - `entries-gap-06-289.json`: Ṣaḥīḥ Muslim 2985 (Abū Hurayrah), thematisch auf 18:110 bezogen. Der Hadith qudsī wird ausdrücklich weder als direkte Versauslegung noch als Offenbarungsanlass klassifiziert.
 - Nach vollständigem Katalog- und Gap-Audit: 4.882 eindeutige Einträge, 534 Dateien, 1.354 offene Referenzen, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
+
+### Nachtrag 22.12.2026 · Batch 06-290 (sūrenübergreifend, 22 Versreferenzen)
+
+- Neuer geprüfter Datensatz in `entries-gap-06-290.json` (`SOURCE_REVIEW_06-290.md`): 22 sūrenübergreifend aus Primärwerken verifizierte Versreferenzen über 11 Sūren (4:125, 5:20, 5:27, 5:28, 5:29, 6:6, 6:7, 6:14, 6:16, 7:172, 8:28, 9:33, 12:1, 12:4, 12:10, 15:47, 16:13, 18:1, 19:52, 19:62, 19:65, 19:71).
+- Quellen: Ṣaḥīḥ al-Buḫārī (Nr. 4348, 6535), Ṣaḥīḥ Muslim (Nr. 2907), Sunan Abī Dāwūd (Nr. 1109, 4257, 4716), Ǧāmiʿ at-Tirmiḏī (Nr. 3159/3160) sowie Tafsīr aṭ-Ṭabarī (14 Einträge über Tafsīr ʿAbd ar-Razzāq: al-Ḥasan ibn Yaḥyā → ʿAbd ar-Razzāq → Maʿmar → Qatādah; 1 Eintrag über Bišr → Yazīd → Saʿīd → Qatādah).
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: 4.904 eindeutige Einträge (78,64 %), 535 Dateien, 1.332 offene Referenzen, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen. Lokal auf Branch `tadabbur-gap-06-290` gestaged (noch nicht nach `main` veröffentlicht).
+
+### Nachtrag 22.12.2026 · Batches 06-291 bis 06-294 (sūrenübergreifend, +96 Versreferenzen · 80-%-Meilenstein erreicht)
+
+- Vier neue geprüfte Batches à 24 Einträge (`entries-gap-06-291.json`, `entries-gap-06-292.json`, `entries-gap-06-293.json`, `entries-gap-06-294.json`) mit zugehörigen Prüfprotokollen `SOURCE_REVIEW_06-291.md` bis `SOURCE_REVIEW_06-294.md`.
+- **06-291 & 06-292 (48 Einträge, `isnād ṣaḥīḥ`):** Direkte Tafsīr-Aussagen von Qatādah ibn Diʿāmah (47) und al-Ḥasan al-Baṣrī (1) aus Tafsīr aṭ-Ṭabarī über Tafsīr ʿAbd ar-Razzāq (`al-Ḥasan ibn Yaḥyā → ʿAbd ar-Razzāq → Maʿmar → Qatādah/al-Ḥasan`) sowie `Muḥammad ibn ʿAbd al-Aʿlā → Muḥammad ibn Ṯawr → Maʿmar → Qatādah`.
+- **06-293 & 06-294 (48 Einträge, `isnād ḥasan`):** Direkte Tafsīr-Aussagen von Qatādah ibn Diʿāmah aus Tafsīr aṭ-Ṭabarī über `Bišr ibn Muʿāḏ al-ʿAqadī → Yazīd ibn Zurayʿ → Saʿīd ibn Abī ʿArūbah → Qatādah`.
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.000 eindeutige Einträge (80,18 %)**, 539 Dateien, **1.236 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen. 80-%-Meilenstein (4.989) überschritten. Lokal auf Branch `tadabbur-gap-06-290` gestaged (noch nicht nach `main` veröffentlicht).
