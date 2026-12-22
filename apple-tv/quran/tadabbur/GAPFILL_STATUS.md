@@ -809,3 +809,9 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 
 - `entries-gap-06-289.json`: Ṣaḥīḥ Muslim 2985 (Abū Hurayrah), thematisch auf 18:110 bezogen. Der Hadith qudsī wird ausdrücklich weder als direkte Versauslegung noch als Offenbarungsanlass klassifiziert.
 - Nach vollständigem Katalog- und Gap-Audit: 4.882 eindeutige Einträge, 534 Dateien, 1.354 offene Referenzen, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
+
+### Nachtrag 22.12.2026 · Batch 06-290 (sūrenübergreifend, 22 Versreferenzen)
+
+- Neuer geprüfter Datensatz in `entries-gap-06-290.json` (`SOURCE_REVIEW_06-290.md`): 22 sūrenübergreifend aus Primärwerken verifizierte Versreferenzen über 11 Sūren (4:125, 5:20, 5:27, 5:28, 5:29, 6:6, 6:7, 6:14, 6:16, 7:172, 8:28, 9:33, 12:1, 12:4, 12:10, 15:47, 16:13, 18:1, 19:52, 19:62, 19:65, 19:71).
+- Quellen: Ṣaḥīḥ al-Buḫārī (Nr. 4348, 6535), Ṣaḥīḥ Muslim (Nr. 2907), Sunan Abī Dāwūd (Nr. 1109, 4257, 4716), Ǧāmiʿ at-Tirmiḏī (Nr. 3159/3160) sowie Tafsīr aṭ-Ṭabarī (14 Einträge über Tafsīr ʿAbd ar-Razzāq: al-Ḥasan ibn Yaḥyā → ʿAbd ar-Razzāq → Maʿmar → Qatādah; 1 Eintrag über Bišr → Yazīd → Saʿīd → Qatādah).
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: 4.904 eindeutige Einträge (78,64 %), 535 Dateien, 1.332 offene Referenzen, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen. Lokal auf Branch `tadabbur-gap-06-290` gestaged (noch nicht nach `main` veröffentlicht).
