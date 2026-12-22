@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-22T12:00:35Z",
+  "timestamp": "2026-12-22T23:33:40Z",
   "trigger": "workflow_run",
   "finishedDeployConclusion": "success",
-  "finishedDeployRun": "51051659801",
+  "finishedDeployRun": "51197833650",
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
@@ -89,6 +89,24 @@
   },
   "lastDeployRuns": [
     {
+      "conclusion": null,
+      "created_at": "2026-12-22T23:29:47Z",
+      "head_sha": "ead9dbde5d3f4b0e29a00f6d71fc5c234feeefdb",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/51198067875",
+      "id": 51198067875,
+      "status": "in_progress",
+      "updated_at": "2026-12-22T23:33:33Z"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-22T23:28:27Z",
+      "head_sha": "dd05534b1e4d0f9bc1d8d2938461c4ed4e15599d",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/51197833650",
+      "id": 51197833650,
+      "status": "completed",
+      "updated_at": "2026-12-22T23:33:27Z"
+    },
+    {
       "conclusion": "success",
       "created_at": "2026-12-22T11:58:45Z",
       "head_sha": "5e706c84be4d6244e5e87c60ec30dce157b29eaa",
@@ -123,24 +141,6 @@
       "id": 50506535632,
       "status": "completed",
       "updated_at": "2026-12-19T15:48:39Z"
-    },
-    {
-      "conclusion": "success",
-      "created_at": "2026-12-19T15:40:54Z",
-      "head_sha": "c34b8d632253145716d737bd719ec4907f7b5d6a",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/50506258826",
-      "id": 50506258826,
-      "status": "completed",
-      "updated_at": "2026-12-19T15:44:49Z"
-    },
-    {
-      "conclusion": "success",
-      "created_at": "2026-12-19T14:25:16Z",
-      "head_sha": "75e273792c47f3d22dc98e62d6faa36867e75e43",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/50498665530",
-      "id": 50498665530,
-      "status": "completed",
-      "updated_at": "2026-12-19T14:29:50Z"
     }
   ]
 }
