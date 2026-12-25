@@ -135,7 +135,18 @@
     "as safii ar risalah": "ar-risalah-shafii.webp",
     "sarh usul itiqad ahl as sunnah": "sharh-usul-itiqad.webp",
     "ahmad az zuhd": "ahmad-az-zuhd.webp",
-    "at tabari tarih ar rusul wa l muluk": "tarikh-tabari.webp"
+    "at tabari tarih ar rusul wa l muluk": "tarikh-tabari.webp",
+    "ibn abi saybah al musannaf": "musannaf-ibn-abi-saybah.webp",
+    "al musannaf ibn abi saybah": "musannaf-ibn-abi-saybah.webp",
+    "musannaf ibn abi shaybah": "musannaf-ibn-abi-saybah.webp",
+    "ibn abi shaybah al musannaf": "musannaf-ibn-abi-saybah.webp",
+    "ad darimi as sunan": "sunan-ad-darimi.webp",
+    "ad darimi al muqaddimah": "sunan-ad-darimi.webp",
+    "al lalakai sarh usul itiqad": "sharh-usul-itiqad.webp",
+    "sarh usul itiqad": "sharh-usul-itiqad.webp",
+    "jami bayan al ilm": "jami-bayan-al-ilm.webp",
+    "ahmad ibn hanbal az zuhd": "ahmad-az-zuhd.webp",
+    "az zuhd ahmad ibn hanbal": "ahmad-az-zuhd.webp"
   };
   var KITAB = {
     "Kitāb al-Īmān": ["الإيمان", "Der Glaube", "Faith", "İman", "Îman", "ئیمان", "Iman", "La foi", "La fe"],
@@ -157,7 +168,11 @@
     "Kitāb Badʾ al-Waḥy": ["بدء الوحي", "Der Beginn der Offenbarung", "The beginning of revelation", "Vahyin başlangıcı", "Destpêka wehyê", "دەستپێکی وەحی", "Početak objave", "Le début de la révélation", "El inicio de la revelación"],
     "Kitāb al-Ǧihād wa-s-Siyar": ["الجهاد والسير", "Ǧihād und Feldzüge", "Ǧihād and campaigns", "Cihad ve siyer", "Cihad û siyer", "جیهاد و سیر", "Džihad i pohodi", "Ǧihād et campagnes", "Ŷihād y campañas"],
     "Kitāb az-Zuhd wa-r-Raqāʾiq": ["الزهد والرقائق", "Askese und Herzensgüte", "Asceticism and heart-softeners", "Zühd ve rikak", "Zuhd û riqaq", "زوهد و ڕیقاق", "Zuhd i nježnost", "Ascèse et attendrissement", "Ascetismo y enternecimiento"],
-    "Kitāb al-Birr wa-ṣ-Ṣilah wa-l-Ādāb": ["البر والصلة والآداب", "Güte, Verwandtschaft und Adab", "Goodness, kinship and conduct", "İyilik, sıla ve edep", "Qencî, sila û adab", "چاکە، سیلە و ئەدەب", "Dobrota, rodbina i adab", "Bienfaisance, liens et conduite", "Bondad, parentesco y conducta"]
+    "Kitāb al-Birr wa-ṣ-Ṣilah wa-l-Ādāb": ["البر والصلة والآداب", "Güte, Verwandtschaft und Adab", "Goodness, kinship and conduct", "İyilik, sıla ve edep", "Qencî, sila û adab", "چاکە، سیلە و ئەدەب", "Dobrota, rodbina i adab", "Bienfaisance, liens et conduite", "Bondad, parentesco y conducta"],
+    "Kitāb al-Wuḍūʾ": ["الوضوء", "Die Gebetswaschung", "Ablution", "Abdest", "Destnimêj", "دەستنوێژ", "Abdest", "Les ablutions", "La ablución"],
+    "Kitāb Ḥusn al-Ḫuluq": ["حسن الخلق", "Der gute Charakter", "Good character", "Güzel ahlak", "Exlaqê baş", "ڕەوشتی باش", "Lijep ahlak", "Le bon caractère", "El buen carácter"],
+    "Kitāb al-Istiʾḏān": ["الاستئذان", "Das Eintrittsersuchen", "Asking permission", "İzin isteme", "Destûrxwestin", "مۆڵەت‌خواستن", "Traženje dozvole", "La demande d’autorisation", "Pedir permiso"],
+    "Kitāb al-Ǧāmiʿ": ["الجامع", "Das Sammelbuch", "The comprehensive book", "Câmi", "Pirtûka berhev", "کتێبی کۆکراوە", "Zbirna knjiga", "Le livre général", "El libro general"]
   };
   var GLOSS_LOC = { de: 1, en: 2, tr: 3, ku: 4, ckb: 5, bs: 6, fr: 7, es: 8 };
   var ORDER = ["sahihayn", "sunan", "musnad", "muwatta", "musannaf", "weitere"];
@@ -252,12 +267,22 @@
     if (n === "sunan ad darimi" || n === "sunan ad daraqutni" || n === "as sunan al kubra" || n === "al bayhaqi as sunan al kubra") return "sunan";
     if (/^sunan /.test(n) && n.indexOf("zuhd") < 0) return "sunan";
     if (n === "musnad ahmad" || n.indexOf("musnad") === 0) return "musnad";
-    if (n === "al muwatta") return "muwatta";
+    if (n === "al muwatta" || n.indexOf("muwatta") >= 0) return "muwatta";
     if (n.indexOf("musannaf") >= 0) return "musannaf";
     return "weitere";
   }
   function coverOf(title) {
-    var file = COVERS[norm(title)];
+    var n = norm(title);
+    var file = COVERS[n];
+    if (!file) {
+      var keys = Object.keys(COVERS).sort(function (a, b) { return b.length - a.length; });
+      for (var i = 0; i < keys.length; i++) {
+        if (n.indexOf(keys[i]) >= 0) {
+          file = COVERS[keys[i]];
+          break;
+        }
+      }
+    }
     return file ? COVER_BASE + file : "";
   }
   function yearsOf(title) { return YEARS[norm(title)] || ""; }

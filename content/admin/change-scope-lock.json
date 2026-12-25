@@ -155,6 +155,25 @@
   ],
   "unlockedScopes": [
     {
+      "id": "canonical-hadith-athar-sharh-covers-i18n-20261225",
+      "at": "2026-12-25T22:17:00.000Z",
+      "approvedBy": "owner-explicit-hadith-athar-audit-expand-20261225",
+      "reason": "Eigentümerauftrag: kanonische Ḥadīṯ-/Āṯār-Bibliothek prüfen und eine erste quellengeprüfte Welle ergänzen, inklusive Šarḥ, Kapitel, Cover-Zuordnung und neun Sprachen. Tadabbur, Kids, Push und native Projektdateien bleiben unberührt. globalLock bleibt aktiv.",
+      "paths": [
+        "apple-tv/hadith/",
+        "apple-tv/screensaver/",
+        "assets/i18n/content/",
+        "assets/hadith-library-shelves-v2.js",
+        "assets/hadith-library-data.js",
+        "test/assets/hadith-library-shelves-v2.js",
+        "test/assets/hadith-library-data.js",
+        "data/hadith-library/",
+        "test/data/hadith-library/",
+        "content/admin/change-scope-lock.json"
+      ],
+      "expiresAt": "2027-01-31T23:59:59.000Z"
+    },
+    {
       "id": "q75-ibn-qayyim-ikhlas-owner-20261211",
       "at": "2026-12-11T21:50:00.000Z",
       "approvedBy": "owner-serhat-explicit-q75-post-20261211",

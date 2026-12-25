@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-25",
+  "wave": 1,
+  "scope": "Canonical Hadith/Athar library audit and first source-verified expansion. Tadabbur catalogs were not modified.",
+  "baseline": {
+    "total": 3454,
+    "hadith": 2408,
+    "athar": 1046,
+    "latestId": "HAD-3454"
+  },
+  "gapsFound": {
+    "hadithWithoutVerifiedSharh": 772,
+    "hadithSharhStatusNone": 728,
+    "hadithSharhNeedsReview": 44,
+    "recordsMissingSourceBook": 1568,
+    "recordsMissingSourceChapter": 1610,
+    "recordsMissingSourceHadithNumber": 1745,
+    "i18nMissingIds": 65,
+    "hadithCoverWorks": 113,
+    "hadithCoverFound": 30,
+    "hadithCoverNotFound": 83,
+    "coverTitleMismatchExamples": [
+      "Mālik ibn Anas, al-Muwaṭṭaʾ did not match cover key al muwatta",
+      "Ibn Abī Šaybah, al-Muṣannaf did not match musannaf ibn abi saybah",
+      "Ǧāmiʿ at-Tirmiḏī has no verified printed-cover asset; leather binding remains"
+    ],
+    "booksLibraryCoverFiles": "87/87 books-library coverUrl files present"
+  },
+  "added": {
+    "range": "HAD-3455–HAD-3466",
+    "hadith": [
+      "HAD-3455 Bukhari 12",
+      "HAD-3456 Bukhari 97",
+      "HAD-3457 Bukhari 100",
+      "HAD-3458 Bukhari 6022",
+      "HAD-3459 Bukhari 6025",
+      "HAD-3460 Bukhari 6046"
+    ],
+    "athar": [
+      "HAD-3461 Muwatta 1642 Saʿīd ibn al-Musayyib",
+      "HAD-3462 Muwatta 1768 ʿUmar, isnad limitation disclosed",
+      "HAD-3463 Muwatta 39 ʿUmar, interrupted chain disclosed",
+      "HAD-3464 Muwatta 41 Ibn ʿUmar",
+      "HAD-3465 Muwatta 44 ʿUmar",
+      "HAD-3466 Muwatta 51 ʿUmar"
+    ]
+  },
+  "enriched": {
+    "sourceBookFilled": 904,
+    "sourceChapterFilled": 33,
+    "sourceHadithNumberFilled": 78,
+    "i18nIdsFilled": 77,
+    "coverAliasMatching": true,
+    "coverWorksMappedAfterAliases": 189,
+    "coverWorksUnmappedAfterAliases": 125,
+    "coverRecordsMappedAfterAliases": 3159,
+    "coverRecordsUnmappedAfterAliases": 307,
+    "i18nLocaleFixes": "Removed leftover Arabic fragments from stripped honorifics, restored untranslated German speaker lines, and corrected Bosnian feminine narrator verbs in the newly filled locale IDs.",
+    "chapterGlossesAdded": [
+      "Kitāb al-Wuḍūʾ",
+      "Kitāb Ḥusn al-Ḫuluq",
+      "Kitāb al-Istiʾḏān",
+      "Kitāb al-Ǧāmiʿ"
+    ]
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:12",
+    "https://sunnah.com/bukhari:97",
+    "https://sunnah.com/bukhari:100",
+    "https://sunnah.com/bukhari:6022",
+    "https://sunnah.com/bukhari:6025",
+    "https://sunnah.com/bukhari:6046",
+    "https://sunnah.com/malik/47",
+    "https://sunnah.com/malik/54",
+    "https://sunnah.com/malik/2",
+    "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Shamela 10486"
+  ],
+  "excludedDuplicates": [
+    "Bukhari 13 already HAD-0456",
+    "Bukhari 39 already HAD-1514",
+    "Bukhari 99 already HAD-1036",
+    "Bukhari 6035 overlaps HAD-0067/HAD-0216",
+    "Bukhari 6114 overlaps HAD-0559/HAD-1313"
+  ],
+  "targetTotals": {
+    "total": 3466,
+    "hadith": 2414,
+    "athar": 1052
+  },
+  "nextId": "HAD-3467",
+  "notes": [
+    "No existing HAD IDs overwritten or deleted.",
+    "New hadith records include verified Ibn Baṭṭāl sharh.",
+    "Athar records disclose isnad status; interrupted or incomplete chains are not labelled sahih.",
+    "No invented photo covers. Tirmidhi remains without a verified cover file.",
+    "Cover aliases map existing local WebP files for Muṣannaf Ibn Abī Šaybah, Sunan ad-Dārimī, Šarḥ Uṣūl Iʿtiqād and Ǧāmiʿ Bayān al-ʿIlm title variants. Works without a verified printed cover keep the leather binding.",
+    "i18n packs are editorial translations of the German canonical records; humanReligiousReview remains false as in the existing pack metadata."
+  ]
+}
