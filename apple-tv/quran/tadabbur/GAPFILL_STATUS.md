@@ -830,3 +830,11 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 - Zugelassene Ketten: `al-Ḥasan ibn Yaḥyā → ʿAbd ar-Razzāq → Maʿmar → Qatādah/al-Ḥasan` und `Muḥammad ibn ʿAbd al-Aʿlā → Muḥammad ibn Ṯawr → Maʿmar → Qatādah` (`isnād ṣaḥīḥ`); `Bišr ibn Muʿāḏ → Yazīd ibn Zurayʿ → Saʿīd ibn Abī ʿArūbah → Qatādah` (`isnād ḥasan`).
 - Ausgelassen blieben unter anderem mursale `بلغنا`/`ذُكر لنا`-Berichte, Ibn-ʿAbbās-Zuschreibungen über Qatādah ohne belegtes Gehör, unbenannte Zwischenglieder und Versfehlzuordnungen.
 - Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.133 eindeutige Einträge (82,31 %)**, 545 Dateien, **1.103 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
+
+### Nachtrag 25.12.2026 · Batches 06-301 bis 06-308 (sūrenübergreifend, +188 Versreferenzen)
+
+- Acht neue geprüfte Batches (`entries-gap-06-301.json` bis `entries-gap-06-308.json`) mit zugehörigen Prüfprotokollen `SOURCE_REVIEW_06-301.md` bis `SOURCE_REVIEW_06-308.md`.
+- 188 zuvor offene Versreferenzen aus den Sūren 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 und 14. Primärquelle: Tafsīr aṭ-Ṭabarī. Überwiegend direkte Aussagen Qatādahs; daneben al-Ḥasan al-Baṣrī.
+- Zugelassene Ketten: `Muḥammad ibn ʿAbd al-Aʿlā → Muḥammad ibn Ṯawr → Maʿmar → Qatādah/al-Ḥasan` (`isnād ṣaḥīḥ`); `Bišr ibn Muʿāḏ → Yazīd ibn Zurayʿ → Saʿīd ibn Abī ʿArūbah → Qatādah` (`isnād ḥasan`); vereinzelt `al-Ḥasan ibn Yaḥyā → ʿAbd ar-Razzāq → Maʿmar → Qatādah`.
+- Ausgelassen blieben unter anderem mursale `بلغنا`/`ذُكر لنا`/`بلغني`-Berichte, Überlieferungen Qatādahs von Abū Ḏarr oder Ḥuḏayfah ohne belegtes Gehör, der Zusatzüberlieferer Ǧāmiʿ ibn Ḥammād, unbenannte Formeln wie `كان يقال`/`كنّا نحدّث`, Versfehlzuordnungen der abgerufenen Ṭabarī-Stelle und abgeschnittene Berichte ohne Wortlaut.
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.321 eindeutige Einträge (85,33 %)**, 553 Dateien, **915 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
