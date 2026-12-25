@@ -822,3 +822,11 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 - **06-291 & 06-292 (48 Einträge, `isnād ṣaḥīḥ`):** Direkte Tafsīr-Aussagen von Qatādah ibn Diʿāmah (47) und al-Ḥasan al-Baṣrī (1) aus Tafsīr aṭ-Ṭabarī über Tafsīr ʿAbd ar-Razzāq (`al-Ḥasan ibn Yaḥyā → ʿAbd ar-Razzāq → Maʿmar → Qatādah/al-Ḥasan`) sowie `Muḥammad ibn ʿAbd al-Aʿlā → Muḥammad ibn Ṯawr → Maʿmar → Qatādah`.
 - **06-293 & 06-294 (48 Einträge, `isnād ḥasan`):** Direkte Tafsīr-Aussagen von Qatādah ibn Diʿāmah aus Tafsīr aṭ-Ṭabarī über `Bišr ibn Muʿāḏ al-ʿAqadī → Yazīd ibn Zurayʿ → Saʿīd ibn Abī ʿArūbah → Qatādah`.
 - Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.000 eindeutige Einträge (80,18 %)**, 539 Dateien, **1.236 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen. 80-%-Meilenstein (4.989) überschritten. Lokal auf Branch `tadabbur-gap-06-290` gestaged (noch nicht nach `main` veröffentlicht).
+
+### Nachtrag 25.12.2026 · Batches 06-295 bis 06-300 (sūrenübergreifend, +133 Versreferenzen)
+
+- Sechs neue geprüfte Batches (`entries-gap-06-295.json` bis `entries-gap-06-300.json`) mit zugehörigen Prüfprotokollen `SOURCE_REVIEW_06-295.md` bis `SOURCE_REVIEW_06-300.md`.
+- 133 zuvor offene Versreferenzen aus den Sūren 3, 4, 5, 6, 7, 11, 12, 13, 14, 15, 16, 17, 18 und 19. Primärquelle: Tafsīr aṭ-Ṭabarī. Überwiegend direkte Aussagen Qatādahs; daneben al-Ḥasan al-Baṣrī und ein Bericht ʿIkrimahs über Qatādah.
+- Zugelassene Ketten: `al-Ḥasan ibn Yaḥyā → ʿAbd ar-Razzāq → Maʿmar → Qatādah/al-Ḥasan` und `Muḥammad ibn ʿAbd al-Aʿlā → Muḥammad ibn Ṯawr → Maʿmar → Qatādah` (`isnād ṣaḥīḥ`); `Bišr ibn Muʿāḏ → Yazīd ibn Zurayʿ → Saʿīd ibn Abī ʿArūbah → Qatādah` (`isnād ḥasan`).
+- Ausgelassen blieben unter anderem mursale `بلغنا`/`ذُكر لنا`-Berichte, Ibn-ʿAbbās-Zuschreibungen über Qatādah ohne belegtes Gehör, unbenannte Zwischenglieder und Versfehlzuordnungen.
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.133 eindeutige Einträge (82,31 %)**, 545 Dateien, **1.103 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
