@@ -1,12 +1,12 @@
 {
-  "timestamp": "2026-12-25T16:05:56Z",
-  "trigger": "push",
-  "finishedDeployConclusion": null,
-  "finishedDeployRun": null,
+  "timestamp": "2026-12-25T16:09:58Z",
+  "trigger": "workflow_run",
+  "finishedDeployConclusion": "success",
+  "finishedDeployRun": "51811769202",
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
-    "homeBytes": 571988,
+    "homeBytes": 572905,
     "homeContainsPrayerAssets1275": false,
     "homeContainsBuild1275": false,
     "cssBytes": 109300,
@@ -24,12 +24,12 @@
     "versionJsonReadable": true,
     "trilingualWordLearningReady": true,
     "parentsDashboard": {
-      "expectedSWRef": "/kids/sw.js?v=1526",
+      "expectedSWRef": "/kids/sw.js?v=1527",
       "manifestSWCacheVersion": null,
-      "actualSWCacheVersion": "1526",
+      "actualSWCacheVersion": "1527",
       "workerBytes": 52267,
       "observedSWRefs": [
-        "/kids/sw.js?v=1526"
+        "/kids/sw.js?v=1527"
       ],
       "hasServiceWorkerRegisterCall": true,
       "htmlReferencesNewDashboard": true,
@@ -37,12 +37,12 @@
       "htmlRegistersNewSW": true,
       "htmlHasProfileAndBirthFields": true,
       "dashboardJs": {
-        "ref": "/kids/parents-dashboard-v1432.js?v=1441",
-        "bytes": 19219
+        "ref": "/kids/parents-dashboard-v1432.js?v=1442",
+        "bytes": 21157
       },
       "dashboardCss": {
-        "ref": "/kids/parents-dashboard-v1432.css?v=1435",
-        "bytes": 19269
+        "ref": "/kids/parents-dashboard-v1432.css?v=1436",
+        "bytes": 20088
       },
       "dashboardContainsProfileSummary": true,
       "dashboardContainsSaveValidation": true,
@@ -89,13 +89,13 @@
   },
   "lastDeployRuns": [
     {
-      "conclusion": null,
+      "conclusion": "success",
       "created_at": "2026-12-25T16:05:47Z",
       "head_sha": "1070dd8ee98540749713bb9cd03414cb91f948f2",
       "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/51811769202",
       "id": 51811769202,
-      "status": "in_progress",
-      "updated_at": "2026-12-25T16:05:54Z"
+      "status": "completed",
+      "updated_at": "2026-12-25T16:09:45Z"
     },
     {
       "conclusion": "success",
