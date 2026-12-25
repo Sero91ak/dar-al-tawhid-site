@@ -15,16 +15,19 @@ const birth=read("kids/kids-birth-month-v1431.js");
 assert.doesNotThrow(()=>new Function(js),"parent JS syntax");
 assert.doesNotThrow(()=>new Function(sw),"SW syntax");
 assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length,"parent CSS valid brace structure");
-for(const asset of ["parents-dashboard-v1432.js?v=1441","parents-dashboard-v1432.css?v=1435"])
+for(const asset of ["parents-dashboard-v1432.js?v=1442","parents-dashboard-v1432.css?v=1436"])
   assert(html.includes(asset)&&sw.includes(asset),"parent dashboard assets published and precached: "+asset);
 const releaseCache=String(JSON.parse(read("kids/version.json")).visualSystem.serviceWorkerCache||"").replace(/^v/,"");
 assert(html.includes('navigator.serviceWorker.register("/kids/sw.js?v='+releaseCache+'"'),"main app must register newest offline cache");
 assert(sw.includes("dar-al-tawhid-kids-v"+releaseCache),"SW cache version");
 assert(html.lastIndexOf("parents-dashboard-v1432.css")>html.lastIndexOf("kids-girl-palette-authority-v1427.css"),"dashboard style must be last");
 for(const id of ["parentBirthSave","parentBirthPanel","minuteSlider","parentStoriesDone",
- "parentDuasDone","parentQuizCorrect","parentTodayDone","profileList","profileAdd","profileAsk"]){
+ "parentDuasDone","parentQuizCorrect","parentTodayDone","profileList","profileAdd","profileAsk","kidsAcademyPaceCard"]){
  assert(html.includes('id="'+id+'"'),"existing parent element removed: "+id);
 }
+assert(html.includes("Freiwillig weiterlernen erlauben")&&html.includes("Tagesrhythmus streng"),
+ "parent academy pace switch missing");
+assert(js.includes("kids.academy.pace.v1."),"parent pace must persist per profile");
 for(const marker of ["kids-parent-overview","kidsParentName","kidsParentManage","kidsParentAccounts",
  "kidsParentOffline","kidsParentBirthFold","kidsParentCurrentAge"]){
  assert(js.includes(marker),"parent dashboard lacks "+marker);
@@ -75,7 +78,7 @@ assert(retiredHub.includes("The central Hörwelten route is retired")&&
  !retiredHub.includes("ensureEntry();ensureUi();"),
  "legacy deep links must redirect to current libraries without mounting old player");
 for(const asset of ["story-hub.js?v=29","story-follow-reader.js?v=21-player-v2",
- "salaf-library-v1.js?v=1443","parents-dashboard-v1432.js?v=1441"]){
+ "salaf-library-v1.js?v=1443","parents-dashboard-v1432.js?v=1442"]){
  assert(html.includes(asset)&&sw.includes(asset),"Kids app must ship a consistent fresh story route: "+asset);
 }
 assert(js.includes("window.addEventListener(\"dar-kids-story-resume\",renderLastStory)"),

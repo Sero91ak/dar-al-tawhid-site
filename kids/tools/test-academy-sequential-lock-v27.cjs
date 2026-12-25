@@ -40,13 +40,17 @@ for(const lessonId of v29Ids){
 for(const newId of newIds){const l=curriculum[newId];assert.ok(l&&l.sourceAudit.hadithUrl.startsWith("https://dorar.net/hadith/sharh/"));assert.equal(l.sourceAudit.hadithMeaningIsParaphrase,true);assert.equal(l.voiceApproved,false);assert.equal(l.quran.excerpt,true);}
 const monday=new Date(2026,9,12,10),tuesday=new Date(2026,9,13,10),wednesday=new Date(2026,9,14,10);
 const first=ids[0],second=ids[1],last=ids.at(-1);
-const run=(when,records={},drafts={})=>school.evaluate({topics,records,drafts,now:when});
+const run=(when,records={},drafts={},voluntaryContinue=true)=>school.evaluate({topics,records,drafts,now:when,voluntaryContinue});
+const runStrict=(when,records={},drafts={})=>run(when,records,drafts,false);
 const original=run(monday);
 assert.equal(original.active,first);assert.equal(original.access(second),"locked");assert.equal(original.access(last),"locked");
 const completedAt=new Date(2026,9,12,9).getTime(),records={[first]:{completedAt,firstCompletedAt:completedAt}};
-assert.equal(run(monday,records).access(second),"locked","No same-day second lesson");
+assert.equal(run(monday,records).access(second),"new","Default voluntary pace opens only the next sequential lesson");
+assert.equal(run(monday,records).access(last),"locked","Later lessons stay locked");
+assert.equal(runStrict(monday,records).access(second),"locked","No same-day second lesson");
 assert.equal(run(tuesday,records).access(second),"new","Next lesson unlocks on next school day");
-assert.equal(run(wednesday,records).access(second),"locked","Wednesday is for review");
+assert.equal(run(wednesday,records).access(second),"new","Voluntary pace may continue on Wednesday");
+assert.equal(runStrict(wednesday,records).access(second),"locked","Wednesday is for review");
 const rogueDraft={[second]:{savedAt:new Date(2026,9,11,12).getTime(),step:2,qIndex:1}};
 assert.equal(run(monday,{},rogueDraft).access(second),"locked","Later draft must never skip incomplete first lesson");
 const validDraft={[first]:{savedAt:new Date(2026,9,11,12).getTime(),step:2,qIndex:1}};
@@ -54,7 +58,8 @@ assert.equal(run(monday,{},validDraft).access(first),"resume");
 const app=read("kids/akademie/index.html");
 assert.ok(app.includes("score.done<questions().length"),"Lesson completion cannot skip questions");
 assert.ok(app.includes("if(!finished||score.done<questions().length||questions().length===0)return;"),"Storage must reject unfinished lesson");
-assert.ok(app.includes("school-progress-v11.js?v=20261012-32"),"New progression runtime must be cache-busted");
+assert.ok(app.includes("school-progress-v11.js?v=20261012-33"),"New progression runtime must be cache-busted");
+assert.ok(app.includes("Freiwillig weiterlernen"),"Academy must offer voluntary sequential continue");
 for(const version of ["v1","v2","v22","v25","v26","v27","v28"])assert.ok(app.includes("/kids/akademie/curriculum-"+version+".js"),"Missing release pack "+version);
 const year=JSON.parse(read("kids/data/academy-year-52weeks-v1.json"));
 assert.equal(year.goals.currentlyInCatalog,66);assert.equal(year.goals.additionalAuthenticallyVerifiedLessonsNeeded,142);
@@ -121,5 +126,5 @@ assert.ok(app.includes("adoptAcademyAgeProgress"),"Age-band progress must be ado
 assert.ok(app.includes('label=review?"Wiederholung"'),"Completed school days must show review copy");
 assert.ok(app.includes("if(!locked)window.DARKidsItemDownloads?.academy"),"Locked topics must not offer offline save");
 
-console.log("KIDS OK: 66 ordered lessons, 48 new age texts (V27+V28+V29), 142 unproduced plans, strict locks, live host hard-blocked, creator/test unlock-all, completion guards, offline-safe archive.");
+console.log("KIDS OK: 66 ordered lessons, 48 new age texts (V27+V28+V29), 142 unproduced plans, voluntary sequential default, strict parent locks, live host hard-blocked, creator/test unlock-all, completion guards, offline-safe archive.");
 

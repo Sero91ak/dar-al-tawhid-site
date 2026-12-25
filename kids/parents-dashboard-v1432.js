@@ -51,7 +51,9 @@ summary.querySelector("#kidsParentManage").before(family);
 summary.after(progressPanel);
 progressPanel.after(resume);
 resume.after(timePanel);
-timePanel.after(agePanel);
+const pacePanel=$("#kidsAcademyPaceCard");
+if(pacePanel)timePanel.after(pacePanel);
+(pacePanel||timePanel).after(agePanel);
 
 function detailsWrap(panel,id,title,subtext){
  const outer=document.createElement("details");outer.className="kids-parent-fold";outer.id=id;
@@ -252,6 +254,7 @@ function paint(){
  const stat=progressPanel.querySelector(".label-row span");
  if(stat)stat.textContent=child?"PROFILBEZOGEN":"DIESES GERÄT";
  checkBirthFields();
+ paintAcademyPace();
 }
 $("#kidsParentResumeOpen")?.addEventListener("click",function(){
  const item=readLastStory();
@@ -322,9 +325,50 @@ birthSave?.addEventListener("click",function(){
 });
 window.addEventListener("pageshow",paint);
 window.addEventListener("dar-kids-story-resume",renderLastStory);
+function academyPaceProfileId(){
+ const active=localStorage.getItem("kids.activeProfile");
+ if(active)return String(active);
+ const guest=localStorage.getItem("kids.guest.gender.v1")||"";
+ return guest==="girl"?"guest-girl":guest==="boy"?"guest-boy":"demo-boy";
+}
+function readAcademyPace(){
+ if(window.DARKidsAcademySchool?.readPace)return window.DARKidsAcademySchool.readPace(academyPaceProfileId());
+ try{
+  return localStorage.getItem("kids.academy.pace.v1."+academyPaceProfileId())==="strict"?"strict":"voluntary";
+ }catch(_){return "voluntary"}
+}
+function writeAcademyPace(pace){
+ if(window.DARKidsAcademySchool?.writePace)return window.DARKidsAcademySchool.writePace(academyPaceProfileId(),pace);
+ return pace==="strict"?"strict":"voluntary";
+}
+function paintAcademyPace(){
+ const card=$("#kidsAcademyPaceCard");
+ if(!card)return;
+ const pace=readAcademyPace();
+ card.querySelectorAll("[data-academy-pace]").forEach(function(button){
+  const on=button.getAttribute("data-academy-pace")===pace;
+  button.setAttribute("aria-pressed",on?"true":"false");
+  button.classList.toggle("is-active",on);
+ });
+ const status=$("#kidsAcademyPaceStatus");
+ if(status)status.textContent=pace==="strict"
+  ?"Tagesrhythmus streng ist aktiv. Neue Themen öffnen sich nur an den vorgesehenen Unterrichtstagen."
+  :"Freiwillig weiterlernen ist aktiv. Das nächste Thema öffnet sich Schritt für Schritt.";
+}
+const paceCard=$("#kidsAcademyPaceCard");
+if(paceCard){
+ paceCard.addEventListener("click",function(event){
+  const button=event.target.closest("[data-academy-pace]");
+  if(!button)return;
+  writeAcademyPace(button.getAttribute("data-academy-pace"));
+  paintAcademyPace();
+ });
+}
+paintAcademyPace();
 window.addEventListener("storage",event=>{
  if(!event.key||["kids.activeProfile","kids.profiles.v1","kids.age"].includes(event.key)||event.key.startsWith("dar.kids.birthMonth.v1."))paint();
  if(!event.key||event.key==="kids.storyHub.last.v1")renderLastStory();
+ if(!event.key||String(event.key).startsWith("kids.academy.pace.v1.")||event.key==="kids.activeProfile")paintAcademyPace();
 });
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)paint()});
 // The offline card is dynamically inserted by its existing module. Reposition

@@ -211,3 +211,14 @@ html body[data-profile="girl"] #academySubject.subject-detail[data-subject="aqid
 html body[data-profile="girl"] #academySubject.subject-detail :is(.subject-back,.subject-kicker,.subject-status){
  border-color:rgba(246,193,219,.42)!important;
 }
+html body[data-profile="girl"] .academy-week-plan{
+ border-color:#e5c9e0!important;
+ background:linear-gradient(155deg,#fff1fa,#fff5e9)!important;
+ color:#503650!important;
+}
+html body[data-profile="girl"] .academy-week-plan :is(h2,li,p,strong){color:#503650!important}
+html body[data-profile="girl"] .academy-week-plan .kicker{color:#8a4d78!important}
+html body[data-profile="girl"] .academy-voluntary-continue{
+ background:linear-gradient(135deg,#f6bfaf,#e5a2c2)!important;
+ color:#3d2740!important;
+}

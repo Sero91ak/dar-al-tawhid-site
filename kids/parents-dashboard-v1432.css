@@ -16,7 +16,8 @@
 #view-parents .kids-parent-fold > .parent-card,
 #view-parents .kids-parent-progress-card,
 #view-parents .kids-parent-time-card,
-#view-parents .kids-parent-age-card{
+#view-parents .kids-parent-age-card,
+#view-parents #kidsAcademyPaceCard{
  box-sizing:border-box;width:100%;min-width:0;max-width:100%;
  border:1px solid var(--kp-stroke)!important;
  border-radius:23px!important;
@@ -357,6 +358,20 @@
  color:var(--kp-accent)!important;-webkit-text-fill-color:var(--kp-accent)!important;
  box-shadow:none!important;font-size:12px;font-weight:800;text-align:center;
  user-select:none;-webkit-user-select:none;touch-action:manipulation;
+}
+#view-parents .kids-academy-pace-switch{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+#view-parents .kids-academy-pace-switch button{
+ min-height:52px;padding:12px 14px;border-radius:16px;border:1px solid var(--kp-stroke);
+ background:var(--kp-raised);color:var(--kp-ink);font-weight:800;font-size:15px;line-height:1.3;
+ text-align:left;touch-action:manipulation
+}
+#view-parents .kids-academy-pace-switch button.is-active,
+#view-parents .kids-academy-pace-switch button[aria-pressed="true"]{
+ border-color:var(--kp-accent);background:var(--kp-accent);color:var(--kp-action-ink)
+}
+#view-parents #kidsAcademyPaceCard .parent-note{color:var(--kp-muted);line-height:1.5}
+@media(min-width:720px){
+ #view-parents .kids-academy-pace-switch{grid-template-columns:1fr 1fr}
 }
 @media(max-width:350px){
  #view-parents .kids-parent-family-grid{gap:6px}

@@ -99,7 +99,20 @@
   }
   return ordered;
  }
- function evaluate({topics,records={},drafts={},now=new Date(),forceFirst=true}){
+ const PACE_PREFIX="kids.academy.pace.v1.";
+ function paceKey(profileId){return PACE_PREFIX+String(profileId||"guest")}
+ function readPace(profileId){
+  try{
+   const stored=typeof localStorage!=="undefined"?localStorage.getItem(paceKey(profileId)):null;
+   return stored==="strict"?"strict":"voluntary";
+  }catch(_){return "voluntary"}
+ }
+ function writePace(profileId,pace){
+  const value=pace==="strict"?"strict":"voluntary";
+  try{if(typeof localStorage!=="undefined")localStorage.setItem(paceKey(profileId),value)}catch(_){}
+  return value;
+ }
+ function evaluate({topics,records={},drafts={},now=new Date(),forceFirst=true,voluntaryContinue=true}){
   const ids=sequence(topics);
   const date=now instanceof Date?now:new Date(now);
   const today=dayKey(date), weekday=date.getDay(),mode=WEEK[weekday].mode;
@@ -115,7 +128,11 @@
   const newDay=firstIndex===0||(hasPrior&&(previousDay===null||today>previousDay));
   // A child's first class can start immediately on any weekday.
   const unlockAll=isReviewUnlockAll();
-  const canOpenNew=unlockAll?!!fresh:(!!fresh&&hasPrior&&newDay&&(firstIndex===0&&forceFirst||mode==="new"));
+  const weeklyOpen=!!fresh&&hasPrior&&newDay&&(firstIndex===0&&forceFirst||mode==="new");
+  const sequentialOpen=!!fresh&&hasPrior;
+  // Default pace lets the child open only the next sequential lesson at any time.
+  // Strict parent pace restores the Mo/Di/Do/Fr one-new-lesson day gate.
+  const canOpenNew=unlockAll?!!fresh:(voluntaryContinue?sequentialOpen:weeklyOpen);
   // A saved draft is resumable only if it belongs to the NEXT unfinished
   // lesson in the canonical sequence. An older draft of a later lesson must
   // never bypass unfinished prerequisites or unlock several classes.
@@ -130,8 +147,10 @@
   const due=complete.filter(x=>Number(records[x].nextDue)>0&&Number(records[x].nextDue)<=date.getTime())
    .sort((a,b)=>Number(records[a].nextDue)-Number(records[b].nextDue));
   const reviewId=due[0]||complete.slice().sort((a,b)=>Number(records[a]?.completedAt||0)-Number(records[b]?.completedAt||0))[0]||null;
-  const recommendation=accessibleNew||reviewId||null;
-  const kind=accessibleNew?"new":due.length?"due":reviewId?"review":fresh?"locked":"none";
+  const weeklyActive=unlockAll?accessibleNew:(resumeId||weeklyOpen?nextId:null);
+  const voluntaryNext=(!unlockAll&&voluntaryContinue&&accessibleNew&&!weeklyActive&&firstIndex>0)?accessibleNew:null;
+  const recommendation=weeklyActive||reviewId||accessibleNew||null;
+  const kind=weeklyActive?"new":due.length?"due":reviewId?"review":accessibleNew?"new":fresh?"locked":"none";
   function access(lessonId){
    if(!ids.includes(lessonId))return "unknown";
    if(records[lessonId])return "review";
@@ -146,11 +165,12 @@
   }
   return {ids,today,mode,weekday,completed:complete.length,total:ids.length,upcoming:fresh,
    active:accessibleNew,resumeId,canOpenNew,recommendation,kind,dueCount:due.length,
-   unlockAll,
+   unlockAll,weeklyOpen,weeklyActive,voluntaryNext,pace:voluntaryContinue?"voluntary":"strict",
    nextUnlockHint:unlockAll?"Hörprüfung: alle Lektionen in der Test-App freigeschaltet":
+    voluntaryContinue?"Freiwillig weiterlernen ist aktiv. Das nächste Thema öffnet sich Schritt für Schritt.":
     mode==="new"&&!newDay?"Nach Abschluss frühestens am nächsten neuen Unterrichtstag":
     mode!=="new"&&firstIndex>0?"Am nächsten neuen Unterrichtstag (Mo, Di, Do oder Fr)":"Nach Abschluss der vorherigen Lektion",
    access};
  }
- root.DARKidsAcademySchool=Object.freeze({version:"v11-20261010",WEEK,AGES,dayKey,sequence,evaluate,completionStamp,mergeAgeRecords,isReviewUnlockAll,isLiveUnlockBlockedHost,REVIEW_UNLOCK_HOSTS,LIVE_REVIEW_UNLOCK_BLOCKED_HOSTS});
+ root.DARKidsAcademySchool=Object.freeze({version:"v11-20261010",WEEK,AGES,dayKey,sequence,evaluate,completionStamp,mergeAgeRecords,paceKey,readPace,writePace,isReviewUnlockAll,isLiveUnlockBlockedHost,REVIEW_UNLOCK_HOSTS,LIVE_REVIEW_UNLOCK_BLOCKED_HOSTS});
 })(typeof window!=="undefined"?window:globalThis);

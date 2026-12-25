@@ -1,4 +1,4 @@
-const CACHE_NAME="dar-al-tawhid-kids-v1526";
+const CACHE_NAME="dar-al-tawhid-kids-v1527";
 const KIDS_OFFLINE_CACHE="dar-al-tawhid-kids-offline-v1";
 // KIDS_OFFLINE_RELEASE_SCOPE_V1: production changes remain inside approved Kids lane.
 // KIDS_V202_DOWNLOAD_TABS_RELEASE_TRIGGER_20261010: detail-only offline controls; manifest V202 synchronized.
@@ -36,7 +36,7 @@ const CORE_PRECACHE=[
   "/kids/assets/kids-salah-v1272/hero-home.png?v=1274",
   "/kids/akademie/index.html",
   "/kids/akademie/answer-choice-only-v1.js?v=20261105-02",
-  "/kids/akademie/girl-profile-authority-v1430.css?v=1430",
+  "/kids/akademie/girl-profile-authority-v1430.css?v=1431",
   "/kids/assets/kids-salah-v1272/hero-day.png?v=1277",
   "/kids/assets/kids-salah-v1272/fajr.png?v=1277",
   "/kids/assets/kids-salah-v1272/dhuhr.png?v=1277",
@@ -327,13 +327,13 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/kids-qibla-focus-v1442.js?v=1448",
   "/kids/kids-qibla-focus-v1442.css?v=1448",
   "/kids/kids-profile-layout-contract-v1447.css?v=1447",
-  "/kids/parents-dashboard-v1432.css?v=1435",
-  "/kids/parents-dashboard-v1432.js?v=1441",
+  "/kids/parents-dashboard-v1432.css?v=1436",
+  "/kids/parents-dashboard-v1432.js?v=1442",
   "/kids/parents-compact-timer-v1436.css?v=1440&focus=20261214-v1&guide=20261214-v3",
   "/kids/parents-compact-timer-v1436.js?v=1440&focus=20261214-v1&guide=20261214-v3",
   "/kids/kids-birth-month-v1431.js?v=1431",
   "/kids/kids-birth-month-v1431.css?v=1431",
-  "/kids/akademie/girl-profile-authority-v1430.css?v=1430",
+  "/kids/akademie/girl-profile-authority-v1430.css?v=1431",
   "/kids/global-detail-dock-v1247.css?v=1428",
   "/kids/global-detail-dock-v1247.js?v=1428",
   "/kids/kids-ui-contract-v1420.css?v=1425",
@@ -391,7 +391,7 @@ const KIDS_BOOT_PRECACHE=[
   "/kids/akademie/curriculum-v27.js?v=20261012-27",
 "/kids/akademie/curriculum-v28.js?v=20261012-28",
   "/kids/akademie/curriculum-v29.js?v=20261012-29",
-  "/kids/akademie/school-progress-v11.js?v=20261012-32",
+  "/kids/akademie/school-progress-v11.js?v=20261012-33",
   "/kids/owner-voice.js?v=20261210-t72-audio&audioexit=20261214-v1",
   "/kids/data/academy-audio.json?v=20261210-t72-audio"
 ];
@@ -724,7 +724,7 @@ const KIDS_OFFLINE_SEEDS=[
   "/kids/akademie/curriculum-v27.js?v=20261012-27",
   "/kids/akademie/curriculum-v28.js?v=20261012-28",
   "/kids/akademie/curriculum-v29.js?v=20261012-29",
-  "/kids/akademie/school-progress-v11.js?v=20261012-32",
+  "/kids/akademie/school-progress-v11.js?v=20261012-33",
   "/kids/owner-voice.js?v=20261210-t72-audio&audioexit=20261214-v1",
   "/kids/data/academy-audio.json?v=20261210-t72-audio",
   "/kids/data/owner-voice-audio.json?v=2",

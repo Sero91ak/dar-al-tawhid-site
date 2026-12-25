@@ -10264,6 +10264,17 @@
         "scripts/test-kids-academy-school-v11.js"
       ],
       "expiresAt": "2026-12-31T23:59:59+01:00"
+    },
+    {
+      "id": "kids-academy-voluntary-continue-20261225",
+      "at": "2026-12-25T16:50:00+01:00",
+      "approvedBy": "owner-explicit-kids-academy-voluntary-continue-20261225",
+      "reason": "Owner expressly requests Kids Academy voluntary sequential continue, parent week-plan switch, and matching academy regression tests. globalLock stays on. No adult app, push or profile-data changes.",
+      "paths": [
+        "scripts/test-kids-academy-school-v11.js",
+        "scripts/test-kids-academy-v9.js"
+      ],
+      "expiresAt": "2026-12-31T23:59:59+01:00"
     }
   ],
   "enabled": true
