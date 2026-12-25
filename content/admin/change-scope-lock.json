@@ -10254,6 +10254,16 @@
         "cloudflare/site-router.js"
       ],
       "expiresAt": "2026-12-18T23:59:59+01:00"
+    },
+    {
+      "id": "kids-academy-repeat-progress-20261225",
+      "at": "2026-12-25T13:40:00+01:00",
+      "approvedBy": "owner-explicit-kids-academy-repeat-progress-20261225",
+      "reason": "Owner expressly requests Kids Academy fixes for review copy, boy-profile contrast, locked offline buttons, age-band progress adoption and timestamp fallback, including the matching school-v11 regression test. globalLock stays on. No adult app, push or profile-data changes.",
+      "paths": [
+        "scripts/test-kids-academy-school-v11.js"
+      ],
+      "expiresAt": "2026-12-31T23:59:59+01:00"
     }
   ],
   "enabled": true

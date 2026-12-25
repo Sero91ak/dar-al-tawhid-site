@@ -76,6 +76,23 @@ assert.ok(html.includes('academySchoolState().access(chosen)'));
 assert.ok(html.includes('card.disabled=locked'));
 assert.ok(html.includes('firstCompletedAt:Number(prev?.firstCompletedAt||prev?.completedAt||Date.now())'));
 assert.ok(!html.includes("elapsed>7*86400000"),"Unfinished lessons never expire");
+const brokenStamp=run(day(12),{[ids[0]]:{lessonId:ids[0],firstCompletedAt:"kaputt",completedAt:null}});
+assert.equal(brokenStamp.access(ids[1]),"new","Broken timestamps must not keep the next lesson locked");
+const onlyCompleted=run(day(12),{[ids[0]]:{lessonId:ids[0],completedAt:day(11).getTime()}});
+assert.equal(onlyCompleted.access(ids[1]),"new","completedAt remains a valid fallback stamp");
+const kept={lessonId:ids[0],age:"6-8",firstCompletedAt:day(12).getTime(),completedAt:day(12).getTime()};
+assert.equal(school.mergeAgeRecords(kept,[{lessonId:ids[0],age:"4-5",firstCompletedAt:day(11).getTime(),completedAt:day(13).getTime()}]),kept,
+ "Current age records must not be overwritten");
+const adopted=school.mergeAgeRecords(null,[
+ {lessonId:ids[0],age:"4-5",firstCompletedAt:day(13).getTime(),completedAt:day(13).getTime()},
+ {lessonId:ids[0],age:"9-10",firstCompletedAt:day(11).getTime(),completedAt:day(15).getTime()}
+]);
+assert.equal(adopted.firstCompletedAt,day(11).getTime());
+assert.equal(adopted.completedAt,day(15).getTime());
+assert.ok(html.includes("adoptAcademyAgeProgress"));
+assert.ok(html.includes('Heute: "')||html.includes('label=review?"Wiederholung"'));
+assert.ok(html.includes("if(!locked)window.DARKidsItemDownloads?.academy"));
+assert.ok(html.includes('body[data-profile="boy"] .academy-school-hint'));
 const inline=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
  .map(match=>match[1]).find(code=>code.includes("academySchoolState().access(chosen)"));
 assert.ok(inline,"Academy primary inline script must exist");
