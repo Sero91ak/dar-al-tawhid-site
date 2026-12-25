@@ -3361,6 +3361,23 @@ html[data-kids-pointer-input="touch"] body #academySubject.subject-detail .subje
 .subject-topic.is-current-class{border:2px solid #2b7367!important;background:#e9f7ef!important}
 .academy-school-hint{font-size:13px;line-height:1.5;color:#34555e;margin:7px 0}
 body[data-profile="boy"] .academy-school-hint,body[data-profile="boy"] #subjectSchoolHint{color:#d7e6ea}
+.academy-week-plan{margin:14px 0 0;padding:16px 18px;border-radius:22px;border:1px solid #cde4df;background:linear-gradient(150deg,#f4fffb,#fff8ea);color:#173947}
+.academy-week-plan h2{margin:4px 0 10px;font-size:clamp(20px,2.4vw,26px);line-height:1.25;color:#173947}
+.academy-week-plan .kicker{color:#8c6527;font-weight:850}
+.academy-week-plan ul{margin:0;padding:0 0 0 1.15em;display:grid;gap:6px}
+.academy-week-plan li,.academy-week-plan p{margin:0;font-size:15px;line-height:1.5;color:#1a4250}
+.academy-week-plan #academyPaceStatus{margin-top:10px;font-weight:750}
+.academy-voluntary-continue{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:12px;padding:13px 18px;border:0;border-radius:16px;background:linear-gradient(135deg,#f3c974,#e7b45c);color:#193742;font-weight:850;font-size:clamp(16px,2vw,19px)}
+.academy-voluntary-continue[hidden]{display:none!important}
+body[data-profile="boy"] .academy-week-plan{border-color:#d7c48a;background:linear-gradient(150deg,#eaf3f8,#fff6de);color:#173947}
+body[data-profile="boy"] .academy-week-plan h2,body[data-profile="boy"] .academy-week-plan li,body[data-profile="boy"] .academy-week-plan p{color:#173947}
+body[data-profile="boy"] .academy-week-plan .kicker{color:#8c6527}
+body[data-profile="girl"] .academy-week-plan{border-color:#e5c9e0;background:linear-gradient(155deg,#fff1fa,#fff5e9);color:#503650}
+body[data-profile="girl"] .academy-week-plan h2,body[data-profile="girl"] .academy-week-plan li,body[data-profile="girl"] .academy-week-plan p{color:#503650}
+body[data-profile="girl"] .academy-week-plan .kicker{color:#8a4d78}
+body[data-profile="girl"] .academy-voluntary-continue{background:linear-gradient(135deg,#f6bfaf,#e5a2c2);color:#3d2740}
+body .lesson-stage[data-lesson-step="4"] #academyVoluntaryAfter{display:none!important}
+body .lesson-stage[data-lesson-step="4"] #academyVoluntaryAfter.is-focus-selected{display:block!important;width:100%}
 
 /* KIDS_ACADEMY_PROFILE_IN_HEADER_V1101
    Identity occupies the space between Lernakademie and Home on all screens.
@@ -4006,6 +4023,17 @@ html body .academy-focus-dialog:not([open]){display:none!important}
  <section class="today-class" aria-labelledby="todayTitle">
   <div class="today-text"><span class="kicker" id="todayKicker">Für dich vorbereitet</span><h2 id="todayTitle">Dein Unterricht heute</h2><p><strong id="todayTopicName">Ṣidq – Wahrhaftigkeit</strong><br><span id="todayTopicIntro">Warum ist es gut, die Wahrheit zu sagen?</span></p><div class="today-summary" id="todaySummary">Deine erste Lektion wartet auf dich.</div><div class="academy-time" id="academyTime">Lernzeit: 8–12 Minuten · Pausen jederzeit</div></div>
   <button type="button" class="pill primary today-button" data-open-lesson="sidq">Unterricht beginnen <span aria-hidden="true">→</span></button>
+  <button type="button" class="academy-voluntary-continue" id="academyVoluntaryHome" data-open-lesson="" hidden>Freiwillig weiterlernen →</button>
+ </section>
+ <section class="academy-week-plan" id="academyWeekPlan" aria-labelledby="academyWeekPlanTitle">
+  <span class="kicker">Wochenplan</span>
+  <h2 id="academyWeekPlanTitle">Lernrhythmus der Lernakademie</h2>
+  <ul>
+   <li><strong>Mo, Di, Do und Fr:</strong> Empfohlen 1 neues Thema pro Tag</li>
+   <li><strong>Mi und Sa:</strong> Wiederholungstage zum Festigen</li>
+   <li><strong>So:</strong> Freiwilliger Lerntag</li>
+  </ul>
+  <p id="academyPaceStatus">Freiwillig weiterlernen ist aktiv. Das nächste Thema öffnet sich Schritt für Schritt.</p>
  </section>
  <section class="journey" aria-labelledby="journeyTitle">
   <div><span class="kicker">Mein Lernweg</span><h2 id="journeyTitle">Meine Lernreise</h2><p id="reviewNotice">Heute lernen wir etwas Neues.</p></div>
@@ -4038,6 +4066,7 @@ html body .academy-focus-dialog:not([open]){display:none!important}
   <h2 id="subjectLessonTitle">Ṣidq – Wahrhaftigkeit</h2>
   <p id="subjectLessonNote">Lerne, weshalb die Wahrheit wichtig ist.</p>
   <button id="subjectStart" class="subject-start" type="button">Jetzt Unterricht beginnen →</button>
+  <button id="subjectVoluntary" class="subject-start academy-voluntary-continue" type="button" hidden>Freiwillig weiterlernen →</button>
  </div>
  <div class="subject-roadmap"><h2>Dein Lehrplan · Freischaltungen</h2><p class="academy-school-hint" id="subjectSchoolHint">Eine neue Lektion gleichzeitig. Weitere Themen bleiben gesperrt.</p><p class="subject-review-note subject-empty" id="subjectEmpty" hidden>Alle Themen dieses Fachs sind gelernt. Du kannst sie unten jederzeit wiederholen.</p><div id="subjectTopicGrid" class="subject-topic-grid"></div></div>
 <div class="subject-roadmap subject-review" id="subjectReviewSection" hidden><h2>Schon gelernt · Wiederholen</h2><p class="subject-review-note">Hier darfst du jede Lektion beliebig oft und an jedem Tag erneut lernen.</p><div id="subjectReviewGrid" class="subject-topic-grid"></div></div>
@@ -4091,7 +4120,8 @@ html body .academy-focus-dialog:not([open]){display:none!important}
   </section>
   <section class="lesson-stage" data-lesson-step="4" aria-labelledby="recapTitle" hidden><div class="academy-completion-kicker">★ Geschafft! Das hast du gelernt</div><span class="kicker">Schritt 5 · Das nehme ich mit</span><h2 id="recapTitle">Das habe ich heute gelernt</h2><div class="recap-lesson"><div class="recap-item"><span class="recap-label">1 · Das merke ich mir</span><p class="stage-lead"><strong>Wahrhaftigkeit</strong> bedeutet, ehrlich zu sprechen.</p></div><div class="recap-item"><span class="recap-label">2 · Qurʾān und Sunnah</span><p>Wir haben gelernt, dass Allah uns aufruft, mit den Wahrhaftigen zu sein, und dass der Prophet ﷺ die Wahrhaftigkeit als Weg zur Rechtschaffenheit erklärte.</p></div><div class="recap-item"><span class="recap-label">3 · So handle ich</span><p>Wenn mir ein Fehler passiert, sage ich die Wahrheit und versuche, ihn wiedergutzumachen.</p></div></div>
    <p id="summaryText" class="feedback-final"></p><div class="recap-reflection academy-teach-back" aria-label="Wissen weitergeben"><h3>Dein Wissen lebt weiter</h3><div class="spoken-line"><p id="academyTeachBackPrompt">Wenn du möchtest, erkläre einem vertrauten Menschen mit deinen Worten, was du heute verstanden hast. Du kannst ihm danach selbst eine Frage stellen.</p><button type="button" class="choice-listen" id="teachBackListen" aria-label="Abschlussimpuls anhören">Hören</button></div></div><div class="stage-audio"><button type="button" class="pill soft-gold" data-speak-stage="4">Merksatz anhören</button></div>
-   <div class="recap-reflection"><h3>Wie geht es dir mit diesem Thema?</h3><p>Du darfst es jederzeit noch einmal üben.</p><div class="answers"><button class="pill" type="button" data-reflect="ready">Ich habe es verstanden</button><button class="pill" type="button" data-reflect="help">Ich möchte mehr üben</button></div><p id="nextDue" class="small" aria-live="polite">Deine Wiederholung wird nach deinem Lernstand vorgeschlagen.</p></div>
+   <div class="recap-reflection"><h3>Wie geht es dir mit diesem Thema?</h3><p>Du darfst es jederzeit noch einmal üben.</p><div class="answers"><button class="pill" type="button" data-reflect="ready">Ich habe es verstanden</button><button class="pill" type="button" data-reflect="help">Ich möchte mehr üben</button></div>   <p id="nextDue" class="small" aria-live="polite">Deine Wiederholung wird nach deinem Lernstand vorgeschlagen.</p></div>
+   <button class="pill primary academy-voluntary-continue" type="button" id="academyVoluntaryAfter" hidden>Freiwillig weiterlernen →</button>
    <button class="pill primary" type="button" id="backAfterLesson">Zur Lernakademie</button>
   </section>
  </div>
@@ -4108,7 +4138,7 @@ html body .academy-focus-dialog:not([open]){display:none!important}
 <script src="/kids/akademie/curriculum-v28.js?v=20261012-28"></script>
 <script src="/kids/akademie/curriculum-v29.js?v=20261012-29"></script>
 <script src="/kids/akademie/term-coach-v24.js?v=academy-sidq-sources-v2-20261120"></script>
-<script src="/kids/akademie/school-progress-v11.js?v=20261012-32"></script>
+<script src="/kids/akademie/school-progress-v11.js?v=20261012-33"></script>
 <script src="/kids/akademie/answer-choice-only-v1.js?v=20261125-worte-v4"></script>
 <script src="/kids/kids-birth-month-v1431.js?v=1431"></script>
 <script>
@@ -4363,15 +4393,17 @@ function renderHome(){
  $("#todayTopicIntro").textContent=lessonLead(daily.id);
  $("#todaySummary").textContent=canContinue?"Dein Unterricht bleibt gespeichert. Mach genau dort weiter, wo du aufgehört hast.":
   waiting?"Dein nächstes Thema heißt: "+lessonTitle(school.upcoming)+". Es ist noch gesperrt. "+school.nextUnlockHint+". Heute kannst du Gelerntes wiederholen.":
-  school.active?"Heute ist eine neue Lektion für dich freigeschaltet. Nach dem Abschluss öffnet sich die nächste am vorgesehenen Lerntag.":
+  school.voluntaryNext?"Die Wochenempfehlung bleibt sichtbar. Du kannst das nächste Thema freiwillig Schritt für Schritt öffnen.":
+  school.weeklyActive?"Heute ist eine neue Lektion für dich freigeschaltet. Nach dem Abschluss öffnet sich die nächste am vorgesehenen Lerntag.":
   school.mode==="free"?"Heute darfst du freiwillig Gelerntes wiederholen oder eine Pause machen.":
   "Heute festigen wir dein Wissen. Bereits abgeschlossene Lektionen bleiben immer zugänglich.";
  $("#courseStatus").textContent=done.length+" / "+allIds.length+" gelernt";
- $("#reviewNotice").textContent=due.length?due.length+" Wiederholung"+(due.length===1?"":"en")+" bereit · gelerntes Wissen jederzeit festigen":school.active?"Ein neuer Unterricht freigeschaltet · weitere Themen folgen Schritt für Schritt":"Nächstes Thema gesperrt · Wiederholungen jederzeit möglich";
+ $("#reviewNotice").textContent=due.length?due.length+" Wiederholung"+(due.length===1?"":"en")+" bereit · gelerntes Wissen jederzeit festigen":school.weeklyActive?"Ein neuer Unterricht freigeschaltet · weitere Themen folgen Schritt für Schritt":school.voluntaryNext?"Nächstes Thema freiwillig Schritt für Schritt offen · Wiederholungen jederzeit möglich":"Nächstes Thema gesperrt · Wiederholungen jederzeit möglich";
  $("#journeyBar").style.width=Math.round(done.length/allIds.length*100)+"%";
  $("#journeyDetail").textContent=done.length+" von "+allIds.length+" abgeschlossen · "+(school.unlockAll?"Hörprüfung: alle Lektionen offen":"genau eine neue Lektion gleichzeitig");
  const button=$(".today-button");button.dataset.openLesson=daily.id;
  button.firstChild.textContent=canContinue?"Unterricht fortsetzen ":daily.access==="review"?"Noch einmal lernen ":"Unterricht beginnen ";
+ syncAcademyPaceUi(school);
  applyAcademyDayCopy();
  all("[data-open-category]").forEach(card=>{
   const subject=card.dataset.openCategory;
@@ -4553,7 +4585,7 @@ function applyAcademyDayCopy(){
  if(!ui)return;
  const school=academySchoolState();
  const daily=dailyLesson();
- const waiting=!!school.upcoming&&!school.active;
+ const waiting=!!school.upcoming&&!school.weeklyActive&&!school.unlockAll;
  const review=waiting||daily?.access==="review";
  const label=review?"Wiederholung":ACADEMY_WEEK[academyDay().weekday].label;
  $("#overviewFollowup").textContent=review?academyReviewCopy():ui.heroFollowup;
@@ -4592,7 +4624,20 @@ function academySchoolState(){
   if(rec)records[lessonId]=rec;
   if(draft)drafts[lessonId]=draft;
  }
- return window.DARKidsAcademySchool.evaluate({topics:TOPIC_IDS,records,drafts,now:new Date()});
+ const pace=window.DARKidsAcademySchool.readPace(id);
+ return window.DARKidsAcademySchool.evaluate({topics:TOPIC_IDS,records,drafts,now:new Date(),voluntaryContinue:pace!=="strict"});
+}
+function syncAcademyPaceUi(school){
+ const st=school||academySchoolState();
+ const status=$("#academyPaceStatus");
+ if(status)status.textContent=st.pace==="strict"
+  ?"Tagesrhythmus streng ist aktiv. Neue Themen öffnen sich nur an den vorgesehenen Unterrichtstagen."
+  :"Freiwillig weiterlernen ist aktiv. Das nächste Thema öffnet sich Schritt für Schritt.";
+ const next=st.voluntaryNext||"";
+ const homeBtn=$("#academyVoluntaryHome");
+ if(homeBtn){homeBtn.hidden=!next;homeBtn.dataset.openLesson=next;homeBtn.disabled=!AGE_UI[age];}
+ const afterBtn=$("#academyVoluntaryAfter");
+ if(afterBtn){afterBtn.hidden=!next;afterBtn.dataset.openLesson=next;}
 }
 function dailyLesson(){
  const st=academySchoolState();
@@ -4691,20 +4736,27 @@ function openCategory(key,{preserveScroll=false}={}){
  $("#academySubject").dataset.subject=key;
  academyOverviewScroll.subjectKey=key;
  const st=academySchoolState(),ids=availableTopics(key),reviewed=ids.filter(x=>st.access(x)==="review");
- const newClass=ids.find(x=>["new","resume"].includes(st.access(x)))||null;
+ const voluntaryHere=!!st.voluntaryNext&&ids.includes(st.voluntaryNext);
+ const weeklyHere=!!st.weeklyActive&&ids.includes(st.weeklyActive);
+ const newClass=weeklyHere?st.weeklyActive:(!st.voluntaryNext?ids.find(x=>["new","resume"].includes(st.access(x)))||null:null);
  const due=reviewed.filter(x=>Number(recordFor(x).nextDue)<=Date.now());
- const next=newClass||due[0]||reviewed[0]||null;
+ const next=newClass||due[0]||reviewed[0]||(voluntaryHere?st.voluntaryNext:null);
  $("#subjectTitle").textContent=data.title;$("#subjectDescription").textContent=data.description;
  $("#subjectStatus").textContent=reviewed.length+" von "+ids.length+" gelernt";
  $("#subjectLessonTitle").textContent=next?lessonTitle(next):"Deine nächsten Unterrichtsthemen";
  $("#subjectLessonNote").textContent=newClass?"Deine neue Lektion ist freigeschaltet. Schließe sie zuerst ab.":
+  voluntaryHere?"Die Wochenempfehlung bleibt sichtbar. Das nächste Thema kannst du freiwillig Schritt für Schritt öffnen.":
   reviewed.length?"Hier kannst du Gelerntes wiederholen. Neue Lektionen folgen an Unterrichtstagen.":
   "Du siehst die Themen, die Inhalte werden aber erst Schritt für Schritt freigeschaltet.";
  $("#subjectImage").src=data.image;
- $("#subjectStart").hidden=!next;$("#subjectStart").dataset.lessonId=next||"";
+ $("#subjectStart").hidden=!next||voluntaryHere&&!newClass&&!(due[0]||reviewed[0]);
+ $("#subjectStart").dataset.lessonId=next||"";
  $("#subjectStart").textContent=newClass?"Unterricht beginnen →":"Bekanntes wiederholen →";
- $("#subjectSchoolHint").textContent=st.active?"Ein neuer Unterricht ist geöffnet. Alle anderen warten bis zur nächsten Freischaltung.":
-  "Neue Themen werden nach dem vorherigen Abschluss am nächsten neuen Lerntag freigeschaltet (Mo, Di, Do oder Fr).";
+ const subjectVoluntary=$("#subjectVoluntary");
+ if(subjectVoluntary){subjectVoluntary.hidden=!voluntaryHere;subjectVoluntary.dataset.lessonId=voluntaryHere?st.voluntaryNext:"";}
+ $("#subjectSchoolHint").textContent=st.pace==="strict"
+  ?(st.weeklyActive?"Ein neuer Unterricht ist geöffnet. Alle anderen warten bis zur nächsten Freischaltung.":"Neue Themen werden nach dem vorherigen Abschluss am nächsten neuen Lerntag freigeschaltet (Mo, Di, Do oder Fr).")
+  :(st.voluntaryNext?"Freiwillig weiterlernen ist aktiv. Es öffnet sich immer nur das nächste Thema.":st.active?"Ein neuer Unterricht ist geöffnet. Alle anderen warten bis zur nächsten Freischaltung.":"Nach Abschluss der vorherigen Lektion öffnet sich das nächste Thema Schritt für Schritt.");
  const grid=$("#subjectTopicGrid"),history=$("#subjectReviewGrid"),reviewSection=$("#subjectReviewSection");
  grid.replaceChildren();history.replaceChildren();
  $("#subjectEmpty").hidden=true;reviewSection.hidden=reviewed.length===0;
@@ -4830,6 +4882,8 @@ function focusUpdate(stageNumber,target,{silent=false}={}){
   const isLastReviewCard=i===parts.length-1;
   $("#summaryText").classList.toggle("is-focus-selected",isLastReviewCard);
   $("#backAfterLesson").classList.toggle("is-focus-selected",isLastReviewCard);
+  const voluntaryAfter=$("#academyVoluntaryAfter");
+  if(voluntaryAfter)voluntaryAfter.classList.toggle("is-focus-selected",isLastReviewCard&&!voluntaryAfter.hidden);
  }
  if(stageNumber===1){
   const title=$("#explainTitle");if(title)title.textContent=activeLesson()?activeLesson().topic+" verstehen":"Wahrhaftigkeit verstehen";
@@ -5201,11 +5255,14 @@ function persist(level,automatic=false){
  }catch(_){$("#nextDue").textContent="Lokal speichern ist nicht verfügbar. Du kannst trotzdem wiederholen."}
  if(!automatic)all("[data-reflect]").forEach(b=>{b.classList.toggle("active",b.dataset.reflect===level);b.setAttribute("aria-pressed",String(b.dataset.reflect===level))});
  renderHome();
+ syncAcademyPaceUi();
 }
 $("#academySerhatLead").onclick=playSerhatLessonClip;
 all("[data-open-lesson]").forEach(b=>b.onclick=()=>begin(b.dataset.openLesson||"sidq"));
 all("[data-open-category]").forEach(b=>b.onclick=()=>openCategory(b.dataset.openCategory));
 $("#subjectBack").onclick=academyNavBack;$("#subjectStart").onclick=()=>begin($("#subjectStart").dataset.lessonId);
+$("#subjectVoluntary").onclick=()=>begin($("#subjectVoluntary").dataset.lessonId);
+$("#academyVoluntaryAfter").onclick=()=>begin($("#academyVoluntaryAfter").dataset.lessonId);
  $("#academyNavBack").onclick=academyNavBack;
  $("#academyNavHome").onclick=()=>returnToKids(true);
 window.addEventListener("message",event=>{
@@ -5245,6 +5302,9 @@ window.addEventListener("storage",e=>{
  }
 });
 window.addEventListener("pageshow",()=>syncProfile(true));
+window.addEventListener("storage",event=>{
+ if(event.key&&String(event.key).startsWith("kids.academy.pace.v1."))syncProfile(true);
+});
 document.addEventListener("visibilitychange",()=>{
  if(document.hidden)stopAll();
  else{syncProfile();renderHome();if(!$("#academySubject").hidden)openCategory($("#academySubject").dataset.subject,{preserveScroll:true});}
@@ -5614,7 +5674,7 @@ html body #stageSurface{
   document.addEventListener("touchcancel",clear,{capture:true,passive:true});
 })();
 </script>
-<link rel="stylesheet" href="/kids/akademie/girl-profile-authority-v1430.css?v=1430" data-kids-academy-girl-authority="1430">
+<link rel="stylesheet" href="/kids/akademie/girl-profile-authority-v1430.css?v=1431" data-kids-academy-girl-authority="1431">
 
 <style id="kids-academy-edge-scroll-v1445">
 /* KIDS_LESSON_CAPSULE_RESTORE_V1446
