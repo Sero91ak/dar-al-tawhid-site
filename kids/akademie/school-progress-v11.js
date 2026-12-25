@@ -46,6 +46,30 @@
   const d=date instanceof Date?date:new Date(date);
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
  }
+ const AGES=Object.freeze(["4-5","6-8","9-10"]);
+ function validStamp(value){
+  const n=Number(value);
+  return Number.isFinite(n)&&n>0?n:null;
+ }
+ function completionStamp(record){
+  return validStamp(record?.firstCompletedAt)||validStamp(record?.completedAt)||null;
+ }
+ function mergeAgeRecords(current,others){
+  if(current)return current;
+  const list=(Array.isArray(others)?others:[]).filter(item=>item&&typeof item==="object");
+  if(!list.length)return null;
+  let first=null,latest=null,base=list[0];
+  for(const item of list){
+   const start=validStamp(item.firstCompletedAt)||validStamp(item.completedAt);
+   const done=validStamp(item.completedAt)||validStamp(item.firstCompletedAt);
+   if(start&&(first===null||start<first))first=start;
+   if(done&&(latest===null||done>latest)){latest=done;base=item}
+  }
+  const merged={...base};
+  if(first)merged.firstCompletedAt=first;
+  if(latest)merged.completedAt=latest;
+  return merged;
+ }
  function sequence(topics){
   const groups=["akhlaq","adab","fiqh","aqidah"],ordered=[],seen=new Set();
   // Stable historical course positions are a child-progress contract:
@@ -84,10 +108,11 @@
   const firstIndex=fresh?ids.indexOf(fresh):-1;
   const prerequisite=firstIndex>0?ids[firstIndex-1]:null;
   const prerequisiteRecord=prerequisite?records[prerequisite]:null;
-  const previousAt=Number(prerequisiteRecord?.firstCompletedAt||prerequisiteRecord?.completedAt||0);
-  const previousDay=previousAt>0?dayKey(new Date(previousAt)):null;
+  const previousAt=completionStamp(prerequisiteRecord);
+  const previousDay=previousAt?dayKey(new Date(previousAt)):null;
   const hasPrior=firstIndex===0||!!prerequisiteRecord;
-  const newDay=firstIndex===0||(previousDay!==null&&today>previousDay);
+  // Missing or broken timestamps must not keep the next lesson locked forever.
+  const newDay=firstIndex===0||(hasPrior&&(previousDay===null||today>previousDay));
   // A child's first class can start immediately on any weekday.
   const unlockAll=isReviewUnlockAll();
   const canOpenNew=unlockAll?!!fresh:(!!fresh&&hasPrior&&newDay&&(firstIndex===0&&forceFirst||mode==="new"));
@@ -98,7 +123,7 @@
   const validDraft=!!resumeDraft&&Number.isFinite(Number(resumeDraft.savedAt))
    &&Number(resumeDraft.savedAt)>0&&Number(resumeDraft.savedAt)<=date.getTime()
    &&(Number(resumeDraft.step)>0||Number(resumeDraft.qIndex)>0)
-   &&hasPrior&&(firstIndex===0||Number(resumeDraft.savedAt)>=previousAt);
+   &&hasPrior&&(firstIndex===0||!previousAt||Number(resumeDraft.savedAt)>=previousAt);
   const resumeId=validDraft?fresh:null;
   const nextId=resumeId||fresh;
   const accessibleNew=resumeId||canOpenNew?nextId:null;
@@ -127,5 +152,5 @@
     mode!=="new"&&firstIndex>0?"Am nächsten neuen Unterrichtstag (Mo, Di, Do oder Fr)":"Nach Abschluss der vorherigen Lektion",
    access};
  }
- root.DARKidsAcademySchool=Object.freeze({version:"v11-20261010",WEEK,dayKey,sequence,evaluate,isReviewUnlockAll,isLiveUnlockBlockedHost,REVIEW_UNLOCK_HOSTS,LIVE_REVIEW_UNLOCK_BLOCKED_HOSTS});
+ root.DARKidsAcademySchool=Object.freeze({version:"v11-20261010",WEEK,AGES,dayKey,sequence,evaluate,completionStamp,mergeAgeRecords,isReviewUnlockAll,isLiveUnlockBlockedHost,REVIEW_UNLOCK_HOSTS,LIVE_REVIEW_UNLOCK_BLOCKED_HOSTS});
 })(typeof window!=="undefined"?window:globalThis);

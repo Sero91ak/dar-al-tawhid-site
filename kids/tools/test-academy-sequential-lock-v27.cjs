@@ -54,7 +54,7 @@ assert.equal(run(monday,{},validDraft).access(first),"resume");
 const app=read("kids/akademie/index.html");
 assert.ok(app.includes("score.done<questions().length"),"Lesson completion cannot skip questions");
 assert.ok(app.includes("if(!finished||score.done<questions().length||questions().length===0)return;"),"Storage must reject unfinished lesson");
-assert.ok(app.includes("school-progress-v11.js?v=20261012-31"),"New progression runtime must be cache-busted");
+assert.ok(app.includes("school-progress-v11.js?v=20261012-32"),"New progression runtime must be cache-busted");
 for(const version of ["v1","v2","v22","v25","v26","v27","v28"])assert.ok(app.includes("/kids/akademie/curriculum-"+version+".js"),"Missing release pack "+version);
 const year=JSON.parse(read("kids/data/academy-year-52weeks-v1.json"));
 assert.equal(year.goals.currentlyInCatalog,66);assert.equal(year.goals.additionalAuthenticallyVerifiedLessonsNeeded,142);
@@ -108,6 +108,18 @@ const flagged=withHost("example.invalid",true,()=>run(monday));
 assert.equal(flagged.unlockAll,true,"Creator-bundle flag may unlock only off the live domain");
 assert.equal(flagged.access(last),"new");
 assert.ok(app.includes("Hörprüfung: alle Lektionen offen"),"Academy UI must describe the test-only unlock");
+const broken=run(tuesday,{[first]:{completedAt:"x",firstCompletedAt:undefined}});
+assert.equal(broken.access(second),"new","Missing timestamps must unlock on the next school day");
+const merged=school.mergeAgeRecords(null,[
+ {lessonId:first,age:"4-5",firstCompletedAt:completedAt,completedAt:completedAt},
+ {lessonId:first,age:"9-10",firstCompletedAt:completedAt-86400000,completedAt:completedAt+86400000}
+]);
+assert.equal(merged.firstCompletedAt,completedAt-86400000);
+assert.equal(merged.completedAt,completedAt+86400000);
+assert.equal(school.mergeAgeRecords({lessonId:first,age:"6-8",completedAt},{lessonId:first,age:"4-5"}).age,"6-8");
+assert.ok(app.includes("adoptAcademyAgeProgress"),"Age-band progress must be adopted into the current stage");
+assert.ok(app.includes('label=review?"Wiederholung"'),"Completed school days must show review copy");
+assert.ok(app.includes("if(!locked)window.DARKidsItemDownloads?.academy"),"Locked topics must not offer offline save");
 
 console.log("KIDS OK: 66 ordered lessons, 48 new age texts (V27+V28+V29), 142 unproduced plans, strict locks, live host hard-blocked, creator/test unlock-all, completion guards, offline-safe archive.");
 

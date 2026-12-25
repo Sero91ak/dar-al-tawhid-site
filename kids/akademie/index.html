@@ -10,7 +10,7 @@
  location.replace("/kids/start.html?focusAcademy=1");
 })();
 </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="/kids/manifest.webmanifest"><link rel="stylesheet" href="/kids/item-offline-v1.css?v=2"><script src="/kids/item-offline-v1.js?v=2"></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#071d30">
+<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="/kids/manifest.webmanifest"><link rel="stylesheet" href="/kids/item-offline-v1.css?v=2"><script src="/kids/item-offline-v1.js?v=3"></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#071d30">
 <title>Meine Lernakademie · DĀR AL TAWḤĪD KIDS</title>
 <style>
 :root{color-scheme:dark;--gold:#e6c886;--base:#071d30;--text:#fff4dd;--muted:#c5d7d7;--border:rgba(229,203,149,.26);--accent:#75b7c1}
@@ -3360,6 +3360,7 @@ html[data-kids-pointer-input="touch"] body #academySubject.subject-detail .subje
 .subject-topic .topic-lock-meta{font-size:12px;line-height:1.4;color:#536970}
 .subject-topic.is-current-class{border:2px solid #2b7367!important;background:#e9f7ef!important}
 .academy-school-hint{font-size:13px;line-height:1.5;color:#34555e;margin:7px 0}
+body[data-profile="boy"] .academy-school-hint,body[data-profile="boy"] #subjectSchoolHint{color:#d7e6ea}
 
 /* KIDS_ACADEMY_PROFILE_IN_HEADER_V1101
    Identity occupies the space between Lernakademie and Home on all screens.
@@ -4107,7 +4108,7 @@ html body .academy-focus-dialog:not([open]){display:none!important}
 <script src="/kids/akademie/curriculum-v28.js?v=20261012-28"></script>
 <script src="/kids/akademie/curriculum-v29.js?v=20261012-29"></script>
 <script src="/kids/akademie/term-coach-v24.js?v=academy-sidq-sources-v2-20261120"></script>
-<script src="/kids/akademie/school-progress-v11.js?v=20261012-31"></script>
+<script src="/kids/akademie/school-progress-v11.js?v=20261012-32"></script>
 <script src="/kids/akademie/answer-choice-only-v1.js?v=20261125-worte-v4"></script>
 <script src="/kids/kids-birth-month-v1431.js?v=1431"></script>
 <script>
@@ -4316,6 +4317,7 @@ function applyAgeTeaching(){
  if(!ui||!content)return;
  $("#overviewKicker").textContent=ui.heroKicker;
  $("#overviewFollowup").textContent=ui.heroFollowup;
+ applyAcademyDayCopy();
  $("#todayKicker").textContent=ui.todayKicker;
  $("#todayTitle").textContent=ui.todayTitle;
  $("#todayTopicIntro").textContent=ui.topicIntro;
@@ -4370,7 +4372,7 @@ function renderHome(){
  $("#journeyDetail").textContent=done.length+" von "+allIds.length+" abgeschlossen · "+(school.unlockAll?"Hörprüfung: alle Lektionen offen":"genau eine neue Lektion gleichzeitig");
  const button=$(".today-button");button.dataset.openLesson=daily.id;
  button.firstChild.textContent=canContinue?"Unterricht fortsetzen ":daily.access==="review"?"Noch einmal lernen ":"Unterricht beginnen ";
- $("#academyTime").textContent="Heute: "+ACADEMY_WEEK[academyDay().weekday].label+" · etwa "+ui.duration+" · jederzeit freiwillig";
+ applyAcademyDayCopy();
  all("[data-open-category]").forEach(card=>{
   const subject=card.dataset.openCategory;
   const total=availableTopics(subject).length,learned=availableTopics(subject).filter(x=>!!recordFor(x)).length;
@@ -4524,6 +4526,39 @@ function recordFor(lessonId){
   return item&&item.lessonId===lessonId&&item.id===id&&item.age===age?item:null;
  }catch(_){return null}
 }
+function adoptAcademyAgeProgress(){
+ const school=window.DARKidsAcademySchool;
+ if(!school||!id||!age)return;
+ const ages=school.AGES||["4-5","6-8","9-10"];
+ for(const lessonId of lessonIds()){
+  if(recordFor(lessonId))continue;
+  const others=[];
+  for(const other of ages){
+   if(other===age)continue;
+   try{
+    const item=JSON.parse(localStorage.getItem(["kids",VERSION,id,other,lessonId].join("."))||"null");
+    if(item&&item.lessonId===lessonId&&item.id===id)others.push(item);
+   }catch(_){}
+  }
+  const merged=school.mergeAgeRecords(null,others);
+  if(!merged)continue;
+  try{localStorage.setItem(["kids",VERSION,id,age,lessonId].join("."),JSON.stringify({...merged,id,age,lessonId}))}catch(_){}
+ }
+}
+function academyReviewCopy(){
+ return age==="4-5"?"Heute wiederholen wir zusammen!":age==="9-10"?"Heute festigen wir, was du schon gelernt hast.":"Heute wiederholen wir Gelerntes!";
+}
+function applyAcademyDayCopy(){
+ const ui=AGE_UI[age];
+ if(!ui)return;
+ const school=academySchoolState();
+ const daily=dailyLesson();
+ const waiting=!!school.upcoming&&!school.active;
+ const review=waiting||daily?.access==="review";
+ const label=review?"Wiederholung":ACADEMY_WEEK[academyDay().weekday].label;
+ $("#overviewFollowup").textContent=review?academyReviewCopy():ui.heroFollowup;
+ $("#academyTime").textContent="Heute: "+label+" · etwa "+ui.duration+" · jederzeit freiwillig";
+}
 function draftFor(lessonId){
  try{
   const v=JSON.parse(localStorage.getItem(["kids",VERSION,id,age,lessonId,"draft-v1"].join("."))||"null");
@@ -4550,6 +4585,7 @@ function academyDay(){
 }
 /* V11: Daily recommended lesson is always access-checked, not an unlock token. */
 function academySchoolState(){
+ adoptAcademyAgeProgress();
  const records={},drafts={};
  for(const lessonId of lessonIds()){
   const rec=recordFor(lessonId),draft=draftFor(lessonId);
@@ -4686,8 +4722,7 @@ function openCategory(key,{preserveScroll=false}={}){
   card.append(label,meta);
   if(!locked)card.onclick=()=>begin(lessonId);
   (complete?history:grid).appendChild(card);
-  // Offline-Speicherung ist unabhängig von der täglichen Freischaltung.
-  window.DARKidsItemDownloads?.academy(card,{
+  if(!locked)window.DARKidsItemDownloads?.academy(card,{
     id:lessonId,title:lessonTitle(lessonId),subject:key
   });
  }
