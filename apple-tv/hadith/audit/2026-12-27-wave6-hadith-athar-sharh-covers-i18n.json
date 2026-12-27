@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "wave": 6,
+  "scope": "Canonical Hadith/Athar library, sixth source-verified expansion. Tadabbur catalogs were not rewritten by this wave and remain at 5535. Men's and women's topic catalogs and project.pbxproj were not modified.",
+  "baseline": {
+    "main": "d39c4e947f4151950074457e97976c90d257037a",
+    "total": 3519,
+    "hadith": 2451,
+    "athar": 1068,
+    "latestId": "HAD-3519",
+    "tadabburCount": 5535,
+    "salafTopicEntries": 120
+  },
+  "added": {
+    "range": "HAD-3520–HAD-3529",
+    "hadith": [
+      "HAD-3520 Bukhari 6101, ʿĀʾišah, people who kept away from a concession; Ibn Baṭṭāl 9/285–286",
+      "HAD-3521 Bukhari 6102, Abū Saʿīd, more bashful than a virgin and dislike known from the face; Ibn Baṭṭāl 9/285–286",
+      "HAD-3522 Bukhari 6103, Abū Hurayrah, calling a brother kāfir; Ibn Baṭṭāl 9/287–288; Bukhari 6104 disclosed as the same core in Ibn ʿUmar’s wording and not added",
+      "HAD-3523 Bukhari 6106, Ǧābir, Muʿāḏ and the man who shortened the prayer; Ibn Baṭṭāl 9/291–292; German follows Arabic فتجوز, not the English gloss that he left the row",
+      "HAD-3524 Bukhari 6107, Abū Hurayrah, oath by al-Lāt and al-ʿUzzā and the invitation to gamble; Ibn Baṭṭāl 9/291–292; current Bukhari 645 is a different report already HAD-0027",
+      "HAD-3525 Bukhari 6108, Ibn ʿUmar, ʿUmar swearing by his father; Ibn Baṭṭāl 9/291–292",
+      "HAD-3526 Bukhari 6109, ʿĀʾišah, curtain with pictures torn down; Ibn Baṭṭāl 9/293–294; German follows Arabic تلون, not the English gloss that the face reddened; HAD-0414 disclosed as a related but different curtain report",
+      "HAD-3527 Bukhari 6110, Abū Masʿūd, staying away from the morning prayer because it was prolonged; Ibn Baṭṭāl 9/293–294; current Bukhari 670 is a different report",
+      "HAD-3528 Bukhari 6111, Ibn ʿUmar, sputum on the qiblah scraped with the hand; Ibn Baṭṭāl 9/293–294; HAD-3259 and HAD-3261 disclosed as related Muslim forms",
+      "HAD-3529 Bukhari 6112, Zayd ibn Ḫālid, lost find, lost sheep and lost camel; Ibn Baṭṭāl 9/293–294; German follows Arabic حذاؤها وسقاؤها, not the English food-and-container gloss"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6099, same Abū Mūsā report as HAD-2505 and HAD-2506",
+    "Bukhari 6100, same distribution and Mūsā report as HAD-3487, with a wording variant",
+    "Bukhari 6104, same core as HAD-3522 in Ibn ʿUmar’s wording",
+    "Bukhari 6105, same Ṯābit ibn aḍ-Ḍaḥḥāk report as HAD-3474",
+    "Bukhari 6113, night-prayer enclosure; the Sunnah text begins as a continuation and the chain was not closed in this wave",
+    "Bukhari 6084–6086, 6088–6091 and 6093 remain open from wave 5 because report-specific direct Šarḥ was not newly verified",
+    "Muwaṭṭaʾ 1/25, 1/26 and 1/27 remain mursal without a newly verified direct Šarḥ"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3529,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and HAD-3402–HAD-3415 were preserved. HAD-3520–HAD-3529 were appended to the Bukhari Kitāb al-Adab preview chapter."
+  },
+  "remaining": {
+    "total": 3529,
+    "hadith": 2461,
+    "athar": 1068,
+    "latestId": "HAD-3529",
+    "nextId": "HAD-3530",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5535,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6101",
+    "https://sunnah.com/bukhari:6102",
+    "https://sunnah.com/bukhari:6103",
+    "https://sunnah.com/bukhari:6104",
+    "https://sunnah.com/bukhari:6106",
+    "https://sunnah.com/bukhari:6107",
+    "https://sunnah.com/bukhari:6108",
+    "https://sunnah.com/bukhari:6109",
+    "https://sunnah.com/bukhari:6110",
+    "https://sunnah.com/bukhari:6111",
+    "https://sunnah.com/bukhari:6112",
+    "https://sunnah.com/bukhari:645",
+    "https://sunnah.com/bukhari:670",
+    "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Shamela 10486, vol. 9, pp. 285–294"
+  ]
+}
