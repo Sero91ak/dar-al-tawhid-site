@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-27T12:45:12Z",
+  "timestamp": "2026-12-27T12:49:59Z",
   "trigger": "workflow_run",
   "finishedDeployConclusion": "success",
-  "finishedDeployRun": "52110001757",
+  "finishedDeployRun": "52110530012",
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
@@ -89,6 +89,24 @@
   },
   "lastDeployRuns": [
     {
+      "conclusion": null,
+      "created_at": "2026-12-27T12:46:57Z",
+      "head_sha": "39245419ac244793c6b9c99e5942df0a9b293569",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52110720593",
+      "id": 52110720593,
+      "status": "in_progress",
+      "updated_at": "2026-12-27T12:49:52Z"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-27T12:45:19Z",
+      "head_sha": "f8e716f44e003695b8d4bef61db58081c8d4ed28",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52110530012",
+      "id": 52110530012,
+      "status": "completed",
+      "updated_at": "2026-12-27T12:49:42Z"
+    },
+    {
       "conclusion": "success",
       "created_at": "2026-12-27T12:40:46Z",
       "head_sha": "c48679c2f57395e792062faac7d0dbc4418f1c59",
@@ -123,24 +141,6 @@
       "id": 52107675012,
       "status": "completed",
       "updated_at": "2026-12-27T12:25:49Z"
-    },
-    {
-      "conclusion": "cancelled",
-      "created_at": "2026-12-27T12:19:11Z",
-      "head_sha": "8b53ded3601bc5cccd466a50c5b456c2ff1d0daf",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52107464088",
-      "id": 52107464088,
-      "status": "completed",
-      "updated_at": "2026-12-27T12:20:57Z"
-    },
-    {
-      "conclusion": "failure",
-      "created_at": "2026-12-27T12:12:22Z",
-      "head_sha": "3918cc3c99606a005689c2fadcd687b3c737c755",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52106670212",
-      "id": 52106670212,
-      "status": "completed",
-      "updated_at": "2026-12-27T12:21:07Z"
     }
   ]
 }
