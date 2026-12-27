@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-27",
+  "wave": 9,
+  "scope": "Canonical Hadith/Athar library, ninth source-verified expansion. Tadabbur catalogs were not rewritten and remain 5540. The Salaf topic catalog was not edited and remains 265 entries. Open PR #2100 was not touched. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "baseline": {
+    "main": "f0ab78a223ff430b47ae3d639b2148481336a9dc",
+    "wave8Merge": "f0ab78a2",
+    "total": 3549,
+    "hadith": 2480,
+    "athar": 1069,
+    "latestId": "HAD-3549",
+    "nextId": "HAD-3550",
+    "tadabburCount": 5540,
+    "salafTopicEntries": 265,
+    "note": "Wave 9 started on main after Wave 8 squash f0ab78a2. Catalog 3549, latest HAD-3549, Tadabbur 5540, topic entries 265. No HAD-3550 or later record existed. Bukhari 6169 remains HAD-0125."
+  },
+  "added": {
+    "range": "HAD-3550–HAD-3559",
+    "hadith": [
+      "HAD-3550 Bukhari 6154, Ibn ʿUmar, fill the inside with pus rather than poetry; 6155 is the Abū Hurayrah parallel with yarīhi and was not added separately; Ibn Baṭṭāl 9/328",
+      "HAD-3551 Bukhari 6156, ʿĀʾišah, Aflaḥ and taribat yamīnuki; the closing sentence is ʿUrwah’s word; Ibn Baṭṭāl 9/329",
+      "HAD-3552 Bukhari 6158, Umm Hāniʾ, zaʿama and the confirmed protection; HAD-0280 and HAD-0357 are shorter excerpts of the same visit and were left unchanged; Ibn Baṭṭāl 9/330",
+      "HAD-3553 Bukhari 6159, Anas, ride the badanah, waylaka; 6160 is the Abū Hurayrah parallel and was not added separately; Ibn Baṭṭāl 9/331–332",
+      "HAD-3554 Bukhari 6162, Abū Bakrah, praise cuts the brother’s neck; Ibn Baṭṭāl 9/331–332",
+      "HAD-3555 Bukhari 6163, Abū Saʿīd, Ḏū al-Ḫuwayṣirah and waylaka; the closing testimony is Abū Saʿīd’s; Ibn Baṭṭāl 9/331–332 cites the report and explains waylak, without a sentence-by-sentence gloss of the arrow passage",
+      "HAD-3556 Bukhari 6165, Abū Saʿīd, the matter of hijrah is hard, wayḥaka; Ibn Baṭṭāl 9/331–332",
+      "HAD-3557 Bukhari 6167, Anas, what have you prepared for the Hour, and you are with whom you love; HAD-0125 remains the short Ibn Masʿūd saying from 6169; 6168, 6170 and 6171 are shorter forms of that love saying and were not added; Ibn Baṭṭāl 9/331–333",
+      "HAD-3558 Bukhari 6176, Ibn ʿAbbās, welcome to the ʿAbd al-Qays delegation; Ibn Baṭṭāl 9/334–335",
+      "HAD-3559 Bukhari 6177, Ibn ʿUmar, the betrayer’s banner names the father; 6178 is the parallel wording and was not added separately; Ibn Baṭṭāl 9/335–336"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6155, Abū Hurayrah parallel of 6154",
+    "Bukhari 6157, Ṣafiyyah’s departure after ṭawāf al-ifāḍah, same report as HAD-0328 / Bukhari 328",
+    "Bukhari 6160, Abū Hurayrah parallel of 6159",
+    "Bukhari 6161, Anǧašah and the glass vessels, same report as HAD-3545 / Bukhari 6149",
+    "Bukhari 6164, Ramaḍān intercourse and the kaffārah, same report as HAD-3512",
+    "Bukhari 6166, do not return as unbelievers striking necks, same saying as HAD-0075 / Bukhari 121 and HAD-2712 / Muslim 65",
+    "Bukhari 6168, 6170 and 6171, shorter forms of the love saying already in HAD-0125 and of the Hour report in HAD-3557",
+    "Bukhari 6169 remains HAD-0125",
+    "Bukhari 6172 and the combined 6173–6175, Ibn Ṣayyād and ikhsaʾ, overlap HAD-3128 and HAD-3129",
+    "Bukhari 6178, parallel of 6177",
+    "Bukhari 6127 remains unused; it is mainly a companion report of Abū Barzah",
+    "Bukhari 6084–6086, 6088–6091 and 6093 remain open from earlier waves because report-specific direct Šarḥ was not newly verified",
+    "Muwaṭṭaʾ 1/25, 1/26 and 1/27 remain mursal without a newly verified direct Šarḥ"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated",
+    "HAD-0125, HAD-0280, HAD-0328, HAD-0357, HAD-3512 and HAD-3545 were not rewritten"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3559,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3550–HAD-3559 were appended to the Bukhari Kitāb al-Adab preview chapter."
+  },
+  "remaining": {
+    "total": 3559,
+    "hadith": 2490,
+    "athar": 1069,
+    "latestId": "HAD-3559",
+    "nextId": "HAD-3560",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5540,
+    "salafTopicEntries": 265,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6154",
+    "https://sunnah.com/bukhari:6156",
+    "https://sunnah.com/bukhari:6158",
+    "https://sunnah.com/bukhari:6159",
+    "https://sunnah.com/bukhari:6162",
+    "https://sunnah.com/bukhari:6163",
+    "https://sunnah.com/bukhari:6165",
+    "https://sunnah.com/bukhari:6167",
+    "https://sunnah.com/bukhari:6176",
+    "https://sunnah.com/bukhari:6177",
+    "https://shamela.ws/book/10486/4708",
+    "https://shamela.ws/book/10486/4709",
+    "https://shamela.ws/book/10486/4710",
+    "https://shamela.ws/book/10486/4711",
+    "https://shamela.ws/book/10486/4712",
+    "https://shamela.ws/book/10486/4713",
+    "https://shamela.ws/book/10486/4714",
+    "https://shamela.ws/book/10486/4715"
+  ]
+}
