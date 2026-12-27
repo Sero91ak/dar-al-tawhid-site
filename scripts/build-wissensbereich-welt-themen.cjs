@@ -413,7 +413,39 @@ const HADITH_MAP = [
   ["sidq", "HAD-2767"],
   ["sadaqah", "HAD-0525"],
   ["dhikr", "HAD-2312"],
-  ["familie-unterhalt", "HAD-3178"]
+  ["familie-unterhalt", "HAD-3178"],
+  ["tawhid", "HAD-3467"],
+  ["tawhid", "HAD-1860"],
+  ["tawhid", "HAD-1052"],
+  ["iman", "HAD-0004"],
+  ["iman", "HAD-0005"],
+  ["iman", "HAD-2835"],
+  ["iman", "HAD-2769"],
+  ["iman", "HAD-2805"],
+  ["iman", "HAD-3456"],
+  ["ikhlas", "HAD-0052"],
+  ["ihsan", "HAD-3455"],
+  ["ihsan", "HAD-3469"],
+  ["ihsan", "HAD-3500"],
+  ["ihsan", "HAD-3476"],
+  ["ihsan", "HAD-3215"],
+  ["fiqh", "HAD-0151"],
+  ["fiqh", "HAD-0138"],
+  ["fiqh", "HAD-0118"],
+  ["fiqh", "HAD-0163"],
+  ["fiqh", "HAD-1529"],
+  ["adab", "HAD-0003"],
+  ["adab", "HAD-3472"],
+  ["adab", "HAD-3473"],
+  ["adab", "HAD-0121"],
+  ["adab", "HAD-2790"],
+  ["adab", "HAD-3459"],
+  ["sadaqah", "HAD-3458"],
+  ["ramadan", "HAD-3475"],
+  ["wissen", "HAD-1815"],
+  ["sidq", "HAD-2845"],
+  ["familie-unterhalt", "HAD-3510"],
+  ["familie-unterhalt", "HAD-3556"]
 ];
 
 const WOMEN_HADITH_MAP = [
@@ -432,7 +464,9 @@ const WOMEN_HADITH_MAP = [
   ["fiqh-frauen", "HAD-0305"],
   ["fiqh-frauen", "HAD-0301"],
   ["fiqh-frauen", "HAD-0303"],
-  ["fiqh-frauen", "HAD-0317"]
+  ["fiqh-frauen", "HAD-0317"],
+  ["fiqh-frauen", "HAD-0322"],
+  ["fiqh-frauen", "HAD-0325"]
 ];
 
 const QURAN_MAP = [
@@ -595,7 +629,27 @@ const QURAN_MAP = [
   ["fiqh", 6, 151],
   ["taqwa", 59, 18],
   ["wissen", 96, 1],
-  ["adab", 33, 53]
+  ["adab", 33, 53],
+  ["tawhid", 10, 3],
+  ["tawhid", 16, 2],
+  ["tawhid", 23, 116],
+  ["tawhid", 35, 3],
+  ["tawhid", 3, 2],
+  ["tawhid", 42, 11],
+  ["tawhid", 44, 8],
+  ["iman", 3, 193],
+  ["iman", 2, 277],
+  ["iman", 49, 14],
+  ["iman", 3, 114],
+  ["ikhlas", 2, 139],
+  ["ihsan", 17, 7],
+  ["fiqh", 4, 43],
+  ["taqwa", 2, 212],
+  ["adab", 17, 37],
+  ["sabr", 3, 186],
+  ["sadaqah", 2, 267],
+  ["sadaqah", 3, 92],
+  ["sadaqah", 63, 10]
 ];
 
 const WOMEN_QURAN_MAP = [
@@ -714,7 +768,8 @@ const catalog = {
     "The next 2026-12-27 expansion kept the existing 21 topics and 196 entries after #2093. It added unused nine-language records, including the new library wave HAD-3520 to HAD-3529. Skipped as the same report already shown: HAD-2237 and HAD-2240 share at-Tirmiḏī 2616 with HAD-2234; HAD-2216 continues Muslim 1006 already as HAD-2215; HAD-2451 continues Muslim 2735 already as HAD-2449; HAD-2141 is the same sayyid al-istighfār as HAD-0209; HAD-0083 repeats Ḏikr HAD-0171; HAD-1166 repeats Ṣidq HAD-0613; HAD-0210 repeats Tawbah HAD-0094; HAD-0079 repeats Ṣabr HAD-0149; HAD-2087 repeats Ṣabr HAD-1536; HAD-1330 repeats Wissen HAD-0040; HAD-1336 repeats Ramaḍān HAD-0031. HAD-2763 was already present under Birr and was not added again. Qurʾān 33:35 was not added because the existing Frauen catalog entry already presents that verse. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-ausbau-9115 matched the 196-entry main catalog and contained no extra entries.",
     "The next 2026-12-27 expansion kept the existing 21 topics and 265 entries after #2098. It added unused nine-language records, including the library wave HAD-3530 to HAD-3538 where the report is a distinct ṣaḥīḥ statement. Skipped as the same report already shown: HAD-1339, HAD-0759 and HAD-2745 are the same leaving-prayer report, and only HAD-2745 was added; HAD-0107 repeats the four beloved words already as HAD-1267; HAD-2828 continues Muslim 124 already as HAD-2829; HAD-2780 continues Muslim 96 already as HAD-2779; HAD-0518 repeats the mercy wording already as HAD-0726; HAD-0615 is the shorter body report beside HAD-0124; HAD-0767 repeats Naṣīḥah already as HAD-0008; HAD-0233 is the fuller Muslim 2721 already as HAD-2397; HAD-2214 opens Muslim 1006 already as HAD-2215; HAD-0308 continues the garment report already as HAD-0307; HAD-0336 continues the Tayammum necklace report already as HAD-0334; HAD-0321 repeats the Frauen-Fiqh rule that missed prayers are not made up; HAD-0175 was kept and HAD-2335 was skipped as the same Muslim 2565 report. HAD-3531, HAD-3535 and HAD-3539 were not added because those library records are not independent ṣaḥīḥ prophetic statements. HAD-3536 was not added because the same Bukhārī number also preserves a mursal wording. Qurʾān 33:35 stayed out because the existing Frauen catalog entry already presents that verse. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-weiter-9115 matched the 265-entry main catalog and contained no extra entries.",
     "The next 2026-12-27 expansion kept the existing 21 topics and 316 entries after #2100. It added unused nine-language records, including distinct ṣaḥīḥ reports from the library waves HAD-3540 to HAD-3559. Skipped as the same report already shown: HAD-2772 repeats the Širk-at-death wording already as HAD-2770. Further Ḥassān poetry reports HAD-3546, HAD-3548 and HAD-3549 were left out so the same poetry cluster is not repeated. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-ausweiten-9115 matched the 316-entry main catalog and contained no extra entries.",
-    "The next 2026-12-27 expansion kept the existing 21 topics and 354 entries after #2106. It added unused nine-language records, including distinct ṣaḥīḥ reports from library wave HAD-3560 to HAD-3569. Skipped as the same report already shown: HAD-1258 repeats the purity wording already as HAD-2194; HAD-0651 repeats the intention wording already as HAD-0711/HAD-0001; HAD-0063 repeats the one-body wording already as HAD-0124; HAD-0932 repeats the Qurʾān learning wording already as HAD-1332; HAD-2836 opens the same Muslim 134 waswasah report whose ruling is HAD-2837; HAD-3562 and HAD-3563 continue the same time-and-karm speech cluster as HAD-3561; HAD-3566 is the same Abū al-Qāsim naming report as HAD-3567; HAD-0329 repeats the departure-after-ṭawāf rule already as HAD-0328; HAD-0348 repeats the tayammum-without-water rule already as HAD-0344. HAD-2702 was not added because the stored German matn names three signs of hypocrisy without stating those signs. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-fortsetzen-9115 matched the 354-entry main catalog and contained no extra entries."
+    "The next 2026-12-27 expansion kept the existing 21 topics and 354 entries after #2106. It added unused nine-language records, including distinct ṣaḥīḥ reports from library wave HAD-3560 to HAD-3569. Skipped as the same report already shown: HAD-1258 repeats the purity wording already as HAD-2194; HAD-0651 repeats the intention wording already as HAD-0711/HAD-0001; HAD-0063 repeats the one-body wording already as HAD-0124; HAD-0932 repeats the Qurʾān learning wording already as HAD-1332; HAD-2836 opens the same Muslim 134 waswasah report whose ruling is HAD-2837; HAD-3562 and HAD-3563 continue the same time-and-karm speech cluster as HAD-3561; HAD-3566 is the same Abū al-Qāsim naming report as HAD-3567; HAD-0329 repeats the departure-after-ṭawāf rule already as HAD-0328; HAD-0348 repeats the tayammum-without-water rule already as HAD-0344. HAD-2702 was not added because the stored German matn names three signs of hypocrisy without stating those signs. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-fortsetzen-9115 matched the 354-entry main catalog and contained no extra entries.",
+    "The next 2026-12-27 expansion kept the existing 21 topics and 397 entries after #2108. It added unused nine-language records. Skipped as the same report already shown: HAD-0459 repeats the prison-and-paradise wording already as HAD-1320; HAD-0071 is the fuller Muslim 1955 already represented by HAD-2180; HAD-1829 repeats the seven shaded already as HAD-0052; HAD-0225 repeats Bukhārī 1521 already as HAD-0163; HAD-2753 repeats prayer at its appointed time already as HAD-0151; HAD-0314 repeats the musk-cloth purification already as HAD-0315; HAD-0316 and HAD-0319 continue the farewell-pilgrimage menstruation report already as HAD-0317; HAD-0309 repeats the iʿtikāf-with-bleeding report already as HAD-0310; HAD-0321 repeats the rule that missed prayers are not made up; HAD-0338 and HAD-0347 repeat the tayammum face-and-hands instruction; HAD-3488 and HAD-3489 repeat the excessive-praise warning already as HAD-3554; HAD-3569 continues the naming reports already shown. HAD-2508, HAD-2509, HAD-2532, HAD-2306, HAD-2307 and HAD-2308 were not added because the stored German matn is only a slice of a longer report. Qurʾān 7:54 was not added beside 10:3 because both state the same creation-and-throne wording. Qurʾān 28:77, 65:3, 92:20, 4:146, 37:4, 8:4, 64:9 and 65:2 were not added because the stored German text is incomplete or begins as a continuation. German-primary Frauen catalog rows were not added. Unmerged Wissensbereich branches contained no catalog entries absent from main."
   ],
   topics: TOPICS,
   entries
