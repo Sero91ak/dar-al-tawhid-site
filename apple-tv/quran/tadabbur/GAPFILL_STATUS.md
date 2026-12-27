@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 27.12.2026 · Batch 06-323
+## Aktueller Katalogstand · 27.12.2026 · Batch 06-324
+
+- `catalog.json` und `entries-index.json`: **5.533** eindeutige Referenzen; `missing-references.report.json`: **703** offen, 0 Duplikate.
+- Batch `entries-gap-06-324.json`: 5:115, al-Ḥasan al-Baṣrī über Qatādah bei aṭ-Ṭabarī mit benannter Kette und `isnād ḥasan`; 14:30 und 14:45, Qatādah über aṭ-Ṭabarī mit benannter Kette und `isnād ḥasan`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 27.12.2026 · Batch 06-323
 
 - `catalog.json` und `entries-index.json`: **5.530** eindeutige Referenzen; `missing-references.report.json`: **706** offen, 0 Duplikate.
 - Batch `entries-gap-06-323.json`: 4:96, Qatādah über aṭ-Ṭabarī mit benannter Kette und `isnād ḥasan`; 10:66, Qatādah über Ibn Abī Ḥātim mit benannter Kette und `isnād ḥasan`; 12:29, al-Ḥasan al-Baṣrī über Ibn Abī Ḥātim mit benannter Kette und `isnād ṣaḥīḥ`.
