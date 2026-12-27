@@ -1,9 +1,9 @@
 {
   "date": "2026-12-27",
   "wave": 13,
-  "scope": "Canonical Hadith/Athar library, thirteenth source-verified expansion. Wave 12 was squash-merged as 8a182c03bb. Main then advanced by a Kids CI audit and by PR #2117, which raised topic entries from 623 to 724. Current main 7b7f265919 was fast-forwarded into this branch before finishing. Tadabbur and the men's and women's topic files were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
+  "scope": "Canonical Hadith/Athar library, thirteenth source-verified expansion. Wave 12 was squash-merged as 8a182c03bb. Main then advanced by Kids CI audit commits and by PR #2117, which raised topic entries from 623 to 724. Current main 5d5b58dc95 was merged into this branch after the Wave 13 commit. Tadabbur and the men's and women's topic files were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
   "baseline": {
-    "main": "7b7f26591983d11278d3a2d1fc305fe557a995b3",
+    "main": "5d5b58dc9576f7acd69e9ff6aaf567e475ad6bec",
     "wave12Merge": "8a182c03bbb480e37ce4075c624e4b39637c1930",
     "total": 3589,
     "hadith": 2520,
