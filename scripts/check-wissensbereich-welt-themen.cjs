@@ -43,6 +43,16 @@ for (const entry of catalog.entries) {
       assert.ok(entry.locales[lang].statement, entry.id + " missing hadith translation " + lang);
     }
   }
+  if (entry.sourceKind === "quran") {
+    for (const lang of LANGS) {
+      assert.ok(entry.locales[lang].statement, entry.id + " missing Quran meaning " + lang);
+    }
+    assert.equal(
+      (catalog.gaps || []).some((gap) => /not stored as a complete nine-language catalog/.test(String(gap))),
+      false,
+      "gaps must not claim Quran meaning locales are absent from the repository"
+    );
+  }
   const blob = JSON.stringify(entry);
   assert.equal(blob.includes("Serhat Abu Malik"), false, "shared content must not contain owner name");
 }

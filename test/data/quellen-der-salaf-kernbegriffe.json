@@ -17,12 +17,12 @@
   "sourcePolicy": "Only existing verified repository records. Ḥadīṯ/Āṯār referenced by HAD-ID. No rewritten canonical library files.",
   "translationPolicy": {
     "hadith": "de from canonical record; ar/en/tr/ku/ckb/bs/fr/es from assets/i18n/content/hadith-*.json when present",
-    "quran": "ar original + de repository meaning; other meaning locales not invented",
+    "quran": "ar original from content/quran; de keeps the stored Bubenheim/Elyas meaning in content/quran unless that German text is empty; en/tr/ku/ckb/bs/fr/es copied from existing content/quran-i18n files, with content/quran-translations used only if a locale file is absent",
     "frauenCatalog": "German primary schema; other locales marked, not silently filled"
   },
   "gaps": [
     "Full Ḥadīṯ Ǧibrīl wording for Iḥsān ('Allah so dienen, als sähest du Ihn') is not present as a complete matn in the canonical library; only the Īmān portion HAD-0751 and the women's catalog summary are reused.",
-    "Qurʾān meaning translations beyond de/ar are not stored as a complete nine-language catalog in this repository.",
+    "Qurʾān meanings for en/tr/ku/ckb/bs/fr/es are taken from the existing content/quran-i18n files copied from cursor/quran-meaning-locales-7efc. German topic text stays the stored content/quran meaning.",
     "Existing Frauen JSON catalogs remain German-primary; this wave does not rewrite those files.",
     "HAD-1331 is reused from the canonical library with that record's own grade and source line; the record stores no hadith number.",
     "Salaf statements HAD-0546 and HAD-0548 are shown with the library grade 'Salaf-Aussage', not as marfūʿ ṣaḥīḥ."
@@ -5076,87 +5076,94 @@
         },
         "en": {
           "title": "Qurʾān 51:56",
-          "statement": "",
+          "statement": "I have not created the jinn and mankind except to worship Me.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 51:56",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/051.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 51:56",
-          "statement": "",
+          "statement": "Ben cinleri de insanları da ancak bana ibadet etsinler, diye yarattım.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 51:56",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/051.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 51:56",
-          "statement": "",
+          "statement": "56. و من ئەجنە و مرۆڤ بەس بۆ هندێ یێت داین، من بپەرێسن.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 51:56",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/051.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 51:56",
-          "statement": "",
+          "statement": "وە من جنۆکە وئادەمیزادم تەنھا بۆ ئەوە دروست کردووە کەبەندایەتی من بکەن",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 51:56",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/051.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 51:56",
-          "statement": "",
+          "statement": "Džine i ljude sam stvorio samo zato da Meni u ibadetu budu.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 51:56",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/051.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 51:56",
-          "statement": "",
+          "statement": "Je n’ai créé les djinns et les hommes que pour qu’ils M’adorent.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 51:56",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/051.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 51:56",
-          "statement": "",
+          "statement": "56. No he creado a los yinn y a los seres humanos sino para que Me adoren[1].",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 51:56",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَا خَلَقۡتُ ٱلۡجِنَّ وَٱلۡإِنسَ إِلَّا لِيَعۡبُدُونِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/051.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -5197,87 +5204,94 @@
         },
         "en": {
           "title": "Qurʾān 112:1",
-          "statement": "",
+          "statement": "Say: “He is Allah, the One[1];",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 112:1",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/112.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 112:1",
-          "statement": "",
+          "statement": "De ki: O Allah birdir.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 112:1",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/112.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 112:1",
-          "statement": "",
+          "statement": "1. [هەی موحەممەد بێژە گاوران ئەوێت دڤێن تۆ خودایێ‌ خۆ بۆ وان بدەیە نیاسین] بێژە خودێ ئێكە و تاك و تەنیایە.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 112:1",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/112.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 112:1",
-          "statement": "",
+          "statement": "(ئەی موحەممەد ﷺ) بڵێ: ھەر ئەو (اللە) یە خوای تاک وتەنها",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 112:1",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/112.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 112:1",
-          "statement": "",
+          "statement": "Reci: “On je Allah – Jedan!",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 112:1",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/112.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 112:1",
-          "statement": "",
+          "statement": "Dis : « Allah est la seule et unique divinité.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 112:1",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/112.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 112:1",
-          "statement": "",
+          "statement": "1. Di: “Él es Al-lah[1], Uno.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 112:1",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "قُلۡ هُوَ ٱللَّهُ أَحَدٌ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/112.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -5318,87 +5332,94 @@
         },
         "en": {
           "title": "Qurʾān 16:97",
-          "statement": "",
+          "statement": "Whoever does righteous deeds, male or female, while being a believer, We will surely grant him a good life[61], and We will surely reward them according to the best of their deeds[62].",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:97",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/016.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 16:97",
-          "statement": "",
+          "statement": "Erkek veya kadın, kim Mümin olarak salih amel işlerse, elbette ona hoş bir hayat yaşatacağız ve onların mükâfatlarını yapmakta olduklarının en güzeli ile vereceğiz.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:97",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/016.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 16:97",
-          "statement": "",
+          "statement": "97. هەر كەسێ كارێ قەنج بكەت و خودان باوەر ژی بیت ژ ژن و مێران، دێ ژیانەكا سەرفەراز و پاقژ د ڤێ دنیایێدا دەینێ و [ڕۆژا قیامەتێ] ئەم دێ ژ كار و كریارێت وان چێتر وان خەلات كەین.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:97",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/016.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 16:97",
-          "statement": "",
+          "statement": "ھەرکەس لە نێر یان لە مێ کردەوەی چاکی کردبێت و بیکات و بڕواداریش بوو بێت ئەوە سوێند بە خوا بە ژیانێکی خۆش دەیان ژیەنین و سوێند بێ پاداشتیان بدەینەوە بە چاکتر لەوەی کە ئەوان دەیانکرد",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:97",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/016.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 16:97",
-          "statement": "",
+          "statement": "Onom ko čini dobro, bio muškarac ili žena, a vjernik je, Mi ćemo dati da proživi lijep život i doista ćemo ih u skladu s najboljim što su činili nagraditi.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:97",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/016.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 16:97",
-          "statement": "",
+          "statement": "A ceux, hommes ou femmes, qui accomplissent de bonnes œuvres, tout en étant croyants, Nous réservons une vie heureuse et une généreuse récompense pour leurs bonnes actions.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:97",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/016.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 16:97",
-          "statement": "",
+          "statement": "97. Al creyente que obre rectamente, sea varón o mujer, le concederé una vida buena y le multiplicaré la recompensa de sus buenas obras.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:97",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَنۡ عَمِلَ صَٰلِحٗا مِّن ذَكَرٍ أَوۡ أُنثَىٰ وَهُوَ مُؤۡمِنٞ فَلَنُحۡيِيَنَّهُۥ حَيَوٰةٗ طَيِّبَةٗۖ وَلَنَجۡزِيَنَّهُمۡ أَجۡرَهُم بِأَحۡسَنِ مَا كَانُواْ يَعۡمَلُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/016.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -5439,87 +5460,94 @@
         },
         "en": {
           "title": "Qurʾān 98:5",
-          "statement": "",
+          "statement": "although they were commanded only to worship Allah with sincere devotion to Him, being inclined to the true faith, and to establish prayer and give zakah; that is the true religion.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 98:5",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/098.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 98:5",
-          "statement": "",
+          "statement": "Hâlbuki onlara, ancak dini Allah’a has kılarak, hakka yönelen kimseler olarak O’na ibadet etmeleri, namazı dosdoğru kılmaları ve zekâtı vermeleri emredilmişti. İşte bu dosdoğru dindir.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 98:5",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/098.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 98:5",
-          "statement": "",
+          "statement": "5. د گەل ڤێ ژی فەرمانا وان نەهاتییە كرن، ئەگەر ب پەرستنا خودێ نەبیت، ژ دل و دلبێشی و دلسۆژ بن د دینێ خۆدا، و ڕوییێ خۆ ژ هەر بیروباوەرەكا لەنگ و لۆر و خوار و ڤیچ وەرگێڕن، و بەرێ خۆ بدەنە ڕێكا خودێ و بەردەوام و ب ڕەنگێ پێدڤی نڤێژان بكەن و زەكاتێ ژ مالێ خۆ بدەن، ئەها ئەڤەیە دینێ ڕاست و دورست.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 98:5",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/098.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 98:5",
-          "statement": "",
+          "statement": "(لەگەڵ ئەوەشدا) کە فەرمانیان پێ نەدرا بوو مەگەر بەوەی کە پەرستشی خوا بکەن بەدڵسۆزی ملکەچی بۆ بکەن وخۆیان بە دوور بگرن لە ھەموو بیرو باوەڕێکی خوارو خێچ، وە نوێژ بکەن وزەکات بدەن، وە ئەمەیە ئاینی ڕاست",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 98:5",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/098.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 98:5",
-          "statement": "",
+          "statement": "a naređeno im je da samo Allahu ibadet čine, da Mu iskreno, kao pravovjerni, vjeru ispovijedaju, i da namaz obavljaju, i da zekat udjeljuju; a to je – ispravna vjera.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 98:5",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/098.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 98:5",
-          "statement": "",
+          "statement": "un livre leur ordonnant simplement d’adorer Allah en Lui vouant un culte exclusif et sincère, d’accomplir la prière et de faire la charité, professant ainsi la religion de vérité.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 98:5",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/098.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 98:5",
-          "statement": "",
+          "statement": "5. En la que únicamente se les ordenaba que fueran monoteístas adorando solo a Dios con sinceridad, que realizaran la oración y pagaran el zakat, pues esa es la verdadera religión.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 98:5",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "وَمَآ أُمِرُوٓاْ إِلَّا لِيَعۡبُدُواْ ٱللَّهَ مُخۡلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُواْ ٱلصَّلَوٰةَ وَيُؤۡتُواْ ٱلزَّكَوٰةَۚ وَذَٰلِكَ دِينُ ٱلۡقَيِّمَةِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/098.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -5560,87 +5588,94 @@
         },
         "en": {
           "title": "Qurʾān 16:90",
-          "statement": "",
+          "statement": "Allah enjoins justice, kindness, and giving relatives[56] [their dues], and He forbids shameful acts, evil deeds and oppression. He exhorts you, so that you may take heed.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:90",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ وَيَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ وَٱلۡبَغۡيِۚ يَعِظُكُمۡ لَعَلَّكُمۡ تَذَكَّرُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/016.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 16:90",
-          "statement": "",
+          "statement": "Şüphesiz Allah; adaleti, iyilik yapmayı, yakınlara yardım etmeyi emreder; hayâsızlığı, fenalık ve azgınlığı da yasaklar. O, düşünüp tutasınız diye size öğüt veriyor.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:90",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ وَيَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ وَٱلۡبَغۡيِۚ يَعِظُكُمۡ لَعَلَّكُمۡ تَذَكَّرُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/016.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 16:90",
-          "statement": "",
+          "statement": "90. ب ڕاستی خودێ فەرمانێ ب دادپەروەرییێ‌ و قەنجییێ و هاریكارییا‏ كەس و كاران ب دانێ، دكەت، و نەهییێ‌ ژ هەمی گونەهێت كرێت و كریارێت نە د گەل سروشتێ مرۆڤان و كریارێت تەرێف [ئەوێت شریعەتی دورست نەكرین] و ستەم و خۆمەزنكرنێ دكەت، خودێ ڤان شیرەتان ل هەوە دكەت دا هوین بۆ خۆ پێڤە بچن.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:90",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ وَيَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ وَٱلۡبَغۡيِۚ يَعِظُكُمۡ لَعَلَّكُمۡ تَذَكَّرُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/016.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 16:90",
-          "statement": "",
+          "statement": "بەڕاستی خوا فەرمان دەدات بە دادگەری و بە چاکە و بە بەخشین بە خزم و خوێش وە (خوا) ڕێگری دەکات لە داوێن پیسی و خراپە و دەستدرێژی ئامۆژگاریتان دەکات بۆ ئەوەی پەند وەرگرن و بیربکەنەوە",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:90",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ وَيَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ وَٱلۡبَغۡيِۚ يَعِظُكُمۡ لَعَلَّكُمۡ تَذَكَّرُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/016.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 16:90",
-          "statement": "",
+          "statement": "Allah zahtijeva da se svačije pravo poštuje, dobro čini, i da se bližnjima udjeljuje, a razvrat i sve što je odvratno i nasilje zabranjuje – da pouku primite, On vas savjetuje.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:90",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ وَيَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ وَٱلۡبَغۡيِۚ يَعِظُكُمۡ لَعَلَّكُمۡ تَذَكَّرُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/016.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 16:90",
-          "statement": "",
+          "statement": "Allah prescrit l’équité, la bonté et la charité envers les proches, et Il proscrit tout acte infâme, tout comportement répréhensible et toute forme d’injustice. Allah vous exhorte ainsi à bien agir. Mais saurez-vous y réfléchir ?",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:90",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ وَيَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ وَٱلۡبَغۡيِۚ يَعِظُكُمۡ لَعَلَّكُمۡ تَذَكَّرُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/016.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 16:90",
-          "statement": "",
+          "statement": "90. Dios ordena la justicia, hacer el bien y ayudar a la familia; pero prohíbe la obscenidad, la mala conducta y la opresión. Así los exhorta para que reflexionen.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 16:90",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞إِنَّ ٱللَّهَ يَأۡمُرُ بِٱلۡعَدۡلِ وَٱلۡإِحۡسَٰنِ وَإِيتَآيِٕ ذِي ٱلۡقُرۡبَىٰ وَيَنۡهَىٰ عَنِ ٱلۡفَحۡشَآءِ وَٱلۡمُنكَرِ وَٱلۡبَغۡيِۚ يَعِظُكُمۡ لَعَلَّكُمۡ تَذَكَّرُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/016.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -5681,87 +5716,94 @@
         },
         "en": {
           "title": "Qurʾān 49:13",
-          "statement": "",
+          "statement": "O people, We have created you from a male and a female and made you into nations and tribes so that you may recognize one another. Indeed, the most noble of you before Allah is the most righteous[7] among you. Indeed, Allah is All-Knowing, All-Aware.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:13",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/049.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 49:13",
-          "statement": "",
+          "statement": "Ey insanlar! Biz, sizi bir erkek ve bir dişiden yarattık. Sizi tanışasınız diye kollara ve kabilelere ayırdık. Allah katında en değerliniz, ondan en çok sakınanınız/takvalı olanınızdır. Şüphesiz Allah; Alim'dir, her şeyden haberdardır.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:13",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/049.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 49:13",
-          "statement": "",
+          "statement": "13. گەلی مرۆڤان، ب ڕاستی مە هوین ژ نێر و مێیەكێ [ئانكو زەلام و ژنەكێ كو ئادەم و حەوانە] یێت داین، و مە هوین یێت كرینە ملەت ملەت و عەشیر عەشیر دا ئێك و دو بنیاسن، ب ڕاستی یێ ژ هەوە هەمییان پتر ب ڕێز و ڕویمەت ل دەڤ خودێ، ئەوە یێ ژ هەوە هەمییان تەقواتر [ئانكو یێ ژ هەوە هەمییان پتر ژ خودێ دترسیت]، و خودێ زێدە زانا و شارەزایە.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:13",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/049.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 49:13",
-          "statement": "",
+          "statement": "ئەی خەڵکینە بێگومان ئێمە دروستمان کردوون لە نێر و مێیەك وە کردومانن بەچەند گەل وھۆزێکەوە تایەکتری بناسن، بەڕاستی بەڕێزترینتان لای خوا ئەو کەسەتانە زیاتر لەخودا دەترسێت، بێگومان خوا زانا وئاگادارە",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:13",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/049.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 49:13",
-          "statement": "",
+          "statement": "O ljudi, Mi vas od jednog čovjeka i jedne žene stvaramo i na narode i plemena vas dijelimo da biste se upoznali. Najugledniji je kod Allaha onaj koji Ga se najviše boji. Allah, uistinu, sve zna i nije Mu skriveno ništa.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:13",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/049.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 49:13",
-          "statement": "",
+          "statement": "Ô hommes ! Nous vous avons créés d’un même père et d’une même mère[1] avant de vous répartir en peuples et en tribus, afin que les uns apprennent à connaître les autres[2]. Le plus noble d’entre vous, pour Allah, est celui qui Le craint le plus[3]. Allah, Omniscient, connaît les réalités les mieux cachées.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:13",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/049.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 49:13",
-          "statement": "",
+          "statement": "13. ¡Oh, seres humanos! Los he creado a partir de un hombre y de una mujer, y los congregué en pueblos y tribus para que se reconozcan los unos a los otros. El mejor de ustedes ante Dios es el de más piedad[1]. Dios todo lo sabe y está bien informado de lo que hacen.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:13",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلنَّاسُ إِنَّا خَلَقۡنَٰكُم مِّن ذَكَرٖ وَأُنثَىٰ وَجَعَلۡنَٰكُمۡ شُعُوبٗا وَقَبَآئِلَ لِتَعَارَفُوٓاْۚ إِنَّ أَكۡرَمَكُمۡ عِندَ ٱللَّهِ أَتۡقَىٰكُمۡۚ إِنَّ ٱللَّهَ عَلِيمٌ خَبِيرٞ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/049.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -5802,87 +5844,94 @@
         },
         "en": {
           "title": "Qurʾān 3:102",
-          "statement": "",
+          "statement": "O you who believe, fear Allah as He should be feared, and do not die except as Muslims.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 3:102",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ حَقَّ تُقَاتِهِۦ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسۡلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/003.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 3:102",
-          "statement": "",
+          "statement": "Ey iman edenler! Allah’tan gerektiği gibi sakının ve yalnızca Müslümanlar olarak can verin.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 3:102",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ حَقَّ تُقَاتِهِۦ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسۡلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/003.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 3:102",
-          "statement": "",
+          "statement": "102. گەلی مرۆڤێت هەوە باوەری ئینایین، ب دورستایی پارێزكارییا خودێ بكەن، [و هشیار بن] نەمرن هوین نەموسلمان.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 3:102",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ حَقَّ تُقَاتِهِۦ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسۡلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/003.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 3:102",
-          "statement": "",
+          "statement": "ئەی ئەوانەی کە بڕواتان ھێناوە بترسن لە خوا ترسانێک کە شیاوێتی وە مەمرن ھەر بە موسوڵمانی نەبێ",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 3:102",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ حَقَّ تُقَاتِهِۦ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسۡلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/003.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 3:102",
-          "statement": "",
+          "statement": "O vi koji vjerujete, bojte se Allaha istinskom bogobojaznošću i nipošto ne umirite osim kao muslimani!",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 3:102",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ حَقَّ تُقَاتِهِۦ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسۡلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/003.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 3:102",
-          "statement": "",
+          "statement": "Vous qui croyez ! Craignez Allah comme Il le mérite et demeurez-Lui entièrement soumis jusqu’à la mort.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 3:102",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ حَقَّ تُقَاتِهِۦ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسۡلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/003.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 3:102",
-          "statement": "",
+          "statement": "102. ¡Oh, creyentes! Tengan temor de Dios como es debido, y no mueran sino como creyentes monoteístas.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 3:102",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ حَقَّ تُقَاتِهِۦ وَلَا تَمُوتُنَّ إِلَّا وَأَنتُم مُّسۡلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/003.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -5923,87 +5972,94 @@
         },
         "en": {
           "title": "Qurʾān 2:153",
-          "statement": "",
+          "statement": "O you who believe, seek help in patience and prayer, for Allah is with those who are patient[67].",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:153",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/002.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 2:153",
-          "statement": "",
+          "statement": "Ey iman edenler! Sabrederek ve namaz kılarak Allah'tan yardım dileyin! Şüphesiz ki Allah, sabredenlerle beraberdir.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:153",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/002.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 2:153",
-          "statement": "",
+          "statement": "153. گەلی خودان باوەران، هوین پشتا خۆ ب بێنفرەهییێ و نڤێژان گرێ بدەن، [هاریكارییان بۆ خۆ بخوازن]، و ب ڕاستی خودێ د گەل بێنفرەهـ و سەبركێشانە.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:153",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/002.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 2:153",
-          "statement": "",
+          "statement": "ئەی ئەو کەسانەی کە بڕواتان ھێناوە پشت ببەستن بەخۆڕاگرتن و نوێژ (کردن) بەڕاستی خوا لەگەڵ خۆڕاگرانە",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:153",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/002.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 2:153",
-          "statement": "",
+          "statement": "O vi koji vjerujete, tražite sebi pomoć u strpljivosti i namazu! Allah je, doista, uz strpljive.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:153",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/002.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 2:153",
-          "statement": "",
+          "statement": "Vous qui croyez ! Armez-vous de patience et aidez-vous de la prière. Allah est avec ceux qui font preuve de constance.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:153",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/002.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 2:153",
-          "statement": "",
+          "statement": "153. ¡Oh, creyentes! Busquen ayuda en la paciencia y la oración; que Dios está con los pacientes.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:153",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱسۡتَعِينُواْ بِٱلصَّبۡرِ وَٱلصَّلَوٰةِۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّـٰبِرِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/002.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -6044,87 +6100,94 @@
         },
         "en": {
           "title": "Qurʾān 33:41",
-          "statement": "",
+          "statement": "O you who believe, remember Allah much,",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 33:41",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/033.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 33:41",
-          "statement": "",
+          "statement": "Ey iman edenler! Allah’ı çok çok zikredin.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 33:41",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/033.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 33:41",
-          "statement": "",
+          "statement": "41. گەلی خودان باوەران، خودێ گەلە بیننە بیرا خۆ و گەلە زكرێ وی بكەن.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 33:41",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/033.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 33:41",
-          "statement": "",
+          "statement": "ئەی ئەوانەی باوەڕتان ھێناوە زۆر یادی خوا بکەن",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 33:41",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/033.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 33:41",
-          "statement": "",
+          "statement": "O vjernici, često Allaha spominjite i hvalite,",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 33:41",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/033.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 33:41",
-          "statement": "",
+          "statement": "Vous qui croyez ! Invoquez fréquemment le nom d’Allah.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 33:41",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/033.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 33:41",
-          "statement": "",
+          "statement": "41. ¡Oh, creyentes! Tengan presente a Dios en todo momento,",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 33:41",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱذۡكُرُواْ ٱللَّهَ ذِكۡرٗا كَثِيرٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/033.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -6165,87 +6228,94 @@
         },
         "en": {
           "title": "Qurʾān 59:7",
-          "statement": "",
+          "statement": "Whatever gains Allah has bestowed upon His Messenger from the people of the towns belongs to Allah and the Messenger, and to his close relatives[8], orphans, the needy, and stranded wayfarers[9], so that wealth should not circulate only among those of you who are rich. Whatever the Messenger gives you, accept it, and whatever he forbids you, refrain from it. And fear Allah; indeed, Allah is severe in punishment.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 59:7",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِي ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَيۡ لَا يَكُونَ دُولَةَۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡۚ وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمۡ عَنۡهُ فَٱنتَهُواْۚ وَٱتَّقُواْ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/059.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 59:7",
-          "statement": "",
+          "statement": "Allah’ın (fethedilen) kasaba halkından (alınarak) Peygamberine verdiği fey Allah'a, Rasûle, onunla yakınlarına, yetimlere, yoksullara ve yolda kalmışlara aittir. Böylece (bu mallar) sizden zengin olanlar arasında dönüp dolaşan bir (mal) olmasın. Rasûl size ne verdiyse, onu alın ve sizi neyden sakındırmışsa ondan kaçının. Allah’tan sakının. Şüphesiz Allah, azabı pek şiddetli olandır.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 59:7",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِي ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَيۡ لَا يَكُونَ دُولَةَۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡۚ وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمۡ عَنۡهُ فَٱنتَهُواْۚ وَٱتَّقُواْ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/059.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 59:7",
-          "statement": "",
+          "statement": "7. و ئەو مالێ بێ شەڕ خودێ كرییە دەستكەڤتی بۆ پێغەمبەرێ خۆ، ئەوێ ژ خەلكێ گوندان [گوندێت بەنی (قریظە) و (بنی نظیر) و گوندێ فەدەك و گوندێ خەیبەر] هاتییە ستاندن، بۆ خودێ و پێغەمبەرێ وی و مرۆڤێت پێغەمبەری [ژ بابكێ هاشم و (مطلب) ی] و سێوی و بەلەنگاز و ڕێڤنگانە، دا هەر نەمینیتە د دەستێ زەنگینێت هەوەدا، و چ ئەمرێ پێغەمبەری ل هەوە كر بكەن، و نەهیا هەوە ژ چ كر خۆ ژێ بدەنە پاش، و ژ خودێ بترسن [سستیێ د ئەمرێ ویدا نەكەن]، ب ڕاستی جزایێ خودێ جزایەكێ دژوارە.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 59:7",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِي ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَيۡ لَا يَكُونَ دُولَةَۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡۚ وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمۡ عَنۡهُ فَٱنتَهُواْۚ وَٱتَّقُواْ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/059.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 59:7",
-          "statement": "",
+          "statement": "ئەوەی خوا دەست پێغەمبەری خست (بەبێ جەنگ) لە (سەروەت وسامانی) گوندنشینەکانی جولەکە ئەوە بۆ خواو بۆ پێغەمبەرە ﷺ (واتە لە بەرژەوەندی گشتی موسڵماناندا خەرج دەکرێت) وە بۆ خزمانی (پێغەمبەر ﷺ) وھەتیوان وە بۆ ھەژاران وڕێبوارانی کەم دەستە تا (ئەو ماڵ وسامانە) تەنھا لەناو دەوڵەمەندەکانتاندا دەست بە دەستی پێ نەکرێت وبەس وە ئەوەی پێغەمبەر ﷺ پێی دان وەریبگرن وە ئەوەی لێتانی قەدەغەکرد وازی لێ بھێنن وە لە خوا بترسن بێگومان خوای گەورە سزای سەختە",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 59:7",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِي ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَيۡ لَا يَكُونَ دُولَةَۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡۚ وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمۡ عَنۡهُ فَٱنتَهُواْۚ وَٱتَّقُواْ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/059.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 59:7",
-          "statement": "",
+          "statement": "Plijen od stanovnika sela i gradova koji Allah Poslaniku Svome daruje pripada: Allahu i Poslaniku Njegovu, i bližnjima njegovim, i siročadi, i siromašnim, i putnicima namjernicima - da ne bi prelazio samo iz ruku u ruke bogataša vaših; ono što vam Poslanik da, to prihvatite, a ono što vam zabrani – ostavite, i bojte se Allaha. Allah, zaista, žestoko kažnjava.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 59:7",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِي ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَيۡ لَا يَكُونَ دُولَةَۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡۚ وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمۡ عَنۡهُ فَٱنتَهُواْۚ وَٱتَّقُواْ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/059.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 59:7",
-          "statement": "",
+          "statement": "De même, tout butin arraché aux habitants des cités qui, par la volonté d’Allah, revient à Son Messager[4] est réservé à Allah, au Messager, à ses proches parents, aux orphelins, aux nécessiteux et aux voyageurs démunis, afin que ces richesses ne se retrouvent pas exclusivement en possession des nantis. Ce que le Messager vous donne[5], acceptez-le, et ce qu’il vous défend, abstenez-vous en. Craignez Allah dont le châtiment est terrible.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 59:7",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِي ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَيۡ لَا يَكُونَ دُولَةَۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡۚ وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمۡ عَنۡهُ فَٱنتَهُواْۚ وَٱتَّقُواْ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/059.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 59:7",
-          "statement": "",
+          "statement": "7. Lo que Dios concedió de la gente de las aldeas a Su Mensajero[1] pertenece a Dios, al Mensajero, a sus parientes, a los huérfanos, a los pobres y al viajero insolvente, para que la riqueza no sea un privilegio solo de los ricos. Lo que les ha transmitido el Mensajero tómenlo, y cuanto les haya prohibido déjenlo. Tengan temor de Dios, porque Dios es severo en el castigo.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 59:7",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "مَّآ أَفَآءَ ٱللَّهُ عَلَىٰ رَسُولِهِۦ مِنۡ أَهۡلِ ٱلۡقُرَىٰ فَلِلَّهِ وَلِلرَّسُولِ وَلِذِي ٱلۡقُرۡبَىٰ وَٱلۡيَتَٰمَىٰ وَٱلۡمَسَٰكِينِ وَٱبۡنِ ٱلسَّبِيلِ كَيۡ لَا يَكُونَ دُولَةَۢ بَيۡنَ ٱلۡأَغۡنِيَآءِ مِنكُمۡۚ وَمَآ ءَاتَىٰكُمُ ٱلرَّسُولُ فَخُذُوهُ وَمَا نَهَىٰكُمۡ عَنۡهُ فَٱنتَهُواْۚ وَٱتَّقُواْ ٱللَّهَۖ إِنَّ ٱللَّهَ شَدِيدُ ٱلۡعِقَابِ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/059.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -6286,87 +6356,94 @@
         },
         "en": {
           "title": "Qurʾān 4:59",
-          "statement": "",
+          "statement": "O you who believe, obey Allah and obey the Messenger, and those of you who are in authority[44]. If you disagree over anything, refer it to Allah and the Messenger, if you believe in Allah and the Last Day; that is better and more commendable in the end.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 4:59",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُواْ ٱللَّهَ وَأَطِيعُواْ ٱلرَّسُولَ وَأُوْلِي ٱلۡأَمۡرِ مِنكُمۡۖ فَإِن تَنَٰزَعۡتُمۡ فِي شَيۡءٖ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ إِن كُنتُمۡ تُؤۡمِنُونَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِۚ ذَٰلِكَ خَيۡرٞ وَأَحۡسَنُ تَأۡوِيلًا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/004.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 4:59",
-          "statement": "",
+          "statement": "Ey iman edenler! Allah’a itaat edin. Peygamber’e itaat edin ve sizden olan ulu’l-emre (idarecilere) de. Herhangi bir hususta anlaşmazlığa düştüğünüz takdirde, Allah’a ve ahiret gününe gerçekten inanıyorsanız, onu Allah ve Rasûlüne arz edin. Bu, daha iyidir. Sonuç bakımından da daha güzeldir.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 4:59",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُواْ ٱللَّهَ وَأَطِيعُواْ ٱلرَّسُولَ وَأُوْلِي ٱلۡأَمۡرِ مِنكُمۡۖ فَإِن تَنَٰزَعۡتُمۡ فِي شَيۡءٖ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ إِن كُنتُمۡ تُؤۡمِنُونَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِۚ ذَٰلِكَ خَيۡرٞ وَأَحۡسَنُ تَأۡوِيلًا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/004.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 4:59",
-          "statement": "",
+          "statement": "59. گەلی ئەوێت هەوە باوەری ئینایین، گوهدارییا خودێ بكەن، و گوهدارییا پێغەمبەری بكەن، و كار ب دەستێت خۆ. ڤێجا ئەگەر هوین ل سەر تشتەكی ژێكڤەبوون و ب هەڤڕك چۆن، هوین ل خودێ و پێغەمبەری بزڤڕن ئەگەر هەوە باوەری ب خودێ و ڕۆژا قیامەتێ هەبیت، ئەڤ كارێ هەوە [تشتێ هوین ل سەر ب هەڤڕك چۆیین بزڤڕیننە خودێ و پێغەمبەری]، بۆ هەوە چێترە و دویماهیك خێرترە.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 4:59",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُواْ ٱللَّهَ وَأَطِيعُواْ ٱلرَّسُولَ وَأُوْلِي ٱلۡأَمۡرِ مِنكُمۡۖ فَإِن تَنَٰزَعۡتُمۡ فِي شَيۡءٖ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ إِن كُنتُمۡ تُؤۡمِنُونَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِۚ ذَٰلِكَ خَيۡرٞ وَأَحۡسَنُ تَأۡوِيلًا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/004.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 4:59",
-          "statement": "",
+          "statement": "ئەی کەسانێک کەباوەڕتان ھێناوە گوێڕایەڵی خوا و گوێڕایەڵی پێغەمبەر بن وە پاشانیش گوێڕایەڵی کاربەدەستە (عادیلەکانی) خۆتان بن جا ئەگەر دووبەرەکیتان ھەبوو لە شتێکدا ئەوە بیگێڕنەوە بۆ لای خواو (پێغەمبەر ﷺ) ئەگەر ئێوە باوەڕتان ھەیە بەخوا و بەڕۆژی دوایی ئەوە باشترە وە ئاکام و ئەنجامی چاکترە",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 4:59",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُواْ ٱللَّهَ وَأَطِيعُواْ ٱلرَّسُولَ وَأُوْلِي ٱلۡأَمۡرِ مِنكُمۡۖ فَإِن تَنَٰزَعۡتُمۡ فِي شَيۡءٖ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ إِن كُنتُمۡ تُؤۡمِنُونَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِۚ ذَٰلِكَ خَيۡرٞ وَأَحۡسَنُ تَأۡوِيلًا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/004.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 4:59",
-          "statement": "",
+          "statement": "O vi koji vjerujete, pokoravajte se Allahu i pokoravajte se Poslaniku i nadležnim između vas. A ako se u nečemu ne slažete, obratite se Allahu i Poslaniku, ako vjerujete u Allaha i Posljednji dan. To je bolje i posljedice su ljepše.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 4:59",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُواْ ٱللَّهَ وَأَطِيعُواْ ٱلرَّسُولَ وَأُوْلِي ٱلۡأَمۡرِ مِنكُمۡۖ فَإِن تَنَٰزَعۡتُمۡ فِي شَيۡءٖ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ إِن كُنتُمۡ تُؤۡمِنُونَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِۚ ذَٰلِكَ خَيۡرٞ وَأَحۡسَنُ تَأۡوِيلًا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/004.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 4:59",
-          "statement": "",
+          "statement": "Vous qui croyez ! Obéissez à Allah, obéissez au Messager et à ceux d’entre vous qui exercent l’autorité. En cas de désaccord, vous devrez vous en remettre au jugement d’Allah et du Messager, si vous croyez vraiment en Allah et au Jour dernier. Voilà la meilleure conduite à adopter, celle dont les suites seront les plus heureuses.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 4:59",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُواْ ٱللَّهَ وَأَطِيعُواْ ٱلرَّسُولَ وَأُوْلِي ٱلۡأَمۡرِ مِنكُمۡۖ فَإِن تَنَٰزَعۡتُمۡ فِي شَيۡءٖ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ إِن كُنتُمۡ تُؤۡمِنُونَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِۚ ذَٰلِكَ خَيۡرٞ وَأَحۡسَنُ تَأۡوِيلًا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/004.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 4:59",
-          "statement": "",
+          "statement": "59. ¡Oh, creyentes! Obedezcan a Dios, obedezcan al Mensajero y a aquellos de ustedes que tengan autoridad y conocimiento. Si realmente creen en Dios y en el Día del Juicio, cuando tengan discrepancias remítanlas al juicio de Dios y del Mensajero, porque en ello hay bien y es el camino correcto[1].",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 4:59",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓاْ أَطِيعُواْ ٱللَّهَ وَأَطِيعُواْ ٱلرَّسُولَ وَأُوْلِي ٱلۡأَمۡرِ مِنكُمۡۖ فَإِن تَنَٰزَعۡتُمۡ فِي شَيۡءٖ فَرُدُّوهُ إِلَى ٱللَّهِ وَٱلرَّسُولِ إِن كُنتُمۡ تُؤۡمِنُونَ بِٱللَّهِ وَٱلۡيَوۡمِ ٱلۡأٓخِرِۚ ذَٰلِكَ خَيۡرٞ وَأَحۡسَنُ تَأۡوِيلًا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/004.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -6407,87 +6484,94 @@
         },
         "en": {
           "title": "Qurʾān 2:183",
-          "statement": "",
+          "statement": "O you who believe, fasting[80] is prescribed upon you as it was prescribed upon those who were before you, so that you may become righteous.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:183",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/002.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 2:183",
-          "statement": "",
+          "statement": "Ey İman edenler! Oruç, sizden öncekilere farz kılındığı gibi, Allah’a karşı takva sahibi olursunuz diye size de farz kılındı.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:183",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/002.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 2:183",
-          "statement": "",
+          "statement": "183. گەلی خودان باوەران، ڕۆژی ل سەر هەوە هاتە نڤێسین، هەروەكی ل سەر یێت بەری هەوە ژی هاتییە نڤێسین، بەلكی هوین پارێزكارییێ بكەن.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:183",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/002.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 2:183",
-          "statement": "",
+          "statement": "ئەی ئەوانەی کە بڕواتان ھێناوە ڕۆژووتان لەسەر نووسراوە وفەرزکراوە ھەر وەک چۆن فەرزکراوە لەسەر ئەو ئومەتانەی لەپێش ئێوە دا بوون بۆ ئەوەی خۆتان بپارێزن لەخودا بترسن",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:183",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/002.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 2:183",
-          "statement": "",
+          "statement": "O vi koji vjerujete! Propisuje vam se post, kao što je propisan onima prije vas, da biste se grijeha sačuvali,",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:183",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/002.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 2:183",
-          "statement": "",
+          "statement": "Vous qui croyez ! Le jeûne vous est prescrit - de même qu’il fut prescrit aux nations qui vous ont précédés - afin de vous préserver du péché.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:183",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/002.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 2:183",
-          "statement": "",
+          "statement": "183. ¡Oh, creyentes! Se les prescribe el ayuno al igual que les fue prescrito a quienes los precedieron, para que alcancen la piedad.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 2:183",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ كُتِبَ عَلَيۡكُمُ ٱلصِّيَامُ كَمَا كُتِبَ عَلَى ٱلَّذِينَ مِن قَبۡلِكُمۡ لَعَلَّكُمۡ تَتَّقُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/002.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -6528,87 +6612,94 @@
         },
         "en": {
           "title": "Qurʾān 49:11",
-          "statement": "",
+          "statement": "O you who believe, let not some men ridicule others, for it may be that they are better than them; nor let some women ridicule others, for it may be that they are better than them. Do not speak ill of one another, nor call one another by [offensive] nicknames. How evil is the name of wickedness after having faith! And whoever does not repent, it is they who are the wrongdoers.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:11",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا يَسۡخَرۡ قَوۡمٞ مِّن قَوۡمٍ عَسَىٰٓ أَن يَكُونُواْ خَيۡرٗا مِّنۡهُمۡ وَلَا نِسَآءٞ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيۡرٗا مِّنۡهُنَّۖ وَلَا تَلۡمِزُوٓاْ أَنفُسَكُمۡ وَلَا تَنَابَزُواْ بِٱلۡأَلۡقَٰبِۖ بِئۡسَ ٱلِٱسۡمُ ٱلۡفُسُوقُ بَعۡدَ ٱلۡإِيمَٰنِۚ وَمَن لَّمۡ يَتُبۡ فَأُوْلَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/049.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 49:11",
-          "statement": "",
+          "statement": "Ey iman edenler! Bir topluluk, diğer bir toplulukla alay etmesin. Belki de onlar (alay edilenler), alay edenlerden daha hayırlıdır. Kadınlar da başka kadınlarla alay etmesin. Belki de onlar, bunlardan daha hayırlıdır. Kendi kendinizi ayıplamayın ve birbirinizi kötü lakaplarla çağırmayın. İmandan sonra fasıklık ne kötü bir isimdir! Kim tevbe etmezse, işte zalimler onlardır.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:11",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا يَسۡخَرۡ قَوۡمٞ مِّن قَوۡمٍ عَسَىٰٓ أَن يَكُونُواْ خَيۡرٗا مِّنۡهُمۡ وَلَا نِسَآءٞ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيۡرٗا مِّنۡهُنَّۖ وَلَا تَلۡمِزُوٓاْ أَنفُسَكُمۡ وَلَا تَنَابَزُواْ بِٱلۡأَلۡقَٰبِۖ بِئۡسَ ٱلِٱسۡمُ ٱلۡفُسُوقُ بَعۡدَ ٱلۡإِيمَٰنِۚ وَمَن لَّمۡ يَتُبۡ فَأُوْلَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/049.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 49:11",
-          "statement": "",
+          "statement": "11. گەلی خودان باوەران بلا چو زەلام تڕانەیان ب چو زەلامان نەكەن، دبیت ئەوێت تڕانە پێ دئێنەكرن چێتر بن ژ وان ئەوێت تڕانەیان پێ دكەن ، و بلا چو ژن ژی تڕانەیان ب چو ژنان نەكەن، دبیت ئەوێت تڕانە پێ دئێنەكرن چێتر بن ژ وان ئەوێت تڕانەیان پێ دكەن، و تانان د ئێك و دو نەقوتن و ئێك و دو لەكەدار نەكەن، و ب ناڤ و ناسناڤێت كرێت گازی ئێك و دو نەكەن، و چ پیسە تشتە مرۆڤ ب ناڤێ فسقێ بێتە ناڤكرن پشتی باوەری ئینانێ، و هەر كەسێ [ژ تانقوتان و لەكەداركرنێ و ب ناڤكرنا خەلكی ب ناڤێت پیس] تۆبە نەكەت، ئها ئەڤەنە ئەوێت ستەمكار.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:11",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا يَسۡخَرۡ قَوۡمٞ مِّن قَوۡمٍ عَسَىٰٓ أَن يَكُونُواْ خَيۡرٗا مِّنۡهُمۡ وَلَا نِسَآءٞ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيۡرٗا مِّنۡهُنَّۖ وَلَا تَلۡمِزُوٓاْ أَنفُسَكُمۡ وَلَا تَنَابَزُواْ بِٱلۡأَلۡقَٰبِۖ بِئۡسَ ٱلِٱسۡمُ ٱلۡفُسُوقُ بَعۡدَ ٱلۡإِيمَٰنِۚ وَمَن لَّمۡ يَتُبۡ فَأُوْلَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/049.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 49:11",
-          "statement": "",
+          "statement": "ئەی ئەوانەی کەباوەڕتان ھێناوە باھیچ کۆمەڵە پیاوێك گاڵتە نەکەن بەکۆمەڵێکی تریان، ڕەنگە گاڵتە پێ کراوەکان لە گاڵتەکەرەکان باشتربن (لای خوا) وە ژنانێك گاڵتە نەکەن بەژنانێکی تر، ڕەنگە ئافرەتە گاڵتە پێکراوەکان لە ئافرەتە گاڵتەکەرەکان باشتربن (لای خوای گەورە) تانە وتەشەر لەیەکتری مەدەن (لەنێو خۆتاندا) ناوو ناتۆرە لەیەکتری مەنێن، ئای چەند خراپە ناو بردنێ کە گوناھە (بە موسڵمان بڵێیت کافر، یان داوێن پیس) پاش باوەڕ ھێنان جـا ئەوەی پەشیمان نەبێتەوە ئەوە ئەوانە ھەر خۆیان ستەمکارن",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:11",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا يَسۡخَرۡ قَوۡمٞ مِّن قَوۡمٍ عَسَىٰٓ أَن يَكُونُواْ خَيۡرٗا مِّنۡهُمۡ وَلَا نِسَآءٞ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيۡرٗا مِّنۡهُنَّۖ وَلَا تَلۡمِزُوٓاْ أَنفُسَكُمۡ وَلَا تَنَابَزُواْ بِٱلۡأَلۡقَٰبِۖ بِئۡسَ ٱلِٱسۡمُ ٱلۡفُسُوقُ بَعۡدَ ٱلۡإِيمَٰنِۚ وَمَن لَّمۡ يَتُبۡ فَأُوْلَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/049.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 49:11",
-          "statement": "",
+          "statement": "O vjernici, neka se muškarci jedni drugima ne rugaju, možda su oni bolji od njih, a ni žene drugim ženama, možda su one bolje od njih. I ne kudite jedni druge i ne zovite jedni druge ružnim nadimcima! Kako je ružno da se vjernici spominju podrugljivim nadimcima! A oni koji se ne pokaju – sami sebi čine nepravdu.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:11",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا يَسۡخَرۡ قَوۡمٞ مِّن قَوۡمٍ عَسَىٰٓ أَن يَكُونُواْ خَيۡرٗا مِّنۡهُمۡ وَلَا نِسَآءٞ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيۡرٗا مِّنۡهُنَّۖ وَلَا تَلۡمِزُوٓاْ أَنفُسَكُمۡ وَلَا تَنَابَزُواْ بِٱلۡأَلۡقَٰبِۖ بِئۡسَ ٱلِٱسۡمُ ٱلۡفُسُوقُ بَعۡدَ ٱلۡإِيمَٰنِۚ وَمَن لَّمۡ يَتُبۡ فَأُوْلَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/049.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 49:11",
-          "statement": "",
+          "statement": "Vous qui croyez ! Que les uns ne se moquent pas des autres qui pourraient très bien être meilleurs qu’eux. Et que les unes ne se moquent pas des autres qui pourraient très bien être meilleures qu’elles. Gardez-vous de dénigrer vos semblables et de les affubler de sobriquets. Quel odieux comportement de la part d’hommes et de femmes qui ont embrassé la foi et dont seuls les injustes refusent de se repentir.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:11",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا يَسۡخَرۡ قَوۡمٞ مِّن قَوۡمٍ عَسَىٰٓ أَن يَكُونُواْ خَيۡرٗا مِّنۡهُمۡ وَلَا نِسَآءٞ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيۡرٗا مِّنۡهُنَّۖ وَلَا تَلۡمِزُوٓاْ أَنفُسَكُمۡ وَلَا تَنَابَزُواْ بِٱلۡأَلۡقَٰبِۖ بِئۡسَ ٱلِٱسۡمُ ٱلۡفُسُوقُ بَعۡدَ ٱلۡإِيمَٰنِۚ وَمَن لَّمۡ يَتُبۡ فَأُوْلَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/049.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 49:11",
-          "statement": "",
+          "statement": "11. ¡Oh, creyentes! No se burlen unos de otros, porque pudiera ser que los que son blancos de las burlas sean mejores que los que se están burlando. Que las mujeres no se burlen de otras mujeres, porque es posible que las que son el blanco de las burlas sean mejores que las que se burlan. No difamen ni pongan apodos ofensivos. ¡Qué malo es comportarse como un corrupto[1] luego de haber sido agraciado con la fe! Quienes no se arrepientan… esos son los injustos.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 49:11",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ لَا يَسۡخَرۡ قَوۡمٞ مِّن قَوۡمٍ عَسَىٰٓ أَن يَكُونُواْ خَيۡرٗا مِّنۡهُمۡ وَلَا نِسَآءٞ مِّن نِّسَآءٍ عَسَىٰٓ أَن يَكُنَّ خَيۡرٗا مِّنۡهُنَّۖ وَلَا تَلۡمِزُوٓاْ أَنفُسَكُمۡ وَلَا تَنَابَزُواْ بِٱلۡأَلۡقَٰبِۖ بِئۡسَ ٱلِٱسۡمُ ٱلۡفُسُوقُ بَعۡدَ ٱلۡإِيمَٰنِۚ وَمَن لَّمۡ يَتُبۡ فَأُوْلَـٰٓئِكَ هُمُ ٱلظَّـٰلِمُونَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/049.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -6649,87 +6740,94 @@
         },
         "en": {
           "title": "Qurʾān 20:114",
-          "statement": "",
+          "statement": "So Exalted is Allah, the True Sovereign[41]. Do not hasten to [recite] the Qur’an before its revelation to you is concluded[42], and say, “My Lord, increase me in knowledge.”",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 20:114",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/020.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 20:114",
-          "statement": "",
+          "statement": "Gerçek Melik/Hükümran olan Allah yücedir. Sana vahyedilmesi tamamlanmadan önce Kur’an’ı okumakta acele etme ve: “Rabbim! İlmimi arttır.” de.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 20:114",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/020.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 20:114",
-          "statement": "",
+          "statement": "114. ڤێجا خودایێ ڕاست و خوندكار [یێ هەمی خوندكار هەوجەی وی]، یێ [ژ وێ شرك و سالۆخەتێ موشرك ددەنێ] بلند و پاقژە، و لەزێ ل [خواندنا] قورئانێ نەكە، هەتا وەحییا خودێ بۆ تە ب دویماهیك نەئێت، و بێژە: خودێوۆ زانینا من زێدە بكە.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 20:114",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/020.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 20:114",
-          "statement": "",
+          "statement": "ئەمجا بەرزو بڵندە ئەو خوایە کەدەسەڵات دارێکی(پادشایەکی) حەق و ڕاستە پەلە مەکە لە(خوێندنی) قورئاندا لەپێش ئەوەی وەحی کردنەکەی بۆت تەواو بێت وەبڵێ ئەی پەروەردگارم زانست و زانیاریم زیاد بکە",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 20:114",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/020.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 20:114",
-          "statement": "",
+          "statement": "Neka je uzvišen Allah, Vladar Istiniti! I ne žuri s učenjem Kur’ana prije nego što ti se objavljivanje njegovo završi, i reci: “Gospodaru moj, Ti znanje moje proširi!”",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 20:114",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/020.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 20:114",
-          "statement": "",
+          "statement": "Exalté soit Allah, le seul et véritable Souverain. Ne répète pas avec empressement le Coran qui t’est révélé avant que sa récitation ne soit achevée[30]. Et dis : « Veuille, Seigneur, accroître mon savoir ! »",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 20:114",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/020.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 20:114",
-          "statement": "",
+          "statement": "114. ¡Exaltado sea Dios! El único Soberano real. No te adelantes [¡Oh, Mujámmad!] a repetir lo que te es revelado del Corán hasta que [el ángel Gabriel] concluya [de recitarlo], y di: “¡Señor mío! Acrecienta mi conocimiento”.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 20:114",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "فَتَعَٰلَى ٱللَّهُ ٱلۡمَلِكُ ٱلۡحَقُّۗ وَلَا تَعۡجَلۡ بِٱلۡقُرۡءَانِ مِن قَبۡلِ أَن يُقۡضَىٰٓ إِلَيۡكَ وَحۡيُهُۥۖ وَقُل رَّبِّ زِدۡنِي عِلۡمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/020.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -6770,87 +6868,94 @@
         },
         "en": {
           "title": "Qurʾān 39:53",
-          "statement": "",
+          "statement": "Say [Allah says], “O My slaves who have transgressed against themselves, do not despair of Allah’s mercy, for indeed Allah forgives all sins[15]. He is indeed the All-Forgiving, the Most Merciful.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 39:53",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/039.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 39:53",
-          "statement": "",
+          "statement": "De ki: “Ey nefisleri aleyhine ileri giden kullarım. Allah’ın rahmetinden ümit kesmeyin, çünkü Allah bütün günahları mağfiret eder.” Muhakkak O, çok çok mağfiret edendir, rahmet edendir.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 39:53",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/039.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 39:53",
-          "statement": "",
+          "statement": "53. [هەی موحەممەد تو ب ناڤێ خودایێ خۆ] بێژە [وان]: هەی بەندەیێت من، هەی ئەوێت هەوە زێدە گونەهـ كرین و هەوە د كرنا گونەهاندا، دایییە سەر هەمی تخویبان، ژ دلۆڤانییا خودێ بێ هیڤی نەبن، ب ڕاستی خودێ ل هەمی گونەهان دبۆریت، و هەمی گونەهان ژێ دبەت، ب ڕاستی ئەوە گونەهـ ژێبەر و دلۆڤان.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 39:53",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/039.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 39:53",
-          "statement": "",
+          "statement": "(ئەی موحەممەد ﷺ) بڵێ: ئەی بەندەکانم ئەی ئەوانەی کەخۆتان زۆر گوناھبار کردووە نائومێد مەبن لەمیھرەبانی و بەزەیی خوا چونکە بێگومان خوا لەھەموو گوناھەکان خۆش دەبێت بەڕاستی ھەر ئەوە لێ بوردە و بەبەزەیی",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 39:53",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/039.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 39:53",
-          "statement": "",
+          "statement": "Reci: “O robovi Moji koji ste se prema sebi ogriješili, ne gubite nadu u Allahovu milost! Allah, sigurno, sve grijehe oprašta. On, doista, mnogo prašta i On je milostiv.”",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 39:53",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/039.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 39:53",
-          "statement": "",
+          "statement": "Dis : « Vous, mes serviteurs qui avez péché contre vous-mêmes. Ne désespérez pas de la miséricorde d’Allah qui, en vérité, pardonne tous les péchés. C’est Lui en effet le Très Clément, le Très Miséricordieux. »",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 39:53",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/039.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 39:53",
-          "statement": "",
+          "statement": "53. Di: “¡Oh, siervos míos que están sumidos en el pecado [perjudicándose a sí mismos]! No desesperen de la misericordia de Dios. Dios tiene poder para perdonar todos los pecados. Él es el Perdonador, el Misericordioso”[1].",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 39:53",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞قُلۡ يَٰعِبَادِيَ ٱلَّذِينَ أَسۡرَفُواْ عَلَىٰٓ أَنفُسِهِمۡ لَا تَقۡنَطُواْ مِن رَّحۡمَةِ ٱللَّهِۚ إِنَّ ٱللَّهَ يَغۡفِرُ ٱلذُّنُوبَ جَمِيعًاۚ إِنَّهُۥ هُوَ ٱلۡغَفُورُ ٱلرَّحِيمُ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/039.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -6891,87 +6996,94 @@
         },
         "en": {
           "title": "Qurʾān 9:119",
-          "statement": "",
+          "statement": "O you who believe, fear Allah and be with those who are truthful[87].",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 9:119",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَكُونُواْ مَعَ ٱلصَّـٰدِقِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/009.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 9:119",
-          "statement": "",
+          "statement": "Ey iman edenler! Allah’a karşı gelmekten sakının ve sâdıklarla beraber olun.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 9:119",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَكُونُواْ مَعَ ٱلصَّـٰدِقِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/009.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 9:119",
-          "statement": "",
+          "statement": "119. گەلی خودان باوەران پارێزكارییا خودێ بكەن و د گەل ڕاستگۆیان بن.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 9:119",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَكُونُواْ مَعَ ٱلصَّـٰدِقِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/009.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 9:119",
-          "statement": "",
+          "statement": "ئەی ئەوانەی بڕواتان ھێناوە خۆتان بپارێزن لە (تۆڵەی) خوا وەلەگەڵ ڕاست گۆیاندا بن و لەڕیزی ئەواندابن",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 9:119",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَكُونُواْ مَعَ ٱلصَّـٰدِقِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/009.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 9:119",
-          "statement": "",
+          "statement": "O vi koji vjerujete, bojte se Allaha i budite s onima koji su iskreni!",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 9:119",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَكُونُواْ مَعَ ٱلصَّـٰدِقِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/009.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 9:119",
-          "statement": "",
+          "statement": "Vous qui croyez ! Craignez Allah et comportez-vous en hommes véridiques et sincères !",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 9:119",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَكُونُواْ مَعَ ٱلصَّـٰدِقِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/009.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 9:119",
-          "statement": "",
+          "statement": "119. ¡Oh, creyentes! Tengan temor de Dios y permanezcan junto a los que dicen siempre la verdad.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 9:119",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُواْ ٱتَّقُواْ ٱللَّهَ وَكُونُواْ مَعَ ٱلصَّـٰدِقِينَ",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/009.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
@@ -7012,87 +7124,94 @@
         },
         "en": {
           "title": "Qurʾān 17:23",
-          "statement": "",
+          "statement": "Your Lord has ordained that you worship none but Him, and show kindness to parents. If one or both of them reach old age in your care, do not say to them a word of annoyance[21] nor scold them, rather speak to them noble words,",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 17:23",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/en/017.json",
+          "translationKey": "english_rwwad"
         },
         "tr": {
           "title": "Qurʾān 17:23",
-          "statement": "",
+          "statement": "Rabbin, kendisinden başkasına ibadet etmemenizi ve ana babaya iyilik etmenizi emretmiştir. Eğer, onlardan biri veya her ikisi de senin yanında ihtiyarlayacak olurlarsa, onlara “Öf!” bile deme! Onları azarlama. Onlara güzel söz söyle.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 17:23",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/tr/017.json",
+          "translationKey": "turkish_rwwad"
         },
         "ku": {
           "title": "Qurʾān 17:23",
-          "statement": "",
+          "statement": "23. و خودایێ تە فەرمانا دایی هوین پەرستنا وی ب تنێ بكەن، و د گەل دەیبابان د قەنج بن، و ئەگەر ئێك ژ وان یان هەردو ل دەڤ تە پیربوون، تو [د خزمەتكرنا واندا] نەبێژە وان (ئۆف) ژی [كو تو وەستیان و بێزارییا خۆ ژ وان دیار بكەی]، و ل وان نەخوڕە و وان پاشڤە نەبە و [شوینا (ئۆف ئۆفێ‌)] ئاخڤتنەكا نەرم و جوان د گەل وان بكە.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 17:23",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ku/017.json",
+          "translationKey": "kurmanji_ismail"
         },
         "ckb": {
           "title": "Qurʾān 17:23",
-          "statement": "",
+          "statement": "وە پەروەردگارت بڕیاریداوە کە ھیچ شتێک نەپەرستن بێجگە لە ئەو وە لەگەڵ دایک و باوکتان چاکە بکەن ئەگەر یەکێکیان (باوکت و دایکت) یان ھەردووکیان لای تۆ پیربوون قسەی ناخۆشیان پێ مەڵێ تەنانەت ئۆفیش وە تێیان مەخوڕە و پێیاندا ھەڵمەشاخێ (بەڵکو) ووتەی نەرم و شیرینیان (لەگەڵدا) بەکاربێنە",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 17:23",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/ckb/017.json",
+          "translationKey": "kurdish_bamoki"
         },
         "bs": {
           "title": "Qurʾān 17:23",
-          "statement": "",
+          "statement": "Gospodar tvoj zapovijeda da se samo Njemu klanjate i da roditeljima dobročinstvo činite. Kad jedno od njih dvoje, ili oboje, kod tebe starost dožive, ne reci im ni: “Uh!” – i ne podvikni na njih, i obraćaj im se riječima poštovanja punim.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 17:23",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/bs/017.json",
+          "translationKey": "bosnian_rwwad"
         },
         "fr": {
           "title": "Qurʾān 17:23",
-          "statement": "",
+          "statement": "Ton Seigneur a ordonné que Lui seul soit adoré et que les père et mère soient traités avec bonté. Si l’un d’eux, ou tous deux, doivent atteindre auprès de toi un âge avancé, garde-toi de leur montrer le moindre signe d’agacement ou de les rudoyer, mais adresse-leur des paroles délicates.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 17:23",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/fr/017.json",
+          "translationKey": "french_rashid"
         },
         "es": {
           "title": "Qurʾān 17:23",
-          "statement": "",
+          "statement": "23. Tu Señor ha ordenado que no adoren sino a Él y que honren a sus padres. Si uno de ellos o ambos llegan a la vejez, no sean insolentes con ellos, ni siquiera les digan: “¡Uf!” Háblenles siempre con bondad.",
           "narrator": "",
           "speaker": "Qurʾān",
           "source": "Qurʾān 17:23",
           "sharh": "",
           "grade": "Qurʾān",
           "arabic": "۞وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ إِمَّا يَبۡلُغَنَّ عِندَكَ ٱلۡكِبَرَ أَحَدُهُمَآ أَوۡ كِلَاهُمَا فَلَا تَقُل لَّهُمَآ أُفّٖ وَلَا تَنۡهَرۡهُمَا وَقُل لَّهُمَا قَوۡلٗا كَرِيمٗا",
-          "translationStatus": "quran-meaning-locale-not-in-this-catalog",
-          "fallbackNote": "Arabic original and German repository meaning remain visible; no invented translation."
+          "translationStatus": "from-existing-quran-meaning",
+          "translationFile": "content/quran-i18n/es/017.json",
+          "translationKey": "spanish_garcia"
         }
       }
     },
