@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-27",
+  "wave": 5,
+  "scope": "Canonical Hadith/Athar library, fifth source-verified expansion. Tadabbur catalogs, men's and women's topic catalogs, and project.pbxproj were not modified.",
+  "baseline": {
+    "main": "031bd29ae06a04d17c943aaf3106081f1afeec78",
+    "total": 3509,
+    "hadith": 2445,
+    "athar": 1064,
+    "latestId": "HAD-3509",
+    "tadabburCount": 5533,
+    "salafTopicEntries": 120
+  },
+  "added": {
+    "range": "HAD-3510–HAD-3519",
+    "hadith": [
+      "HAD-3510 Bukhari 6082, Anas, brotherhood of ʿAbd ar-Raḥmān and Saʿd ibn ar-Rabīʿ and the wedding feast; Ibn Baṭṭāl 9/276–277",
+      "HAD-3511 Bukhari 6083, ʿĀṣim and Anas, no ḥilf in Islam and the pact in Anas’s house; Ibn Baṭṭāl 9/276–277",
+      "HAD-3512 Bukhari 6087, Abū Hurayrah, Ramaḍān kaffārah and the laugh until the nawājidh; Ibn Baṭṭāl 9/277–279; German follows Arabic ضحك, not the English smile gloss",
+      "HAD-3513 Bukhari 6092, ʿĀʾišah, he only used to smile; Ibn Baṭṭāl 9/277–279 reconciles this with HAD-3512",
+      "HAD-3514 Bukhari 6096, Samurah, the liar whose cheek is torn; Ibn Baṭṭāl 9/281",
+      "HAD-3516 Muwaṭṭaʾ 1/21, marfūʿ Ibn ʿUmar, missing ʿAṣr; Ibn ʿAbd al-Barr, al-Istidhkār 1/274–276; same matn as Bukhari 552, which was not added separately; German follows Arabic وتر, not the English misfortune gloss; no standalone ṣaḥīḥ grade from the Muwaṭṭaʾ alone"
+    ],
+    "athar": [
+      "HAD-3515 Bukhari 6097, Ḥudhayfah mawqūf: Ibn Umm ʿAbd most resembled the Prophet in bearing; not a prophetic saying; Ibn Baṭṭāl cites the wording without a separate explanation, so no Šarḥ was written",
+      "HAD-3517 Muwaṭṭaʾ 1/22, ʿUmar ṭaffafta; Yaḥyā ibn Saʿīd did not meet ʿUmar, interrupted chain disclosed; Mālik’s comment kept as Mālik’s",
+      "HAD-3518 Muwaṭṭaʾ 1/23, Yaḥyā ibn Saʿīd maqṭūʿ, with Mālik’s travel-prayer and šafaq explanation disclosed separately; Arabic أعظم أو أفضل kept",
+      "HAD-3519 Muwaṭṭaʾ 1/24, Ibn ʿUmar mawqūf via Nāfiʿ; Mālik’s explanation that the time had passed disclosed as Mālik’s view"
+    ]
+  },
+  "notAdded": [
+    "Bukhari 6084, 6085, 6086, 6088, 6089–6090, 6091 and 6093, report-specific direct Šarḥ not verified in this wave",
+    "Bukhari 6094, already HAD-0020",
+    "Bukhari 6095, the three signs of the hypocrite, already HAD-0006 and further forms",
+    "Bukhari 6098, overlaps the Muslim marfūʿ wording already in HAD-1965 and HAD-2150",
+    "Bukhari 552, same ʿAṣr matn as HAD-3516",
+    "Muwaṭṭaʾ 1/25, 1/26 and 1/27, mursal reports without a newly verified direct Šarḥ"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3519,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and HAD-3402–HAD-3415 were preserved. HAD-3510–HAD-3519 were appended to the Bukhari Kitāb al-Adab and Muwaṭṭaʾ Kitāb Wuqūt aṣ-Ṣalāh preview chapters."
+  },
+  "remaining": {
+    "total": 3519,
+    "hadith": 2451,
+    "athar": 1068,
+    "latestId": "HAD-3519",
+    "nextId": "HAD-3520",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5533,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6082",
+    "https://sunnah.com/bukhari:6083",
+    "https://sunnah.com/bukhari:6087",
+    "https://sunnah.com/bukhari:6092",
+    "https://sunnah.com/bukhari:6096",
+    "https://sunnah.com/bukhari:6097",
+    "https://sunnah.com/malik/1/21",
+    "https://sunnah.com/malik/1/22",
+    "https://sunnah.com/malik/1/23",
+    "https://sunnah.com/malik/1/24",
+    "https://sunnah.com/bukhari:552",
+    "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Shamela 10486, vol. 9, pp. 276–281",
+    "Ibn ʿAbd al-Barr, al-Istidhkār, Islamweb, vol. 1, pp. 274–276"
+  ]
+}
