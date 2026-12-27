@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "wave": 7,
-  "scope": "Canonical Hadith/Athar library, seventh source-verified expansion. Tadabbur catalogs were not rewritten by this wave and remain at 5536. Men's and women's topic catalogs were not edited and remain at 196 entries. project.pbxproj was not modified.",
+  "scope": "Canonical Hadith/Athar library, seventh source-verified expansion. Tadabbur catalogs were not rewritten by this wave. Main later advanced Tadabbur to 5537; this branch keeps that main count. Men's and women's topic catalogs were not edited and remain at 196 entries. project.pbxproj was not modified.",
   "baseline": {
     "main": "65b9f53a2b939a5d35a595c6aea3e29910d128bd",
     "total": 3529,
@@ -9,7 +9,8 @@
     "athar": 1068,
     "latestId": "HAD-3529",
     "tadabburCount": 5536,
-    "salafTopicEntries": 196
+    "salafTopicEntries": 196,
+    "salafTopicNote": "Wave 7 started from main 65b9f53a, when Tadabbur was 5536. Main later advanced through #2097 to Tadabbur 5537. This wave did not edit Tadabbur; the branch keeps the current main count."
   },
   "added": {
     "range": "HAD-3530–HAD-3539",
@@ -76,7 +77,7 @@
     "missingSourceBook": 0,
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
-    "tadabburCount": 5536,
+    "tadabburCount": 5537,
     "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
   },
   "sources": [
