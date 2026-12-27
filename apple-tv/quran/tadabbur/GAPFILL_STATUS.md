@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 27.12.2026 · Batch 06-320
+## Aktueller Katalogstand · 27.12.2026 · Batch 06-321
+
+- `catalog.json` und `entries-index.json`: **5.524** eindeutige Referenzen; `missing-references.report.json`: **712** offen, 0 Duplikate.
+- Batch `entries-gap-06-321.json`: 11:9, 11:75, 11:96, jeweils Qatādah über Ibn Abī Ḥātim mit benannter Kette und `isnād ḥasan`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 27.12.2026 · Batch 06-320
 
 - `catalog.json` und `entries-index.json`: **5.521** eindeutige Referenzen; `missing-references.report.json`: **715** offen, 0 Duplikate.
 - Batch `entries-gap-06-320.json`: 10:68, 11:11, 11:62, jeweils Qatādah über Ibn Abī Ḥātim mit benannter Kette und `isnād ḥasan`.
