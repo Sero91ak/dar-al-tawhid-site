@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "wave": 12,
-  "scope": "Canonical Hadith/Athar library, twelfth source-verified expansion. Main advanced after Wave 11 by a Kids CI audit commit and by PR #2112, which raised topic entries from 451 to 507. Current main was merged into this branch before writing. The topic files and Tadabbur were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "scope": "Canonical Hadith/Athar library, twelfth source-verified expansion. Main advanced after Wave 11 by a Kids CI audit commit and by PR #2112, which raised topic entries from 451 to 507. Current main was merged into this branch before writing. After PR #2113 became conflicted, main 67fc704063 was merged again: Tadabbur 5544 from #2115, topic entries 623 from #2116, and the Apple TV sync 7c5cf2e08e. The topic files and Tadabbur were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
   "baseline": {
     "main": "2fb7d403ca96b7895391b3131ed58c1f219776d",
     "wave11Merge": "395f345f0c",
@@ -65,8 +65,8 @@
     "missingSourceBook": 0,
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
-    "tadabburCount": 5543,
-    "salafTopicEntries": 507,
+    "tadabburCount": 5544,
+    "salafTopicEntries": 623,
     "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
   },
   "sources": [
