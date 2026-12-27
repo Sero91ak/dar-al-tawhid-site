@@ -155,6 +155,23 @@
   ],
   "unlockedScopes": [
     {
+      "id": "wissensbereich-frauen-maenner-kernbegriffe-20261227",
+      "at": "2026-12-27T07:10:00.000Z",
+      "approvedBy": "owner-explicit-frauen-maenner-themen-20261227",
+      "reason": "Eigentümerauftrag 2026-12-27: Themenbereiche der Frauen- und Männerwelt um Tawḥīd, Īmān, Ikhlāṣ, Iḥsān, Fiqh und weitere geprüfte Kernthemen erweitern. Bestehende Bereiche, Figuren, Kids, Tadabbur und die kanonische Ḥadīṯ-Bibliothek bleiben unverändert. globalLock bleibt aktiv.",
+      "paths": [
+        "assets/wissensbereich-welt-v1.js",
+        "assets/wissensbereich-welt-v1.css",
+        "assets/i18n/adult-component-i18n-v1.js",
+        "test/assets/wissensbereich-welt-v1.js",
+        "test/assets/wissensbereich-welt-v1.css",
+        "scripts/build-wissensbereich-welt-themen.cjs",
+        "scripts/check-wissensbereich-welt-themen.cjs",
+        "content/admin/change-scope-lock.json"
+      ],
+      "expiresAt": "2027-01-31T23:59:59.000Z"
+    },
+    {
       "id": "canonical-hadith-athar-sharh-covers-i18n-20261225",
       "at": "2026-12-25T22:17:00.000Z",
       "approvedBy": "owner-explicit-hadith-athar-audit-expand-20261225",
