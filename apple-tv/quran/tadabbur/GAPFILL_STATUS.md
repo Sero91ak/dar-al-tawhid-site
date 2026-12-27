@@ -846,3 +846,11 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 - Zugelassene Ketten: `Bišr ibn Muʿāḏ → Yazīd ibn Zurayʿ → Saʿīd ibn Abī ʿArūbah → Qatādah` (`isnād ḥasan`); `Muḥammad ibn ʿAbd al-Aʿlā → Muḥammad ibn Ṯawr → Maʿmar → Qatādah` (`isnād ṣaḥīḥ`); Muǧāhid über `Ibn Abī Naǧīḥ`, vor allem `Muḥammad ibn ʿAmr → Abū ʿĀṣim → ʿĪsā ibn Maymūn`, `al-Muṯannā → Abū Ḥuḏayfah → Šibl` und `al-Ḥasan ibn Muḥammad → Šabābah → Warqāʾ` (`isnād ḥasan`).
 - Ausgelassen blieben unter anderem mursale `بلغنا`/`ذُكر لنا`/`بلغني`-Berichte, `مثله`-Berichte ohne eigenen Wortlaut, abgekürzte Überlieferernamen, Versfehlzuordnungen der abgerufenen Ṭabarī-Stelle und Zuschreibungen Qatādahs an Gefährten ohne belegtes Gehör.
 - Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.424 eindeutige Einträge (86,98 %)**, 558 Dateien, **812 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
+
+### Nachtrag 27.12.2026 · Batch 06-314 (sūrenübergreifend, +19 Versreferenzen)
+
+- Ein neuer geprüfter Batch (`entries-gap-06-314.json`) mit Prüfprotokoll `SOURCE_REVIEW_06-314.md`.
+- 19 zuvor offene Versreferenzen aus den Sūren 3, 5, 6, 9, 10, 11, 12, 14, 15, 16, 17, 18 und 19. Primärquelle: Tafsīr aṭ-Ṭabarī. 4 direkte Aussagen Qatādahs, 14 direkte Aussagen Muǧāhids und 1 direkte Aussage al-Ḥasan al-Baṣrīs.
+- Zugelassene Ketten: `Bišr ibn Muʿāḏ → Yazīd ibn Zurayʿ → Saʿīd ibn Abī ʿArūbah → Qatādah` (`isnād ḥasan`); `Muḥammad ibn ʿAbd al-Aʿlā → Muḥammad ibn Ṯawr → Maʿmar → Qatādah` (`isnād ṣaḥīḥ`); Muǧāhid über `Ibn Abī Naǧīḥ` (`isnād ḥasan`); al-Ḥasan über `Muḥammad ibn ʿAmr → Abū ʿĀṣim → Yaḥyā ibn Saʿīd → ʿAwf` (`isnād ḥasan`).
+- Mehrere Berichte lagen wegen abweichender Ṭabarī-Zählung in der Nachbarstelle. Übernommen wurde nur, wenn der zitierte Wortlaut zum offenen Ḥafṣ-Vers gehört. Ausgelassen blieben mursale Berichte, `مثله` ohne eigenen Wortlaut, Zusatzüberlieferer, abweichende Wortlaute derselben Aussage und Zuordnungen zum bereits gefüllten Nachbarvers.
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.443 eindeutige Einträge (87,28 %)**, 559 Dateien, **793 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
