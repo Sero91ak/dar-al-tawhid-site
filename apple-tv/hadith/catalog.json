@@ -12,7 +12,7 @@
   ],
   "sequencePolicy": {
     "canonicalOrder": "internal-id-ascending",
-    "canonicalCount": 3539,
+    "canonicalCount": 3549,
     "sharedProductionCount": true,
     "sharedProductionOrder": true,
     "productionSurfaces": [
@@ -26,14 +26,14 @@
     "displaySourceNumbersOnlyWhenBibliographic": true,
     "screensaverRotationUnchanged": true
   },
-  "totalCount": 3539,
-  "publishedCount": 3539,
-  "hadithCount": 2470,
+  "totalCount": 3549,
+  "publishedCount": 3549,
+  "hadithCount": 2480,
   "atharCount": 1069,
   "currentSeries": "3451-3550",
-  "latestId": "HAD-3539",
-  "latestPublishedId": "HAD-3539",
-  "nextId": "HAD-3540",
+  "latestId": "HAD-3549",
+  "latestPublishedId": "HAD-3549",
+  "nextId": "HAD-3550",
   "screensaver": {
     "enabled": true,
     "provider": "HadithScreensaverProvider",
@@ -524,25 +524,15 @@
     },
     {
       "id": "3451-3550",
-      "count": 89,
+      "count": 99,
       "firstId": "HAD-3451",
-      "lastId": "HAD-3539",
+      "lastId": "HAD-3549",
       "indexPath": "series/3451-3550/index.json",
-      "label": "HAD-3451 bis HAD-3539",
+      "label": "HAD-3451 bis HAD-3549",
       "publishedFrom": "HAD-3451",
-      "publishedTo": "HAD-3539",
-      "publishedCount": 89,
+      "publishedTo": "HAD-3549",
+      "publishedCount": 99,
       "skipped": [
-        "HAD-3540",
-        "HAD-3541",
-        "HAD-3542",
-        "HAD-3543",
-        "HAD-3544",
-        "HAD-3545",
-        "HAD-3546",
-        "HAD-3547",
-        "HAD-3548",
-        "HAD-3549",
         "HAD-3550"
       ]
     }
