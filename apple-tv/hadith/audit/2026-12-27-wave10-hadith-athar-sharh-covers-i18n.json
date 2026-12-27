@@ -1,9 +1,9 @@
 {
   "date": "2026-12-27",
   "wave": 10,
-  "scope": "Canonical Hadith/Athar library, tenth source-verified expansion. Tadabbur catalog remains 5541, and sync-status tadabburCount is 5541 after the Apple TV sync on main. The Salaf topic catalog was not edited and remains 265 entries. Open PR #2100 was not touched. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "scope": "Canonical Hadith/Athar library, tenth source-verified expansion. Tadabbur catalog remains 5541, and sync-status tadabburCount is 5541 after the Apple TV sync on main. The Salaf topic catalog was not edited by this wave. PR #2100 merged to main during the wave and raised topic entries from 265 to 316; that main state was merged into the branch and left unchanged. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
   "baseline": {
-    "main": "9a6648c135f2d7e3c4cbacf6c1d4432965448516",
+    "main": "567b5817878988ca98a724a9602b6330332fcfbb",
     "wave9Merge": "f9ce7b367",
     "total": 3559,
     "hadith": 2490,
@@ -11,8 +11,8 @@
     "latestId": "HAD-3559",
     "nextId": "HAD-3560",
     "tadabburCount": 5541,
-    "salafTopicEntries": 265,
-    "note": "Wave 10 started from current main 9a6648c135, after Wave 9 squash f9ce7b367 and the later Apple TV sync that set sync-status tadabburCount to 5541. Catalog 3559, latest HAD-3559, Tadabbur 5541, topic entries 265. No HAD-3560 or later record existed. Bukhari 6178 remains unused as the parallel of HAD-3559."
+    "salafTopicEntries": 316,
+    "note": "Wave 10 started from main 9a6648c135, after Wave 9 squash f9ce7b367 and the Apple TV sync that set sync-status tadabburCount to 5541. Catalog 3559, latest HAD-3559, Tadabbur 5541. Topic entries were 265 at the start. PR #2100 then merged as 36192756c3 and raised topics to 316; main 567b581787 was merged into this branch without editing the topic files. No HAD-3560 or later record existed. Bukhari 6178 remains unused as the parallel of HAD-3559."
   },
   "added": {
     "range": "HAD-3560–HAD-3569",
@@ -67,7 +67,7 @@
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
     "tadabburCount": 5541,
-    "salafTopicEntries": 265,
+    "salafTopicEntries": 316,
     "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
   },
   "sources": [
