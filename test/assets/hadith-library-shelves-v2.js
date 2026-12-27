@@ -174,7 +174,10 @@
     "Kitāb Ḥusn al-Ḫuluq": ["حسن الخلق", "Der gute Charakter", "Good character", "Güzel ahlak", "Exlaqê baş", "ڕەوشتی باش", "Lijep ahlak", "Le bon caractère", "El buen carácter"],
     "Kitāb al-Istiʾḏān": ["الاستئذان", "Das Eintrittsersuchen", "Asking permission", "İzin isteme", "Destûrxwestin", "مۆڵەت‌خواستن", "Traženje dozvole", "La demande d’autorisation", "Pedir permiso"],
     "Kitāb al-Ǧāmiʿ": ["الجامع", "Das Sammelbuch", "The comprehensive book", "Câmi", "Pirtûka berhev", "کتێبی کۆکراوە", "Zbirna knjiga", "Le livre général", "El libro general"],
-    "Kitāb Wuqūt aṣ-Ṣalāh": ["أوقات الصلاة", "Die Gebetszeiten", "The prayer times", "Namaz vakitleri", "Demên nimêjê", "کاتەکانی نوێژ", "Vremena namaza", "Les horaires de la prière", "Los horarios de la oración"]
+    "Kitāb Wuqūt aṣ-Ṣalāh": ["أوقات الصلاة", "Die Gebetszeiten", "The prayer times", "Namaz vakitleri", "Demên nimêjê", "کاتەکانی نوێژ", "Vremena namaza", "Les horaires de la prière", "Los horarios de la oración"],
+    "Kitāb at-Tayammum": ["التيمم", "Das Tayammum", "Tayammum", "Teyemmüm", "Teyemmum", "تەیەمموم", "Tejemmum", "Le tayammum", "El tayammum"],
+    "Kitāb al-Marḍā": ["المرضى", "Die Kranken", "The sick", "Hastalar", "Nexweş", "نەخۆشەکان", "Bolesnici", "Les malades", "Los enfermos"],
+    "Kitāb Mawāqīt aṣ-Ṣalāh": ["مواقيت الصلاة", "Die Gebetszeiten", "The times of prayer", "Namaz vakitleri", "Demên nimêjê", "کاتەکانی نوێژ", "Vremena namaza", "Les horaires de la prière", "Los horarios de la oración"]
   };
   var GLOSS_LOC = { de: 1, en: 2, tr: 3, ku: 4, ckb: 5, bs: 6, fr: 7, es: 8 };
   var ORDER = ["sahihayn", "sunan", "musnad", "muwatta", "musannaf", "weitere"];
