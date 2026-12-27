@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-27T09:28:31Z",
+  "timestamp": "2026-12-27T09:30:17Z",
   "trigger": "workflow_run",
-  "finishedDeployConclusion": "success",
-  "finishedDeployRun": "52087673853",
+  "finishedDeployConclusion": "cancelled",
+  "finishedDeployRun": "52088191564",
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
@@ -90,12 +90,30 @@
   "lastDeployRuns": [
     {
       "conclusion": null,
+      "created_at": "2026-12-27T09:30:03Z",
+      "head_sha": "18efcbf43186fcde7e988c5b68ab85050ec62ce0",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52088341406",
+      "id": 52088341406,
+      "status": "pending",
+      "updated_at": "2026-12-27T09:30:06Z"
+    },
+    {
+      "conclusion": "cancelled",
+      "created_at": "2026-12-27T09:28:40Z",
+      "head_sha": "968dfd7903268ac5aeb91badc92c71270586827a",
+      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52088191564",
+      "id": 52088191564,
+      "status": "completed",
+      "updated_at": "2026-12-27T09:30:06Z"
+    },
+    {
+      "conclusion": null,
       "created_at": "2026-12-27T09:28:27Z",
       "head_sha": "977b1859240c1e758494118fabec66223f58126f",
       "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52088170018",
       "id": 52088170018,
-      "status": "queued",
-      "updated_at": "2026-12-27T09:28:27Z"
+      "status": "in_progress",
+      "updated_at": "2026-12-27T09:29:56Z"
     },
     {
       "conclusion": "success",
@@ -123,24 +141,6 @@
       "id": 52086478293,
       "status": "completed",
       "updated_at": "2026-12-27T09:18:53Z"
-    },
-    {
-      "conclusion": "cancelled",
-      "created_at": "2026-12-27T09:13:21Z",
-      "head_sha": "a28829899f659a8cfc79067d9112d01992fecdcf",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52086445072",
-      "id": 52086445072,
-      "status": "completed",
-      "updated_at": "2026-12-27T09:13:39Z"
-    },
-    {
-      "conclusion": "failure",
-      "created_at": "2026-12-27T09:11:26Z",
-      "head_sha": "a28829899f659a8cfc79067d9112d01992fecdcf",
-      "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/52086226643",
-      "id": 52086226643,
-      "status": "completed",
-      "updated_at": "2026-12-27T09:14:53Z"
     }
   ]
 }
