@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "wave": 11,
-  "scope": "Canonical Hadith/Athar library, eleventh source-verified expansion. PR #2110 merged to main during the wave and raised Tadabbur from 5542 to 5543; that main state was merged into the branch, then rebuilt so sync-status tadabburCount is 5543. The Salaf topic catalog was not edited by this wave. PR #2108 merged to main during the wave and raised topic entries from 354 to 397; that main state was merged into the branch and left unchanged. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "scope": "Canonical Hadith/Athar library, eleventh source-verified expansion. PR #2110 merged to main during the wave and raised Tadabbur from 5542 to 5543; that main state was merged into the branch, then rebuilt so sync-status tadabburCount is 5543. The Salaf topic catalog was not edited by this wave. PR #2108 merged to main during the wave and raised topic entries from 354 to 397, then PR #2111 raised them to 451; those main states were merged into the branch and the topic files were left unchanged. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
   "baseline": {
     "main": "6ff00b5f2c170dec2fad5440127e9b69c86659d9",
     "wave10Merge": "7c697c9898",
@@ -12,7 +12,7 @@
     "nextId": "HAD-3570",
     "tadabburCount": 5542,
     "salafTopicEntries": 354,
-    "note": "Wave 11 started from main 64cf8484c9 after Wave 10 squash 7c697c9898, Tadabbur PR #2107 and topic PR #2106. Main then advanced by Kids CI audit commits to 6ff00b5f2c; that main was fast-forwarded into this branch. After the Wave 11 commit, PR #2108 merged as 35472a3da2 and raised topics to 397; main 35472a3da2 was merged into this branch without editing the topic files. PR #2110 then merged as 0f70ce616b and raised Tadabbur to 5543; that main was merged and the canonical rebuild kept tadabburCount at 5543. Catalog 3569, latest HAD-3569, next HAD-3570. Bukhari 6192 was reserved after Wave 10, was still missing, and was added once as HAD-3570."
+    "note": "Wave 11 started from main 64cf8484c9 after Wave 10 squash 7c697c9898, Tadabbur PR #2107 and topic PR #2106. Main then advanced by Kids CI audit commits to 6ff00b5f2c; that main was fast-forwarded into this branch. After the Wave 11 commit, PR #2108 merged as 35472a3da2 and raised topics to 397; main 35472a3da2 was merged into this branch without editing the topic files. PR #2110 then merged as 0f70ce616b and raised Tadabbur to 5543; that main was merged and the canonical rebuild kept tadabburCount at 5543. PR #2111 then merged as 7f9f891514 and raised topics to 451; the merge conflict in sync-status and screensaver catalog was resolved by keeping HAD-3579 and Tadabbur 5543. Catalog 3569, latest HAD-3569, next HAD-3570. Bukhari 6192 was reserved after Wave 10, was still missing, and was added once as HAD-3570."
   },
   "added": {
     "range": "HAD-3570–HAD-3579",
@@ -68,7 +68,7 @@
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
     "tadabburCount": 5543,
-    "salafTopicEntries": 397,
+    "salafTopicEntries": 451,
     "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
   },
   "sources": [
