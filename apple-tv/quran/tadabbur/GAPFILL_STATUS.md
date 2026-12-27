@@ -854,3 +854,20 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 - Zugelassene Ketten: `Bišr ibn Muʿāḏ → Yazīd ibn Zurayʿ → Saʿīd ibn Abī ʿArūbah → Qatādah` (`isnād ḥasan`); `Muḥammad ibn ʿAbd al-Aʿlā → Muḥammad ibn Ṯawr → Maʿmar → Qatādah` (`isnād ṣaḥīḥ`); Muǧāhid über `Ibn Abī Naǧīḥ` (`isnād ḥasan`); al-Ḥasan über `Muḥammad ibn ʿAmr → Abū ʿĀṣim → Yaḥyā ibn Saʿīd → ʿAwf` (`isnād ḥasan`).
 - Mehrere Berichte lagen wegen abweichender Ṭabarī-Zählung in der Nachbarstelle. Übernommen wurde nur, wenn der zitierte Wortlaut zum offenen Ḥafṣ-Vers gehört. Ausgelassen blieben mursale Berichte, `مثله` ohne eigenen Wortlaut, Zusatzüberlieferer, abweichende Wortlaute derselben Aussage und Zuordnungen zum bereits gefüllten Nachbarvers.
 - Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.443 eindeutige Einträge (87,28 %)**, 559 Dateien, **793 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
+
+### Nachtrag 27.12.2026 · Batches 06-315 bis 06-316 (sūrenübergreifend, +46 Versreferenzen)
+
+- Zwei neue geprüfte Batches (`entries-gap-06-315.json`, `entries-gap-06-316.json`) mit Prüfprotokollen `SOURCE_REVIEW_06-315.md` und `SOURCE_REVIEW_06-316.md`.
+- 46 zuvor offene Versreferenzen aus den Sūren 3, 4, 5, 6, 7, 9, 10, 11, 14, 15, 16, 17 und 19. Primärquellen: Tafsīr Ibn Abī Ḥātim und Tafsīr ʿAbd ar-Razzāq. Direkte Aussagen von Qatādah, Muǧāhid, al-Ḥasan al-Baṣrī, az-Zuhrī, Zayd ibn Aslam und al-Aʿmaš.
+- Zugelassene Ketten: `ʿAbd ar-Razzāq → Maʿmar → Qatādah/al-Ḥasan/az-Zuhrī` und die parallelen Wege bei Ibn Abī Ḥātim (`isnād ṣaḥīḥ`); Saʿīd ibn Abī ʿArūbah → Qatādah und Muǧāhid über Ibn Abī Naǧīḥ (`isnād ḥasan`); `Maʿmar → Zayd ibn Aslam` und `Ibn ʿUyaynah → Abān ibn Taġlib → Muǧāhid` (`isnād ḥasan`); `aṯ-Ṯawrī → al-Aʿmaš`, wobei al-Aʿmaš selbst der Sprecher ist (`isnād ḥasan`).
+- Aṭ-Ṭabarī bestätigte zu 7:198 denselben Wortlaut Muǧāhids; der Eintrag bleibt bei Ibn Abī Ḥātim. Ṣaḥīḥ al-Buḫārī und Ṣaḥīḥ Muslim lieferten für die offenen Verse keine neue eindeutige Verszuordnung. Muṣannaf Ibn Abī Šaybah und Sunan Saʿīd ibn Manṣūr waren in der abgerufenen Tafsīr-Liste nicht als Buch vorhanden.
+- Ausgelassen blieben mursale Berichte, `مثله` ohne eigenen Wortlaut, unbenannte Glieder, Versfehlzuordnungen der Nachbarstelle und Ketten, deren Gehör nicht belegt war.
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.489 eindeutige Einträge (88,02 %)**, 561 Dateien, **747 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
+
+### Nachtrag 27.12.2026 · Batch 06-317 (sūrenübergreifend, +6 Versreferenzen)
+
+- Ein neuer geprüfter Batch (`entries-gap-06-317.json`) mit Prüfprotokoll `SOURCE_REVIEW_06-317.md`.
+- 6 zuvor offene Versreferenzen aus den Sūren 4, 5, 11, 12 und 19: 4:149, 5:97, 5:110, 11:109, 12:57 und 19:59. Primärquellen: Tafsīr Ibn Abī Ḥātim und Tafsīr aṭ-Ṭabarī. Fünf direkte Aussagen Muǧāhids und eine direkte Aussage Qatādahs.
+- Zugelassene Ketten: Muǧāhid über Ibn Abī Naǧīḥ (`isnād ḥasan`); Qatādah über `Muḥammad ibn Yaḥyā → al-ʿAbbās ibn al-Walīd an-Narsī → Yazīd ibn Zurayʿ → Saʿīd` (`isnād ḥasan`).
+- Ausgelassen blieben unter anderem Zuordnungen zum bereits gefüllten Nachbarvers, `مثله` ohne eigenen Wortlaut, Ṭabarī-Berichte Muǧāhids ohne eigenen Wortlaut, Qatādah-Zuschreibungen an Ibn ʿAbbās ohne belegtes Gehör und unbenannte Zwischenglieder.
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.495 eindeutige Einträge (88,12 %)**, 562 Dateien, **741 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
