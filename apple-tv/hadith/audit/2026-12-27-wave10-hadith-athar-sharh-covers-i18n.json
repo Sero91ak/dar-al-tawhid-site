@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-27",
+  "wave": 10,
+  "scope": "Canonical Hadith/Athar library, tenth source-verified expansion. Tadabbur catalog remains 5541, and sync-status tadabburCount is 5541 after the Apple TV sync on main. The Salaf topic catalog was not edited and remains 265 entries. Open PR #2100 was not touched. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "baseline": {
+    "main": "9a6648c135f2d7e3c4cbacf6c1d4432965448516",
+    "wave9Merge": "f9ce7b367",
+    "total": 3559,
+    "hadith": 2490,
+    "athar": 1069,
+    "latestId": "HAD-3559",
+    "nextId": "HAD-3560",
+    "tadabburCount": 5541,
+    "salafTopicEntries": 265,
+    "note": "Wave 10 started from current main 9a6648c135, after Wave 9 squash f9ce7b367 and the later Apple TV sync that set sync-status tadabburCount to 5541. Catalog 3559, latest HAD-3559, Tadabbur 5541, topic entries 265. No HAD-3560 or later record existed. Bukhari 6178 remains unused as the parallel of HAD-3559."
+  },
+  "added": {
+    "range": "HAD-3560–HAD-3569",
+    "hadith": [
+      "HAD-3560 Bukhari 6179, ʿĀʾišah, do not say khabuthat nafsī, say laqisat nafsī; 6180 is the Sahl parallel and was not added separately; Ibn Baṭṭāl 9/336",
+      "HAD-3561 Bukhari 6181, Abū Hurayrah, the children of Adam revile Time and Allah is Time; Ibn Baṭṭāl 9/337–338",
+      "HAD-3562 Bukhari 6182, Abū Hurayrah, do not call grapes al-karm and do not say woe to Time; distinct wording from 6181 and 6183; Ibn Baṭṭāl 9/337–338",
+      "HAD-3563 Bukhari 6183, Abū Hurayrah, al-karm is the heart of the believer; Ibn Baṭṭāl 9/338–339",
+      "HAD-3564 Bukhari 6184, ʿAlī, the Prophet joined both parents only for Saʿd in what ʿAlī heard; the Uḥud clause is the narrator’s supposition; Ibn Baṭṭāl 9/339–340",
+      "HAD-3565 Bukhari 6185, Anas, the she-camel stumbled and Abū Ṭalḥah said may Allah make me your ransom; HAD-0328 remains the separate Ṣafiyyah departure report; Ibn Baṭṭāl 9/340–341",
+      "HAD-3566 Bukhari 6186, Ǧābir, name your son ʿAbd ar-Raḥmān; 6189 is the parallel and was not added separately; Ibn Baṭṭāl 9/341",
+      "HAD-3567 Bukhari 6187, Ǧābir, name yourselves by my name and do not take my kunyah; same occasion as 6186 with a different prophetic reply; 6188 is the Abū Hurayrah parallel and was not added separately; the Shamela page marks the chapter matn as fallen, and the commentary treats the Ǧābir and Abū Hurayrah reports; Ibn Baṭṭāl 9/342–345",
+      "HAD-3568 Bukhari 6190, al-Musayyab from his father, Ḥazn refused the name Sahl; the closing sentence is Ibn al-Musayyab’s; 6193 is the parallel and was not added separately; Ibn Baṭṭāl 9/345–346",
+      "HAD-3569 Bukhari 6191, Sahl, the newborn was named al-Munḏir; the original name is not given in the report; Ibn Baṭṭāl 9/346–347"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6178 remains unused as the parallel of HAD-3559 / Bukhari 6177",
+    "Bukhari 6180, Sahl parallel of 6179",
+    "Bukhari 6188, Abū Hurayrah parallel of the name and kunyah ruling in 6187",
+    "Bukhari 6189, parallel of 6186",
+    "Bukhari 6192, Abū Hurayrah, Barrah was renamed Zaynab; Ibn Baṭṭāl cites it on 9/346–347, reserved for the next wave",
+    "Bukhari 6193, parallel of 6190",
+    "Bukhari 6127 remains unused; it is mainly a companion report of Abū Barzah",
+    "Bukhari 6084–6086, 6088–6091 and 6093 remain open from earlier waves because report-specific direct Šarḥ was not newly verified",
+    "Muwaṭṭaʾ 1/25, 1/26 and 1/27 remain mursal without a newly verified direct Šarḥ"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated",
+    "HAD-0328 and HAD-3484 were not rewritten"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3569,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3560–HAD-3569 were appended to the Bukhari Kitāb al-Adab preview chapter."
+  },
+  "remaining": {
+    "total": 3569,
+    "hadith": 2500,
+    "athar": 1069,
+    "latestId": "HAD-3569",
+    "nextId": "HAD-3570",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5541,
+    "salafTopicEntries": 265,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6179",
+    "https://sunnah.com/bukhari:6181",
+    "https://sunnah.com/bukhari:6182",
+    "https://sunnah.com/bukhari:6183",
+    "https://sunnah.com/bukhari:6184",
+    "https://sunnah.com/bukhari:6185",
+    "https://sunnah.com/bukhari:6186",
+    "https://sunnah.com/bukhari:6187",
+    "https://sunnah.com/bukhari:6190",
+    "https://sunnah.com/bukhari:6191",
+    "https://shamela.ws/book/10486/4716",
+    "https://shamela.ws/book/10486/4717",
+    "https://shamela.ws/book/10486/4718",
+    "https://shamela.ws/book/10486/4719",
+    "https://shamela.ws/book/10486/4720",
+    "https://shamela.ws/book/10486/4721",
+    "https://shamela.ws/book/10486/4722",
+    "https://shamela.ws/book/10486/4725",
+    "https://shamela.ws/book/10486/4726"
+  ]
+}
