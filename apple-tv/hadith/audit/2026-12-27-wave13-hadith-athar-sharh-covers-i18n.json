@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-27",
+  "wave": 13,
+  "scope": "Canonical Hadith/Athar library, thirteenth source-verified expansion. Wave 12 was squash-merged as 8a182c03bb. Main then advanced by Kids CI audit commits and by PR #2117, which raised topic entries from 623 to 724. Current main 5d5b58dc95 was merged into this branch after the Wave 13 commit. Tadabbur and the men's and women's topic files were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
+  "baseline": {
+    "main": "5d5b58dc9576f7acd69e9ff6aaf567e475ad6bec",
+    "wave12Merge": "8a182c03bbb480e37ce4075c624e4b39637c1930",
+    "total": 3589,
+    "hadith": 2520,
+    "athar": 1069,
+    "latestId": "HAD-3589",
+    "nextId": "HAD-3590",
+    "tadabburCount": 5544,
+    "salafTopicEntries": 724,
+    "note": "No unmerged branch and no earlier pull request already contained HAD-3590 or later. Bukhari 6220 and 6221 were reserved after Wave 12, were still missing, and were added once."
+  },
+  "added": {
+    "range": "HAD-3590–HAD-3599",
+    "hadith": [
+      "HAD-3590 Bukhari 6220, ʿAbdullāh ibn Muġaffal, prohibition of throwing pebbles; Ibn Baṭṭāl 9/364–365",
+      "HAD-3591 Bukhari 6221, Anas, two men sneezed and only the one who praised Allah was answered; Ibn Baṭṭāl 9/365. Bukhari 6225 is the parallel and was not added",
+      "HAD-3592 Bukhari 6224, Abū Hurayrah, sneeze formula including Yahdīkum Allāh wa-yuṣliḥ bālakum; Ibn Baṭṭāl 9/367",
+      "HAD-3593 Bukhari 6228, Ibn ʿAbbās, al-Faḍl and the woman of Ḫaṯʿam; Ibn Baṭṭāl 9/11–12",
+      "HAD-3594 Bukhari 6230, ʿAbdullāh, Allah is as-Salām and the tašahhud; Ibn Baṭṭāl 9/12 cites the report abbreviated and does not quote the full tašahhud",
+      "HAD-3595 Bukhari 6231, Abū Hurayrah, the younger, the passer-by and the few greet first; Ibn Baṭṭāl 9/14–15. Bukhari 6232–6234 are parallels and were not added",
+      "HAD-3596 Bukhari 6238, Anas, the hijab verse at the wedding of Zaynab; Ibn Baṭṭāl 9/19–21. Bukhari 6239 is the parallel and was not added",
+      "HAD-3597 Bukhari 6240, ʿĀʾišah, ʿUmar, Sawdah and al-Manāṣiʿ; Ibn Baṭṭāl 9/20",
+      "HAD-3598 Bukhari 6241, Sahl, looking through an opening and the midrā; Ibn Baṭṭāl 9/21–22. Bukhari 6242 remains for a later wave",
+      "HAD-3599 Bukhari 6244, Anas, greeting and repeating a word three times; Ibn Baṭṭāl 9/24. HAD-3462 / Muwaṭṭaʾ 1768 is a different report"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6222 and 6235, Barāʾ seven commands, already HAD-1728",
+    "Bukhari 6223 is already HAD-0142",
+    "Bukhari 6225, parallel of 6221",
+    "Bukhari 6226, parallel of 6223 / HAD-0142",
+    "Bukhari 6227, Adam creation and stature, already carried by HAD-2976 and HAD-2978",
+    "Bukhari 6229, rights of the road, already HAD-0834 and HAD-2326–HAD-2331",
+    "Bukhari 6232–6234, greeting-order parallels of 6231",
+    "Bukhari 6236, already HAD-3455 / Bukhari 12 and HAD-2325 / HAD-1917",
+    "Bukhari 6237, hijr, already HAD-0178 / HAD-0215 / Bukhari 6077",
+    "Bukhari 6239, parallel of 6238",
+    "Bukhari 6242, related peeping report with the arrowhead, reserved",
+    "Bukhari 6243, zinā of the limbs, reserved because the Šarḥ on 9/23 breaks mid-sentence and the continuation on 9/24 was not fully read before writing"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3599,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3590–HAD-3592 were appended to the Bukhari Kitāb al-Adab preview chapter. HAD-3593–HAD-3599 were added in a new Kitāb al-Istiʾḏān preview chapter."
+  },
+  "remaining": {
+    "total": 3599,
+    "hadith": 2530,
+    "athar": 1069,
+    "latestId": "HAD-3599",
+    "nextId": "HAD-3600",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5544,
+    "salafTopicEntries": 724,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6220",
+    "https://sunnah.com/bukhari:6221",
+    "https://sunnah.com/bukhari:6224",
+    "https://sunnah.com/bukhari:6228",
+    "https://sunnah.com/bukhari:6230",
+    "https://sunnah.com/bukhari:6231",
+    "https://sunnah.com/bukhari:6238",
+    "https://sunnah.com/bukhari:6240",
+    "https://sunnah.com/bukhari:6241",
+    "https://sunnah.com/bukhari:6244",
+    "https://shamela.ws/book/10486/4744",
+    "https://shamela.ws/book/10486/4745",
+    "https://shamela.ws/book/10486/4747",
+    "https://shamela.ws/book/10486/4391",
+    "https://shamela.ws/book/10486/4392",
+    "https://shamela.ws/book/10486/4394",
+    "https://shamela.ws/book/10486/4395",
+    "https://shamela.ws/book/10486/4399",
+    "https://shamela.ws/book/10486/4400",
+    "https://shamela.ws/book/10486/4401",
+    "https://shamela.ws/book/10486/4402",
+    "https://shamela.ws/book/10486/4404"
+  ]
+}
