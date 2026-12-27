@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-27",
+  "wave": 11,
+  "scope": "Canonical Hadith/Athar library, eleventh source-verified expansion. PR #2110 merged to main during the wave and raised Tadabbur from 5542 to 5543; that main state was merged into the branch, then rebuilt so sync-status tadabburCount is 5543. The Salaf topic catalog was not edited by this wave. PR #2108 merged to main during the wave and raised topic entries from 354 to 397, then PR #2111 raised them to 451; those main states were merged into the branch and the topic files were left unchanged. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "baseline": {
+    "main": "6ff00b5f2c170dec2fad5440127e9b69c86659d9",
+    "wave10Merge": "7c697c9898",
+    "total": 3569,
+    "hadith": 2500,
+    "athar": 1069,
+    "latestId": "HAD-3569",
+    "nextId": "HAD-3570",
+    "tadabburCount": 5542,
+    "salafTopicEntries": 354,
+    "note": "Wave 11 started from main 64cf8484c9 after Wave 10 squash 7c697c9898, Tadabbur PR #2107 and topic PR #2106. Main then advanced by Kids CI audit commits to 6ff00b5f2c; that main was fast-forwarded into this branch. After the Wave 11 commit, PR #2108 merged as 35472a3da2 and raised topics to 397; main 35472a3da2 was merged into this branch without editing the topic files. PR #2110 then merged as 0f70ce616b and raised Tadabbur to 5543; that main was merged and the canonical rebuild kept tadabburCount at 5543. PR #2111 then merged as 7f9f891514 and raised topics to 451; the merge conflict in sync-status and screensaver catalog was resolved by keeping HAD-3579 and Tadabbur 5543. Catalog 3569, latest HAD-3569, next HAD-3570. Bukhari 6192 was reserved after Wave 10, was still missing, and was added once as HAD-3570."
+  },
+  "added": {
+    "range": "HAD-3570–HAD-3579",
+    "hadith": [
+      "HAD-3570 Bukhari 6192, Abū Hurayrah, Barrah was renamed Zaynab; Ibn Baṭṭāl 9/346–347",
+      "HAD-3571 Bukhari 6194, Ismāʿīl from Ibn Abī Awfā, Ibrāhīm died young and there is no prophet after Muḥammad ﷺ; the reply is Ibn Abī Awfā’s word; Ibn Baṭṭāl 9/348–349",
+      "HAD-3572 Bukhari 6195, al-Barāʾ, Ibrāhīm has a wet nurse in Paradise; distinct from 6194; Ibn Baṭṭāl 9/348–349",
+      "HAD-3573 Bukhari 6196, Ǧābir, name yourselves by my name, do not take my kunyah, for I am al-Qāsim and I distribute among you; HAD-3567 / Bukhari 6187 lacks the al-Qāsim clause; 6188 remains the short Abū Hurayrah parallel and was not added; Ibn Baṭṭāl 9/348–349",
+      "HAD-3574 Bukhari 6197, Abū Hurayrah, name and kunyah plus dream vision and deliberate lying; HAD-0830 is the shorter lying sentence from al-Muġīrah without this Bukhari number; Ibn Baṭṭāl cites Abū Hurayrah as similar after Ǧābir, and pages 348–349 do not separately explain the dream and lying sentences",
+      "HAD-3575 Bukhari 6198, Abū Mūsā, named his son Ibrāhīm and performed taḥnīk with a date; Ibn Baṭṭāl 9/349",
+      "HAD-3576 Bukhari 6199, al-Muġīrah, the sun was eclipsed on the day Ibrāhīm died; the longer eclipse sermon was not added; Ibn Baṭṭāl 9/349",
+      "HAD-3577 Bukhari 6200, Abū Hurayrah, qunūt for al-Walīd ibn al-Walīd, Salamah, ʿAyyāš and the weak in Mecca; Ibn Baṭṭāl 9/350",
+      "HAD-3578 Bukhari 6201, ʿĀʾišah, O ʿĀʾiš, this is Ǧibrīl sending you salām; the closing sentence is ʿĀʾišah’s; Bukhari says what we do not see, Ibn Baṭṭāl quotes what I do not see, and the matn follows Bukhari; Ibn Baṭṭāl 9/350–351",
+      "HAD-3579 Bukhari 6204, Sahl, ʿAlī’s kunyah Abū Turāb; the Arabic says sit, not the English get up; Ibn Baṭṭāl 9/352–353"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6193, parallel of HAD-3568 / Bukhari 6190",
+    "Bukhari 6188 remains unused as the short Abū Hurayrah parallel of the name and kunyah ruling",
+    "Bukhari 6202, parallel of HAD-3545 / Bukhari 6149, Anǧašah and the glass vessels",
+    "Bukhari 6203, fuller parallel of HAD-3534 / Bukhari 6129, Abū ʿUmayr and the Nuġayr",
+    "Bukhari 6205, king of kings / Malik al-Amlāk; Ibn Baṭṭāl 9/353, reserved for the next wave",
+    "Bukhari 6206, parallel of 6205",
+    "Bukhari 6207, Usāmah and Abū Ḥubāb, fetched and not used in this wave",
+    "Bukhari 6223 is already HAD-0142",
+    "Bukhari 6084–6086, 6088–6091 and 6093 remain open from earlier waves because report-specific direct Šarḥ was not newly verified",
+    "Muwaṭṭaʾ 1/25, 1/26 and 1/27 remain mursal without a newly verified direct Šarḥ"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated",
+    "HAD-0328 and HAD-3484 were not rewritten"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3579,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3570–HAD-3579 were appended to the Bukhari Kitāb al-Adab preview chapter."
+  },
+  "remaining": {
+    "total": 3579,
+    "hadith": 2510,
+    "athar": 1069,
+    "latestId": "HAD-3579",
+    "nextId": "HAD-3580",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5543,
+    "salafTopicEntries": 451,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6192",
+    "https://sunnah.com/bukhari:6194",
+    "https://sunnah.com/bukhari:6195",
+    "https://sunnah.com/bukhari:6196",
+    "https://sunnah.com/bukhari:6197",
+    "https://sunnah.com/bukhari:6198",
+    "https://sunnah.com/bukhari:6199",
+    "https://sunnah.com/bukhari:6200",
+    "https://sunnah.com/bukhari:6201",
+    "https://sunnah.com/bukhari:6204",
+    "https://shamela.ws/book/10486/4726",
+    "https://shamela.ws/book/10486/4728",
+    "https://shamela.ws/book/10486/4729",
+    "https://shamela.ws/book/10486/4730",
+    "https://shamela.ws/book/10486/4732"
+  ]
+}
