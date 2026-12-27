@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-27",
+  "wave": 3,
+  "scope": "Canonical Hadith/Athar library, third source-verified expansion. Tadabbur catalogs, men's and women's topic catalogs, and project.pbxproj were not modified.",
+  "baseline": {
+    "main": "176b89eeac",
+    "total": 3481,
+    "hadith": 2425,
+    "athar": 1056,
+    "latestId": "HAD-3481",
+    "tadabburCount": 5524,
+    "salafTopicEntries": 120
+  },
+  "added": {
+    "range": "HAD-3482–HAD-3495",
+    "hadith": [
+      "HAD-3482 Bukhari 6051, Abū Hurayrah, Ḏū l-Yadayn; Ibn Baṭṭāl 9/244",
+      "HAD-3483 Bukhari 6052, Ibn ʿAbbās, two graves; Ibn Baṭṭāl 9/244–245; related shortened Muslim form disclosed as HAD-3290 and HAD-3291; Bukhari 216 and 6055 not added",
+      "HAD-3484 Bukhari 6053, Abū Usayd, Banū an-Naǧǧār; Ibn Baṭṭāl 9/247–248",
+      "HAD-3485 Bukhari 6054, ʿĀʾišah, biʾsa aḫū l-ʿašīrah; Ibn Baṭṭāl 9/246",
+      "HAD-3486 Bukhari 6058, Abū Hurayrah, two faces; Ibn Baṭṭāl 9/251",
+      "HAD-3487 Bukhari 6059, Ibn Masʿūd, distribution and patience of Mūsā; Ibn Baṭṭāl 9/252–253",
+      "HAD-3488 Bukhari 6060, Abū Mūsā, excessive praise; Ibn Baṭṭāl 9/253; related shortened Muslim form disclosed as HAD-3231",
+      "HAD-3489 Bukhari 6061, Abū Bakrah, cut your companion’s neck; Ibn Baṭṭāl 9/253 and 9/255–256; related HAD-3231 and HAD-3232 disclosed",
+      "HAD-3490 Bukhari 6062, Sālim from Ibn ʿUmar, Abū Bakr’s izār; Ibn Baṭṭāl 9/255–256",
+      "HAD-3491 Bukhari 6063, ʿĀʾišah, Labīd ibn Aʿṣam and Ḏarwān; Ibn Baṭṭāl 9/256–257; Shamela wording اليهوديه not copied into the Bukhari matn"
+    ],
+    "athar": [
+      "HAD-3492 Muwaṭṭaʾ 1/12, al-Qāsim ibn Muḥammad, maqṭūʿ; Arabic bi-ʿašiyyin kept, English gloss not treated as the matn",
+      "HAD-3493 Muwaṭṭaʾ 1/13, ʿUmar’s Friday practice via Abū Suhayl’s father; no independent ṣaḥīḥ claim",
+      "HAD-3494 Muwaṭṭaʾ 1/14, ʿUṯmān prayed Friday in Madinah and ʿAṣr at Malal; chain not claimed uninterrupted; English seventeen-miles note not taken as source text",
+      "HAD-3495 Muwaṭṭaʾ 1/16, Ibn ʿUmar mawqūf, rakʿah not the English ruku gloss"
+    ]
+  },
+  "notAdded": [
+    "Bukhari 6055, another wording of the two-graves report already represented by HAD-3483",
+    "Bukhari 6056, qattāt wording of the paradise exclusion; related Muslim nammām form already present as HAD-2790",
+    "Bukhari 6057, same false-speech and fasting saying already present as HAD-0089, numbered Bukhari 1903",
+    "Bukhari 6065, Anas wording that overlaps HAD-0836 on envy, hatred and brotherhood and HAD-0215 on desertion beyond three days",
+    "Bukhari 6066, longer suspicion wording overlapping HAD-0021, which already carries Bukhari 6064",
+    "Muwaṭṭaʾ 1/10, 1/11 and 1/15, marfūʿ reports without a newly verified direct Šarḥ in this pass"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave, because no further direct commentary was newly verified beyond the ten new ḥadīṯ records",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [
+      "HAD-0341 Bukhari 341, Kitāb at-Tayammum, Bāb at-tayammum li-l-waǧh wa-l-kaffayn",
+      "HAD-0533 Bukhari 5991, Kitāb al-Adab, Bāb laysa al-wāṣil bi-l-mukāfiʾ",
+      "HAD-0536 Bukhari 6116, Kitāb al-Adab, Bāb al-ḥaḏar min al-ġaḍab",
+      "HAD-0150 Bukhari 5641, Kitāb al-Marḍā, Bāb mā ǧāʾa fī kaffārat al-maraḍ; chapter only",
+      "HAD-0154 Bukhari 574, Kitāb Mawāqīt aṣ-Ṣalāh, Bāb faḍl ṣalāt al-faǧr; chapter only",
+      "HAD-1887 Bukhari 113, Kitāb al-ʿIlm, Bāb kitābat al-ʿilm",
+      "HAD-1879 Bukhari 6492, Kitāb ar-Riqāq, Bāb mā yuttaqā min muḥaqqarāt aḏ-ḏunūb"
+    ],
+    "chapterGlossAdded": [
+      "Kitāb at-Tayammum",
+      "Kitāb al-Marḍā",
+      "Kitāb Mawāqīt aṣ-Ṣalāh"
+    ],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3495
+  },
+  "remaining": {
+    "total": 3495,
+    "hadith": 2435,
+    "athar": 1060,
+    "latestId": "HAD-3495",
+    "nextId": "HAD-3496",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5524,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6051",
+    "https://sunnah.com/bukhari:6052",
+    "https://sunnah.com/bukhari:6053",
+    "https://sunnah.com/bukhari:6054",
+    "https://sunnah.com/bukhari:6058",
+    "https://sunnah.com/bukhari:6059",
+    "https://sunnah.com/bukhari:6060",
+    "https://sunnah.com/bukhari:6061",
+    "https://sunnah.com/bukhari:6062",
+    "https://sunnah.com/bukhari:6063",
+    "https://sunnah.com/malik/1/12",
+    "https://sunnah.com/malik/1/13",
+    "https://sunnah.com/malik/1/14",
+    "https://sunnah.com/malik/1/16",
+    "https://sunnah.com/bukhari:341",
+    "https://sunnah.com/bukhari:5991",
+    "https://sunnah.com/bukhari:6116",
+    "https://sunnah.com/bukhari:5641",
+    "https://sunnah.com/bukhari:574",
+    "https://sunnah.com/bukhari:113",
+    "https://sunnah.com/bukhari:6492",
+    "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Shamela 10486, vol. 9, pp. 244–257"
+  ]
+}
