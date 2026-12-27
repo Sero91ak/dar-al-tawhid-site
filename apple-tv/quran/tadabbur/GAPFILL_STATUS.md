@@ -863,3 +863,11 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 - Aṭ-Ṭabarī bestätigte zu 7:198 denselben Wortlaut Muǧāhids; der Eintrag bleibt bei Ibn Abī Ḥātim. Ṣaḥīḥ al-Buḫārī und Ṣaḥīḥ Muslim lieferten für die offenen Verse keine neue eindeutige Verszuordnung. Muṣannaf Ibn Abī Šaybah und Sunan Saʿīd ibn Manṣūr waren in der abgerufenen Tafsīr-Liste nicht als Buch vorhanden.
 - Ausgelassen blieben mursale Berichte, `مثله` ohne eigenen Wortlaut, unbenannte Glieder, Versfehlzuordnungen der Nachbarstelle und Ketten, deren Gehör nicht belegt war.
 - Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.489 eindeutige Einträge (88,02 %)**, 561 Dateien, **747 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
+
+### Nachtrag 27.12.2026 · Batch 06-317 (sūrenübergreifend, +6 Versreferenzen)
+
+- Ein neuer geprüfter Batch (`entries-gap-06-317.json`) mit Prüfprotokoll `SOURCE_REVIEW_06-317.md`.
+- 6 zuvor offene Versreferenzen aus den Sūren 4, 5, 11, 12 und 19: 4:149, 5:97, 5:110, 11:109, 12:57 und 19:59. Primärquellen: Tafsīr Ibn Abī Ḥātim und Tafsīr aṭ-Ṭabarī. Fünf direkte Aussagen Muǧāhids und eine direkte Aussage Qatādahs.
+- Zugelassene Ketten: Muǧāhid über Ibn Abī Naǧīḥ (`isnād ḥasan`); Qatādah über `Muḥammad ibn Yaḥyā → al-ʿAbbās ibn al-Walīd an-Narsī → Yazīd ibn Zurayʿ → Saʿīd` (`isnād ḥasan`).
+- Ausgelassen blieben unter anderem Zuordnungen zum bereits gefüllten Nachbarvers, `مثله` ohne eigenen Wortlaut, Ṭabarī-Berichte Muǧāhids ohne eigenen Wortlaut, Qatādah-Zuschreibungen an Ibn ʿAbbās ohne belegtes Gehör und unbenannte Zwischenglieder.
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.495 eindeutige Einträge (88,12 %)**, 562 Dateien, **741 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
