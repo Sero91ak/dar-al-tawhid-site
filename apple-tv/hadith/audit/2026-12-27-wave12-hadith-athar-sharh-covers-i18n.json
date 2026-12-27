@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-27",
+  "wave": 12,
+  "scope": "Canonical Hadith/Athar library, twelfth source-verified expansion. Main advanced after Wave 11 by a Kids CI audit commit and by PR #2112, which raised topic entries from 451 to 507. Current main was merged into this branch before writing. After PR #2113 became conflicted, main 67fc704063 was merged again: Tadabbur 5544 from #2115, topic entries 623 from #2116, and the Apple TV sync 7c5cf2e08e. The topic files and Tadabbur were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "baseline": {
+    "main": "2fb7d403ca96b7895391b3131ed58c1f219776d",
+    "wave11Merge": "395f345f0c",
+    "total": 3579,
+    "hadith": 2510,
+    "athar": 1069,
+    "latestId": "HAD-3579",
+    "nextId": "HAD-3580",
+    "tadabburCount": 5543,
+    "salafTopicEntries": 507,
+    "note": "Wave 12 started from main 395f345f0c after Wave 11 squash of PR #2109. Main then advanced to 15a9c4b00d by a Kids CI audit and to 2fb7d403ca by topic PR #2112. Those main states were fast-forwarded into this branch. Catalog 3579, latest HAD-3579, next HAD-3580. Bukhari 6205 was reserved after Wave 11, was still missing, and was added once as HAD-3580."
+  },
+  "added": {
+    "range": "HAD-3580–HAD-3589",
+    "hadith": [
+      "HAD-3580 Bukhari 6205, Abū Hurayrah, the most disgraceful name is King of Kings; Ibn Baṭṭāl 9/353–354",
+      "HAD-3581 Bukhari 6207, Usāmah, visit to Saʿd ibn ʿUbādah and the kunyah Abū Ḥubāb; Ibn Baṭṭāl 9/354–355",
+      "HAD-3582 Bukhari 6208, al-ʿAbbās, Abū Ṭālib in a shallow place of the Fire; Ibn Baṭṭāl 9/354–356",
+      "HAD-3583 Bukhari 6213, ʿĀʾišah, the soothsayers are nothing; Ibn Baṭṭāl 9/359–360",
+      "HAD-3584 Bukhari 6214, Ǧābir, the revelation paused and the angel of Ḥirāʾ sat between heaven and earth; Bukhari 4 is not a separate catalog entry; Ibn Baṭṭāl 9/360–361",
+      "HAD-3585 Bukhari 6215, Ibn ʿAbbās, the Prophet ﷺ looked at the sky in Maymūnah’s house and recited 3:190; Ibn Baṭṭāl cites the report abbreviated on 9/360–361 and does not name the verse there",
+      "HAD-3586 Bukhari 6216, Abū Mūsā, the garden, the stick between water and mud, and the glad tidings; Ibn Baṭṭāl 9/361–363",
+      "HAD-3587 Bukhari 6217, ʿAlī, the funeral and scraping the ground; the Arabic continues the verse with al-āyah; Ibn Baṭṭāl 9/362–364",
+      "HAD-3588 Bukhari 6218, Umm Salamah, treasures and trials, and ʿUmar’s takbīr; Ibn Baṭṭāl 9/362–364",
+      "HAD-3589 Bukhari 6219, Ṣafiyyah, iʿtikāf and the word that it is only Ṣafiyyah; Ibn Baṭṭāl 9/364 cites the report abbreviated and does not name the Satan sentence on that page"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6206, parallel of 6205 with the wording aḫnaʿ",
+    "Bukhari 6209, 6210 and 6211, parallels of HAD-3545 / Bukhari 6149, Anǧašah",
+    "Bukhari 6212, shorter parallel of HAD-3468 / Bukhari 6033, the horse like a sea",
+    "Bukhari 6220, throwing pebbles, reserved for the next wave",
+    "Bukhari 6221, sneezing, reserved for the next wave",
+    "Bukhari 6223 is already HAD-0142",
+    "Bukhari 6084–6086, 6088–6091 and 6093 remain open from earlier waves because report-specific direct Šarḥ was not newly verified",
+    "Muwaṭṭaʾ 1/25, 1/26 and 1/27 remain mursal without a newly verified direct Šarḥ"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated",
+    "HAD-0328 and HAD-3484 were not rewritten"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3589,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3580–HAD-3589 were appended to the Bukhari Kitāb al-Adab preview chapter."
+  },
+  "remaining": {
+    "total": 3589,
+    "hadith": 2520,
+    "athar": 1069,
+    "latestId": "HAD-3589",
+    "nextId": "HAD-3590",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5544,
+    "salafTopicEntries": 623,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6205",
+    "https://sunnah.com/bukhari:6207",
+    "https://sunnah.com/bukhari:6208",
+    "https://sunnah.com/bukhari:6213",
+    "https://sunnah.com/bukhari:6214",
+    "https://sunnah.com/bukhari:6215",
+    "https://sunnah.com/bukhari:6216",
+    "https://sunnah.com/bukhari:6217",
+    "https://sunnah.com/bukhari:6218",
+    "https://sunnah.com/bukhari:6219",
+    "https://shamela.ws/book/10486/4733",
+    "https://shamela.ws/book/10486/4734",
+    "https://shamela.ws/book/10486/4735",
+    "https://shamela.ws/book/10486/4736",
+    "https://shamela.ws/book/10486/4739",
+    "https://shamela.ws/book/10486/4740",
+    "https://shamela.ws/book/10486/4741",
+    "https://shamela.ws/book/10486/4742",
+    "https://shamela.ws/book/10486/4743",
+    "https://shamela.ws/book/10486/4744"
+  ]
+}
