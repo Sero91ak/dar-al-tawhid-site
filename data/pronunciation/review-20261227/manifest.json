@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "version": "3.0.0-review.1",
+  "date": "2026-12-27",
+  "status": "REVIEW_ONLY_NOT_DEPLOYED",
+  "base": {
+    "commit": "d96aa44354ad037f0b8148c8487c6cf32fb600d7",
+    "path": "data/pronunciation/DAR_AL_TAWHID_ElevenLabs_ARABIC_MASTER_29122.pls",
+    "blob": "4a00628faec818587c335e2ec60cff79af995c07",
+    "ruleCount": 10120
+  },
+  "counts": {
+    "base": 10120,
+    "additional": 45585,
+    "total": 55705,
+    "distinctVocalizedTargets": 34359,
+    "quranOrthographicMatches": 4267,
+    "DMG": 34358,
+    "digraph": 11227,
+    "excludedUnvocalized": 20095
+  },
+  "source": {
+    "name": "Arramooz Alwaseet",
+    "authors": "Taha Zerrouki; manually collected data: Mohamed Kebdani",
+    "repository": "https://github.com/linuxscout/arramooz",
+    "commit": "b055c5dea51b8a9152e7e66a7ca3b6f713fb187d",
+    "license": "GPL-2.0",
+    "files": [
+      "data/nouns/fa3il.csv",
+      "data/nouns/jamid.csv",
+      "data/nouns/maf3oul.csv",
+      "data/nouns/mansoub-proper.csv",
+      "data/nouns/mansoub.csv",
+      "data/nouns/masdar.csv",
+      "data/nouns/moubalagha.csv",
+      "data/nouns/mouchabbaha.csv",
+      "data/nouns/sifates.csv",
+      "data/nouns/tafdil.csv",
+      "data/verbs/verb_dic_data-net.csv"
+    ]
+  },
+  "prioritySource": {
+    "path": "data/quran-search-index.json",
+    "blob": "e6d6366c610721e367cb9da50b00efd41403e9f0",
+    "meaning": "exact spelling overlap after mark stripping only; not evidence of semantic identity or recitation approval"
+  },
+  "validation": {
+    "exactKeyDuplicates": 0,
+    "nfcKeyDuplicates": 0,
+    "baseCollisions": 0,
+    "sourceLinePresent": true,
+    "xmlRuleRoundTrip": true,
+    "linguisticReview": false,
+    "providerImport": false,
+    "audioGenerated": false
+  },
+  "usage": "Arabic isolated transliterated input only. Never apply globally to German; no Quran recitation; no live production configuration changes."
+}
