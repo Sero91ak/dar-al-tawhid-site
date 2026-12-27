@@ -355,7 +355,31 @@ const HADITH_MAP = [
   ["dua", "HAD-2427"],
   ["ramadan", "HAD-1337"],
   ["ramadan", "HAD-1338"],
-  ["ramadan", "HAD-0049"]
+  ["ramadan", "HAD-0049"],
+  ["tawhid", "HAD-2745"],
+  ["tawhid", "HAD-2800"],
+  ["tawhid", "HAD-0175"],
+  ["iman", "HAD-2680"],
+  ["iman", "HAD-2193"],
+  ["iman", "HAD-1320"],
+  ["ikhlas", "HAD-0116"],
+  ["ikhlas", "HAD-2038"],
+  ["ihsan", "HAD-0124"],
+  ["ihsan", "HAD-3533"],
+  ["fiqh", "HAD-3530"],
+  ["fiqh", "HAD-0350"],
+  ["fiqh", "HAD-0337"],
+  ["fiqh", "HAD-0368"],
+  ["adab", "HAD-3532"],
+  ["adab", "HAD-3534"],
+  ["adab", "HAD-0048"],
+  ["wissen", "HAD-1332"],
+  ["haya", "HAD-0925"],
+  ["dhikr", "HAD-2435"],
+  ["sidq", "HAD-2840"],
+  ["tawbah", "HAD-2876"],
+  ["tawbah", "HAD-2480"],
+  ["familie-unterhalt", "HAD-3538"]
 ];
 
 const WOMEN_HADITH_MAP = [
@@ -363,7 +387,12 @@ const WOMEN_HADITH_MAP = [
   ["fiqh-frauen", "HAD-0328"],
   ["fiqh-frauen", "HAD-0315"],
   ["fiqh-frauen", "HAD-0334"],
-  ["fiqh-frauen", "HAD-0307"]
+  ["fiqh-frauen", "HAD-0307"],
+  ["fiqh-frauen", "HAD-0333"],
+  ["fiqh-frauen", "HAD-0326"],
+  ["fiqh-frauen", "HAD-0324"],
+  ["fiqh-frauen", "HAD-0310"],
+  ["fiqh-frauen", "HAD-0304"]
 ];
 
 const QURAN_MAP = [
@@ -463,7 +492,29 @@ const QURAN_MAP = [
   ["sadaqah", 57, 7],
   ["dua", 7, 180],
   ["ramadan", 2, 187],
-  ["ramadan", 97, 3]
+  ["ramadan", 97, 3],
+  ["tawhid", 112, 2],
+  ["tawhid", 59, 22],
+  ["tawhid", 59, 23],
+  ["iman", 2, 136],
+  ["iman", 23, 1],
+  ["iman", 23, 2],
+  ["ikhlas", 39, 3],
+  ["ihsan", 4, 125],
+  ["ihsan", 3, 159],
+  ["ihsan", 41, 33],
+  ["fiqh", 2, 238],
+  ["fiqh", 24, 56],
+  ["fiqh", 2, 168],
+  ["sabr", 94, 5],
+  ["sadaqah", 9, 60],
+  ["sadaqah", 76, 8],
+  ["ramadan", 97, 1],
+  ["ramadan", 97, 5],
+  ["jumuah", 62, 11],
+  ["familie-unterhalt", 4, 34],
+  ["familie-unterhalt", 65, 6],
+  ["familie-unterhalt", 2, 233]
 ];
 
 const WOMEN_QURAN_MAP = [
@@ -579,7 +630,8 @@ const catalog = {
     "Salaf statements HAD-0546 and HAD-0548 are shown with the library grade 'Salaf-Aussage', not as marfūʿ ṣaḥīḥ.",
     "This wave reused existing canonical HAD records, content/quran plus content/quran-i18n, and verified Frauen catalog rows. Duplicate matn already present under another HAD-ID was not added again: HAD-2161/HAD-1253 = Muslim 55 already as HAD-0008; HAD-0670/HAD-1766/HAD-1220 = Iḥsān wording already as HAD-2180/HAD-0730; HAD-0458/HAD-1317 = Muslim 2699 already as HAD-0040; HAD-0529/HAD-2196 = Muslim 223 already as HAD-2194/HAD-2199; HAD-0566 was kept and HAD-1270/HAD-0813 were skipped as the same seventy-branches report; HAD-2242 shares at-Tirmiḏī 2616 with HAD-2234; HAD-2182 is the continuation of Muslim 1955 already as HAD-2180; HAD-0755/HAD-1266 repeat the Ṣadaqah/Ṣabr wording; HAD-1661/HAD-2147 repeat HAD-0042; HAD-1362 repeats HAD-0159; HAD-0537 was kept and the shorter HAD-2183 excerpt was skipped. Frauen rows for 51:56, 98:5 and Bukhārī 1 were not copied again because those sources are already in the catalog.",
     "The 2026-12-27 expansion kept the existing 21 topics and 120 entries, then added only unused nine-language Ḥadīṯ/Āṯār and Qurʾān records. Skipped as the same report already shown: HAD-2775 next to Muslim 94b HAD-2776; HAD-2265 next to Taqwā HAD-0837; HAD-1522 next to Reue HAD-0081; HAD-1540 next to HAD-1530; HAD-1260 next to Ḥayāʾ HAD-0066; HAD-1326 next to Ṣidq HAD-0020/HAD-1464; HAD-1330 and HAD-0723 next to Wissen HAD-0040; HAD-1336 next to Ramaḍān HAD-0031; HAD-1627 as the shorter form of Iḥsān HAD-1358; HAD-0306 next to the existing Frauen-Istiḥāḍah row. German-primary Frauen catalog rows were not added, because this wave requires all nine languages. Unmerged branches cursor/wissensbereich-kernbegriffe-9115 and cursor/wissensbereich-themen-vertiefen-9115 contained no catalog entries absent from main.",
-    "The next 2026-12-27 expansion kept the existing 21 topics and 196 entries after #2093. It added unused nine-language records, including the new library wave HAD-3520 to HAD-3529. Skipped as the same report already shown: HAD-2237 and HAD-2240 share at-Tirmiḏī 2616 with HAD-2234; HAD-2216 continues Muslim 1006 already as HAD-2215; HAD-2451 continues Muslim 2735 already as HAD-2449; HAD-2141 is the same sayyid al-istighfār as HAD-0209; HAD-0083 repeats Ḏikr HAD-0171; HAD-1166 repeats Ṣidq HAD-0613; HAD-0210 repeats Tawbah HAD-0094; HAD-0079 repeats Ṣabr HAD-0149; HAD-2087 repeats Ṣabr HAD-1536; HAD-1330 repeats Wissen HAD-0040; HAD-1336 repeats Ramaḍān HAD-0031. HAD-2763 was already present under Birr and was not added again. Qurʾān 33:35 was not added because the existing Frauen catalog entry already presents that verse. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-ausbau-9115 matched the 196-entry main catalog and contained no extra entries."
+    "The next 2026-12-27 expansion kept the existing 21 topics and 196 entries after #2093. It added unused nine-language records, including the new library wave HAD-3520 to HAD-3529. Skipped as the same report already shown: HAD-2237 and HAD-2240 share at-Tirmiḏī 2616 with HAD-2234; HAD-2216 continues Muslim 1006 already as HAD-2215; HAD-2451 continues Muslim 2735 already as HAD-2449; HAD-2141 is the same sayyid al-istighfār as HAD-0209; HAD-0083 repeats Ḏikr HAD-0171; HAD-1166 repeats Ṣidq HAD-0613; HAD-0210 repeats Tawbah HAD-0094; HAD-0079 repeats Ṣabr HAD-0149; HAD-2087 repeats Ṣabr HAD-1536; HAD-1330 repeats Wissen HAD-0040; HAD-1336 repeats Ramaḍān HAD-0031. HAD-2763 was already present under Birr and was not added again. Qurʾān 33:35 was not added because the existing Frauen catalog entry already presents that verse. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-ausbau-9115 matched the 196-entry main catalog and contained no extra entries.",
+    "The next 2026-12-27 expansion kept the existing 21 topics and 265 entries after #2098. It added unused nine-language records, including the library wave HAD-3530 to HAD-3538 where the report is a distinct ṣaḥīḥ statement. Skipped as the same report already shown: HAD-1339, HAD-0759 and HAD-2745 are the same leaving-prayer report, and only HAD-2745 was added; HAD-0107 repeats the four beloved words already as HAD-1267; HAD-2828 continues Muslim 124 already as HAD-2829; HAD-2780 continues Muslim 96 already as HAD-2779; HAD-0518 repeats the mercy wording already as HAD-0726; HAD-0615 is the shorter body report beside HAD-0124; HAD-0767 repeats Naṣīḥah already as HAD-0008; HAD-0233 is the fuller Muslim 2721 already as HAD-2397; HAD-2214 opens Muslim 1006 already as HAD-2215; HAD-0308 continues the garment report already as HAD-0307; HAD-0336 continues the Tayammum necklace report already as HAD-0334; HAD-0321 repeats the Frauen-Fiqh rule that missed prayers are not made up; HAD-0175 was kept and HAD-2335 was skipped as the same Muslim 2565 report. HAD-3531, HAD-3535 and HAD-3539 were not added because those library records are not independent ṣaḥīḥ prophetic statements. HAD-3536 was not added because the same Bukhārī number also preserves a mursal wording. Qurʾān 33:35 stayed out because the existing Frauen catalog entry already presents that verse. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-weiter-9115 matched the 265-entry main catalog and contained no extra entries."
   ],
   topics: TOPICS,
   entries
