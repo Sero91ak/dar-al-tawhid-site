@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "wave": 5,
-  "scope": "Canonical Hadith/Athar library, fifth source-verified expansion. Tadabbur catalogs, men's and women's topic catalogs, and project.pbxproj were not modified.",
+  "scope": "Canonical Hadith/Athar library, fifth source-verified expansion. Tadabbur catalogs were not rewritten by this wave; after merging main they remain at the main count 5534. Men's and women's topic catalogs and project.pbxproj were not modified.",
   "baseline": {
     "main": "031bd29ae06a04d17c943aaf3106081f1afeec78",
     "total": 3509,
@@ -60,7 +60,7 @@
     "missingSourceBook": 0,
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
-    "tadabburCount": 5533,
+    "tadabburCount": 5534,
     "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
   },
   "sources": [
