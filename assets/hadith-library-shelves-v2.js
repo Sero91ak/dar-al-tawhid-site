@@ -146,7 +146,8 @@
     "sarh usul itiqad": "sharh-usul-itiqad.webp",
     "jami bayan al ilm": "jami-bayan-al-ilm.webp",
     "ahmad ibn hanbal az zuhd": "ahmad-az-zuhd.webp",
-    "az zuhd ahmad ibn hanbal": "ahmad-az-zuhd.webp"
+    "az zuhd ahmad ibn hanbal": "ahmad-az-zuhd.webp",
+    "ahmad al musnad": "musnad-ahmad.webp"
   };
   var KITAB = {
     "Kitāb al-Īmān": ["الإيمان", "Der Glaube", "Faith", "İman", "Îman", "ئیمان", "Iman", "La foi", "La fe"],
@@ -172,7 +173,8 @@
     "Kitāb al-Wuḍūʾ": ["الوضوء", "Die Gebetswaschung", "Ablution", "Abdest", "Destnimêj", "دەستنوێژ", "Abdest", "Les ablutions", "La ablución"],
     "Kitāb Ḥusn al-Ḫuluq": ["حسن الخلق", "Der gute Charakter", "Good character", "Güzel ahlak", "Exlaqê baş", "ڕەوشتی باش", "Lijep ahlak", "Le bon caractère", "El buen carácter"],
     "Kitāb al-Istiʾḏān": ["الاستئذان", "Das Eintrittsersuchen", "Asking permission", "İzin isteme", "Destûrxwestin", "مۆڵەت‌خواستن", "Traženje dozvole", "La demande d’autorisation", "Pedir permiso"],
-    "Kitāb al-Ǧāmiʿ": ["الجامع", "Das Sammelbuch", "The comprehensive book", "Câmi", "Pirtûka berhev", "کتێبی کۆکراوە", "Zbirna knjiga", "Le livre général", "El libro general"]
+    "Kitāb al-Ǧāmiʿ": ["الجامع", "Das Sammelbuch", "The comprehensive book", "Câmi", "Pirtûka berhev", "کتێبی کۆکراوە", "Zbirna knjiga", "Le livre général", "El libro general"],
+    "Kitāb Wuqūt aṣ-Ṣalāh": ["أوقات الصلاة", "Die Gebetszeiten", "The prayer times", "Namaz vakitleri", "Demên nimêjê", "کاتەکانی نوێژ", "Vremena namaza", "Les horaires de la prière", "Los horarios de la oración"]
   };
   var GLOSS_LOC = { de: 1, en: 2, tr: 3, ku: 4, ckb: 5, bs: 6, fr: 7, es: 8 };
   var ORDER = ["sahihayn", "sunan", "musnad", "muwatta", "musannaf", "weitere"];
@@ -279,6 +281,8 @@
       for (var i = 0; i < keys.length; i++) {
         if (n.indexOf(keys[i]) >= 0) {
           file = COVERS[keys[i]];
+          if (file === "sharh-as-sunnah.webp" && n.indexOf("barbahari") >= 0) file = "";
+          if (file === "sunan-al-kubra.webp" && n.indexOf("madhal") >= 0) file = "";
           break;
         }
       }

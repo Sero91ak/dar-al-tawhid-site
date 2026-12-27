@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-27",
+  "wave": 2,
+  "scope": "Canonical Hadith/Athar library, second source-verified expansion. Tadabbur catalogs, men's and women's topic catalogs, and project.pbxproj were not modified.",
+  "baseline": {
+    "total": 3466,
+    "hadith": 2414,
+    "athar": 1052,
+    "latestId": "HAD-3466"
+  },
+  "added": {
+    "range": "HAD-3467–HAD-3481",
+    "hadith": [
+      "HAD-3467 Bukhari 18, ʿUbādah ibn aṣ-Ṣāmit, pledge; Ibn Baṭṭāl 1/69",
+      "HAD-3468 Bukhari 6033, Anas, unsaddled horse; Ibn Baṭṭāl 9/231–232",
+      "HAD-3469 Bukhari 6034, Jābir, never said no; Ibn Baṭṭāl 9/231–232",
+      "HAD-3470 Bukhari 6036, Sahl, burdah; Ibn Baṭṭāl 9/231–232",
+      "HAD-3471 Bukhari 6043, Ibn ʿUmar at Minā; Ibn Baṭṭāl 9/239",
+      "HAD-3472 Bukhari 6044, Ibn Masʿūd, sibāb/fusūq; Ibn Baṭṭāl 9/240–242; shorter Bukhari 48 wording disclosed as HAD-2363",
+      "HAD-3473 Bukhari 6045, Abū Ḏarr, accusation returns; Ibn Baṭṭāl 9/240 and 9/288",
+      "HAD-3474 Bukhari 6047, Ṯābit, oath/curse; Ibn Baṭṭāl 9/240 and 9/288–289; shortened Muslim form disclosed as HAD-2800",
+      "HAD-3475 Bukhari 6049, ʿUbādah, Laylat al-Qadr quarrel; Ibn Baṭṭāl 9/240–241",
+      "HAD-3476 Bukhari 6050, Abū Ḏarr, jāhiliyyah; Ibn Baṭṭāl 9/240–241",
+      "HAD-3477 Bukhari 6118, Ibn ʿUmar, ḥayāʾ narrative; Ibn Baṭṭāl 1/76; shorter Abū Hurayrah saying disclosed as HAD-0863"
+    ],
+    "athar": [
+      "HAD-3478 Muwaṭṭaʾ 1/6, ʿUmar to governors; mawqūf, interrupted because Nāfiʿ did not meet ʿUmar",
+      "HAD-3479 Muwaṭṭaʾ 1/7, ʿUmar to Abū Mūsā; mawqūf, connection of Abū Suhayl's father to ʿUmar not independently verified",
+      "HAD-3480 Muwaṭṭaʾ 1/8, ʿUmar to Abū Mūsā; mawqūf, interrupted because ʿUrwah did not meet ʿUmar",
+      "HAD-3481 Muwaṭṭaʾ 1/9, Abū Hurayrah prayer times; mawqūf, no independent comprehensive grading claimed"
+    ]
+  },
+  "sharhBackfill": [
+    "HAD-1027 Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, vol. 10, pp. 148–149, citing Abū z-Zinād; wording identified as Bukhari 6416",
+    "HAD-1611 same sourced commentary",
+    "HAD-1832 same sourced commentary",
+    "HAD-1938 same sourced commentary"
+  ],
+  "notBackfilled": [
+    "HAD-0104 remains needs-review as a duplicate of HAD-0055 and was not activated",
+    "HAD-0273 remains needs-review because a direct early commentary was not sourced",
+    "HAD-0863 is Abū Hurayrah's short ḥayāʾ saying; the Ibn ʿUmar commentary was not applied to it"
+  ],
+  "excludedDuplicates": [
+    "Bukhari 6024 already HAD-2313 with verified Ibn Baṭṭāl sharh"
+  ],
+  "enriched": {
+    "sourceBookFilled": 664,
+    "sourceChapterFilledFromOwnSourceOrMuqaddimahLabel": 77,
+    "sourceSectionFilledFromBabInOwnSource": 32,
+    "sourceHadithNumberFilledFromOwnNote": 2,
+    "sourceHadithNumberRejected": "HAD-3434 note cites Nr. 261 for a different report; number left empty",
+    "chapterGlossAdded": "Kitāb Wuqūt aṣ-Ṣalāh",
+    "coverAliasAdded": "Aḥmad, al-Musnad -> musnad-ahmad.webp",
+    "falseCoverMatchesRemoved": [
+      "al-Barbahārī, Šarḥ as-Sunnah no longer receives the al-Baġawī Šarḥ as-Sunnah cover",
+      "al-Bayhaqī, al-Madḫal ilā as-Sunan al-Kubrā no longer receives the Sunan al-Kubrā cover",
+      "sourceBook fill stops secondary works in a semicolon source from lending their cover to the primary work"
+    ],
+    "coverWorks": 181,
+    "coverWorksMapped": 71,
+    "coverRecordsMapped": 3133,
+    "coverRecordsUnmapped": 348,
+    "i18nLocales": 8,
+    "i18nIds": 3481
+  },
+  "remaining": {
+    "total": 3481,
+    "hadith": 2425,
+    "athar": 1056,
+    "latestId": "HAD-3481",
+    "nextId": "HAD-3482",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1500,
+    "missingSourceHadithNumber": 1661,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī, Ibn al-Mubārak az-Zuhd, al-Ibānah, aṭ-Ṭabarī Ǧāmiʿ al-Bayān, and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:18",
+    "https://sunnah.com/bukhari:6033",
+    "https://sunnah.com/bukhari:6034",
+    "https://sunnah.com/bukhari:6036",
+    "https://sunnah.com/bukhari:6043",
+    "https://sunnah.com/bukhari:6044",
+    "https://sunnah.com/bukhari:6045",
+    "https://sunnah.com/bukhari:6047",
+    "https://sunnah.com/bukhari:6049",
+    "https://sunnah.com/bukhari:6050",
+    "https://sunnah.com/bukhari:6118",
+    "https://sunnah.com/malik/1/6",
+    "https://sunnah.com/malik/1/7",
+    "https://sunnah.com/malik/1/8",
+    "https://sunnah.com/malik/1/9",
+    "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Shamela 10486"
+  ]
+}

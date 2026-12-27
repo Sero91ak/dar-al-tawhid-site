@@ -1,0 +1,9 @@
+{
+  "mode": "test-subset",
+  "sourceOfTruth": "/apple-tv/hadith/catalog.json",
+  "canonicalCount": 3481,
+  "previewCount": 120,
+  "completeGlobalCatalog": false,
+  "ordering": "canonical-id-ascending",
+  "note": "Test-App samples content only. All public production apps consume the complete canonical catalog."
+}
