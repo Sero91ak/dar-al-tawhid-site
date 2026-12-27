@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-27",
+  "wave": 15,
+  "scope": "Canonical Hadith/Athar library, fifteenth source-verified expansion. Wave 14 was squash-merged as 64505726ac. Main then advanced by a Kids CI audit commit, by PR #2123, which raised topic entries from 821 to 863, and by PR #2119, which raised Tadabbur from 5544 to 5545. This branch was fast-forwarded to current main 542e38e064 before writing. Tadabbur and the men's and women's topic files were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
+  "baseline": {
+    "main": "542e38e064",
+    "wave14Merge": "64505726ac0468f98e8299f2be37d9ccf76928f6",
+    "total": 3609,
+    "hadith": 2540,
+    "athar": 1069,
+    "latestId": "HAD-3609",
+    "nextId": "HAD-3610",
+    "tadabburCount": 5545,
+    "salafTopicEntries": 863,
+    "note": "No unmerged branch and no earlier pull request already contained HAD-3610 or later. Bukhari 6259 through 6270 were not present as canonical source numbers."
+  },
+  "added": {
+    "range": "HAD-3610–HAD-3619",
+    "hadith": [
+      "HAD-3610 Bukhari 6259, ʿAlī, Ḥāṭib’s letter at Rawḍat Ḫāḫ; Ibn Baṭṭāl 9/39–41. Q/55, Q/56 and two posts cite the incident or Bukhari 4890 as background only; 4890 is not a library record",
+      "HAD-3611 Bukhari 6260, Abū Sufyān, Heraclius letter excerpt; Ibn Baṭṭāl 9/41. Bukhari 7 is the full report and is not a library record",
+      "HAD-3612 Bukhari 6262, Abū Saʿīd, Banū Qurayẓah and Saʿd, qūmū ilā sayyidikum; Ibn Baṭṭāl 9/42–43. Q/17 cites the saying and is not a library record. ذراريهم is rendered as Nachkommen",
+      "HAD-3613 Bukhari 6263, Qatādah asked Anas about the handshake; Ibn Baṭṭāl 9/44",
+      "HAD-3614 Bukhari 6264, ʿAbdullāh ibn Hišām, the Prophet holding ʿUmar’s hand; Ibn Baṭṭāl 9/44",
+      "HAD-3615 Bukhari 6265, Ibn Masʿūd, tashahhud with the hand between the Prophet’s hands; Ibn Baṭṭāl 9/45. Distinct from HAD-3594 / Bukhari 6230",
+      "HAD-3616 Bukhari 6266, Ibn ʿAbbās, ʿAlī asked how the Prophet was; Ibn Baṭṭāl 9/47 and 9/49",
+      "HAD-3617 Bukhari 6267, Muʿāḏ, labbayka wa-saʿdayka; Ibn Baṭṭāl 9/50–51",
+      "HAD-3618 Bukhari 6268, Abū Ḏarr, Uḥud, gold, labbayka, and Paradise without širk; Ibn Baṭṭāl 9/50. Distinct from Muslim HAD-2775 and HAD-2776",
+      "HAD-3619 Bukhari 6270, Ibn ʿUmar, do not make a man rise and make room; Ibn Baṭṭāl 9/51–52. Bukhari 6269 is the shorter parallel and was not added"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6261, muʿallaq report introduced by وقال الليث, not a connected ṣaḥīḥ report",
+    "Bukhari 6269, shorter Ibn ʿUmar parallel of 6270",
+    "Bukhari 6271 remains for a later wave"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3619,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3610–HAD-3619 were appended to the Bukhari Kitāb al-Istiʾḏān preview chapter."
+  },
+  "remaining": {
+    "total": 3619,
+    "hadith": 2550,
+    "athar": 1069,
+    "latestId": "HAD-3619",
+    "nextId": "HAD-3620",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5545,
+    "salafTopicEntries": 863,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6259",
+    "https://sunnah.com/bukhari:6260",
+    "https://sunnah.com/bukhari:6262",
+    "https://sunnah.com/bukhari:6263",
+    "https://sunnah.com/bukhari:6264",
+    "https://sunnah.com/bukhari:6265",
+    "https://sunnah.com/bukhari:6266",
+    "https://sunnah.com/bukhari:6267",
+    "https://sunnah.com/bukhari:6268",
+    "https://sunnah.com/bukhari:6270",
+    "https://shamela.ws/book/10486/4419",
+    "https://shamela.ws/book/10486/4420",
+    "https://shamela.ws/book/10486/4421",
+    "https://shamela.ws/book/10486/4422",
+    "https://shamela.ws/book/10486/4423",
+    "https://shamela.ws/book/10486/4424",
+    "https://shamela.ws/book/10486/4425",
+    "https://shamela.ws/book/10486/4427",
+    "https://shamela.ws/book/10486/4429",
+    "https://shamela.ws/book/10486/4430",
+    "https://shamela.ws/book/10486/4431",
+    "https://shamela.ws/book/10486/4432"
+  ]
+}
