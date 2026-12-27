@@ -445,7 +445,40 @@ const HADITH_MAP = [
   ["wissen", "HAD-1815"],
   ["sidq", "HAD-2845"],
   ["familie-unterhalt", "HAD-3510"],
-  ["familie-unterhalt", "HAD-3556"]
+  ["familie-unterhalt", "HAD-3556"],
+  ["tawhid", "HAD-0132"],
+  ["tawhid", "HAD-0029"],
+  ["iman", "HAD-0006"],
+  ["iman", "HAD-1955"],
+  ["iman", "HAD-0076"],
+  ["ihsan", "HAD-0080"],
+  ["ihsan", "HAD-1420"],
+  ["ihsan", "HAD-0072"],
+  ["ihsan", "HAD-0113"],
+  ["fiqh", "HAD-0026"],
+  ["fiqh", "HAD-0027"],
+  ["fiqh", "HAD-0028"],
+  ["fiqh", "HAD-0035"],
+  ["fiqh", "HAD-0085"],
+  ["fiqh", "HAD-0086"],
+  ["fiqh", "HAD-0087"],
+  ["fiqh", "HAD-1739"],
+  ["adab", "HAD-0178"],
+  ["adab", "HAD-0053"],
+  ["adab", "HAD-0064"],
+  ["sadaqah", "HAD-0224"],
+  ["sadaqah", "HAD-0237"],
+  ["ramadan", "HAD-0091"],
+  ["ramadan", "HAD-0088"],
+  ["ramadan", "HAD-0204"],
+  ["ramadan", "HAD-0090"],
+  ["wissen", "HAD-0041"],
+  ["sabr", "HAD-1523"],
+  ["sunnah", "HAD-0141"],
+  ["sunnah", "HAD-0182"],
+  ["familie-unterhalt", "HAD-0127"],
+  ["familie-unterhalt", "HAD-0128"],
+  ["familie-unterhalt", "HAD-0129"]
 ];
 
 const WOMEN_HADITH_MAP = [
@@ -466,7 +499,8 @@ const WOMEN_HADITH_MAP = [
   ["fiqh-frauen", "HAD-0303"],
   ["fiqh-frauen", "HAD-0317"],
   ["fiqh-frauen", "HAD-0322"],
-  ["fiqh-frauen", "HAD-0325"]
+  ["fiqh-frauen", "HAD-0325"],
+  ["fiqh-frauen", "HAD-0362"]
 ];
 
 const QURAN_MAP = [
@@ -649,7 +683,29 @@ const QURAN_MAP = [
   ["sabr", 3, 186],
   ["sadaqah", 2, 267],
   ["sadaqah", 3, 92],
-  ["sadaqah", 63, 10]
+  ["sadaqah", 63, 10],
+  ["tawhid", 4, 87],
+  ["tawhid", 6, 106],
+  ["tawhid", 9, 129],
+  ["tawhid", 39, 62],
+  ["tawhid", 52, 35],
+  ["iman", 2, 82],
+  ["iman", 5, 9],
+  ["iman", 7, 42],
+  ["iman", 10, 9],
+  ["iman", 98, 7],
+  ["ikhlas", 30, 30],
+  ["ihsan", 2, 44],
+  ["ihsan", 99, 7],
+  ["ihsan", 31, 22],
+  ["ihsan", 9, 128],
+  ["fiqh", 2, 239],
+  ["fiqh", 5, 91],
+  ["fiqh", 7, 31],
+  ["fiqh", 9, 18],
+  ["sadaqah", 9, 103],
+  ["adab", 4, 58],
+  ["sidq", 8, 27]
 ];
 
 const WOMEN_QURAN_MAP = [
@@ -769,7 +825,8 @@ const catalog = {
     "The next 2026-12-27 expansion kept the existing 21 topics and 265 entries after #2098. It added unused nine-language records, including the library wave HAD-3530 to HAD-3538 where the report is a distinct ṣaḥīḥ statement. Skipped as the same report already shown: HAD-1339, HAD-0759 and HAD-2745 are the same leaving-prayer report, and only HAD-2745 was added; HAD-0107 repeats the four beloved words already as HAD-1267; HAD-2828 continues Muslim 124 already as HAD-2829; HAD-2780 continues Muslim 96 already as HAD-2779; HAD-0518 repeats the mercy wording already as HAD-0726; HAD-0615 is the shorter body report beside HAD-0124; HAD-0767 repeats Naṣīḥah already as HAD-0008; HAD-0233 is the fuller Muslim 2721 already as HAD-2397; HAD-2214 opens Muslim 1006 already as HAD-2215; HAD-0308 continues the garment report already as HAD-0307; HAD-0336 continues the Tayammum necklace report already as HAD-0334; HAD-0321 repeats the Frauen-Fiqh rule that missed prayers are not made up; HAD-0175 was kept and HAD-2335 was skipped as the same Muslim 2565 report. HAD-3531, HAD-3535 and HAD-3539 were not added because those library records are not independent ṣaḥīḥ prophetic statements. HAD-3536 was not added because the same Bukhārī number also preserves a mursal wording. Qurʾān 33:35 stayed out because the existing Frauen catalog entry already presents that verse. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-weiter-9115 matched the 265-entry main catalog and contained no extra entries.",
     "The next 2026-12-27 expansion kept the existing 21 topics and 316 entries after #2100. It added unused nine-language records, including distinct ṣaḥīḥ reports from the library waves HAD-3540 to HAD-3559. Skipped as the same report already shown: HAD-2772 repeats the Širk-at-death wording already as HAD-2770. Further Ḥassān poetry reports HAD-3546, HAD-3548 and HAD-3549 were left out so the same poetry cluster is not repeated. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-ausweiten-9115 matched the 316-entry main catalog and contained no extra entries.",
     "The next 2026-12-27 expansion kept the existing 21 topics and 354 entries after #2106. It added unused nine-language records, including distinct ṣaḥīḥ reports from library wave HAD-3560 to HAD-3569. Skipped as the same report already shown: HAD-1258 repeats the purity wording already as HAD-2194; HAD-0651 repeats the intention wording already as HAD-0711/HAD-0001; HAD-0063 repeats the one-body wording already as HAD-0124; HAD-0932 repeats the Qurʾān learning wording already as HAD-1332; HAD-2836 opens the same Muslim 134 waswasah report whose ruling is HAD-2837; HAD-3562 and HAD-3563 continue the same time-and-karm speech cluster as HAD-3561; HAD-3566 is the same Abū al-Qāsim naming report as HAD-3567; HAD-0329 repeats the departure-after-ṭawāf rule already as HAD-0328; HAD-0348 repeats the tayammum-without-water rule already as HAD-0344. HAD-2702 was not added because the stored German matn names three signs of hypocrisy without stating those signs. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-fortsetzen-9115 matched the 354-entry main catalog and contained no extra entries.",
-    "The next 2026-12-27 expansion kept the existing 21 topics and 397 entries after #2108. It added unused nine-language records. Skipped as the same report already shown: HAD-0459 repeats the prison-and-paradise wording already as HAD-1320; HAD-0071 is the fuller Muslim 1955 already represented by HAD-2180; HAD-1829 repeats the seven shaded already as HAD-0052; HAD-0225 repeats Bukhārī 1521 already as HAD-0163; HAD-2753 repeats prayer at its appointed time already as HAD-0151; HAD-0314 repeats the musk-cloth purification already as HAD-0315; HAD-0316 and HAD-0319 continue the farewell-pilgrimage menstruation report already as HAD-0317; HAD-0309 repeats the iʿtikāf-with-bleeding report already as HAD-0310; HAD-0321 repeats the rule that missed prayers are not made up; HAD-0338 and HAD-0347 repeat the tayammum face-and-hands instruction; HAD-3488 and HAD-3489 repeat the excessive-praise warning already as HAD-3554; HAD-3569 continues the naming reports already shown. HAD-2508, HAD-2509, HAD-2532, HAD-2306, HAD-2307 and HAD-2308 were not added because the stored German matn is only a slice of a longer report. Qurʾān 7:54 was not added beside 10:3 because both state the same creation-and-throne wording. Qurʾān 28:77, 65:3, 92:20, 4:146, 37:4, 8:4, 64:9 and 65:2 were not added because the stored German text is incomplete or begins as a continuation. German-primary Frauen catalog rows were not added. Unmerged Wissensbereich branches contained no catalog entries absent from main."
+    "The next 2026-12-27 expansion kept the existing 21 topics and 397 entries after #2108. It added unused nine-language records. Skipped as the same report already shown: HAD-0459 repeats the prison-and-paradise wording already as HAD-1320; HAD-0071 is the fuller Muslim 1955 already represented by HAD-2180; HAD-1829 repeats the seven shaded already as HAD-0052; HAD-0225 repeats Bukhārī 1521 already as HAD-0163; HAD-2753 repeats prayer at its appointed time already as HAD-0151; HAD-0314 repeats the musk-cloth purification already as HAD-0315; HAD-0316 and HAD-0319 continue the farewell-pilgrimage menstruation report already as HAD-0317; HAD-0309 repeats the iʿtikāf-with-bleeding report already as HAD-0310; HAD-0321 repeats the rule that missed prayers are not made up; HAD-0338 and HAD-0347 repeat the tayammum face-and-hands instruction; HAD-3488 and HAD-3489 repeat the excessive-praise warning already as HAD-3554; HAD-3569 continues the naming reports already shown. HAD-2508, HAD-2509, HAD-2532, HAD-2306, HAD-2307 and HAD-2308 were not added because the stored German matn is only a slice of a longer report. Qurʾān 7:54 was not added beside 10:3 because both state the same creation-and-throne wording. Qurʾān 28:77, 65:3, 92:20, 4:146, 37:4, 8:4, 64:9 and 65:2 were not added because the stored German text is incomplete or begins as a continuation. German-primary Frauen catalog rows were not added. Unmerged Wissensbereich branches contained no catalog entries absent from main.",
+    "The next 2026-12-27 expansion kept the existing 21 topics and 451 entries after #2111. It added unused nine-language records. Skipped as the same report already shown: HAD-0152, HAD-1826 and HAD-1340 repeat the leaving-prayer wording already as HAD-2745; HAD-0016 and HAD-1067 repeat the mercy wording already as HAD-0726; HAD-0074 repeats the insult wording already as HAD-3472; HAD-1633 repeats the lying wording already as HAD-1327; HAD-0024 is the fuller Muslim 223 already represented by HAD-2194 and HAD-2199; HAD-0117 repeats Muslim 2588 already as HAD-0072; HAD-0136 repeats Muslim 2734 already as HAD-0080; HAD-1721 repeats the widow-and-needy wording already as HAD-3215; HAD-1163 repeats the best-charity-while-provided wording already as HAD-0525; HAD-2245 shares at-Tirmiḏī 2616 with HAD-2234; HAD-2780 continues Muslim 96 already as HAD-2779; HAD-0300 and HAD-0302 repeat the iḥrām/izār report already as HAD-0303; HAD-0311 repeats the iʿtikāf-with-bleeding report already as HAD-0310; HAD-0320, HAD-0327 and HAD-0331 repeat the istiḥāḍah prayer rule already as HAD-0325; HAD-0323 repeats the blanket report already as HAD-0322; HAD-0308 and HAD-0312 continue the clothing-purification report already as HAD-0307. HAD-3188 was not added because the stored German matn is only a slice of the three-men report. HAD-1517 was not added because the stored matn is only the opening of the parents-insult report already represented by HAD-2763. Qurʾān 4:146, 9:91, 10:105, 29:65, 30:43 and 70:33 were not added because the stored German text is incomplete or begins as a continuation. Qurʾān 3:6, 27:26 and 47:19 were not added because the stored German text continues the preceding verse. German-primary Frauen catalog rows were not added. Library wave HAD-3570 to HAD-3579 reached main with #2109 after this catalog wave was prepared and was not added in this wave. Unmerged Wissensbereich branches contained no catalog entries absent from main."
   ],
   topics: TOPICS,
   entries
