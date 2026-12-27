@@ -1,0 +1,110 @@
+/* DĀR AL TAWḤĪD · Frauen-/Männer-Kernthemen
+   Local component only. No global layout overrides. */
+.dar-welt-shell{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:4px 0 24px;
+  min-width:0;
+}
+.dar-welt-hero,
+.dar-welt-card,
+.dar-welt-entry{
+  border:1px solid var(--line, rgba(180,150,90,.28));
+  background:color-mix(in srgb, var(--card, #1b1a16) 92%, transparent);
+  border-radius:18px;
+  padding:16px 16px 14px;
+  min-width:0;
+}
+.dar-welt-kicker{
+  display:block;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted, #b7aa90);
+  margin-bottom:8px;
+}
+.dar-welt-hero h2,
+.dar-welt-card h3,
+.dar-welt-entry h3{
+  margin:0 0 8px;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.dar-welt-hero p,
+.dar-welt-card p,
+.dar-welt-entry p,
+.dar-welt-meta,
+.dar-welt-note{
+  margin:0;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.dar-welt-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:10px;
+}
+.dar-welt-card,
+.dar-welt-back,
+.dar-welt-lang button{
+  cursor:pointer;
+  font:inherit;
+  color:inherit;
+  text-align:left;
+  width:100%;
+}
+.dar-welt-card:focus-visible,
+.dar-welt-back:focus-visible,
+.dar-welt-lang button:focus-visible,
+.dar-welt-entry:focus-visible{
+  outline:2px solid var(--gold, #c6a15b);
+  outline-offset:2px;
+}
+.dar-welt-count{
+  display:block;
+  margin-top:8px;
+  color:var(--muted, #b7aa90);
+  font-size:13px;
+}
+.dar-welt-lang{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.dar-welt-lang button{
+  width:auto;
+  border-radius:999px;
+  border:1px solid var(--line, rgba(180,150,90,.28));
+  background:transparent;
+  padding:6px 10px;
+}
+.dar-welt-lang button.is-on{
+  border-color:var(--gold, #c6a15b);
+}
+.dar-welt-arabic{
+  direction:rtl;
+  text-align:right;
+  font-size:1.15em;
+  line-height:1.8;
+  margin:10px 0;
+}
+.dar-welt-note{
+  margin-top:10px;
+  color:var(--muted, #b7aa90);
+  font-size:13px;
+}
+.dar-welt-inject{
+  margin-top:16px;
+}
+@media (min-width: 768px){
+  .dar-welt-grid{grid-template-columns:repeat(3, minmax(0,1fr));}
+}
+@media (max-width: 420px){
+  .dar-welt-grid{grid-template-columns:1fr;}
+}
+[dir="rtl"] .dar-welt-card,
+[dir="rtl"] .dar-welt-back,
+[dir="rtl"] .dar-welt-entry{
+  text-align:right;
+}
