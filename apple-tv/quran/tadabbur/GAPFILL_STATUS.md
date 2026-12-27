@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 27.12.2026 · Batch 06-335
+## Aktueller Katalogstand · 27.12.2026 · Batch 06-336
+
+- `catalog.json` und `entries-index.json`: **5.546** eindeutige Referenzen; `missing-references.report.json`: **690** offen, 0 Duplikate.
+- Batch `entries-gap-06-336.json`: 14:17, Ibrāhīm at-Taymī über aṭ-Ṭabarī mit benannter Kette und `isnād ḥasan`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 27.12.2026 · Batch 06-335
 
 - `catalog.json` und `entries-index.json`: **5.545** eindeutige Referenzen; `missing-references.report.json`: **691** offen, 0 Duplikate.
 - Batch `entries-gap-06-335.json`: 4:89, ʿIkrimah über Ibn Abī Ḥātim mit benannter Kette und `isnād ḥasan`.
