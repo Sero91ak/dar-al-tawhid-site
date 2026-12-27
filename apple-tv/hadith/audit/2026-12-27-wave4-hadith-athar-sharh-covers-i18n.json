@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-27",
+  "wave": 4,
+  "scope": "Canonical Hadith/Athar library, fourth source-verified expansion. Tadabbur catalogs, men's and women's topic catalogs, and project.pbxproj were not modified.",
+  "baseline": {
+    "main": "c4a91273d5",
+    "total": 3495,
+    "hadith": 2435,
+    "athar": 1060,
+    "latestId": "HAD-3495",
+    "tadabburCount": 5533,
+    "salafTopicEntries": 120
+  },
+  "added": {
+    "range": "HAD-3496–HAD-3509",
+    "hadith": [
+      "HAD-3496 Bukhari 6067, ʿĀʾišah, permitted suspicion; Ibn Baṭṭāl 9/261–262; Bukhari 6068 not added",
+      "HAD-3497 Bukhari 6069, Abū Hurayrah, mujāhirīn; Ibn Baṭṭāl 9/262–263; Bukhari matn المجانة kept, Ibn Baṭṭāl variant المجاهرة disclosed",
+      "HAD-3498 Bukhari 6070, Ibn ʿUmar, najwā; Ibn Baṭṭāl 9/263–264",
+      "HAD-3499 Bukhari 6071, Ḥāriṯah, people of paradise and fire; Ibn Baṭṭāl 9/265–267; related shortened Muslim form disclosed as HAD-3002",
+      "HAD-3500 Bukhari 6072, Anas, slave girl leading the Prophet; Ibn Baṭṭāl 9/266; muʿallaq chain disclosed",
+      "HAD-3501 Bukhari 6073, ʿĀʾišah and Ibn az-Zubayr; Ibn Baṭṭāl 9/268–271; Sunnah combines 6073–6075; related shorter desertion reports HAD-0215 and HAD-0178 disclosed",
+      "HAD-3502 Bukhari 6078, ʿĀʾišah, anger and pleasure; Ibn Baṭṭāl 9/271–272",
+      "HAD-3503 Bukhari 6079, ʿĀʾišah, daily visits and permission to go out; Ibn Baṭṭāl 9/274; German follows Arabic الخروج, not the English Hijrah gloss",
+      "HAD-3504 Bukhari 6080, Anas, visit, meal and prayer; Ibn Baṭṭāl 9/274–275; German follows Arabic دعا لهم, not the English blessing gloss",
+      "HAD-3505 Bukhari 6081, Ibn ʿUmar and ʿUmar, Istabraq for delegations; Ibn Baṭṭāl 9/275; HAD-0415 is a different silk report; Bukhari 6082 not added"
+    ],
+    "athar": [
+      "HAD-3506 Muwaṭṭaʾ 1/17, balāgh, Ibn ʿUmar and Zayd ibn Ṯābit, whoever catches the rakʿah has caught the sajdah; distinct from HAD-3495",
+      "HAD-3507 Muwaṭṭaʾ 1/18, balāgh, Abū Hurayrah; Arabic rakʿah kept, English ruku gloss not treated as the matn; also umm al-Qurʾān",
+      "HAD-3508 Muwaṭṭaʾ 1/19, Ibn ʿUmar mawqūf via Nāfiʿ, dulūk aš-šams = mayluhā",
+      "HAD-3509 Muwaṭṭaʾ 1/20, Ibn ʿAbbās via Dāwūd ibn al-Ḥuṣayn from an unnamed informant; interrupted chain disclosed"
+    ]
+  },
+  "notAdded": [
+    "Bukhari 6068, same suspicion report as HAD-3496 in the wording الذي نحن عليه",
+    "Bukhari 6076, overlaps HAD-0836 and the three-night desertion already in HAD-0215 and HAD-0178",
+    "Bukhari 6077, already represented by HAD-0178 and HAD-0215",
+    "Bukhari 6082, not added in this wave",
+    "Muwaṭṭaʾ 1/21, marfūʿ ʿAṣr report without a newly verified direct Šarḥ",
+    "Muwaṭṭaʾ 1/22, ʿUmar ṭaffafta report; Yaḥyā ibn Saʿīd likely did not meet ʿUmar, chain interrupted"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave, because no further direct commentary was newly verified beyond the ten new ḥadīṯ records",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3509,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and HAD-3402–HAD-3415 were preserved. HAD-3496–HAD-3509 were appended to the Bukhari Kitāb al-Adab and Muwaṭṭaʾ Kitāb Wuqūt aṣ-Ṣalāh preview chapters."
+  },
+  "remaining": {
+    "total": 3509,
+    "hadith": 2445,
+    "athar": 1064,
+    "latestId": "HAD-3509",
+    "nextId": "HAD-3510",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5533,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6067",
+    "https://sunnah.com/bukhari:6069",
+    "https://sunnah.com/bukhari:6070",
+    "https://sunnah.com/bukhari:6071",
+    "https://sunnah.com/bukhari:6072",
+    "https://sunnah.com/bukhari:6073",
+    "https://sunnah.com/bukhari:6078",
+    "https://sunnah.com/bukhari:6079",
+    "https://sunnah.com/bukhari:6080",
+    "https://sunnah.com/bukhari:6081",
+    "https://sunnah.com/malik/1/17",
+    "https://sunnah.com/malik/1/18",
+    "https://sunnah.com/malik/1/19",
+    "https://sunnah.com/malik/1/20",
+    "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Shamela 10486, vol. 9, pp. 261–275"
+  ]
+}
