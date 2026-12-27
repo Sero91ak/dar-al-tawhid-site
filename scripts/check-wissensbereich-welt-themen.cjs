@@ -14,11 +14,11 @@ const testCatalog = read("test/data/quellen-der-salaf-kernbegriffe.json");
 
 assert.equal(catalog.id, "quellen-der-salaf-kernbegriffe");
 assert.deepEqual(catalog.languages, LANGS);
-assert.ok(catalog.entries.length >= 30, "expected sourced entries");
+assert.ok(catalog.entries.length >= 100, "expected expanded sourced entries");
 assert.deepEqual(catalog, testCatalog, "test catalog must match visitor catalog");
 
-const requiredWomen = ["tawhid", "iman", "ikhlas", "ihsan", "fiqh", "taqwa", "sunnah", "sabr", "dhikr", "adab", "wissen", "tawbah", "haya", "sidq", "birr", "fiqh-frauen"];
-const requiredMen = ["tawhid", "iman", "ikhlas", "ihsan", "fiqh", "taqwa", "sunnah", "sabr", "dhikr", "adab", "wissen", "tawbah", "haya", "sidq", "birr", "jumuah", "familie-unterhalt"];
+const requiredWomen = ["tawhid", "iman", "ikhlas", "ihsan", "fiqh", "taqwa", "sunnah", "sabr", "dhikr", "adab", "wissen", "tawbah", "haya", "sidq", "birr", "fiqh-frauen", "sadaqah", "dua", "ramadan"];
+const requiredMen = ["tawhid", "iman", "ikhlas", "ihsan", "fiqh", "taqwa", "sunnah", "sabr", "dhikr", "adab", "wissen", "tawbah", "haya", "sidq", "birr", "jumuah", "familie-unterhalt", "sadaqah", "dua", "ramadan"];
 for (const id of requiredWomen) {
   const area = women.bereiche.find((b) => b.kennung === id);
   assert.ok(area && area.sichtbareEintraege > 0, "women topic missing or empty: " + id);
@@ -29,9 +29,13 @@ for (const id of requiredMen) {
 }
 
 const ids = new Set();
+const topicSources = new Set();
 for (const entry of catalog.entries) {
   assert.ok(entry.id && !ids.has(entry.id), "duplicate entry id " + entry.id);
   ids.add(entry.id);
+  const topicSource = entry.topic + ":" + entry.sourceId;
+  assert.ok(!topicSources.has(topicSource), "duplicate topic source " + topicSource);
+  topicSources.add(topicSource);
   assert.ok(entry.sourceId, "missing sourceId " + entry.id);
   assert.ok(entry.locales && entry.locales.de && entry.locales.de.statement, "missing German statement " + entry.id);
   for (const lang of LANGS) {

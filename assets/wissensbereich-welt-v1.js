@@ -35,7 +35,10 @@
     birr: { de: "Birr al-wālidayn", ar: "بر الوالدين", en: "Kindness to parents", tr: "Anne babaya iyilik", ku: "Qencî li dê û bav", ckb: "چاکە لەگەڵ دایک و باوک", bs: "Dobročinstvo roditeljima", fr: "Bonté envers les parents", es: "Bondad con los padres" },
     jumuah: { de: "Ǧumuʿah", ar: "الجمعة", en: "Ǧumuʿah", tr: "Cuma", ku: "În", ckb: "هەینی", bs: "Džuma", fr: "Ǧumuʿah", es: "Ǧumuʿah" },
     "familie-unterhalt": { de: "Familie & Verantwortung", ar: "الأسرة والمسؤولية", en: "Family and responsibility", tr: "Aile ve sorumluluk", ku: "Malbat û berpirsiyarî", ckb: "خێزان و بەرپرسیارێتی", bs: "Porodica i odgovornost", fr: "Famille et responsabilité", es: "Familia y responsabilidad" },
-    "fiqh-frauen": { de: "Fiqh der Frauen", ar: "فقه النساء", en: "Fiqh for women", tr: "Kadın fıkhı", ku: "Fiqha jinan", ckb: "فیقهی ژنان", bs: "Fikh žena", fr: "Fiqh des femmes", es: "Fiqh de las mujeres" }
+    "fiqh-frauen": { de: "Fiqh der Frauen", ar: "فقه النساء", en: "Fiqh for women", tr: "Kadın fıkhı", ku: "Fiqha jinan", ckb: "فیقهی ژنان", bs: "Fikh žena", fr: "Fiqh des femmes", es: "Fiqh de las mujeres" },
+    sadaqah: { de: "Ṣadaqah", ar: "الصدقة", en: "Ṣadaqah", tr: "Sadaka", ku: "Sedeqe", ckb: "سەدەقە", bs: "Sadaka", fr: "Ṣadaqah", es: "Ṣadaqah" },
+    dua: { de: "Duʿāʾ", ar: "الدعاء", en: "Duʿāʾ", tr: "Dua", ku: "Dua", ckb: "دوعا", bs: "Dova", fr: "Duʿāʾ", es: "Duʿāʾ" },
+    ramadan: { de: "Ramaḍān", ar: "رمضان", en: "Ramaḍān", tr: "Ramazan", ku: "Remezan", ckb: "ڕەمەزان", bs: "Ramazan", fr: "Ramaḍān", es: "Ramaḍān" }
   };
   function topicTitle(id, fallback) {
     var pack = TOPIC_TITLES[id] || {};
