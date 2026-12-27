@@ -1,18 +1,18 @@
 {
   "date": "2026-12-27",
   "wave": 8,
-  "scope": "Canonical Hadith/Athar library, eighth source-verified expansion. Tadabbur catalogs were not rewritten by this wave and remain 5539 after the independent Tadabbur gapfill already on main. The Salaf topic catalog was not edited and remains 265 entries. project.pbxproj was not modified. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "scope": "Canonical Hadith/Athar library, eighth source-verified expansion. Tadabbur catalogs were not rewritten by this wave and remain 5540 after the independent Tadabbur gapfills already on main. The Salaf topic catalog was not edited and remains 265 entries. project.pbxproj was not modified. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
   "baseline": {
-    "main": "8ce4a6ecc36590daee166c82e05aba0f3bc1f586",
+    "main": "6d4fb1a4e00a2ad5e7c8958b97b49c7edf4b259f",
     "wave7Merge": "ed2725bd50",
     "total": 3539,
     "hadith": 2470,
     "athar": 1069,
     "latestId": "HAD-3539",
     "nextId": "HAD-3540",
-    "tadabburCount": 5539,
+    "tadabburCount": 5540,
     "salafTopicEntries": 265,
-    "note": "Wave 8 started after Wave 7 squash ed2725bd, when Tadabbur was 5537. Main then advanced by kids audit commits and Tadabbur gapfill #2099, which raised Tadabbur to 5539 without changing the hadith catalog. Wave 8 was rebuilt on 8ce4a6ec so Tadabbur 5539 and topic catalog 265 stay intact. No HAD-3540 or later record existed on main or on the earlier wave branches."
+    "note": "Wave 8 started after Wave 7 squash ed2725bd, when Tadabbur was 5537. Main then advanced by kids audit commits and Tadabbur gapfills #2099 and #2102, which raised Tadabbur to 5540 without changing the hadith catalog. Wave 8 was rebuilt on 6d4fb1a4 so Tadabbur 5540 and topic catalog 265 stay intact. No HAD-3540 or later record existed on main or on the earlier wave branches."
   },
   "added": {
     "range": "HAD-3540–HAD-3549",
@@ -65,7 +65,7 @@
     "missingSourceBook": 0,
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
-    "tadabburCount": 5539,
+    "tadabburCount": 5540,
     "salafTopicEntries": 265,
     "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
   },
