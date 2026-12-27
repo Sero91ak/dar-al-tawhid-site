@@ -5,7 +5,7 @@
   "formatVersion": "1.3",
   "authenticOnly": false,
   "currentSeries": "3551-3650",
-  "nextId": "HAD-3600",
+  "nextId": "HAD-3610",
   "display": {
     "narratorGap": 14,
     "sourceGap": 14,
@@ -22,7 +22,7 @@
     "showSharh": true,
     "showSharhMode": "compact",
     "requireVerifiedSharh": false,
-    "readyThrough": "HAD-3599"
+    "readyThrough": "HAD-3609"
   },
   "hadithLibrary": {
     "enabledForTestApp": true,
@@ -45,13 +45,13 @@
   "releasePolicy": {
     "onlineBranch": "main",
     "stagingBranch": "apple-tv-hadith-staging",
-    "publishedRange": "HAD-0001-HAD-3599",
+    "publishedRange": "HAD-0001-HAD-3609",
     "excludeStatuses": [
       "missing",
       "needs-review"
     ]
   },
-  "readyThrough": "HAD-3599",
+  "readyThrough": "HAD-3609",
   "contentPolicy": {
     "hadithRequiresAuthenticatedSource": true,
     "hadithRequiresVerifiedSharh": true,
