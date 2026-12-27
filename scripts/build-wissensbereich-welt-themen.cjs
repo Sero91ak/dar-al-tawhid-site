@@ -83,6 +83,19 @@ function quranVerse(surah, ayah) {
   if (!verse) throw new Error("Missing Quran " + surah + ":" + ayah);
   return { surahName: data.transliteration || data.name, verse };
 }
+function quranMeaning(lang, surah, ayah) {
+  const padded = String(surah).padStart(3, "0");
+  const primary = "content/quran-i18n/" + lang + "/" + padded + ".json";
+  const fallback = "content/quran-translations/" + lang + "/" + padded + ".json";
+  const file = fs.existsSync(path.join(ROOT, primary)) ? primary : fallback;
+  if (!fs.existsSync(path.join(ROOT, file))) return null;
+  const data = readJson(file);
+  const verses = data.verses || data.ayahs || [];
+  const hit = verses.find((v) => Number(v.aya || v.id || v.ayah) === Number(ayah));
+  const text = hit && String(hit.text || hit.meaning || hit.translation || "").trim();
+  if (!text) return null;
+  return { text, file, key: data.key || "" };
+}
 function quranLocales(surah, ayah) {
   const { surahName, verse } = quranVerse(surah, ayah);
   const locales = {
@@ -107,18 +120,28 @@ function quranLocales(surah, ayah) {
       arabic: verse.ar
     }
   };
+  if (!String(locales.de.statement || "").trim()) {
+    const german = quranMeaning("de", surah, ayah);
+    if (german) {
+      locales.de.statement = german.text;
+      locales.de.translationStatus = "from-existing-quran-meaning";
+      locales.de.translationFile = german.file;
+    }
+  }
   for (const lang of ["en", "tr", "ku", "ckb", "bs", "fr", "es"]) {
+    const meaning = quranMeaning(lang, surah, ayah);
     locales[lang] = {
       title: "Qurʾān " + surah + ":" + ayah,
-      statement: "",
+      statement: meaning ? meaning.text : "",
       narrator: "",
       speaker: "Qurʾān",
       source: "Qurʾān " + surah + ":" + ayah,
       sharh: "",
       grade: "Qurʾān",
       arabic: verse.ar,
-      translationStatus: "quran-meaning-locale-not-in-this-catalog",
-      fallbackNote: "Arabic original and German repository meaning remain visible; no invented translation."
+      translationStatus: meaning ? "from-existing-quran-meaning" : "quran-meaning-missing-for-this-verse",
+      translationFile: meaning ? meaning.file : "",
+      translationKey: meaning ? meaning.key : ""
     };
   }
   return locales;
@@ -342,12 +365,12 @@ const catalog = {
   sourcePolicy: "Only existing verified repository records. Ḥadīṯ/Āṯār referenced by HAD-ID. No rewritten canonical library files.",
   translationPolicy: {
     hadith: "de from canonical record; ar/en/tr/ku/ckb/bs/fr/es from assets/i18n/content/hadith-*.json when present",
-    quran: "ar original + de repository meaning; other meaning locales not invented",
+    quran: "ar original from content/quran; de keeps the stored Bubenheim/Elyas meaning in content/quran unless that German text is empty; en/tr/ku/ckb/bs/fr/es copied from existing content/quran-i18n files, with content/quran-translations used only if a locale file is absent",
     frauenCatalog: "German primary schema; other locales marked, not silently filled"
   },
   gaps: [
     "Full Ḥadīṯ Ǧibrīl wording for Iḥsān ('Allah so dienen, als sähest du Ihn') is not present as a complete matn in the canonical library; only the Īmān portion HAD-0751 and the women's catalog summary are reused.",
-    "Qurʾān meaning translations beyond de/ar are not stored as a complete nine-language catalog in this repository.",
+    "Qurʾān meanings for en/tr/ku/ckb/bs/fr/es are taken from the existing content/quran-i18n files copied from cursor/quran-meaning-locales-7efc. German topic text stays the stored content/quran meaning.",
     "Existing Frauen JSON catalogs remain German-primary; this wave does not rewrite those files.",
     "HAD-1331 is reused from the canonical library with that record's own grade and source line; the record stores no hadith number.",
     "Salaf statements HAD-0546 and HAD-0548 are shown with the library grade 'Salaf-Aussage', not as marfūʿ ṣaḥīḥ."
