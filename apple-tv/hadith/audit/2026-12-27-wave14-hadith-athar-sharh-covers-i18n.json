@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-27",
+  "wave": 14,
+  "scope": "Canonical Hadith/Athar library, fourteenth source-verified expansion. Wave 13 was squash-merged as 57990e07b6. Main then advanced by a Kids CI audit commit and by PR #2118, which raised topic entries from 724 to 783. This branch was fast-forwarded to current main b7f430a632 before writing. Tadabbur and the men's and women's topic files were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
+  "baseline": {
+    "main": "b7f430a632",
+    "wave13Merge": "57990e07b6976ca30af99cf135c2c89fa10f7858",
+    "total": 3599,
+    "hadith": 2530,
+    "athar": 1069,
+    "latestId": "HAD-3599",
+    "nextId": "HAD-3600",
+    "tadabburCount": 5544,
+    "salafTopicEntries": 783,
+    "note": "No unmerged branch and no earlier pull request already contained HAD-3600 or later. Bukhari 6242 and 6243 were reserved after Wave 13, were still missing, and were added once."
+  },
+  "added": {
+    "range": "HAD-3600–HAD-3609",
+    "hadith": [
+      "HAD-3600 Bukhari 6242, Anas, peeping and the arrowhead; Ibn Baṭṭāl 9/21–22",
+      "HAD-3601 Bukhari 6243, Ibn ʿAbbās and Abū Hurayrah, lamam and the zinā of the limbs; Ibn Baṭṭāl 9/23–24",
+      "HAD-3602 Bukhari 6245, Abū Saʿīd, Abū Mūsā asked ʿUmar three times; Ibn Baṭṭāl 9/24–26. HAD-3462 / Muwaṭṭaʾ 1768 is only ʿUmar’s later statement and is a different report",
+      "HAD-3603 Bukhari 6246, Abū Hurayrah, the people of the Ṣuffah asked permission; Ibn Baṭṭāl 9/26–27",
+      "HAD-3604 Bukhari 6247, Anas greeted boys; Ibn Baṭṭāl 9/27",
+      "HAD-3605 Bukhari 6248, Sahl, the old woman, Friday meal and greeting; Ibn Baṭṭāl 9/28–29",
+      "HAD-3606 Bukhari 6250, Ǧābir, who is that, I; Ibn Baṭṭāl 9/29. HAD-3552 / Bukhari 6158 is Umm Hāniʾ and is a different report",
+      "HAD-3607 Bukhari 6251, Abū Hurayrah, reply wa-ʿalayka as-salām and the poorly prayed man; Ibn Baṭṭāl 9/30–31 cites the report abbreviated and comments on the greeting formula, not the full prayer instruction",
+      "HAD-3608 Bukhari 6256, ʿĀʾišah, the Jews said as-Sām; Ibn Baṭṭāl 9/37",
+      "HAD-3609 Bukhari 6257, Ibn ʿUmar, reply wa-ʿalayka; Ibn Baṭṭāl 9/37. Bukhari 6258 is the parallel of Anas and was not added"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6249 and 6253, ʿĀʾišah and the greeting of Ǧibrīl, already HAD-3578 / Bukhari 6201",
+    "Bukhari 6252, fragment of 6251",
+    "Bukhari 6254, Usāmah and Ibn Ubayy, already HAD-3581 / Bukhari 6207",
+    "Bukhari 6255, Kaʿb greeting during the Tabūk boycott, overlaps existing Kaʿb reports and was not added",
+    "Bukhari 6258, parallel of 6257"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3609,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3600–HAD-3609 were appended to the Bukhari Kitāb al-Istiʾḏān preview chapter."
+  },
+  "remaining": {
+    "total": 3609,
+    "hadith": 2540,
+    "athar": 1069,
+    "latestId": "HAD-3609",
+    "nextId": "HAD-3610",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5544,
+    "salafTopicEntries": 783,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6242",
+    "https://sunnah.com/bukhari:6243",
+    "https://sunnah.com/bukhari:6245",
+    "https://sunnah.com/bukhari:6246",
+    "https://sunnah.com/bukhari:6247",
+    "https://sunnah.com/bukhari:6248",
+    "https://sunnah.com/bukhari:6250",
+    "https://sunnah.com/bukhari:6251",
+    "https://sunnah.com/bukhari:6256",
+    "https://sunnah.com/bukhari:6257",
+    "https://shamela.ws/book/10486/4401",
+    "https://shamela.ws/book/10486/4402",
+    "https://shamela.ws/book/10486/4403",
+    "https://shamela.ws/book/10486/4404",
+    "https://shamela.ws/book/10486/4405",
+    "https://shamela.ws/book/10486/4406",
+    "https://shamela.ws/book/10486/4407",
+    "https://shamela.ws/book/10486/4408",
+    "https://shamela.ws/book/10486/4409",
+    "https://shamela.ws/book/10486/4410",
+    "https://shamela.ws/book/10486/4411",
+    "https://shamela.ws/book/10486/4417"
+  ]
+}
