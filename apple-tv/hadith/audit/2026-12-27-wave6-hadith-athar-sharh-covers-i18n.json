@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
   "wave": 6,
-  "scope": "Canonical Hadith/Athar library, sixth source-verified expansion. Tadabbur catalogs were not rewritten by this wave and remain at 5535. Men's and women's topic catalogs and project.pbxproj were not modified.",
+  "scope": "Canonical Hadith/Athar library, sixth source-verified expansion. Tadabbur catalogs were not rewritten by this wave and remain at 5535. Men's and women's topic catalogs were not edited by this wave; after merging main they stay at the main count. project.pbxproj was not modified.",
   "baseline": {
     "main": "d39c4e947f4151950074457e97976c90d257037a",
     "total": 3519,
@@ -9,7 +9,8 @@
     "athar": 1068,
     "latestId": "HAD-3519",
     "tadabburCount": 5535,
-    "salafTopicEntries": 120
+    "salafTopicEntries": 196,
+    "salafTopicNote": "Wave 6 started from main d39c4e94, when the topic catalog still had 120 entries. Main later advanced through #2093 to 196 entries. This wave did not edit that catalog; the branch keeps the current main count."
   },
   "added": {
     "range": "HAD-3520–HAD-3529",
