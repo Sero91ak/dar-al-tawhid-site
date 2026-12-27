@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-27",
+  "wave": 16,
+  "scope": "Canonical Hadith/Athar library, sixteenth source-verified expansion. Wave 15 was squash-merged as PR #2124. Main then advanced by PR #2125, which raised topic entries to 898, and later only by a Kids live-audit commit 8137c8da53. This branch was created from main 5f7b09d796 and fast-forwarded to 8137c8da53 before the commit. Tadabbur and the men's and women's topic files were not edited by this wave. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
+  "baseline": {
+    "main": "8137c8da53",
+    "wave15Merge": "8b53ded360",
+    "total": 3619,
+    "hadith": 2550,
+    "athar": 1069,
+    "latestId": "HAD-3619",
+    "nextId": "HAD-3620",
+    "tadabburCount": 5545,
+    "salafTopicEntries": 898,
+    "note": "No open pull request and no scanned remote branch already contained HAD-3620. Bukhari 6272, 6275, 6276, 6277, 6278, 6279, 6281, 6282, 6284 and 6285 were not present as canonical source numbers."
+  },
+  "added": {
+    "range": "HAD-3620–HAD-3629",
+    "hadith": [
+      "HAD-3620 Bukhari 6272, Ibn ʿUmar, iḥtibāʾ in the courtyard of the Kaʿbah; Ibn Baṭṭāl 9/55",
+      "HAD-3621 Bukhari 6275, ʿUqbah ibn al-Ḥāriṯ, the Prophet hurried home after ʿAṣr; Ibn Baṭṭāl 9/55–56",
+      "HAD-3622 Bukhari 6276, ʿĀʾišah, prayer in the middle of the bed and slipping away; Ibn Baṭṭāl 9/56. Distinct from HAD-0423 / Bukhari 383 and HAD-0424 / Bukhari 384",
+      "HAD-3623 Bukhari 6277, ʿAbdullāh ibn ʿAmr, leather cushion and the steps of fasting; Ibn Baṭṭāl 9/56–57",
+      "HAD-3624 Bukhari 6278, ʿAlqamah and Abū ad-Dardāʾ, Ḥuḏayfah, ʿAmmār, Ibn Masʿūd and the recitation; Ibn Baṭṭāl 9/57",
+      "HAD-3625 Bukhari 6279, Sahl ibn Saʿd, midday rest and meal after Friday; Ibn Baṭṭāl 9/57",
+      "HAD-3626 Bukhari 6281, Anas, Umm Sulaym, midday rest, sweat and hair; Ibn Baṭṭāl 9/58–59",
+      "HAD-3627 Bukhari 6282, Anas, Umm Ḥarām and the sea; Ibn Baṭṭāl 9/59. Sunnah.com pairs 6282 and 6283 on one page; 6283 was not added separately",
+      "HAD-3628 Bukhari 6284, Abū Saʿīd, two garments and two sales; Ibn Baṭṭāl 9/59–60",
+      "HAD-3629 Bukhari 6285, ʿĀʾišah, Fāṭimah’s secret; Ibn Baṭṭāl 9/60–61. Sunnah.com pairs 6285 and 6286 on one page; 6286 was not added separately"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6271, Anas on the Zaynab wedding, the remaining guests, the curtain and 33:53; overlapping HAD-3596 / Bukhari 6238",
+    "Bukhari 6273 and 6274, Abū Bakrah on the greatest major sins; overlapping HAD-2343 and HAD-2344 / Bukhari 5976",
+    "Bukhari 6280, Sahl, ʿAlī as Abū Turāb sleeping in the mosque; overlapping HAD-3579 / Bukhari 6204",
+    "Bukhari 6283, paired with 6282 on the same Sunnah page",
+    "Bukhari 6286, paired with 6285 on the same Sunnah page"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3629,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3620–HAD-3629 were appended to the Bukhari Kitāb al-Istiʾḏān preview chapter."
+  },
+  "remaining": {
+    "total": 3629,
+    "hadith": 2560,
+    "athar": 1069,
+    "latestId": "HAD-3629",
+    "nextId": "HAD-3630",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5545,
+    "salafTopicEntries": 898,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6272",
+    "https://sunnah.com/bukhari:6275",
+    "https://sunnah.com/bukhari:6276",
+    "https://sunnah.com/bukhari:6277",
+    "https://sunnah.com/bukhari:6278",
+    "https://sunnah.com/bukhari:6279",
+    "https://sunnah.com/bukhari:6281",
+    "https://sunnah.com/bukhari:6282",
+    "https://sunnah.com/bukhari:6284",
+    "https://sunnah.com/bukhari:6285",
+    "https://shamela.ws/book/10486/4435",
+    "https://shamela.ws/book/10486/4436",
+    "https://shamela.ws/book/10486/4437",
+    "https://shamela.ws/book/10486/4438",
+    "https://shamela.ws/book/10486/4439",
+    "https://shamela.ws/book/10486/4440",
+    "https://shamela.ws/book/10486/4441"
+  ]
+}
