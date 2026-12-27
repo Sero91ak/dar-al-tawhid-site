@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-27",
+  "wave": 7,
+  "scope": "Canonical Hadith/Athar library, seventh source-verified expansion. Tadabbur catalogs were not rewritten by this wave and remain at 5536. Men's and women's topic catalogs were not edited and remain at 196 entries. project.pbxproj was not modified.",
+  "baseline": {
+    "main": "65b9f53a2b939a5d35a595c6aea3e29910d128bd",
+    "total": 3529,
+    "hadith": 2461,
+    "athar": 1068,
+    "latestId": "HAD-3529",
+    "tadabburCount": 5536,
+    "salafTopicEntries": 196
+  },
+  "added": {
+    "range": "HAD-3530–HAD-3539",
+    "hadith": [
+      "HAD-3530 Bukhari 6113, Zayd ibn Thābit, night-prayer enclosure; chain closed on the current Sunnah page; Ibn Baṭṭāl 9/294–295; German follows Arabic and does not insert the English Tarāwīḥ gloss",
+      "HAD-3531 Bukhari 6123, Anas, woman offering herself; the reply is Anas’s word, not a prophetic saying; Ibn Baṭṭāl 9/300",
+      "HAD-3532 Bukhari 6124, Abū Mūsā and Muʿādh, make things easy and every intoxicant is forbidden; Ibn Baṭṭāl 9/301–303 explains the ease command; no separate gloss of the intoxicant sentence was found on those pages",
+      "HAD-3533 Bukhari 6126, ʿĀʾišah, easier of two matters unless sin, and no revenge for himself; Ibn Baṭṭāl 9/301–303 quotes the report and explains ease; no sentence-by-sentence gloss of the revenge clause was found",
+      "HAD-3534 Bukhari 6129, Anas, Abū ʿUmayr and the nughayr; Ibn Baṭṭāl 9/304",
+      "HAD-3535 Bukhari 6130, ʿĀʾišah and the dolls; her report, not a prophetic saying; German follows Arabic; Ibn Baṭṭāl 9/304–305, including the later note that some held it abrogated",
+      "HAD-3536 Bukhari 6132, Makhramah and the silk cloak; first Sunnah chain via ʿAbdullāh ibn Abī Mulaykah is mursal, connected route via al-Miswar; Ibn Baṭṭāl 9/305–306 on mudārāh and mudāhanah",
+      "HAD-3537 Bukhari 6137, ʿUqbah ibn ʿĀmir, take the guest’s right; Ibn Baṭṭāl 9/309–311 places the majority reading in early Islam",
+      "HAD-3538 Bukhari 6139, Abū Juḥayfah, Salmān and Abū al-Dardāʾ, Salmān has spoken the truth; Ibn Baṭṭāl 9/311–313"
+    ],
+    "athar": [
+      "HAD-3539 Bukhari 6140, ʿAbd al-Raḥmān ibn Abī Bakr about Abū Bakr and the guests; not a prophetic saying; Ibn Baṭṭāl commentary disclosed only in the verification note; 6141 disclosed as the longer variant and not added"
+    ]
+  },
+  "notAdded": [
+    "Bukhari 6114, already HAD-0019 and HAD-0559",
+    "Bukhari 6115, related Muslim forms HAD-2611 and HAD-2612",
+    "Bukhari 6116, already HAD-0018 and HAD-0536",
+    "Bukhari 6117, already HAD-0066",
+    "Bukhari 6118, already HAD-3477",
+    "Bukhari 6119, same report as HAD-3521 / Bukhari 6102",
+    "Bukhari 6120, already HAD-2191",
+    "Bukhari 6121, already HAD-0282 / Bukhari 282",
+    "Bukhari 6122, already HAD-2519 and HAD-2520",
+    "Bukhari 6125, wording variant of HAD-0461",
+    "Bukhari 6127, left unused; 6140 fills the tenth record, and 6127 is mainly a companion report",
+    "Bukhari 6128, already HAD-3459 / Bukhari 6025",
+    "Bukhari 6131, already HAD-3485 / Bukhari 6054",
+    "Bukhari 6133, already HAD-0046",
+    "Bukhari 6134, Ibn Baṭṭāl only cross-refers to Kitāb aṣ-Ṣawm",
+    "Bukhari 6135, already HAD-2591–HAD-2595",
+    "Bukhari 6136, already HAD-0012 and HAD-2176–HAD-2178",
+    "Bukhari 6138, already HAD-0532",
+    "Bukhari 6141, longer form of 6140",
+    "Bukhari 6142, qasāmah report related to HAD-0349",
+    "Bukhari 6084–6086, 6088–6091 and 6093 remain open from earlier waves because report-specific direct Šarḥ was not newly verified",
+    "Muwaṭṭaʾ 1/25, 1/26 and 1/27 remain mursal without a newly verified direct Šarḥ"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3539,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and HAD-3402–HAD-3415 were preserved. HAD-3530–HAD-3539 were appended to the Bukhari Kitāb al-Adab preview chapter."
+  },
+  "remaining": {
+    "total": 3539,
+    "hadith": 2470,
+    "athar": 1069,
+    "latestId": "HAD-3539",
+    "nextId": "HAD-3540",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5536,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6113",
+    "https://sunnah.com/bukhari:6123",
+    "https://sunnah.com/bukhari:6124",
+    "https://sunnah.com/bukhari:6126",
+    "https://sunnah.com/bukhari:6129",
+    "https://sunnah.com/bukhari:6130",
+    "https://sunnah.com/bukhari:6132",
+    "https://sunnah.com/bukhari:6137",
+    "https://sunnah.com/bukhari:6139",
+    "https://sunnah.com/bukhari:6140",
+    "https://sunnah.com/bukhari:6141",
+    "https://shamela.ws/book/10486/4674",
+    "https://shamela.ws/book/10486/4675",
+    "https://shamela.ws/book/10486/4680",
+    "https://shamela.ws/book/10486/4681",
+    "https://shamela.ws/book/10486/4682",
+    "https://shamela.ws/book/10486/4683",
+    "https://shamela.ws/book/10486/4684",
+    "https://shamela.ws/book/10486/4685",
+    "https://shamela.ws/book/10486/4686",
+    "https://shamela.ws/book/10486/4689",
+    "https://shamela.ws/book/10486/4690",
+    "https://shamela.ws/book/10486/4691",
+    "https://shamela.ws/book/10486/4692",
+    "https://shamela.ws/book/10486/4693"
+  ]
+}
