@@ -198,7 +198,10 @@ const TOPICS = [
   { id: "birr", title: "Birr al-wālidayn", audiences: ["woman", "man"] },
   { id: "jumuah", title: "Ǧumuʿah", audiences: ["man"] },
   { id: "familie-unterhalt", title: "Familie & Verantwortung", audiences: ["man"] },
-  { id: "fiqh-frauen", title: "Fiqh der Frauen", audiences: ["woman"] }
+  { id: "fiqh-frauen", title: "Fiqh der Frauen", audiences: ["woman"] },
+  { id: "sadaqah", title: "Ṣadaqah", audiences: ["woman", "man"] },
+  { id: "dua", title: "Duʿāʾ", audiences: ["woman", "man"] },
+  { id: "ramadan", title: "Ramaḍān", audiences: ["woman", "man"] }
 ];
 
 const HADITH_MAP = [
@@ -245,7 +248,30 @@ const HADITH_MAP = [
   ["jumuah", "HAD-0158"],
   ["familie-unterhalt", "HAD-1331"],
   ["familie-unterhalt", "HAD-0050"],
-  ["familie-unterhalt", "HAD-0060"]
+  ["familie-unterhalt", "HAD-0060"],
+  ["tawhid", "HAD-2824"],
+  ["tawhid", "HAD-2776"],
+  ["iman", "HAD-0566"],
+  ["ikhlas", "HAD-3220"],
+  ["ihsan", "HAD-0520"],
+  ["fiqh", "HAD-0344"],
+  ["fiqh", "HAD-0335"],
+  ["taqwa", "HAD-0537"],
+  ["sunnah", "HAD-2230"],
+  ["sabr", "HAD-0149"],
+  ["dhikr", "HAD-1269"],
+  ["adab", "HAD-2179"],
+  ["adab", "HAD-2227"],
+  ["tawbah", "HAD-2206"],
+  ["tawbah", "HAD-1530"],
+  ["haya", "HAD-2191"],
+  ["sidq", "HAD-1464"],
+  ["birr", "HAD-2760"],
+  ["jumuah", "HAD-0159"],
+  ["familie-unterhalt", "HAD-0130"],
+  ["sadaqah", "HAD-2198"],
+  ["dua", "HAD-0042"],
+  ["ramadan", "HAD-0031"]
 ];
 
 const WOMEN_HADITH_MAP = [
@@ -270,7 +296,35 @@ const QURAN_MAP = [
   ["wissen", 20, 114],
   ["tawbah", 39, 53],
   ["sidq", 9, 119],
-  ["birr", 17, 23]
+  ["birr", 17, 23],
+  ["tawhid", 2, 255],
+  ["tawhid", 21, 25],
+  ["tawhid", 16, 36],
+  ["iman", 8, 2],
+  ["iman", 49, 15],
+  ["iman", 2, 177],
+  ["ikhlas", 39, 2],
+  ["ikhlas", 39, 11],
+  ["ihsan", 2, 195],
+  ["ihsan", 4, 36],
+  ["ihsan", 7, 56],
+  ["fiqh", 5, 6],
+  ["fiqh", 4, 103],
+  ["dhikr", 13, 28],
+  ["dhikr", 2, 152],
+  ["wissen", 58, 11],
+  ["tawbah", 66, 8],
+  ["haya", 24, 30],
+  ["sidq", 33, 70],
+  ["birr", 31, 14],
+  ["jumuah", 62, 9],
+  ["sadaqah", 2, 261],
+  ["dua", 40, 60],
+  ["ramadan", 2, 185]
+];
+
+const WOMEN_QURAN_MAP = [
+  ["haya", 24, 31]
 ];
 
 const FRAUEN_MAP = [
@@ -279,7 +333,10 @@ const FRAUEN_MAP = [
   ["iman", "data/frauen-tawhid-iman-ibadah.json", "tawhid-iman-frauen-maenner-ahzab-33-35-001"],
   ["ikhlas", "data/frauen-tawhid-iman-ibadah.json", "tawhid-iman-allah-sieht-herzen-taten-001"],
   ["ikhlas", "data/frauen-tawhid-iman-ibadah.json", "tawhid-iman-rechtschaffene-tat-mann-frau-001"],
-  ["fiqh-frauen", "data/frauen-fiqh.json", "frauen-fiqh-wissen-ansar-001"]
+  ["fiqh-frauen", "data/frauen-fiqh.json", "frauen-fiqh-wissen-ansar-001"],
+  ["fiqh-frauen", "data/frauen-fiqh.json", "frauen-fiqh-ghusl-hayd-001"],
+  ["fiqh-frauen", "data/frauen-fiqh.json", "frauen-fiqh-istihadah-001"],
+  ["fiqh-frauen", "data/frauen-fiqh.json", "frauen-fiqh-hayd-fasten-gebet-001"]
 ];
 
 function buildEntries() {
@@ -307,8 +364,9 @@ function buildEntries() {
       locales: hadithLocales(id, rec)
     });
   }
-  for (const [topic, surah, ayah] of QURAN_MAP) {
-    const audiences = TOPICS.find((t) => t.id === topic).audiences;
+  for (const [topic, surah, ayah] of QURAN_MAP.concat(WOMEN_QURAN_MAP)) {
+    const womenOnly = WOMEN_QURAN_MAP.some((row) => row[0] === topic && row[1] === surah && row[2] === ayah);
+    const audiences = womenOnly ? ["woman"] : TOPICS.find((t) => t.id === topic).audiences;
     entries.push({
       id: "kern-" + topic + "-quran-" + surah + "-" + ayah,
       topic,
@@ -373,7 +431,8 @@ const catalog = {
     "Qurʾān meanings for en/tr/ku/ckb/bs/fr/es are taken from the existing content/quran-i18n files copied from cursor/quran-meaning-locales-7efc. German topic text stays the stored content/quran meaning.",
     "Existing Frauen JSON catalogs remain German-primary; this wave does not rewrite those files.",
     "HAD-1331 is reused from the canonical library with that record's own grade and source line; the record stores no hadith number.",
-    "Salaf statements HAD-0546 and HAD-0548 are shown with the library grade 'Salaf-Aussage', not as marfūʿ ṣaḥīḥ."
+    "Salaf statements HAD-0546 and HAD-0548 are shown with the library grade 'Salaf-Aussage', not as marfūʿ ṣaḥīḥ.",
+    "This wave reused existing canonical HAD records, content/quran plus content/quran-i18n, and verified Frauen catalog rows. Duplicate matn already present under another HAD-ID was not added again: HAD-2161/HAD-1253 = Muslim 55 already as HAD-0008; HAD-0670/HAD-1766/HAD-1220 = Iḥsān wording already as HAD-2180/HAD-0730; HAD-0458/HAD-1317 = Muslim 2699 already as HAD-0040; HAD-0529/HAD-2196 = Muslim 223 already as HAD-2194/HAD-2199; HAD-0566 was kept and HAD-1270/HAD-0813 were skipped as the same seventy-branches report; HAD-2242 shares at-Tirmiḏī 2616 with HAD-2234; HAD-2182 is the continuation of Muslim 1955 already as HAD-2180; HAD-0755/HAD-1266 repeat the Ṣadaqah/Ṣabr wording; HAD-1661/HAD-2147 repeat HAD-0042; HAD-1362 repeats HAD-0159; HAD-0537 was kept and the shorter HAD-2183 excerpt was skipped. Frauen rows for 51:56, 98:5 and Bukhārī 1 were not copied again because those sources are already in the catalog."
   ],
   topics: TOPICS,
   entries
