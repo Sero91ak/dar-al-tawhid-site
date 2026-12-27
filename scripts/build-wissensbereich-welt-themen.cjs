@@ -315,13 +315,55 @@ const HADITH_MAP = [
   ["dua", "HAD-2446"],
   ["ramadan", "HAD-0162"],
   ["ramadan", "HAD-0160"],
-  ["ramadan", "HAD-3512"]
+  ["ramadan", "HAD-3512"],
+  ["tawhid", "HAD-3524"],
+  ["tawhid", "HAD-3525"],
+  ["tawhid", "HAD-2779"],
+  ["tawhid", "HAD-2762"],
+  ["iman", "HAD-2768"],
+  ["iman", "HAD-2829"],
+  ["ikhlas", "HAD-0096"],
+  ["ikhlas", "HAD-3069"],
+  ["ikhlas", "HAD-1036"],
+  ["ihsan", "HAD-0726"],
+  ["ihsan", "HAD-0519"],
+  ["taqwa", "HAD-2421"],
+  ["sunnah", "HAD-3520"],
+  ["sabr", "HAD-3245"],
+  ["dhikr", "HAD-2314"],
+  ["dhikr", "HAD-2464"],
+  ["dhikr", "HAD-1864"],
+  ["dhikr", "HAD-2146"],
+  ["fiqh", "HAD-3523"],
+  ["fiqh", "HAD-3527"],
+  ["fiqh", "HAD-3528"],
+  ["fiqh", "HAD-3529"],
+  ["fiqh", "HAD-3526"],
+  ["adab", "HAD-3522"],
+  ["wissen", "HAD-3457"],
+  ["wissen", "HAD-1875"],
+  ["wissen", "HAD-1780"],
+  ["tawbah", "HAD-0209"],
+  ["tawbah", "HAD-0219"],
+  ["tawbah", "HAD-2825"],
+  ["haya", "HAD-3521"],
+  ["sidq", "HAD-2795"],
+  ["birr", "HAD-2709"],
+  ["jumuah", "HAD-2961"],
+  ["familie-unterhalt", "HAD-3216"],
+  ["sadaqah", "HAD-3177"],
+  ["dua", "HAD-2427"],
+  ["ramadan", "HAD-1337"],
+  ["ramadan", "HAD-1338"],
+  ["ramadan", "HAD-0049"]
 ];
 
 const WOMEN_HADITH_MAP = [
   ["fiqh-frauen", "HAD-0313"],
   ["fiqh-frauen", "HAD-0328"],
-  ["fiqh-frauen", "HAD-0315"]
+  ["fiqh-frauen", "HAD-0315"],
+  ["fiqh-frauen", "HAD-0334"],
+  ["fiqh-frauen", "HAD-0307"]
 ];
 
 const QURAN_MAP = [
@@ -394,7 +436,34 @@ const QURAN_MAP = [
   ["sadaqah", 57, 18],
   ["dua", 2, 186],
   ["dua", 7, 55],
-  ["ramadan", 2, 184]
+  ["ramadan", 2, 184],
+  ["tawhid", 112, 3],
+  ["tawhid", 112, 4],
+  ["tawhid", 6, 102],
+  ["tawhid", 1, 5],
+  ["iman", 103, 3],
+  ["ikhlas", 40, 14],
+  ["ihsan", 3, 134],
+  ["ihsan", 41, 34],
+  ["taqwa", 2, 21],
+  ["taqwa", 64, 16],
+  ["sabr", 31, 17],
+  ["fiqh", 2, 110],
+  ["adab", 31, 18],
+  ["adab", 31, 19],
+  ["adab", 25, 63],
+  ["adab", 49, 12],
+  ["wissen", 35, 28],
+  ["tawbah", 25, 70],
+  ["sidq", 5, 8],
+  ["sidq", 2, 42],
+  ["sidq", 49, 6],
+  ["birr", 2, 83],
+  ["familie-unterhalt", 4, 1],
+  ["sadaqah", 57, 7],
+  ["dua", 7, 180],
+  ["ramadan", 2, 187],
+  ["ramadan", 97, 3]
 ];
 
 const WOMEN_QURAN_MAP = [
@@ -509,7 +578,8 @@ const catalog = {
     "HAD-1331 is reused from the canonical library with that record's own grade and source line; the record stores no hadith number.",
     "Salaf statements HAD-0546 and HAD-0548 are shown with the library grade 'Salaf-Aussage', not as marfūʿ ṣaḥīḥ.",
     "This wave reused existing canonical HAD records, content/quran plus content/quran-i18n, and verified Frauen catalog rows. Duplicate matn already present under another HAD-ID was not added again: HAD-2161/HAD-1253 = Muslim 55 already as HAD-0008; HAD-0670/HAD-1766/HAD-1220 = Iḥsān wording already as HAD-2180/HAD-0730; HAD-0458/HAD-1317 = Muslim 2699 already as HAD-0040; HAD-0529/HAD-2196 = Muslim 223 already as HAD-2194/HAD-2199; HAD-0566 was kept and HAD-1270/HAD-0813 were skipped as the same seventy-branches report; HAD-2242 shares at-Tirmiḏī 2616 with HAD-2234; HAD-2182 is the continuation of Muslim 1955 already as HAD-2180; HAD-0755/HAD-1266 repeat the Ṣadaqah/Ṣabr wording; HAD-1661/HAD-2147 repeat HAD-0042; HAD-1362 repeats HAD-0159; HAD-0537 was kept and the shorter HAD-2183 excerpt was skipped. Frauen rows for 51:56, 98:5 and Bukhārī 1 were not copied again because those sources are already in the catalog.",
-    "The 2026-12-27 expansion kept the existing 21 topics and 120 entries, then added only unused nine-language Ḥadīṯ/Āṯār and Qurʾān records. Skipped as the same report already shown: HAD-2775 next to Muslim 94b HAD-2776; HAD-2265 next to Taqwā HAD-0837; HAD-1522 next to Reue HAD-0081; HAD-1540 next to HAD-1530; HAD-1260 next to Ḥayāʾ HAD-0066; HAD-1326 next to Ṣidq HAD-0020/HAD-1464; HAD-1330 and HAD-0723 next to Wissen HAD-0040; HAD-1336 next to Ramaḍān HAD-0031; HAD-1627 as the shorter form of Iḥsān HAD-1358; HAD-0306 next to the existing Frauen-Istiḥāḍah row. German-primary Frauen catalog rows were not added, because this wave requires all nine languages. Unmerged branches cursor/wissensbereich-kernbegriffe-9115 and cursor/wissensbereich-themen-vertiefen-9115 contained no catalog entries absent from main."
+    "The 2026-12-27 expansion kept the existing 21 topics and 120 entries, then added only unused nine-language Ḥadīṯ/Āṯār and Qurʾān records. Skipped as the same report already shown: HAD-2775 next to Muslim 94b HAD-2776; HAD-2265 next to Taqwā HAD-0837; HAD-1522 next to Reue HAD-0081; HAD-1540 next to HAD-1530; HAD-1260 next to Ḥayāʾ HAD-0066; HAD-1326 next to Ṣidq HAD-0020/HAD-1464; HAD-1330 and HAD-0723 next to Wissen HAD-0040; HAD-1336 next to Ramaḍān HAD-0031; HAD-1627 as the shorter form of Iḥsān HAD-1358; HAD-0306 next to the existing Frauen-Istiḥāḍah row. German-primary Frauen catalog rows were not added, because this wave requires all nine languages. Unmerged branches cursor/wissensbereich-kernbegriffe-9115 and cursor/wissensbereich-themen-vertiefen-9115 contained no catalog entries absent from main.",
+    "The next 2026-12-27 expansion kept the existing 21 topics and 196 entries after #2093. It added unused nine-language records, including the new library wave HAD-3520 to HAD-3529. Skipped as the same report already shown: HAD-2237 and HAD-2240 share at-Tirmiḏī 2616 with HAD-2234; HAD-2216 continues Muslim 1006 already as HAD-2215; HAD-2451 continues Muslim 2735 already as HAD-2449; HAD-2141 is the same sayyid al-istighfār as HAD-0209; HAD-0083 repeats Ḏikr HAD-0171; HAD-1166 repeats Ṣidq HAD-0613; HAD-0210 repeats Tawbah HAD-0094; HAD-0079 repeats Ṣabr HAD-0149; HAD-2087 repeats Ṣabr HAD-1536; HAD-1330 repeats Wissen HAD-0040; HAD-1336 repeats Ramaḍān HAD-0031. HAD-2763 was already present under Birr and was not added again. Qurʾān 33:35 was not added because the existing Frauen catalog entry already presents that verse. German-primary Frauen catalog rows were not added. Unmerged branch cursor/wissensbereich-themen-ausbau-9115 matched the 196-entry main catalog and contained no extra entries."
   ],
   topics: TOPICS,
   entries
