@@ -879,3 +879,11 @@ Nach Aufnahme der ausdrücklich zitierten Referenz 4:106 wurde `missing-referenc
 - Zugelassene Ketten: Muǧāhid über Ibn Abī Naǧīḥ, Manṣūr oder Abū Bišr (`isnād ḥasan`); Qatādah über Saʿīd ibn Abī ʿArūbah oder Maʿmar (`isnād ḥasan` bzw. `isnād ṣaḥīḥ`).
 - Frühere Sperrvermerke zu diesen Versen betrafen nur den damaligen Ṭabarī-Abruf ohne zugelassene Stufe. Übernommen wurde nur, wenn die neu abgerufene Kette benannt und fortlaufend ist und der zitierte Wortlaut zum offenen Ḥafṣ-Vers gehört. Ausgelassen blieben mursale Berichte, `مثله` ohne eigenen Wortlaut, unbenannte Glieder, Ibn-Ǧurayǧ-, Ibn-Wakīʿ- und Layṯ-Wege sowie Zuordnungen zum bereits gefüllten Nachbarvers.
 - Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.513 eindeutige Einträge (88,41 %)**, 563 Dateien, **723 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
+
+### Nachtrag 27.12.2026 · Batch 06-319 (sūrenübergreifend, +5 Versreferenzen)
+
+- Ein neuer geprüfter Batch (`entries-gap-06-319.json`) mit Prüfprotokoll `SOURCE_REVIEW_06-319.md`.
+- 5 zuvor offene Versreferenzen aus den Sūren 6, 7, 10 und 11: 6:130, 7:181, 10:48, 10:60 und 11:13. Primärquelle: Tafsīr Ibn Abī Ḥātim. Direkte Aussagen von Muǧāhid und Qatādah.
+- Zugelassene Ketten: Muǧāhid über Ibn Abī Naǧīḥ (`isnād ḥasan`); Qatādah über Maʿmar (`isnād ṣaḥīḥ`) und über Saʿīd ibn Abī ʿArūbah (`isnād ḥasan`).
+- Ausgelassen blieben unter anderem Zuordnungen zum bereits gefüllten oder offenen Nachbarvers, Ketten ohne Hörformel zwischen benannten Gliedern und unvollständig benannte Zwischenglieder.
+- Nach vollständigem Katalog-, Gap- und Meilenstein-Audit: **5.518 eindeutige Einträge (88,49 %)**, 564 Dateien, **718 offene Referenzen**, 0 Duplikate, 0 ungültige Referenzen und 0 Zählabweichungen.
