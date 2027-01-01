@@ -528,6 +528,8 @@ jobs:
           GITHUB_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
           # The existing SHA256 password gate stays enforced, but the secret is never in a commit.
           DAR_PUSH_UNLOCK_PASSWORD: ${{ secrets.DAR_PUSH_UNLOCK_PASSWORD }}
+          DAR_KIDS_PUSH_UNLOCK_PASSWORD: ${{ secrets.DAR_KIDS_PUSH_UNLOCK_PASSWORD }}
+          DAR_KIDS_PUSH_UNLOCK_SHA256: ${{ vars.DAR_KIDS_PUSH_UNLOCK_SHA256 }}
         run: |
           node scripts/app-health-check.js
           if [ "${{ needs.classify.outputs.kids_touched }}" = "true" ]; then

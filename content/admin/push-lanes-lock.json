@@ -4,7 +4,7 @@
   "locked": true,
   "lockedAt": "2026-09-13T09:05:00.000Z",
   "lockedReason": "Nutzer 2026-09-13: Sämtliche OneSignal- und Push-Funktionen global sperren. Keine sonstige Änderung darf Beiträge, News, Bibliothek, Fokus, Gebet, Tages-Duʿāʾ, Empfehlung, Jumuʿah, Willkommen oder native iOS-Pushs mitändern.",
-  "unlockPolicy": "Strenge Dreifach-Sperre: 1) ausdrücklicher Nutzerauftrag in dieser Unterhaltung, 2) Kennwort push-password:… im Commit, 3) globale Freigabe plus Spur-Freigabe. Ohne Anfrage bleibt jeder Push-Code unverändert, auch bei Layout-, PDF-, Build- oder Inhaltsänderungen.",
+  "unlockPolicy": "Strenge Dreifach-Sperre: 1) ausdrücklicher Nutzerauftrag in dieser Unterhaltung, 2) gültiges Kennwort für die konkrete Spur, als GitHub Actions Secret (Kids ausschließlich eigener Schlüssel mit Prüffingerabdruck, nie im Commit), 3) globale Freigabe plus Spur-Freigabe. Ohne Anfrage bleibt jeder Push-Code unverändert, auch bei Layout-, PDF-, Build- oder Inhaltsänderungen.",
   "globalApprovalRequired": true,
   "passwordRequired": true,
   "unlockPasswordSha256": "323b8fa03b8a039dab86e95d99da3fd65397abc63c89f381e4a7c8d818f5df8d",
@@ -160,6 +160,10 @@
           "sendWelcomePush"
         ]
       }
+    },
+    "kids-web-enrollment": {
+      "label": "Kids: ausschließlich freiwillige Browser-Registrierung im bereits gemeinsamen Kids-OneSignal-Projekt",
+      "unlockPhrases": ["kids-push-freigabe"]
     },
     "onesignal-core": {
       "label": "OneSignal-Kern, Schlüssel und Öffnungsziele",
