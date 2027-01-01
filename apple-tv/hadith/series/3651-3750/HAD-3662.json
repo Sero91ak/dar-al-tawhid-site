@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3662",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas رضي الله عنه berichtete:",
+  "speakerLabel": "Der Gesandte Allahs ﷺ sagte:",
+  "textMarkdown": "Wenn einer von euch bittet, so sei er entschlossen in der Bitte, und er sage nicht: O Allah, wenn Du willst, so gib mir. Denn niemand kann Ihn zwingen.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6338",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb li-yaʿzim al-masʾalah fa-innahu lā mukriha lah",
+  "sourceHadithNumber": 6338,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "74",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 99,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 99. https://shamela.ws/book/10486/5041",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb li-yaʿzim al-masʾalah",
+  "sharhText": "Ibn Baṭṭāl erklärt zu den Berichten des Anas und des Abū Hurayrah: Der Gläubige soll sich im Bittgebet mühen und auf Erhörung hoffen und nicht an der Barmherzigkeit Allahs verzweifeln, denn er bittet einen Freigebigen. Er führt den Wortlaut an: Man sage nicht „O Allah, wenn Du willst, so gib mir“, sondern steigere das Verlangen, denn nichts, was Er gibt, ist Ihm zu groß. Weiter zitiert er: „Ich bin bei der Meinung Meines Dieners über Mich.“",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 74 und Shamela 1681/9503: «إِذَا دَعَا أَحَدُكُمْ فَلْيَعْزِمِ الْمَسْأَلَةَ، وَلَا يَقُولَنَّ: اللَّهُمَّ إِنْ شِئْتَ فَأَعْطِنِي، فَإِنَّهُ لَا مُسْتَكْرِهَ لَهُ». Überlieferung: Musaddad → Ismāʿīl → ʿAbd al-ʿAzīz → Anas. Primärtext: https://sunnah.com/bukhari:6338. In-book: Buch 80, Ḥadīṯ 35. Scan: S. 74, Zeilen 09–10, Kapitelzeile und Bericht 6338. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6338.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 74,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p074.webp",
+    "pages": [
+      {
+        "page": 74,
+        "pdfPage": 77,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p074.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 74,
+            "x": 0.0436,
+            "y": 0.3731,
+            "w": 0.6897,
+            "h": 0.061
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 74,
+        "x": 0.0436,
+        "y": 0.3731,
+        "w": 0.6897,
+        "h": 0.061
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9503,
+      "url": "https://shamela.ws/book/1681/9503",
+      "internalRoute": "/hadith-scan/?n=6338",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6338"
+  }
+}

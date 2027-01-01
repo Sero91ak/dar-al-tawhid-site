@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3674",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "ʿĀʾišah رضي الله عنها berichtete:",
+  "speakerLabel": "Sie berichtete:",
+  "textMarkdown": "Dem Propheten ﷺ wurden die Knaben gebracht, und er bat für sie um Segen. Da wurde ihm ein Säugling gebracht, und er urinierte auf sein Gewand. Er ließ Wasser holen und goss es darüber und wusch es nicht.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6355",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ li-ṣ-ṣibyān bi-l-barakah wa-masḥ ruʾūsihim",
+  "sourceHadithNumber": 6355,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "76",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 112,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 112. https://shamela.ws/book/10486/5054",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ li-ṣ-ṣibyān bi-l-barakah",
+  "sharhText": "Ibn Baṭṭāl führt den Bericht der ʿĀʾišah an: Dem Propheten ﷺ wurden die Knaben gebracht, und er bat für sie. Er ordnet den Bericht dem Kapitel zu, die Knaben zu den Rechtschaffenen zu bringen und für sie um Segen zu bitten.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 76 und Shamela 1681/9531: «كَانَ النَّبِيُّ ﷺ يُؤْتَى بِالصِّبْيَانِ فَيَدْعُو لَهُمْ، فَأُتِيَ بِصَبِيٍّ فَبَالَ عَلَى ثَوْبِهِ، فَدَعَا بِمَاءٍ فَأَتْبَعَهُ إِيَّاهُ، وَلَمْ يَغْسِلْهُ». Überlieferung: ʿAbdān → ʿAbdullāh → Hišām ibn ʿUrwah → sein Vater → ʿĀʾišah. Primärtext: https://sunnah.com/bukhari:6355. In-book: Buch 80, Ḥadīṯ 52. Scan: S. 76, Zeilen 19–21. HAD-3459 ist der andere Bericht über den Beduinen, der in der Moschee urinierte. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6355.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 76,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p076.webp",
+    "pages": [
+      {
+        "page": 76,
+        "pdfPage": 79,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p076.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 76,
+            "x": 0.0436,
+            "y": 0.8152,
+            "w": 0.6897,
+            "h": 0.1166
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 76,
+        "x": 0.0436,
+        "y": 0.8152,
+        "w": 0.6897,
+        "h": 0.1166
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9531,
+      "url": "https://shamela.ws/book/1681/9531",
+      "internalRoute": "/hadith-scan/?n=6355",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6355"
+  }
+}

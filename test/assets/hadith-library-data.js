@@ -290,6 +290,6 @@
     hasVerifiedSharh: hasVerifiedSharh,
     sourceCatalog: RAW_CATALOG,
     sourceRoot: RAW_ROOT,
-    version: "2.0.0+HAD-3659+tad5557"
+    version: "2.0.0+HAD-3679+tad5573"
   };
 })();

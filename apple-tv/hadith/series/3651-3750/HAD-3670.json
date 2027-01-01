@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3670",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Qays berichtete:",
+  "speakerLabel": "Ḫabbāb sagte:",
+  "textMarkdown": "Ich kam zu Ḫabbāb, und er hatte sich siebenmal brennen lassen. Er sagte: Hätte uns der Gesandte Allahs ﷺ nicht verboten, um den Tod zu bitten, so hätte ich darum gebeten.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6349",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ bi-l-mawt wa-l-ḥayāh",
+  "sourceHadithNumber": 6349,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "76",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 111,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 111. https://shamela.ws/book/10486/5053",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ bi-l-mawt wa-l-ḥayāh",
+  "sharhText": "Ibn Baṭṭāl erklärt zu den Berichten des Ḫabbāb und des Anas: Der Sinn beider Berichte ist besonders. Der Prophet ﷺ hat ihn selbst erläutert: Keiner von euch wünsche den Tod wegen eines Schadens, der ihn getroffen hat. In diesem Schaden kann Gutes für seine Religion und seine Welt liegen, etwa eine Reinigung von früheren Sünden. Der Gläubige soll mit Allah in Krankheit und Gesundheit zufrieden sein und Ihn nicht wegen der Enge der Krankheit um den Tod bitten.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 76 und Shamela 1681/9523: «أَتَيْتُ خَبَّابًا وَقَدِ اكْتَوَى سَبْعًا، قَالَ: لَوْلَا أَنَّ رَسُولَ اللَّهِ ﷺ نَهَانَا أَنْ نَدْعُوَ بِالْمَوْتِ لَدَعَوْتُ بِهِ». Überlieferung: Musaddad → Yaḥyā → Ismāʿīl → Qays. Primärtext: https://sunnah.com/bukhari:6349. In-book: Buch 80, Ḥadīṯ 46. Scan: S. 76, Zeilen 03–04. Zeile 03 trägt die Kapitelüberschrift und den Isnād. 6350 wurde nicht aufgenommen, weil er die kürzere Parallelfassung desselben Berichts ist und «في بطنه» hinzufügt. 6351 wurde nicht aufgenommen, weil derselbe Bericht über das Verbot, den Tod zu wünschen, bereits HAD-0047 / Buḫārī 5671 und HAD-1840 ist. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6349.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 76,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p076.webp",
+    "pages": [
+      {
+        "page": 76,
+        "pdfPage": 79,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p076.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 76,
+            "x": 0.0436,
+            "y": 0.1543,
+            "w": 0.6897,
+            "h": 0.0879
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 76,
+        "x": 0.0436,
+        "y": 0.1543,
+        "w": 0.6897,
+        "h": 0.0879
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9523,
+      "url": "https://shamela.ws/book/1681/9523",
+      "internalRoute": "/hadith-scan/?n=6349",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6349"
+  }
+}

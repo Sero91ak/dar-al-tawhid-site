@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3663",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah رضي الله عنه berichtete:",
+  "speakerLabel": "Der Gesandte Allahs ﷺ sagte:",
+  "textMarkdown": "Keiner von euch sage: O Allah, vergib mir; o Allah, erbarme Dich meiner, wenn Du willst. Er sei entschlossen in der Bitte, denn niemand kann Ihn zwingen.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6339",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb li-yaʿzim al-masʾalah fa-innahu lā mukriha lah",
+  "sourceHadithNumber": 6339,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "74",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 99,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 99. https://shamela.ws/book/10486/5041",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb li-yaʿzim al-masʾalah",
+  "sharhText": "Ibn Baṭṭāl stellt den Bericht des Abū Hurayrah neben den des Anas: beide verbieten, die Bitte an ein „wenn Du willst“ zu binden. Er erklärt, der Diener solle das Verlangen steigern, weil nichts, was Allah gibt, Ihm zu groß ist, und er führt die gute Meinung von Allah als Teil der Erhörung an.",
+  "verificationNote": "Arabischer Wortlaut nach Sunnah und dem Kapitel auf Būlāq Bd. 8, S. 74 sowie Shamela 1681/9504: «لَا يَقُولَنَّ أَحَدُكُمُ اللَّهُمَّ اغْفِرْ لِي، اللَّهُمَّ ارْحَمْنِي، إِنْ شِئْتَ. لِيَعْزِمِ الْمَسْأَلَةَ، فَإِنَّهُ لَا مُكْرِهَ لَهُ». Überlieferung: ʿAbdullāh ibn Maslamah → Mālik → Abū az-Zinād → al-Aʿraǧ → Abū Hurayrah. Primärtext: https://sunnah.com/bukhari:6339. In-book: Buch 80, Ḥadīṯ 36. Verwandt mit 6338, aber eigener Isnād und eigener Wortlaut. Scan: S. 74, Zeilen 11–15. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6339.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 74,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p074.webp",
+    "pages": [
+      {
+        "page": 74,
+        "pdfPage": 77,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p074.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 74,
+            "x": 0.0436,
+            "y": 0.4287,
+            "w": 0.6897,
+            "h": 0.1695
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 74,
+        "x": 0.0436,
+        "y": 0.4287,
+        "w": 0.6897,
+        "h": 0.1695
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9504,
+      "url": "https://shamela.ws/book/1681/9504",
+      "internalRoute": "/hadith-scan/?n=6339",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6339"
+  }
+}

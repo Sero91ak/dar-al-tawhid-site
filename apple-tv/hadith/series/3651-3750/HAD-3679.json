@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3679",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah رضي الله عنه berichtete:",
+  "speakerLabel": "Der Prophet ﷺ sagte:",
+  "textMarkdown": "O Allah, welchen Gläubigen ich auch beschimpft habe, so mache ihm das am Tag der Auferstehung zu einer Nähe zu Dir.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6361",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb qawl an-nabī man āḏaytuhu fa-jʿalhu lahū zakāh wa-raḥmah",
+  "sourceHadithNumber": 6361,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "77",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 115,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 115–116. https://shamela.ws/book/10486/5057",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb qawl an-nabī man āḏaytuhu fa-jʿalhu lahū zakāh wa-raḥmah",
+  "sharhText": "Ibn Baṭṭāl erklärt: Dieser Bericht bestätigt, was Allah über Seinen Gesandten ﷺ gesagt hat: Er ist barmherzig zu den Gläubigen. Der Prophet ﷺ beschimpft niemanden aus Unrecht; was er davon tut, geschieht als Pflicht seiner Scharia. Er kann die Vergeltung für sich selbst lassen, weil Allah ihn mit Vergebung und edlem Charakter geschaffen hat. Der Sinn des Berichts ist, den Beschimpften zu trösten, damit der Satan ihn nicht zur Verzweiflung bringt. Weil das Bittgebet des Propheten ﷺ erhört wird, bat er Allah, sein Beschimpfen der Gläubigen am Tag der Auferstehung zu einer Nähe, einem Segen und einer Barmherzigkeit zu machen, nicht zu einer Strafe.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 77 und Shamela 1681/9540: «اللَّهُمَّ فَأَيُّمَا مُؤْمِنٍ سَبَبْتُهُ فَاجْعَلْ ذَلِكَ لَهُ قُرْبَةً إِلَيْكَ يَوْمَ الْقِيَامَةِ». Überlieferung: Aḥmad ibn Ṣāliḥ → Ibn Wahb → Yūnus → Ibn Šihāb → Saʿīd ibn al-Musayyab → Abū Hurayrah. Primärtext: https://sunnah.com/bukhari:6361. In-book: Buch 80, Ḥadīṯ 58. Scan: S. 77, Zeilen 18–19. Zeile 18 trägt die Kapitelüberschrift und den Beginn des Isnād. Zeile 20 beginnt 6362. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6361.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 77,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p077.webp",
+    "pages": [
+      {
+        "page": 77,
+        "pdfPage": 80,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p077.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 77,
+            "x": 0.259,
+            "y": 0.7166,
+            "w": 0.6923,
+            "h": 0.0735
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 77,
+        "x": 0.259,
+        "y": 0.7166,
+        "w": 0.6923,
+        "h": 0.0735
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9540,
+      "url": "https://shamela.ws/book/1681/9540",
+      "internalRoute": "/hadith-scan/?n=6361",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6361"
+  }
+}
