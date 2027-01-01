@@ -1,9 +1,9 @@
 {
   "date": "2027-01-01",
   "wave": 20,
-  "scope": "Canonical Hadith/Athar library, twentieth source-verified expansion, with Būlāq scans. PR #2157 was squash-merged as 3b006537. Work started from main a83404ad9b, which still ended at HAD-3659. Before the pull request the branch was moved onto main 505025bd4e. After Tadabbur #2171 and Themen #2170, the branch was rebased onto main 8e68e09e09. After Wissensbereich #2172, it was rebased again onto main 158105baf6; that stand keeps Tadabbur 5572, Hadith 3679 and Screensaver 3679. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "scope": "Canonical Hadith/Athar library, twentieth source-verified expansion, with Būlāq scans. PR #2157 was squash-merged as 3b006537. Work started from main a83404ad9b, which still ended at HAD-3659. Before the pull request the branch was moved onto main 505025bd4e. After Tadabbur #2171 and Themen #2170, the branch was rebased onto main 8e68e09e09. After Wissensbereich #2172, it was rebased again onto main 158105baf6. After Tadabbur #2173 and the Apple TV sync commit, it was rebased onto main c8323f3086; that stand keeps Tadabbur 5573 from main, Hadith 3679 and Screensaver 3679. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
   "baseline": {
-    "main": "158105baf6",
+    "main": "c8323f3086",
     "wave19Merge": "3b006537",
     "startedFrom": "a83404ad9b",
     "total": 3659,
@@ -11,7 +11,7 @@
     "athar": 1070,
     "latestId": "HAD-3659",
     "nextId": "HAD-3660",
-    "tadabburCount": 5572,
+    "tadabburCount": 5573,
     "note": "Bukhari 6335, 6337, 6338, 6339, 6341, 6342, 6343, 6345, 6346, 6348, 6349, 6352, 6353, 6354, 6355, 6356, 6357, 6358, 6360 and 6361 were not present as canonical source numbers."
   },
   "added": {
@@ -77,7 +77,7 @@
     "missingSourceBook": 0,
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
-    "tadabburCount": 5572
+    "tadabburCount": 5573
   },
   "sources": [
     "https://sunnah.com/bukhari:6335",
