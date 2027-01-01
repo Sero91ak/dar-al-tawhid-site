@@ -1,8 +1,8 @@
 {
-  "timestamp": "2027-01-01T22:16:33Z",
+  "timestamp": "2027-01-01T22:19:51Z",
   "trigger": "workflow_run",
-  "finishedDeployConclusion": "failure",
-  "finishedDeployRun": "53207571471",
+  "finishedDeployConclusion": "success",
+  "finishedDeployRun": "53207795350",
   "live": {
     "buildId": "kids-shell-v1421-learn-center-dua-fourth-salaf-in-hoeren",
     "label": "KIDS · V1.09.22",
@@ -94,17 +94,17 @@
       "head_sha": "051879c180ffebcb91031bfb8a48bcbccb2c78c3",
       "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/53207963928",
       "id": 53207963928,
-      "status": "pending",
-      "updated_at": "2027-01-01T22:16:06Z"
+      "status": "in_progress",
+      "updated_at": "2027-01-01T22:19:46Z"
     },
     {
-      "conclusion": null,
+      "conclusion": "success",
       "created_at": "2027-01-01T22:14:41Z",
       "head_sha": "50f2016d8ab8864680e83057468f69d507160197",
       "html_url": "https://github.com/Sero91ak/dar-al-tawhid-site/actions/runs/53207795350",
       "id": 53207795350,
-      "status": "in_progress",
-      "updated_at": "2027-01-01T22:16:06Z"
+      "status": "completed",
+      "updated_at": "2027-01-01T22:19:43Z"
     },
     {
       "conclusion": "cancelled",
