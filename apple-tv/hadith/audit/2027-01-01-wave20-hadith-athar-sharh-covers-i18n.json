@@ -1,9 +1,9 @@
 {
   "date": "2027-01-01",
   "wave": 20,
-  "scope": "Canonical Hadith/Athar library, twentieth source-verified expansion, with Būlāq scans. PR #2157 was squash-merged as 3b006537. Work started from main a83404ad9b, which still ended at HAD-3659. Before the pull request the branch was moved onto main 505025bd4e. After Tadabbur #2171 and Themen #2170, the branch was rebased onto main 8e68e09e09; that stand keeps Tadabbur 5572 and still ended the Hadith catalog at HAD-3659. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "scope": "Canonical Hadith/Athar library, twentieth source-verified expansion, with Būlāq scans. PR #2157 was squash-merged as 3b006537. Work started from main a83404ad9b, which still ended at HAD-3659. Before the pull request the branch was moved onto main 505025bd4e. After Tadabbur #2171 and Themen #2170, the branch was rebased onto main 8e68e09e09. After Wissensbereich #2172, it was rebased again onto main 158105baf6; that stand keeps Tadabbur 5572, Hadith 3679 and Screensaver 3679. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
   "baseline": {
-    "main": "8e68e09e09",
+    "main": "158105baf6",
     "wave19Merge": "3b006537",
     "startedFrom": "a83404ad9b",
     "total": 3659,
