@@ -1,0 +1,97 @@
+{
+  "date": "2027-01-01",
+  "wave": 18,
+  "scope": "Canonical Hadith/Athar library, eighteenth source-verified expansion. Wave 17 was squash-merged as PR #2130 at 2ad4000e. Main then advanced by Wissensbereich PR #2133, which raised topic entries to 997. This branch was created from main 2ad4000e and fast-forwarded to 73d61842a6 before the Wave 18 commit so Tadabbur 5548 and topic entries 997 were not reset. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
+  "baseline": {
+    "main": "73d61842a6",
+    "wave17Merge": "2ad4000e18",
+    "total": 3639,
+    "hadith": 2570,
+    "athar": 1069,
+    "latestId": "HAD-3639",
+    "nextId": "HAD-3640",
+    "tadabburCount": 5548,
+    "salafTopicEntries": 997,
+    "note": "No open pull request and no scanned remote branch already contained HAD-3640. Bukhari 6299, 6302, 6303, 6304, 6310, 6311, 6314, 6316, 6317 and 6319 were not present as canonical source numbers."
+  },
+  "added": {
+    "range": "HAD-3640–HAD-3649",
+    "hadith": [
+      "HAD-3640 Bukhari 6299, Saʿīd ibn Ǧubayr and Ibn ʿAbbās, circumcised when the Prophet died; Ibn Baṭṭāl 9/69",
+      "HAD-3641 Bukhari 6302, Ibn ʿUmar, built a house with his own hand; Ibn Baṭṭāl 9/74–75. German follows Sunnah «من المطر»; Ibn Baṭṭāl cites «من حرة المطر»",
+      "HAD-3643 Bukhari 6304, Abū Hurayrah, every prophet has an answered supplication saved for intercession; Ibn Baṭṭāl 10/72–73",
+      "HAD-3644 Bukhari 6310, ʿĀʾišah, eleven night rakʿah, two light rakʿah, then lying on the right side; Ibn Baṭṭāl 10/82",
+      "HAD-3645 Bukhari 6311, al-Barāʾ, ablution, right side, and the bedtime supplication, with the correction from rasūl to nabī; Ibn Baṭṭāl 10/82–83. German follows Sunnah «رغبة ورهبة»; Ibn Baṭṭāl cites «رهبة ورغبة»",
+      "HAD-3646 Bukhari 6314, Ḥuḏayfah, hand under the cheek, «باسمك أموت وأحيا», and the waking praise; Ibn Baṭṭāl 10/84",
+      "HAD-3647 Bukhari 6316, Ibn ʿAbbās, night at Maymūnah, thirteen rakʿah, and the light supplication; Ibn Baṭṭāl 10/85–86. Distinct from HAD-3585 / Bukhari 6215",
+      "HAD-3648 Bukhari 6317, Ibn ʿAbbās, tahajjud supplication «أنت نور السماوات»; Ibn Baṭṭāl 10/85–86. German follows Sunnah including the variant «أو لا إله غيرك»",
+      "HAD-3649 Bukhari 6319, ʿĀʾišah, blowing into the hands, reciting the Muʿawwiḏāt, and wiping the body; Ibn Baṭṭāl 10/88"
+    ],
+    "athar": [
+      "HAD-3642 Bukhari 6303, mawqūf Ibn ʿUmar, no brick on brick and no date palm since the Prophet’s death, with Sufyān’s note; Ibn Baṭṭāl 9/76. Grade marked mawqūf, not as the Prophet’s speech"
+    ]
+  },
+  "notAdded": [
+    "Bukhari 6300, muʿallaq report introduced by وقال ابن إدريس, not a connected isnād",
+    "Bukhari 6301, same oath and gambling wording as HAD-3524 / Bukhari 6107",
+    "Bukhari 6305, Anas parallel of 6304, introduced by وقال لي خليفة",
+    "Bukhari 6306 and 6323, Sayyid al-Istighfār already HAD-0095, HAD-0824 and HAD-2141",
+    "Bukhari 6307, already HAD-0094 and HAD-0210",
+    "Bukhari 6308 and 6309, already HAD-2387, HAD-2388 and HAD-2389",
+    "Bukhari 6312, 6324 and 6325, shorter or parallel sleep formulas of 6314",
+    "Bukhari 6313 and 6315, shorter parallels of the bedtime supplication in 6311",
+    "Bukhari 6318, Fāṭimah and the bedtime tasbīḥ, already HAD-2441, HAD-2443 and HAD-2444 via Bukhari 5361"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3649,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3640–HAD-3642 were appended to the Bukhari Kitāb al-Istiʾḏān preview chapter. HAD-3643–HAD-3649 were placed in a new Kitāb ad-Daʿawāt preview chapter. Bukhari preview count 179 to 189; search and preview count 278 to 288."
+  },
+  "remaining": {
+    "total": 3649,
+    "hadith": 2579,
+    "athar": 1070,
+    "latestId": "HAD-3649",
+    "nextId": "HAD-3650",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5548,
+    "salafTopicEntries": 997,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6299",
+    "https://sunnah.com/bukhari:6302",
+    "https://sunnah.com/bukhari:6303",
+    "https://sunnah.com/bukhari:6304",
+    "https://sunnah.com/bukhari:6310",
+    "https://sunnah.com/bukhari:6311",
+    "https://sunnah.com/bukhari:6314",
+    "https://sunnah.com/bukhari:6316",
+    "https://sunnah.com/bukhari:6317",
+    "https://sunnah.com/bukhari:6319",
+    "https://shamela.ws/book/10486/4449",
+    "https://shamela.ws/book/10486/4454",
+    "https://shamela.ws/book/10486/4455",
+    "https://shamela.ws/book/10486/4456",
+    "https://shamela.ws/book/10486/5014",
+    "https://shamela.ws/book/10486/5015",
+    "https://shamela.ws/book/10486/5024",
+    "https://shamela.ws/book/10486/5025",
+    "https://shamela.ws/book/10486/5026",
+    "https://shamela.ws/book/10486/5027",
+    "https://shamela.ws/book/10486/5028",
+    "https://shamela.ws/book/10486/5030"
+  ]
+}
