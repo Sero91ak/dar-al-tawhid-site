@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 01.01.2027 · Batch 06-353
+## Aktueller Katalogstand · 01.01.2027 · Batch 06-354
+
+- `catalog.json` und `entries-index.json`: **5.580** eindeutige Referenzen; `missing-references.report.json`: **656** offen, 0 Duplikate.
+- Batch `entries-gap-06-354.json`: 7:106, 7:112, 7:113, 7:115 und 7:119, jeweils Ibn ʿAbbās, Ibn Abī Ḥātim Band 5, Seiten 1532, 1534, 1535 und 1536, `isnād ḥasan`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 01.01.2027 · Batch 06-353
 
 - `catalog.json` und `entries-index.json`: **5.575** eindeutige Referenzen; `missing-references.report.json`: **661** offen, 0 Duplikate.
 - Batch `entries-gap-06-353.json`: 7:151 Ibn ʿAbbās, Ibn Abī Ḥātim Band 5, Seite 1570, Bericht 9002, `isnād ḥasan`; 7:153 Ibn Masʿūd, Band 5, Seite 1572, Bericht 9010, `isnād ṣaḥīḥ mawqūf`.
