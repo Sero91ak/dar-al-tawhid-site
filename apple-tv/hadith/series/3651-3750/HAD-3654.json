@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3654",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "ʿĀʾišah رضي الله عنها berichtete:",
+  "speakerLabel": "Sie berichtete:",
+  "textMarkdown": "Der Vers „Sprich dein Gebet weder laut noch leise“ wurde über das Bittgebet herabgesandt.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6327",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ fī aṣ-ṣalāh",
+  "sourceHadithNumber": 6327,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "72",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 92,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 92. https://shamela.ws/book/10486/5034",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ fī aṣ-ṣalāh",
+  "sharhText": "Ibn Baṭṭāl führt den Bericht der ʿĀʾišah im Kapitel über das Bittgebet im Gebet an: Der Vers «وَلَا تَجْهَرْ بِصَلَاتِكَ وَلَا تُخَافِتْ بِهَا» (al-Isrāʾ 17:110) wurde über das Bittgebet herabgesandt. Er stellt ihn neben den Bericht des Abū Bakr, dass im Gebet um die Anliegen des Diesseits und des Jenseits gebeten werden darf. Eine eigene längere Worterklärung dieses Verses gibt er an dieser Stelle nicht; die deutsche Einordnung bleibt bei seiner Zuordnung des Verses zum Duʿāʾ.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 72 und Shamela 1681/9488: «{وَلَا تَجْهَرْ بِصَلَاتِكَ وَلَا تُخَافِتْ بِهَا} أُنْزِلَتْ فِي الدُّعَاءِ». Überlieferung: ʿAlī → Mālik ibn Suʿayr → Hišām ibn ʿUrwah → sein Vater → ʿĀʾišah. Primärtext: https://sunnah.com/bukhari:6327. In-book: Buch 80, Ḥadīṯ 24. Scan: S. 72 von der gemeinsamen Zeile mit dem Schluss von 6326 bis zum Ende von 6327; die folgende Kapitelzeile gehört nicht mehr dazu. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6327.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 72,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p072.webp",
+    "pages": [
+      {
+        "page": 72,
+        "pdfPage": 75,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p072.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 72,
+            "x": 0.0436,
+            "y": 0.2565,
+            "w": 0.6897,
+            "h": 0.1937
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 72,
+        "x": 0.0436,
+        "y": 0.2565,
+        "w": 0.6897,
+        "h": 0.1937
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9488,
+      "url": "https://shamela.ws/book/1681/9488",
+      "internalRoute": "/hadith-scan/?n=6327",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6327"
+  }
+}

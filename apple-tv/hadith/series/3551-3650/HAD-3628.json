@@ -3,9 +3,9 @@
   "categoryLabel": "ḤADĪṮ",
   "language": "de",
   "sourceBook": "Ṣaḥīḥ al-Buḫārī",
-  "sourceVolume": null,
-  "sourcePage": null,
-  "sourceEdition": "Online-Zählung Sunnah.com / Fatḥ-Zählung; konkrete Druckseite nicht gesetzt",
+  "sourceVolume": "8",
+  "sourcePage": "63",
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
   "grade": "Ṣaḥīḥ",
   "sharhStatus": "verified",
   "sharhLanguage": "de",
@@ -26,5 +26,84 @@
   "sharhVolume": "9",
   "sharhPage": "59",
   "sharhSection": "Bāb al-ǧulūs kayfamā tayassara",
-  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 9, S. 59–60. https://shamela.ws/book/10486/4439 und https://shamela.ws/book/10486/4440"
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 9, S. 59–60. https://shamela.ws/book/10486/4439 und https://shamela.ws/book/10486/4440",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 63,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p063.webp",
+    "pages": [
+      {
+        "page": 63,
+        "pdfPage": 66,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p063.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 63,
+            "x": 0.259,
+            "y": 0.8771,
+            "w": 0.6923,
+            "h": 0.052
+          }
+        ]
+      },
+      {
+        "page": 64,
+        "pdfPage": 67,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p064.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 64,
+            "x": 0.0436,
+            "y": 0.0664,
+            "w": 0.6897,
+            "h": 0.1256
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 63,
+        "x": 0.259,
+        "y": 0.8771,
+        "w": 0.6923,
+        "h": 0.052
+      },
+      {
+        "page": 64,
+        "x": 0.0436,
+        "y": 0.0664,
+        "w": 0.6897,
+        "h": 0.1256
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9419,
+      "url": "https://shamela.ws/book/1681/9419",
+      "internalRoute": "/hadith-scan/?n=6284",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6284"
+  }
 }

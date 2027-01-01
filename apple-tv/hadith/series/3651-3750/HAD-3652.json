@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3652",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas ibn Mālik رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Wenn der Prophet ﷺ den Abort betrat, sagte er: O Allah, ich suche bei Dir Zuflucht vor den männlichen und den weiblichen Teufeln.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6322",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ ʿind al-ḫalāʾ",
+  "sourceHadithNumber": 6322,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "71",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 90,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 90–91. https://shamela.ws/book/10486/5032",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ ʿind al-ḫalāʾ",
+  "sharhText": "Ibn Baṭṭāl erklärt: al-ḫubuṯ und al-ḫabāʾiṯ bedeuten den verfluchten Satan; das wird von al-Ḥasan und Muǧāhid überliefert. Er führt den Bericht an, dass die Aborte von Satanen aufgesucht werden, und deshalb beim Betreten Zuflucht gesucht wird. Weiter zitiert er Saʿīd al-Maqburī: Wer den Abort betritt und den Namen Allahs nennt, dem ist das ein Schutz vor den Ǧinn; wer Allah nicht nennt, auf den blicken die Ǧinn und spotten. Beim Hinausgehen wird das Lob überliefert: «الحمد لله الذي أخرج عني ما يؤذيني وأمسك عليّ ما ينفعني».",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 71 und Shamela 1681/9481: «كَانَ النَّبِيُّ ﷺ إِذَا دَخَلَ الْخَلَاءَ قَالَ: اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ». Überlieferung: Muḥammad ibn ʿArʿarah → Šuʿbah → ʿAbd al-ʿAzīz ibn Ṣuhayb → Anas. Primärtext: https://sunnah.com/bukhari:6322. In-book: Buch 80, Ḥadīṯ 19. HAD-0434 ist ein anderer Bericht über die Qiblah und den Abort, nicht dieser Wortlaut. Scan: S. 71, Kapitelzeile mit dem Beginn von 6322 bis zum Schluss «الخبائث»; die folgende Zeile ist ein neuer Bericht. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6322.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 71,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p071.webp",
+    "pages": [
+      {
+        "page": 71,
+        "pdfPage": 74,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p071.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 71,
+            "x": 0.259,
+            "y": 0.2843,
+            "w": 0.6923,
+            "h": 0.1839
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 71,
+        "x": 0.259,
+        "y": 0.2843,
+        "w": 0.6923,
+        "h": 0.1839
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9481,
+      "url": "https://shamela.ws/book/1681/9481",
+      "internalRoute": "/hadith-scan/?n=6322",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6322"
+  }
+}

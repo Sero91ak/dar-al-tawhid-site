@@ -1,0 +1,88 @@
+{
+  "date": "2027-01-01",
+  "wave": 19,
+  "scope": "Canonical Hadith/Athar library, nineteenth source-verified expansion, with Būlāq scans. PR #2137, the scan pilot for Būlāq volume 8 pages 66–70, was squash-merged as 909ad0a1. The owner verified the highlight on page 66 for Bukhari 6299. This branch was fast-forwarded to main 32465ef96b before the Wave 19 commit so Tadabbur 5556 and the later Wissensbereich stand were not reset. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "baseline": {
+    "main": "32465ef96b",
+    "scanPilotMerge": "909ad0a1",
+    "total": 3649,
+    "hadith": 2579,
+    "athar": 1070,
+    "latestId": "HAD-3649",
+    "nextId": "HAD-3650",
+    "tadabburCount": 5556,
+    "note": "Bukhari 6320, 6321, 6322, 6326, 6327, 6329, 6330, 6332, 6333 and 6334 were not present as canonical source numbers."
+  },
+  "added": {
+    "range": "HAD-3650–HAD-3659",
+    "hadith": [
+      "HAD-3650 Bukhari 6320, Abū Hurayrah, dust the bed and the bedtime words; Ibn Baṭṭāl 10/88–89. German and Arabic follow Būlāq «بما تحفظ به الصالحين»; Ibn Baṭṭāl and Sunnah read «عبادك الصالحين»",
+      "HAD-3651 Bukhari 6321, Abū Hurayrah, the descent in the last third of the night; Ibn Baṭṭāl 10/89–90",
+      "HAD-3652 Bukhari 6322, Anas, refuge on entering the privy; Ibn Baṭṭāl 10/90–91. Distinct from HAD-0434",
+      "HAD-3653 Bukhari 6326, ʿAbdullāh ibn ʿAmr and Abū Bakr, the prayer for forgiveness in the prayer; Ibn Baṭṭāl 10/92–93",
+      "HAD-3654 Bukhari 6327, ʿĀʾišah, Qurʾān 17:110 revealed concerning supplication; Ibn Baṭṭāl 10/92",
+      "HAD-3655 Bukhari 6329, Abū Hurayrah, the wealthy and the tenfold tasbīḥ after prayer; Ibn Baṭṭāl 10/93–94. Related to, but not the same report as, HAD-2214 / Muslim 1006",
+      "HAD-3656 Bukhari 6330, Warrād and al-Muġīrah, the tahlīl after the taslīm; Ibn Baṭṭāl 10/94",
+      "HAD-3657 Bukhari 6332, Ibn Abī Awfā, blessing the family of the one who brought alms; Ibn Baṭṭāl 10/96",
+      "HAD-3658 Bukhari 6333, Ǧarīr, Ḏū l-Ḫalaṣah and the prayer for firmness; Ibn Baṭṭāl 10/96. Distinct from HAD-3104",
+      "HAD-3659 Bukhari 6334, Anas, Umm Sulaym and the prayer for wealth and offspring; Ibn Baṭṭāl 10/96"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6323, 6324 and 6325, shorter or parallel sleep formulas already noted with 6312, 6314 and 6315",
+    "Bukhari 6328, shorter Tašahhud wording of the same report as HAD-3594 / Bukhari 6230",
+    "Bukhari 6331, the Khaybar report already HAD-3544 / Bukhari 6148"
+  ],
+  "scans": {
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 AH, volume 8, archive.org BukhariSultanya, public domain",
+    "seal": "navy seal baked at opacity 0.16, same format as the pilot",
+    "newEntries": "HAD-3650–HAD-3659 each carry a verified scan with page and line highlight",
+    "retrofit": "HAD-3620–HAD-3639, Bukhari 6272, 6275–6279, 6281, 6282, 6284, 6285, 6287, 6289, 6290 and 6292–6298, each with verified printed page and line",
+    "pagesAdded": [61, 62, 63, 64, 65, 71, 72, 73],
+    "pagesAlreadyPresent": [66, 67, 68, 69, 70],
+    "highlightCorrection": "HAD-3649 / Bukhari 6319 on page 70 was extended so the highlight covers the full report up to the chapter line on which 6320 begins",
+    "notRetrofitted": "No Wave 16–17 entry was left without a scan; page and line were verified for all twenty"
+  },
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave"
+  ],
+  "enriched": {
+    "i18nLocales": 8,
+    "i18nIds": 3659,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3650–HAD-3659 were appended to the Bukhari Kitāb ad-Daʿawāt preview chapter."
+  },
+  "remaining": {
+    "total": 3659,
+    "hadith": 2589,
+    "athar": 1070,
+    "latestId": "HAD-3659",
+    "nextId": "HAD-3660",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5556
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6320",
+    "https://sunnah.com/bukhari:6321",
+    "https://sunnah.com/bukhari:6322",
+    "https://sunnah.com/bukhari:6326",
+    "https://sunnah.com/bukhari:6327",
+    "https://sunnah.com/bukhari:6329",
+    "https://sunnah.com/bukhari:6330",
+    "https://sunnah.com/bukhari:6332",
+    "https://sunnah.com/bukhari:6333",
+    "https://sunnah.com/bukhari:6334",
+    "https://shamela.ws/book/10486/5030",
+    "https://shamela.ws/book/10486/5031",
+    "https://shamela.ws/book/10486/5032",
+    "https://shamela.ws/book/10486/5034",
+    "https://shamela.ws/book/10486/5035",
+    "https://shamela.ws/book/10486/5036",
+    "https://shamela.ws/book/10486/5038",
+    "https://archive.org/details/BukhariSultanya"
+  ]
+}
