@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 01.01.2027 · Batch 06-342
+## Aktueller Katalogstand · 01.01.2027 · Batch 06-343
+
+- `catalog.json` und `entries-index.json`: **5.554** eindeutige Referenzen; `missing-references.report.json`: **682** offen, 0 Duplikate.
+- Batch `entries-gap-06-343.json`: 9:31, aḍ-Ḍaḥḥāk ibn Muzāḥim über Tafsīr Ibn Abī Ḥātim, Bericht 10056, Band 6, Seite 1784, `isnād ḥasan`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 01.01.2027 · Batch 06-342
 
 - `catalog.json` und `entries-index.json`: **5.553** eindeutige Referenzen; `missing-references.report.json`: **683** offen, 0 Duplikate.
 - Batch `entries-gap-06-342.json`: 13:21, Abū al-Ǧawzāʾ über Tafsīr ʿAbd ar-Razzāq, Ausgabe ʿAbduh, Bericht 1372, Band 2, Seite 234, `isnād ḥasan`.
