@@ -4,7 +4,15 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 01.01.2027 · Batch 06-355
+## Aktueller Katalogstand · 01.01.2027 · Batch 06-356
+
+- `catalog.json` und `entries-index.json`: **5.583** eindeutige Referenzen; `missing-references.report.json`: **653** offen, 0 Duplikate.
+- Batch `entries-gap-06-356.json`: 5:58 az-Zuhrī, Ibn Abī Ḥātim Band 4, Seite 1164, Bericht 6558, `isnād ḥasan`; 10:32 Mālik ibn Anas, Ibn Abī Ḥātim Band 6, Seite 1951, unnummeriert nach Bericht 10377, `isnād ṣaḥīḥ`.
+- Acht bis zehn Verse waren angefragt. Nur diese zwei offenen Verse haben die Quellprüfung bestanden. Die übrigen geprüften Verse wurden nicht ergänzt.
+- 9:35 und 10:90 bleiben offen. Der Pull Request #1990 wurde nicht gemergt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 01.01.2027 · Batch 06-355
 
 - `catalog.json` und `entries-index.json`: **5.581** eindeutige Referenzen; `missing-references.report.json`: **655** offen, 0 Duplikate.
 - Batch `entries-gap-06-355.json`: 4:140 Ibrāhīm an-Naḫaʿī, Ibn Abī Ḥātim Band 4, Seite 1093, Bericht 6126, `isnād ḥasan`.
