@@ -1,0 +1,88 @@
+{
+  "date": "2027-01-01",
+  "wave": 17,
+  "scope": "Canonical Hadith/Athar library, seventeenth source-verified expansion. Wave 16 was squash-merged as PR #2126. Main then advanced by Tadabbur PR work and Kids live-audit commits. This branch was created from main f8e716f44e and fast-forwarded to 3901f1e2ff before the commit. Tadabbur stayed at 5546 and topic entries stayed at 925. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
+  "baseline": {
+    "main": "3901f1e2ff",
+    "wave16Merge": "75c804b5e2",
+    "total": 3629,
+    "hadith": 2560,
+    "athar": 1069,
+    "latestId": "HAD-3629",
+    "nextId": "HAD-3630",
+    "tadabburCount": 5546,
+    "salafTopicEntries": 925,
+    "note": "No open pull request and no scanned remote branch already contained HAD-3630. Bukhari 6287, 6289, 6290, 6292, 6293, 6294, 6295, 6296, 6297 and 6298 were not present as canonical source numbers."
+  },
+  "added": {
+    "range": "HAD-3630–HAD-3639",
+    "hadith": [
+      "HAD-3630 Bukhari 6287, the uncle of ʿAbbād ibn Tamīm, lying on the back in the mosque; Ibn Baṭṭāl 9/61. Ibn Baṭṭāl names the uncle ʿAbdullāh ibn Zayd",
+      "HAD-3631 Bukhari 6289, Anas, the secret kept even from Umm Sulaym; Ibn Baṭṭāl 9/63",
+      "HAD-3632 Bukhari 6290, ʿAbdullāh, two should not confer excluding the third until they mix with people; Ibn Baṭṭāl 9/64–65. Bukhari 6288 is the shorter parallel and was not added",
+      "HAD-3633 Bukhari 6292, Anas, long private speech after the iqāmah; Ibn Baṭṭāl 9/65",
+      "HAD-3634 Bukhari 6293, Ibn ʿUmar, do not leave fire when sleeping; Ibn Baṭṭāl 9/65–66",
+      "HAD-3635 Bukhari 6294, Abū Mūsā, the house burned in Medina and fire is an enemy; Ibn Baṭṭāl 9/66",
+      "HAD-3636 Bukhari 6295, Jābir, cover vessels, close doors, put out lamps; Ibn Baṭṭāl 9/66",
+      "HAD-3637 Bukhari 6296, Jābir, lamps, doors, water-skins, food and drink; Ibn Baṭṭāl 9/67. Distinct from 6295",
+      "HAD-3638 Bukhari 6297, Abū Hurayrah, the fiṭrah is five; Ibn Baṭṭāl 9/67–68",
+      "HAD-3639 Bukhari 6298, Abū Hurayrah, Ibrāhīm circumcised himself after eighty years; Ibn Baṭṭāl 9/68–69"
+    ],
+    "athar": []
+  },
+  "notAdded": [
+    "Bukhari 6286, paired with 6285 on the same Sunnah page; already HAD-3629",
+    "Bukhari 6288, shorter Ibn ʿUmar wording of the three-person private-speech rule; 6290 is the fuller connected wording",
+    "Bukhari 6291, Ibn Masʿūd on the Anṣārī’s objection to a division; same incident as HAD-3487 / Bukhari 6059",
+    "Bukhari 6300, muʿallaq report introduced by وقال ابن إدريس, not a connected isnād",
+    "Bukhari 6301, same oath and gambling wording as HAD-3524 / Bukhari 6107"
+  ],
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave",
+    "HAD-0150 remains needs-review as a duplicate of HAD-0061 and was not activated",
+    "HAD-0154 remains needs-review as a duplicate of HAD-0085 and was not activated"
+  ],
+  "enriched": {
+    "sourceChapterAndSectionFilled": [],
+    "chapterGlossAdded": [],
+    "covers": "No new photo cover was assigned. Works without an existing verified cover asset remain on the leather binding.",
+    "i18nLocales": 8,
+    "i18nIds": 3639,
+    "testLibrary": "Existing test collections, search-index entries, books.json entries, Ibn ʿAbd al-Barr and Ibn Abī Šaybah, and earlier preview records were preserved. HAD-3630–HAD-3639 were appended to the Bukhari Kitāb al-Istiʾḏān preview chapter. Bukhari preview count 169 to 179; search and preview count 268 to 278."
+  },
+  "remaining": {
+    "total": 3639,
+    "hadith": 2570,
+    "athar": 1069,
+    "latestId": "HAD-3639",
+    "nextId": "HAD-3640",
+    "hadithWithoutVerifiedSharh": 768,
+    "missingSourceBook": 0,
+    "missingSourceChapter": 1493,
+    "missingSourceHadithNumber": 1661,
+    "tadabburCount": 5546,
+    "salafTopicEntries": 925,
+    "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6287",
+    "https://sunnah.com/bukhari:6289",
+    "https://sunnah.com/bukhari:6290",
+    "https://sunnah.com/bukhari:6292",
+    "https://sunnah.com/bukhari:6293",
+    "https://sunnah.com/bukhari:6294",
+    "https://sunnah.com/bukhari:6295",
+    "https://sunnah.com/bukhari:6296",
+    "https://sunnah.com/bukhari:6297",
+    "https://sunnah.com/bukhari:6298",
+    "https://shamela.ws/book/10486/4441",
+    "https://shamela.ws/book/10486/4443",
+    "https://shamela.ws/book/10486/4444",
+    "https://shamela.ws/book/10486/4445",
+    "https://shamela.ws/book/10486/4446",
+    "https://shamela.ws/book/10486/4447",
+    "https://shamela.ws/book/10486/4448",
+    "https://shamela.ws/book/10486/4449"
+  ]
+}
