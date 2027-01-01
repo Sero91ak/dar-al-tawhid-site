@@ -1042,7 +1042,8 @@ const HADITH_MAP = [
   ["dua", "HAD-3662"],
   ["dua", "HAD-3667"],
   ["sunnah", "HAD-3677"],
-  ["adab", "HAD-3679"]
+  ["adab", "HAD-3679"],
+  ["haya", "HAD-2455"]
 ];
 
 const WOMEN_HADITH_MAP = [
@@ -1070,7 +1071,9 @@ const WOMEN_HADITH_MAP = [
   ["fiqh-frauen", "HAD-0297"],
   ["fiqh-frauen", "HAD-0264"],
   ["fiqh-frauen", "HAD-0412"],
-  ["fiqh-frauen", "HAD-3312"]
+  ["fiqh-frauen", "HAD-3312"],
+  ["fiqh-frauen", "HAD-0295"],
+  ["fiqh-frauen", "HAD-3306"]
 ];
 
 const QURAN_MAP = [
@@ -2204,7 +2207,48 @@ const QURAN_MAP = [
   ["iman", 75, 13],
   ["wissen", 75, 16],
   ["tawhid", 90, 5],
-  ["iman", 105, 1]
+  ["iman", 105, 1],
+  ["tawhid", 3, 79],
+  ["tawhid", 17, 40],
+  ["tawhid", 6, 71],
+  ["tawhid", 55, 14],
+  ["tawhid", 23, 86],
+  ["tawhid", 35, 12],
+  ["tawhid", 7, 89],
+  ["ikhlas", 16, 120],
+  ["iman", 2, 120],
+  ["iman", 3, 21],
+  ["iman", 4, 56],
+  ["iman", 4, 97],
+  ["iman", 5, 36],
+  ["iman", 7, 40],
+  ["iman", 57, 12],
+  ["iman", 40, 35],
+  ["iman", 41, 40],
+  ["iman", 47, 12],
+  ["iman", 29, 52],
+  ["iman", 19, 75],
+  ["iman", 22, 25],
+  ["iman", 33, 72],
+  ["iman", 22, 5],
+  ["iman", 60, 1],
+  ["ihsan", 4, 75],
+  ["fiqh", 5, 5],
+  ["fiqh", 24, 3],
+  ["fiqh", 9, 36],
+  ["fiqh", 7, 81],
+  ["fiqh", 5, 106],
+  ["fiqh", 33, 50],
+  ["haya", 7, 27],
+  ["haya", 24, 26],
+  ["sidq", 24, 12],
+  ["sidq", 24, 11],
+  ["sidq", 3, 168],
+  ["wissen", 6, 148],
+  ["sabr", 8, 65],
+  ["sunnah", 5, 19],
+  ["sunnah", 5, 44],
+  ["taqwa", 23, 52]
 ];
 
 const WOMEN_QURAN_MAP = [
@@ -2213,7 +2257,9 @@ const WOMEN_QURAN_MAP = [
   ["haya", 28, 25],
   ["fiqh-frauen", 2, 228],
   ["fiqh-frauen", 2, 222],
-  ["fiqh-frauen", 2, 234]
+  ["fiqh-frauen", 2, 234],
+  ["fiqh-frauen", 4, 127],
+  ["ihsan", 3, 43]
 ];
 
 const FRAUEN_MAP = [
@@ -2316,6 +2362,7 @@ const catalog = {
     frauenCatalog: "German primary schema; other locales marked, not silently filled"
   },
   gaps: [
+    "The next 2027-01-01 expansion kept the existing 21 topics and 2009 entries after #2178. It added unused nine-language records from the canonical library on main, which still ends at HAD-3679. HAD-2455 is the complete muttafaq statement that no fitnah left behind is more harmful to men than the fitnah of women. HAD-0295 is the complete Bukhari 295 statement that she combed the Prophet's hair during menstruation, and is distinct from the head-washing report already as HAD-0301. HAD-3306 is the complete Muslim 3018 mawquf explanation that 4:3 includes an orphan woman whose guardian wants to marry her without a fair bride-gift. HAD-3307, HAD-3308 and HAD-3309 stayed out as slices of that same Muslim 3018 report. HAD-3658 stayed out as a long narrative about Dhu al-Khalasah. HAD-3660 stayed out as a narrative about a forgotten verse. HAD-3661 stayed out because the weariness wording is already close to HAD-2536 and HAD-2537. HAD-3663 stayed out as the parallel decisive-supplication wording of HAD-3662. HAD-3664 stayed out as a taliq raising-hands notice. HAD-3665 and HAD-3666 stayed out as rain narratives. HAD-3668 stayed out as the parallel distress wording of HAD-3667. HAD-3669 through HAD-3675 stayed out as narrative notices. HAD-3676 and HAD-3678 stayed out as parallel blessing formulas of HAD-3677. HAD-0538 stayed out as a slice of Tirmidhi 1987 already as HAD-0537. HAD-2960 stayed out because the love-of-the-Prophet wording is already as HAD-2546. HAD-0296 stayed out as the combing parallel of the itikaf service already as HAD-0301. HAD-0419 stayed out as the garment-touch teaching already close to HAD-0333. HAD-3325 stayed out because Qur'an 7:31 is already in the catalog. Tadabbur notes on main for 7:106 through 7:119 were used only to locate the stored verses; the German Tadabbur notes themselves were not copied as catalog statements because they are not nine-language primary statements. Qur'an 7:106, 7:107, 7:114, 7:115, 7:116 and 7:119 stayed out as narrative slices of the Musa and Firawn account. Qur'an 7:108, 7:113 and 7:117 stayed out because each begins with Und. Qur'an 7:109 stayed out because it ends mid-sentence. Qur'an 7:110, 7:111 and 7:112 stayed out as continuations. Qur'an 7:118 stayed out because it begins with So. Qur'an 3:79, 17:40, 6:71, 55:14, 23:86, 35:12, 7:89, 16:120, 2:120, 3:21, 4:56, 4:97, 5:36, 7:40, 57:12, 40:35, 41:40, 47:12, 29:52, 19:75, 22:25, 33:72, 22:5, 60:1, 4:75, 5:5, 24:3, 9:36, 7:81, 5:106, 33:50, 7:27, 24:26, 24:12, 24:11, 3:168, 6:148, 8:65, 5:19, 5:44, 23:52, 4:127 and 3:43 were added because each stored German text is a complete unused verse with nine-language meanings. Qur'an 4:127 and 3:43 were added for the women's world. Qur'an 7:189 stayed out because creation from one being is already as 4:1 and 39:6. Qur'an 37:149 and 37:153 stayed out as restatements of 17:40. Qur'an 27:55 stayed out as the restatement of 7:81. Qur'an 40:67 stayed out because the creation-stage sequence is already inside 22:5. Qur'an 23:12 stayed out because creation from clay is already as 6:2 and 55:14. Qur'an 9:34 stayed out because it ends mid-sentence and 9:35 stays reserved. Qur'an 33:45, 61:10 and 8:29 stayed out because each continues in the next verse. Qur'an 33:52 stayed out as the continuation of 33:50. Qur'an 33:55 stayed out because it refers back with für sie. Qur'an 16:30 stayed out because it ends mid-sentence. Qur'an 3:191 stayed out as the continuation of 3:190. Qur'an 39:45, 46:21, 12:53, 2:132 and 29:46 stayed out because each begins as a continuation. Qur'an 3:97 stayed out because it refers back with Darin. Qur'an 2:278, 5:51, 5:57, 9:35, 35:5, 61:14 and 66:9 stayed out because earlier gap notes kept them out. Qur'an 8:27 stayed out because Tadabbur on main treats that verse after #2173. Qur'an 8:38, 8:47 and 8:49 stayed out because open Tadabbur PR #882 treats those verses. Qur'an 4:69, 9:3, 9:12, 10:101, 12:13, 8:63, 16:88, 9:35, 10:90, 18:54, 15:99, 17:3, 3:133, 6:57, 9:72, 17:101, 18:83 and 18:99 stayed out because Tadabbur on main or open Tadabbur drafts treat those verses. Qur'an 33:35 stayed out because the existing Frauen catalog entry already presents that verse. Qur'an 7:6 stayed out because an earlier gap note kept it out and this wave does not treat that skip as a false catalog collision. Qur'an 27:89 stayed out because an earlier wave already left it out. German-primary Frauen catalog rows were not added. Open Tadabbur PRs #1990, #1879, #1704 and #882 were not used. Unmerged Hadith PR #2179 was not used.",
     "The next 2027-01-01 expansion kept the existing 21 topics and 1959 entries after #2176. It added unused nine-language records from the canonical library on main, which now ends at HAD-3679 after #2169. HAD-3662 is the complete Bukhari 6338 statement that a supplication must be decisive and must not say if You will. HAD-3667 is the complete Bukhari 6345 distress formula. HAD-3677 is the complete Bukhari 6358 blessing formula. HAD-3679 is the complete Bukhari 6361 statement that a believer the Prophet insulted should have that made a nearness on the Day of Resurrection. HAD-3660 stayed out as a narrative about a forgotten verse. HAD-3661 stayed out because the weariness wording is already close to HAD-2536 and HAD-2537. HAD-3663 stayed out as the parallel decisive-supplication wording of HAD-3662. HAD-3664 stayed out as a taliq raising-hands notice. HAD-3665 and HAD-3666 stayed out as rain narratives. HAD-3668 stayed out as the parallel distress wording of HAD-3667. HAD-3669 through HAD-3675 stayed out as narrative notices. HAD-3676 and HAD-3678 stayed out as parallel blessing formulas of HAD-3677. Tadabbur notes on main were used only to locate complete unused verses; the German Tadabbur notes themselves were not copied as catalog statements because they are not nine-language primary statements. Qur'an 1:1, 3:93, 6:36, 7:2, 9:41, 9:63, 11:4, 12:105, 13:40, 14:24, 16:3, 16:49, 16:105, 16:111, 20:55, 21:1, 21:23, 22:70, 23:43, 27:6, 29:19, 30:19, 32:16, 33:54, 36:68, 38:29, 39:30, 40:4, 42:6, 42:47, 43:76, 47:34, 51:23, 53:29, 54:1, 55:17, 55:29, 58:18, 58:19, 69:18, 73:17, 75:3, 75:13, 75:16, 90:5 and 105:1 were added because each stored German text is a complete unused verse with nine-language meanings. Qur'an 19:92 stayed out because Allah has taken no child is already as 23:91. Qur'an 15:86 stayed out because the All-Creator wording is already as 36:81. Qur'an 10:56 stayed out because giving life and causing death is already in the catalog. Qur'an 13:9 and 64:18 stayed out because the Knower of the unseen is already in the catalog, and 64:18 also begins as a continuation. Qur'an 23:102 and 23:103 stayed out because the scales wording is already as 7:8. Qur'an 36:82 stayed out because it restates the Be wording already as 2:117, 3:59 and 40:68. Qur'an 82:19 stayed out because an earlier gap note kept it out. Qur'an 4:146 and 10:105 stayed out because earlier gap notes kept them out and both begin as continuations. Qur'an 25:59, 36:80, 67:3, 69:48, 75:4, 106:4, 16:42, 17:65, 4:21, 24:13, 36:54, 40:17, 46:19, 57:29, 56:74, 6:131, 31:11, 82:7, 74:48, 79:26, 50:37 and 58:17 stayed out because each begins as a continuation or refers back. Qur'an 8:27 stayed out because Tadabbur on main treats that verse after #2173. Qur'an 8:38, 8:47 and 8:49 stayed out because open Tadabbur PR #882 treats those verses. Qur'an 4:69, 9:3, 9:12, 10:101, 12:13, 8:63, 16:88, 9:35, 10:90, 18:54, 15:99, 17:3, 3:133, 6:57, 9:72, 17:101, 18:83 and 18:99 stayed out because Tadabbur on main or open Tadabbur drafts treat those verses. Qur'an 33:35 stayed out because the existing Frauen catalog entry already presents that verse. Qur'an 7:6 stayed out because an earlier gap note kept it out and this wave does not treat that skip as a false catalog collision. Qur'an 27:89 stayed out because an earlier wave already left it out. No unused complete Ikhlas, Jumuah, Haya, Birr or Ramadan verse remained after the completeness check. German-primary Frauen catalog rows were not added. Open Tadabbur PRs #1990, #1879, #1704 and #882 were not used.",
     "The next 2027-01-01 expansion kept the existing 21 topics and 1912 entries after #2174. It added unused nine-language records from the canonical library on main, which still ends at HAD-3659. HAD-0146 is the complete Bukhari 5740 statement that the evil eye is real. HAD-2254 is the complete Muslim 1711 statement that the oath lies with the defendant. HAD-2593 is the complete hospitality statement that guest hospitality lasts three days, and it stands before the already catalogued continuation HAD-2594. HAD-0114 stayed out because the deceit wording is already inside HAD-2785. HAD-0470 stayed out because the good-word wording is already as HAD-1263 and HAD-0242. HAD-0524 stayed out because the mercy wording is already as HAD-0520. HAD-0527 and HAD-2166 stayed out because Allah accepts only what is good is already as HAD-0010 and HAD-0224. HAD-0556 and HAD-2177 stayed out because honouring the guest is already inside HAD-0012. HAD-0557 and HAD-2349 stayed out because the tongue-and-hand wording is already as HAD-0003. HAD-2051 and HAD-2268 stayed out because the relief wording is already as HAD-1420. HAD-2052 and HAD-2269 stayed out because the covering wording is already as HAD-0514. HAD-2054 and HAD-2271 stayed out because the path-of-knowledge wording is already as HAD-0040. HAD-2255 stayed out because it is a slice of the changing-wrong wording already as HAD-0201. HAD-2263 stayed out because the brotherhood wording is already close to HAD-0043. HAD-2351 stayed out because the upper-hand wording is already as HAD-0034. HAD-2585 stayed out because the gentleness wording is already in the catalog. HAD-2608 stayed out because the lying-until-written wording is already as HAD-2633. HAD-2610 stayed out because the self-control wording is already as HAD-0019 and HAD-0535. HAD-2212 stayed out because the stored Arabic begins as a continuation. HAD-2334 stayed out because the Monday-and-Thursday gates are already as HAD-0175. HAD-2390 stayed out because the wealth wording is already more fully as HAD-3177. Tadabbur notes on main were used only to locate complete unused verses; the German Tadabbur notes themselves were not copied as catalog statements because they are not nine-language primary statements. Qur'an 3:12, 3:65, 3:70, 3:177, 4:76, 4:167, 5:78, 5:102, 6:4, 6:42, 7:147, 10:13, 10:17, 14:3, 16:48, 17:89, 20:74, 20:128, 22:15, 23:68, 24:50, 25:34, 27:80, 28:49, 34:20, 35:7, 36:30, 40:41, 42:16, 43:36, 43:78, 52:47, 53:27, 54:47, 64:5, 66:7, 67:5, 67:28, 71:7, 76:4, 84:19, 93:3, 96:8 and 108:3 were added because each stored German text is a complete unused verse with nine-language meanings. Qur'an 20:124 stayed out because it begins with Wer sich aber and continues the preceding reminder. Qur'an 77:7 stayed out because it restates the promise wording already as 6:134. Qur'an 17:68 stayed out because it restates the sinking wording already as 67:16. Qur'an 44:58 stayed out because it restates the made-easy-in-your-language wording already as 19:97. Qur'an 16:40 stayed out because it restates the Be wording already as 2:117, 3:59 and 40:68. Qur'an 56:59, 56:69 and 56:72 stayed out because each refers back with ihn or es. Qur'an 2:17 stayed out because Ihr Gleichnis refers back to the preceding parable. Qur'an 32:26 stayed out because it restates the destroyed-generations wording added in this wave as 20:128. Qur'an 39:32 stayed out because it restates the most-unjust wording added in this wave as 10:17. Qur'an 8:27 stayed out because Tadabbur on main now treats that verse after #2173. Qur'an 8:38, 8:47 and 8:49 stayed out because open Tadabbur PR #882 treats those verses. Qur'an 4:69, 9:3, 9:12, 10:101, 12:13, 8:63, 16:88, 9:35, 10:90, 18:54, 15:99, 17:3, 3:133, 6:57, 9:72, 17:101, 18:83 and 18:99 stayed out because Tadabbur on main or open Tadabbur drafts treat those verses. Qur'an 33:35 stayed out because the existing Frauen catalog entry already presents that verse. Qur'an 7:6 stayed out because an earlier gap note kept it out and this wave does not treat that skip as a false catalog collision. Qur'an 27:89 stayed out because an earlier wave already left it out. No unused complete Jumuah, Haya or Ramadan verse remained after the completeness check. German-primary Frauen catalog rows were not added. Open Hadith PR #2169 was not used. Open Tadabbur PRs #1990, #1879, #1704 and #882 were not used.",
     "The next 2027-01-01 expansion kept the existing 21 topics and 1855 entries after #2172. It added unused nine-language records from the canonical library on main, which still ends at HAD-3659. HAD-2808 is the complete Muslim 112 statement that deeds are judged by their ending. HAD-2813 is the complete Muslim 116 statement that a person who kills himself does not thereby automatically become a kafir, and is distinct from the punishment wording already as HAD-2799. HAD-2759 stayed out because it is a slice of the greatest-sins list and is close to the shirk wording already as HAD-2756, HAD-2672 and HAD-2040. HAD-2782 and HAD-2784 stayed out because both restate the weapon wording already as HAD-2785. HAD-3027 and HAD-3042 stayed out as slices of Muslim 2865. HAD-2794 stayed out as a slice and because the false-oath seller is already stated more fully as HAD-2796. Tadabbur notes on main were used only to locate complete unused verses; the German Tadabbur notes themselves were not copied as catalog statements because they are not nine-language primary statements. Qur'an 16:17, 21:30, 45:3, 46:33, 75:40, 79:27, 85:13, 10:66, 95:8, 53:21, 2:6, 15:2, 27:4, 32:18, 40:58, 47:14, 59:20, 68:35, 75:36, 84:6, 86:4, 98:6, 76:1, 7:97, 7:99, 67:16, 87:10, 6:69, 77:44, 92:4, 27:73, 51:57, 3:28, 7:8, 16:106, 20:109, 26:181, 33:30, 38:26, 7:3, 36:21, 68:2, 73:5, 64:4, 19:43, 73:6, 55:78, 14:38, 3:192, 41:43, 46:31, 90:4, 25:28, 70:19 and 47:21 were added because each stored German text is a complete unused verse with nine-language meanings. Qur'an 7:8 is complete; 7:9 stayed out because it begins with Wessen Waagschalen aber and continues 7:8. Qur'an 51:57 is the complete following sentence after 51:56, which is already in the catalog. Qur'an 29:44 stayed out because it restates the creation-in-truth wording already as 64:3. Qur'an 68:3 stayed out because it restates the unending-reward wording already as 41:8. Qur'an 47:24 stayed out because it restates the reflection-on-the-Quran wording already as 4:82. Qur'an 6:32 stayed out because it restates the play-and-diversion wording already as 47:36. Qur'an 35:18 stayed out because it restates the burden wording already as 6:164 and 17:15. Qur'an 5:69 stayed out because it restates 2:62. Qur'an 3:189 stayed out because it restates the dominion wording already as 3:109. Qur'an 22:23 stayed out because it restates the garden promise. Qur'an 43:43 stayed out because it continues 43:42. Qur'an 52:17 stayed out because it begins as a contrast continuation of 52:16. Qur'an 6:132 stayed out because the ranks wording is already present in several catalog verses. Qur'an 8:27 stayed out because Tadabbur on main now treats that verse after #2173. Qur'an 8:38, 8:47 and 8:49 stayed out because open Tadabbur PR #882 treats those verses. Qur'an 4:69, 9:3, 9:12, 10:101, 12:13, 8:63, 16:88, 9:35, 10:90, 18:54, 15:99, 17:3, 3:133, 6:57, 9:72, 17:101, 18:83 and 18:99 stayed out because Tadabbur on main or open Tadabbur drafts treat those verses. Qur'an 33:35 stayed out because the existing Frauen catalog entry already presents that verse. Qur'an 7:6 stayed out because an earlier gap note kept it out and this wave does not treat that skip as a false catalog collision. No unused complete Jumuah, Haya or Ramadan verse remained after the completeness check. German-primary Frauen catalog rows were not added. Open Hadith PR #2169 was not used. Open Tadabbur PRs #1990, #1879, #1704 and #882 were not used.",
