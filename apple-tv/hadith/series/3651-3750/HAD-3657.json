@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3657",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Ibn Abī Awfā رضي الله عنهما berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Wenn ein Mann dem Propheten ﷺ seine Almosen brachte, sagte er: O Allah, segne die Familie des Soundso. Da kam mein Vater zu ihm, und er sagte: O Allah, segne die Familie des Abū Awfā.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6332",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb qawl Allāh taʿālā wa-ṣalli ʿalayhim",
+  "sourceHadithNumber": 6332,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "73",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 96,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 96. https://shamela.ws/book/10486/5038",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb qawl Allāh taʿālā wa-ṣalli ʿalayhim",
+  "sharhText": "Ibn Baṭṭāl erklärt zu den Berichten dieses Kapitels, darunter dem des Ibn Abī Awfā: Darin liegt das Bittgebet des Muslims für seinen Bruder, ohne sich selbst zu nennen, wie die Kapitelüberschrift sagt. Er führt den Bericht an: Kein Muslim bittet für seinen Bruder in dessen Abwesenheit, ohne dass der Engel spricht: Und dir Gleiches. Das ungesehene Bittgebet für den Bruder wird erhört.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 73 und Shamela 1681/9495: «كَانَ النَّبِيُّ ﷺ إِذَا أَتَاهُ رَجُلٌ بِصَدَقَةٍ قَالَ: اللَّهُمَّ صَلِّ عَلَى آلِ فُلَانٍ… اللَّهُمَّ صَلِّ عَلَى آلِ أَبِي أَوْفَى». Überlieferung: Muslim → Šuʿbah → ʿAmr → Ibn Abī Awfā. Primärtext: https://sunnah.com/bukhari:6332. In-book: Buch 80, Ḥadīṯ 29. Scan: S. 73, Isnād und Matn von 6332. 6331 wurde nicht aufgenommen, weil derselbe Ḫaybar-Bericht bereits HAD-3544 / Buḫārī 6148 ist. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6332.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 73,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p073.webp",
+    "pages": [
+      {
+        "page": 73,
+        "pdfPage": 76,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p073.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 73,
+            "x": 0.259,
+            "y": 0.452,
+            "w": 0.6923,
+            "h": 0.096
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 73,
+        "x": 0.259,
+        "y": 0.452,
+        "w": 0.6923,
+        "h": 0.096
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9495,
+      "url": "https://shamela.ws/book/1681/9495",
+      "internalRoute": "/hadith-scan/?n=6332",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6332"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3659",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Umm Sulaym sagte zum Propheten ﷺ: Anas ist dein Diener. Er sagte: O Allah, mehre sein Vermögen und seine Kinder und segne ihm, was Du ihm gegeben hast.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6334",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb qawl Allāh taʿālā wa-ṣalli ʿalayhim",
+  "sourceHadithNumber": 6334,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "73",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 96,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 96. https://shamela.ws/book/10486/5038",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb qawl Allāh taʿālā wa-ṣalli ʿalayhim",
+  "sharhText": "Ibn Baṭṭāl führt den Bericht des Anas an: Umm Sulaym sagte, Anas sei der Diener des Propheten ﷺ, und er sprach: «اللهم أكثر ماله وولده، وبارك له فيما أعطيته». Er ordnet auch diesen Bericht dem Bittgebet für einen anderen zu und zitiert, dass das Bittgebet des Muslims für seinen Bruder in dessen Abwesenheit erhört wird.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 73 und Shamela 1681/9497: «قَالَتْ أُمُّ سُلَيْمٍ لِلنَّبِيِّ ﷺ: أَنَسٌ خَادِمُكَ. قَالَ: اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ». Überlieferung: Saʿīd ibn ar-Rabīʿ → Šuʿbah → Qatādah → Anas. Primärtext: https://sunnah.com/bukhari:6334. In-book: Buch 80, Ḥadīṯ 31. Scan: S. 73, Isnād und Matn von 6334. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6334.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 73,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p073.webp",
+    "pages": [
+      {
+        "page": 73,
+        "pdfPage": 76,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p073.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 73,
+            "x": 0.259,
+            "y": 0.757,
+            "w": 0.6923,
+            "h": 0.1345
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 73,
+        "x": 0.259,
+        "y": 0.757,
+        "w": 0.6923,
+        "h": 0.1345
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9497,
+      "url": "https://shamela.ws/book/1681/9497",
+      "internalRoute": "/hadith-scan/?n=6334",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6334"
+  }
+}
