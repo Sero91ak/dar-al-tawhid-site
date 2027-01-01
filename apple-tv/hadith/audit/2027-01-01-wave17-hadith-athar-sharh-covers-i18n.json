@@ -1,17 +1,17 @@
 {
   "date": "2027-01-01",
   "wave": 17,
-  "scope": "Canonical Hadith/Athar library, seventeenth source-verified expansion. Wave 16 was squash-merged as PR #2126. Main then advanced by Tadabbur PR work and Kids live-audit commits. This branch was created from main f8e716f44e and fast-forwarded to 3901f1e2ff before the commit. Tadabbur stayed at 5546 and topic entries stayed at 925. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
+  "scope": "Canonical Hadith/Athar library, seventeenth source-verified expansion. Wave 16 was squash-merged as PR #2126. Main then advanced by Tadabbur PR work and Kids live-audit commits. This branch was created from main f8e716f44e and fast-forwarded to 3901f1e2ff before the first commit. After that commit, main advanced again: Tadabbur 06-337 (#2129) raised Tadabbur to 5547, and Wissensbereich topics (#2131) raised topic entries to 961. origin/main 7977e91250 was merged into this branch so those counts were not reset. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, the search index, and book counts were preserved.",
   "baseline": {
-    "main": "3901f1e2ff",
+    "main": "7977e91250",
     "wave16Merge": "75c804b5e2",
     "total": 3629,
     "hadith": 2560,
     "athar": 1069,
     "latestId": "HAD-3629",
     "nextId": "HAD-3630",
-    "tadabburCount": 5546,
-    "salafTopicEntries": 925,
+    "tadabburCount": 5547,
+    "salafTopicEntries": 961,
     "note": "No open pull request and no scanned remote branch already contained HAD-3630. Bukhari 6287, 6289, 6290, 6292, 6293, 6294, 6295, 6296, 6297 and 6298 were not present as canonical source numbers."
   },
   "added": {
@@ -61,8 +61,8 @@
     "missingSourceBook": 0,
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
-    "tadabburCount": 5546,
-    "salafTopicEntries": 925,
+    "tadabburCount": 5547,
+    "salafTopicEntries": 961,
     "worksWithoutVerifiedPhotoCover": "Tirmiḏī and other works with no existing verified cover asset remain on the leather binding"
   },
   "sources": [
