@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3671",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "as-Sāʾib ibn Yazīd رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Meine Tante brachte mich zum Gesandten Allahs ﷺ und sagte: O Gesandter Allahs, der Sohn meiner Schwester ist krank. Da strich er über meinen Kopf und bat für mich um Segen. Dann vollzog er die Gebetswaschung, und ich trank von seinem Waschwasser. Dann stand ich hinter seinem Rücken und sah sein Siegel zwischen seinen Schultern, wie der Knopf eines Brautzeltes.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6352",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ li-ṣ-ṣibyān bi-l-barakah wa-masḥ ruʾūsihim",
+  "sourceHadithNumber": 6352,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "76",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 112,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 112. https://shamela.ws/book/10486/5054",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ li-ṣ-ṣibyān bi-l-barakah",
+  "sharhText": "Ibn Baṭṭāl führt den Bericht des as-Sāʾib an und erklärt zum Kapitel: Darin liegt, die Knaben zu den Rechtschaffenen zu bringen und sie um Bittgebet und Segen für sie zu bitten, und ihnen über den Kopf zu streichen, in guter Erwartung und um Segen durch ihr Bittgebet.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 76 und Shamela 1681/9528. Überlieferung: Qutaybah ibn Saʿīd → Ḥātim → al-Ǧaʿd ibn ʿAbd ar-Raḥmān → as-Sāʾib ibn Yazīd. Primärtext: https://sunnah.com/bukhari:6352. In-book: Buch 80, Ḥadīṯ 49. Scan: S. 76, Zeilen 11–13. Zeile 10 ist nur die Kapitelüberschrift. Zeile 14 beginnt 6353. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6352.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 76,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p076.webp",
+    "pages": [
+      {
+        "page": 76,
+        "pdfPage": 79,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p076.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 76,
+            "x": 0.0436,
+            "y": 0.47,
+            "w": 0.6897,
+            "h": 0.1157
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 76,
+        "x": 0.0436,
+        "y": 0.47,
+        "w": 0.6897,
+        "h": 0.1157
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9528,
+      "url": "https://shamela.ws/book/1681/9528",
+      "internalRoute": "/hadith-scan/?n=6352",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6352"
+  }
+}

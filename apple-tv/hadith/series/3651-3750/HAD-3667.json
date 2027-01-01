@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3667",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Ibn ʿAbbās رضي الله عنهما berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Der Prophet ﷺ pflegte in der Bedrängnis zu sprechen: Es gibt keinen Gott außer Allah, dem Gewaltigen, dem Nachsichtigen. Es gibt keinen Gott außer Allah, dem Herrn der Himmel und der Erde, dem Herrn des gewaltigen Throns.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6345",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ ʿind al-karb",
+  "sourceHadithNumber": 6345,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "75",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 108,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 107–108. https://shamela.ws/book/10486/5050",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ ʿind al-karb",
+  "sharhText": "Ibn Baṭṭāl fragt: Das Bittgebet der Bedrängnis ist Tahlīl und Verherrlichung Allahs; warum nennt Ibn ʿAbbās es ein Bittgebet? Er nennt zwei mögliche Bedeutungen. Die eine: Man stellt dieses Tahlīl dem Bittgebet voran und bittet danach, worum man will. Er führt die Fassung an, dass der Gesandte Allahs, wenn ihn eine Sache bedrängte, dieses Lob sprach und danach bat. Er zitiert, dass die Erhörung näherliegt, wenn man mit dem Lob beginnt und danach bittet.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 75 und Shamela 1681/9516: «لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَالْأَرْضِ، رَبُّ الْعَرْشِ الْعَظِيمِ». Überlieferung: Muslim ibn Ibrāhīm → Hišām → Qatādah → Abū al-ʿĀliyah → Ibn ʿAbbās. Primärtext: https://sunnah.com/bukhari:6345. In-book: Buch 80, Ḥadīṯ 42. Scan: S. 75, Zeilen 10–11. Zeile 10 trägt die Kapitelüberschrift und den Beginn des Isnād. 6344 wurde nicht aufgenommen, weil derselbe Bericht über das Bittgebet des Anas für Umm Sulaym bereits HAD-3659 / Buḫārī 6334 ist. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6345.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 75,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p075.webp",
+    "pages": [
+      {
+        "page": 75,
+        "pdfPage": 78,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p075.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 75,
+            "x": 0.259,
+            "y": 0.4664,
+            "w": 0.6923,
+            "h": 0.0798
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 75,
+        "x": 0.259,
+        "y": 0.4664,
+        "w": 0.6923,
+        "h": 0.0798
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9516,
+      "url": "https://shamela.ws/book/1681/9516",
+      "internalRoute": "/hadith-scan/?n=6345",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6345"
+  }
+}

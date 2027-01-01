@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3672",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū ʿAqīl berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Sein Großvater ʿAbdullāh ibn Hišām ging mit ihm vom Markt oder zum Markt — der Überlieferer zweifelt — und kaufte Getreide. Da trafen ihn Ibn az-Zubayr und Ibn ʿUmar und sagten: Beteilige uns, denn der Prophet ﷺ hat für dich um Segen gebeten. So beteiligte er sie, und manchmal gewann er die ganze Kamelladung und schickte sie nach Hause.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6353",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ li-ṣ-ṣibyān bi-l-barakah wa-masḥ ruʾūsihim",
+  "sourceHadithNumber": 6353,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "76",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 112,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 112–113. https://shamela.ws/book/10486/5054",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ li-ṣ-ṣibyān bi-l-barakah",
+  "sharhText": "Ibn Baṭṭāl führt den Bericht des Abū ʿAqīl an und erklärt im Anschluss: Im Bericht des Abū ʿAqīl liegt das Verlangen der rechtschaffenen Vorfahren nach erlaubtem Gewinn und ihr Eifer um den Segen im Handel, und dass sie im Handel tätig waren und den Lebensunterhalt suchten, um der Bedürftigkeit gegenüber den Menschen zu entgehen und niemandem zur Last zu fallen.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 76 und Shamela 1681/9529. Überlieferung: ʿAbdullāh ibn Yūsuf → Ibn Wahb → Saʿīd ibn Abī Ayyūb → Abū ʿAqīl. Primärtext: https://sunnah.com/bukhari:6353. In-book: Buch 80, Ḥadīṯ 50. Scan: S. 76, Zeilen 14–16. Zeile 17 beginnt 6354. HAD-3614 / Buḫārī 6264 ist ein anderer Bericht über ʿUmar und die Hand des Propheten ﷺ. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6353.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 76,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p076.webp",
+    "pages": [
+      {
+        "page": 76,
+        "pdfPage": 79,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p076.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 76,
+            "x": 0.0436,
+            "y": 0.591,
+            "w": 0.6897,
+            "h": 0.1184
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 76,
+        "x": 0.0436,
+        "y": 0.591,
+        "w": 0.6897,
+        "h": 0.1184
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9529,
+      "url": "https://shamela.ws/book/1681/9529",
+      "internalRoute": "/hadith-scan/?n=6353",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6353"
+  }
+}
