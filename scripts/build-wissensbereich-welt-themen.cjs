@@ -1024,7 +1024,9 @@ const HADITH_MAP = [
   ["sunnah", "HAD-1950"],
   ["sunnah", "HAD-1903"],
   ["sunnah", "HAD-1897"],
-  ["wissen", "HAD-0488"]
+  ["wissen", "HAD-0488"],
+  ["jumuah", "HAD-3605"],
+  ["ramadan", "HAD-3623"]
 ];
 
 const WOMEN_HADITH_MAP = [
@@ -1802,7 +1804,57 @@ const QURAN_MAP = [
   ["wissen", 15, 9],
   ["wissen", 7, 187],
   ["sunnah", 24, 54],
-  ["sidq", 3, 77]
+  ["sidq", 3, 77],
+  ["ikhlas", 3, 51],
+  ["ikhlas", 53, 62],
+  ["ihsan", 43, 89],
+  ["ihsan", 42, 23],
+  ["ihsan", 45, 15],
+  ["ihsan", 3, 113],
+  ["ihsan", 23, 51],
+  ["ihsan", 42, 43],
+  ["iman", 98, 8],
+  ["iman", 58, 22],
+  ["iman", 24, 52],
+  ["iman", 29, 7],
+  ["iman", 41, 8],
+  ["iman", 47, 2],
+  ["iman", 57, 21],
+  ["iman", 85, 11],
+  ["iman", 34, 37],
+  ["iman", 48, 17],
+  ["tawhid", 21, 92],
+  ["tawhid", 27, 26],
+  ["tawhid", 39, 6],
+  ["tawhid", 47, 19],
+  ["tawhid", 6, 103],
+  ["tawhid", 29, 17],
+  ["tawhid", 21, 19],
+  ["tawhid", 39, 36],
+  ["fiqh", 2, 189],
+  ["fiqh", 3, 130],
+  ["fiqh", 5, 77],
+  ["fiqh", 33, 4],
+  ["birr", 47, 22],
+  ["birr", 19, 44],
+  ["haya", 24, 33],
+  ["taqwa", 36, 11],
+  ["dhikr", 20, 42],
+  ["dhikr", 38, 46],
+  ["dua", 11, 47],
+  ["dua", 28, 16],
+  ["sadaqah", 58, 13],
+  ["tawbah", 28, 67],
+  ["wissen", 17, 85],
+  ["wissen", 29, 43],
+  ["wissen", 67, 14],
+  ["adab", 24, 19],
+  ["sidq", 39, 33],
+  ["sunnah", 45, 18],
+  ["sunnah", 48, 28],
+  ["sunnah", 42, 13],
+  ["sabr", 38, 17],
+  ["sabr", 3, 17]
 ];
 
 const WOMEN_QURAN_MAP = [
@@ -1914,6 +1966,7 @@ const catalog = {
     frauenCatalog: "German primary schema; other locales marked, not silently filled"
   },
   gaps: [
+    "The next 2027-01-01 expansion kept the existing 21 topics and 1607 entries after #2162. It added unused nine-language records from the canonical library on main, which still ends at HAD-3659. HAD-3605 is the complete Bukhari 6248 Friday report about the greeting and meal after Jumuah and is distinct from the shorter midday-rest wording already as HAD-3625. HAD-3623 is the complete Bukhari 6277 fasting teaching that ends with the fast of Dawud. Tadabbur notes on main were used only to locate complete unused verses; the German Tadabbur notes themselves were not copied as catalog statements because they are not nine-language primary statements. Qur'an 47:22 is the complete unused kinship warning located through that Tadabbur index. Qur'an 3:51, 53:62, 43:89, 42:23, 45:15, 3:113, 23:51, 42:43, 98:8, 58:22, 24:52, 29:7, 41:8, 47:2, 57:21, 85:11, 34:37, 48:17, 21:92, 27:26, 39:6, 47:19, 6:103, 29:17, 21:19, 39:36, 2:189, 3:130, 5:77, 33:4, 19:44, 24:33, 36:11, 20:42, 38:46, 11:47, 28:16, 58:13, 28:67, 17:85, 29:43, 67:14, 24:19, 39:33, 45:18, 48:28, 42:13, 38:17 and 3:17 were added because each stored German text is a complete unused verse with nine-language meanings. HAD-3494 and HAD-3493 stayed out because the stored grades do not give an independent sahih judgment. HAD-1362 repeats HAD-0159. HAD-2239 and HAD-2097 repeat the fasting-shield wording already as HAD-0030. HAD-2156 is a pillars slice beside HAD-0002. HAD-2237 is the slice Faste den Ramadan. HAD-1336, HAD-0938 and HAD-2098 paraphrase the Ramadan forgiveness wording already as HAD-0031. HAD-0206 paraphrases HAD-0160. HAD-0207 paraphrases HAD-0088. HAD-0244 paraphrases HAD-0091. HAD-0243 paraphrases HAD-1338. HAD-0203 repeats the beloved-deeds ranking already in the catalog. HAD-0534 and HAD-0213 paraphrase the kinship provision wording already as HAD-0060. HAD-0533 paraphrases HAD-0099. HAD-2344 repeats the uquq wording already as HAD-2760. HAD-2764 continues HAD-2763. HAD-2602 is only the opening of the kinship report. HAD-3437 and HAD-3438 are maqtu. HAD-3351 has an interrupted isnad. Qur'an 2:173 and 16:115 restate the food prohibition already as 5:3. Qur'an 30:43 is close to the sincerity command already as 30:30 and the stored German text lacks a closing stop. Qur'an 39:66 continues 39:65, which ends with a comma. Qur'an 29:65 ends with a comma. Qur'an 10:105, 11:52, 19:36, 29:8, 31:15, 41:37 and 46:17 begin as continuations. Qur'an 22:62 and 31:30 begin with Dies. Qur'an 4:69, 9:3, 9:12, 10:101, 12:13, 8:63, 16:88, 9:35, 10:90, 18:54, 15:99, 17:3, 3:133, 6:57, 9:72, 17:101, 18:83 and 18:99 stayed out because Tadabbur on main or open Tadabbur drafts treat those verses. Qur'an 33:35 stayed out because the existing Frauen catalog entry already presents that verse. No unused complete Jumuah verse remained after the completeness check. German-primary Frauen catalog rows were not added. Unmerged Wissensbereich branches contained no catalog entries above the 1607-entry main catalog. Open Tadabbur PRs #1990, #1879 and #1704 were not used. Tadabbur PR #2163 was merged on main after this branch started; its six verses were not added in this wave.",
     "The next 2027-01-01 expansion kept the existing 21 topics and 1556 entries after #2161. It added unused nine-language records from the canonical library on main, which still ends at HAD-3659. HAD-0488 is shown with its library grade as the mawquf statement of Ali that one should speak to people with what they recognize. Qur'an 33:12, 33:60, 59:11, 9:98, 57:13, 4:108, 11:15, 42:20, 3:155, 11:58, 11:66, 11:73, 13:6, 16:110, 29:23, 76:31, 40:40, 33:33, 16:119, 12:97, 85:10, 6:164, 10:35, 67:29, 72:22, 13:39, 3:118, 9:38, 13:29, 14:27, 16:99, 17:19, 64:7, 6:119, 7:32, 9:28, 5:97, 7:201, 68:34, 4:131, 7:206, 39:46, 9:79, 33:69, 58:9, 49:4, 15:9, 7:187, 24:54 and 3:77 were added because each stored German text is a complete unused verse with nine-language meanings. HAD-0343 repeats the tayammum face-and-hands instruction already left beside HAD-0338 and HAD-0347. HAD-0471 was not added because the stored grade says the chain evaluation is still open. HAD-0487 was not added because the stored German text is marked as a paraphrase. HAD-0512, HAD-0513 and HAD-0617 are slices of Muslim 2699 already represented by HAD-0040, and HAD-0513 also repeats the relief wording already as HAD-1420. HAD-0563 repeats the covering wording already in the catalog. HAD-2958 repeats the high-chambers wording already as HAD-2544. HAD-2964 repeats the full-moon wording already as HAD-0229. HAD-3013 repeats the barefoot gathering already as HAD-3015. HAD-2995 repeats the death-as-ram wording already as HAD-0230. HAD-1874 repeats the newly introduced matters wording already in the catalog. HAD-2651 is only the opening of the womb-creation report. HAD-2666 continues the fitrah report already as HAD-2665. HAD-2278 names the writing of good and bad deeds without stating the explanation. HAD-2438 is a short dhikr slice. HAD-0370, HAD-2814, HAD-3179, HAD-3200, HAD-3207 and HAD-3209 are narrative notices. HAD-2301, HAD-2319, HAD-2572 and HAD-2725 begin as continuations or slices. Unnumbered Ikhlas statements were not preferred while numbered unused records remained. Qur'an 3:15 ends mid-sentence. Qur'an 9:21 ends with a comma and continues into 9:22. Qur'an 9:77 begins with So. Qur'an 9:99 begins with Und. Qur'an 29:11 and 33:48 begin with Und. Qur'an 4:138 ends with a comma. Qur'an 18:10 stayed out because an earlier wave already noted it. Qur'an 34:2 stayed out because an earlier wave already noted it as continuing 34:1. Qur'an 5:57 stayed out because an earlier wave already noted it. Qur'an 66:4 stayed out because an earlier wave left it for the ellipsis. Qur'an 66:9 stayed out because an earlier wave left it as a near restatement of 9:73. Qur'an 58:3 continues the zihar ruling already as 58:2. Qur'an 13:8 is close to the womb knowledge already as 31:34. Qur'an 60:6 refers back with in ihnen. Qur'an 8:53 begins with Dies. Qur'an 10:103 begins with Dann. Qur'an 45:19 begins with sie and continues 45:18. Qur'an 3:119 continues 3:118. Qur'an 21:84 begins with Da and continues Ayyub's supplication. Qur'an 40:42 continues the believer's speech. Qur'an 4:69, 9:3 and 9:12 stayed out because they remain in open Tadabbur drafts. Qur'an 9:35, 10:90, 18:54, 15:99 and 17:3 stayed out because they remain in open Tadabbur PR #1990. Qur'an 10:101 and 12:13 stayed out because Tadabbur on main treats those verses. Qur'an 8:63 and 16:88 stayed out because Tadabbur on main treats those verses. Qur'an 33:35 stayed out because the existing Frauen catalog entry already presents that verse. No unused complete Jumuah or Ramadan verse remained after the completeness check. German-primary Frauen catalog rows were not added. Unmerged Wissensbereich branches contained no catalog entries above the 1556-entry main catalog. Open Tadabbur PRs #1990, #1879 and #1704 were not used.",
     "Full Ḥadīṯ Ǧibrīl wording for Iḥsān ('Allah so dienen, als sähest du Ihn') is not present as a complete matn in the canonical library; only the Īmān portion HAD-0751 and the women's catalog summary are reused.",
     "Qurʾān meanings for en/tr/ku/ckb/bs/fr/es are taken from the existing content/quran-i18n files copied from cursor/quran-meaning-locales-7efc. German topic text stays the stored content/quran meaning.",
