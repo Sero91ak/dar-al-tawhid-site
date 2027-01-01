@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3734",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "ʿAlqamah berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Ich fragte die Mutter der Gläubigen ʿĀʾišah und sagte: O Mutter der Gläubigen, wie war die Tat des Propheten ﷺ? Pflegte er etwas von den Tagen besonders? Sie sagte: Nein. Seine Tat war beständig. Und wer von euch vermag, was der Prophet ﷺ vermochte?",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6466",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb al-qaṣd wa-l-mudāwamah ʿalā l-ʿamal",
+  "sourceHadithNumber": 6466,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "98",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 179,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 179. https://shamela.ws/book/10486/5121",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb al-qaṣd wa-l-mudāwamah ʿalā l-ʿamal",
+  "sharhText": "Ibn Baṭṭāl zitiert ʿAlqamah: Er fragte ʿĀʾišah, ob der Prophet bestimmte Tage besonders auszeichnete. Sie sagte: Nein, seine Tat war beständig, und niemand vermag, was er vermochte. Ibn Baṭṭāl erklärt: Der Prophet forderte Maß und Beständigkeit, auch wenn die Tat wenig ist.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 98 und Shamela 1681/9696. Primärtext: https://sunnah.com/bukhari:6466. Scan: S. 98, Zeilen 17–19. Bestandsabgleich: die kürzeren Einträge zur beständigen Tat sind nicht dieser Bericht mit der Frage nach besonderen Tagen. Ibn Baṭṭāl zitiert den Bericht auf Bd. 10, S. 179.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 98,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p098.webp",
+    "pages": [
+      {
+        "page": 98,
+        "pdfPage": 101,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p098.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 98,
+            "x": 0.0436,
+            "y": 0.7175,
+            "w": 0.6897,
+            "h": 0.1265
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 98,
+        "x": 0.0436,
+        "y": 0.7175,
+        "w": 0.6897,
+        "h": 0.1265
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9696,
+      "url": "https://shamela.ws/book/1681/9696",
+      "internalRoute": "/hadith-scan/?n=6466",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6466"
+  }
+}

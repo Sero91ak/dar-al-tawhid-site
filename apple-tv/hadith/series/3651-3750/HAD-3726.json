@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3726",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "ʿImrān ibn Ḥuṣayn berichtete:",
+  "speakerLabel": "Der Prophet ﷺ sagte:",
+  "textMarkdown": "Ich blickte in das Paradies und sah, dass die meisten seiner Bewohner die Armen waren. Und ich blickte in das Feuer und sah, dass die meisten seiner Bewohner die Frauen waren. Ayyūb und ʿAwf folgten ihm darin. Und Ṣaḫr und Ḥammād ibn Naǧīḥ berichteten es von Abū Raǧāʾ, von Ibn ʿAbbās.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6449",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb faḍl al-faqr",
+  "sourceHadithNumber": 6449,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "96",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 173,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 173. https://shamela.ws/book/10486/5115",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb faḍl al-faqr",
+  "sharhText": "Ibn Baṭṭāl zitiert ʿImrān: Der Prophet blickte in das Paradies und sah, dass die meisten seiner Bewohner die Armen waren, und er blickte in das Feuer und sah, dass die meisten seiner Bewohner die Frauen waren. Ibn Baṭṭāl erklärt: Der Satz berichtet, dass die Armen im Paradies zahlreicher sind. Sie treten durch Rechtschaffenheit mit Armut ein, nicht durch die Armut selbst.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 96 und Shamela 1681/9677, einschließlich der Mutābaʿah von Ayyūb und ʿAwf und der abweichenden Kette über Ibn ʿAbbās. Primärtext: https://sunnah.com/bukhari:6449. Scan: S. 96, Zeilen 3–5. Bestandsabgleich: HAD-2452 ist Usāmah am Tor des Paradieses, HAD-2454 am Tor des Feuers. 6449 ist ʿImrāns verbundener Bericht über Paradies und Feuer. Ibn Baṭṭāl zitiert und erklärt ihn auf Bd. 10, S. 167 und S. 173.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 96,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p096.webp",
+    "pages": [
+      {
+        "page": 96,
+        "pdfPage": 99,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p096.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 96,
+            "x": 0.0436,
+            "y": 0.1193,
+            "w": 0.6897,
+            "h": 0.1166
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 96,
+        "x": 0.0436,
+        "y": 0.1193,
+        "w": 0.6897,
+        "h": 0.1166
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9677,
+      "url": "https://shamela.ws/book/1681/9677",
+      "internalRoute": "/hadith-scan/?n=6449",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6449"
+  }
+}

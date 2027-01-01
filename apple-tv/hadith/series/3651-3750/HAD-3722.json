@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3722",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Ḥakīm ibn Ḥizām berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Ich bat den Propheten ﷺ, und er gab mir. Dann bat ich ihn, und er gab mir. Dann bat ich ihn, und er gab mir. Dann sagte er: Dieses Vermögen ist grün und süß. Wer es mit Zufriedenheit der Seele nimmt, dem wird darin Segen gegeben. Wer es mit Gier der Seele nimmt, dem wird darin kein Segen gegeben, und er ist wie einer, der isst und nicht satt wird. Die obere Hand ist besser als die untere Hand.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6441",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb qawl an-nabī: hāḏā l-māl ḫaḍirah ḥulwah",
+  "sourceHadithNumber": 6441,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "93",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 161,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 161. https://shamela.ws/book/10486/5103",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb qawl an-nabī: hāḏā l-māl ḫaḍirah ḥulwah",
+  "sharhText": "Ibn Baṭṭāl zitiert Ḥakīm ibn Ḥizām: Er bat den Propheten dreimal, und jedes Mal gab er ihm. Dann sagte er: Dieses Vermögen ist grün und süß. Wer es mit Zufriedenheit nimmt, dem wird darin Segen gegeben; wer es mit Gier nimmt, dem wird darin kein Segen gegeben, und er ist wie einer, der isst und nicht satt wird. Ibn Baṭṭāl erklärt: Das Vermögen ist eine Prüfung. Wer es mit Genügsamkeit nimmt und an seinen rechten Ort legt, entgeht der Prüfung; die Gier gleicht dem Essen ohne Sättigung.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 93 und Shamela 1681/9664. Primärtext: https://sunnah.com/bukhari:6441. Scan: S. 93, Zeilen 13–16. Bestandsabgleich: HAD-2100 und HAD-0034 enthalten nur den kürzeren Satz von der oberen Hand. HAD-3717 / Buḫārī 6427 ist der Bericht des Abū Saʿīd über die Segnungen der Erde. 6441 ist der Bericht des Ḥakīm mit den drei Bitten und dem grünen, süßen Vermögen. Ibn Baṭṭāl zitiert und erklärt ihn auf Bd. 10, S. 161.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 93,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p093.webp",
+    "pages": [
+      {
+        "page": 93,
+        "pdfPage": 96,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p093.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 93,
+            "x": 0.259,
+            "y": 0.5489,
+            "w": 0.6923,
+            "h": 0.1587
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 93,
+        "x": 0.259,
+        "y": 0.5489,
+        "w": 0.6923,
+        "h": 0.1587
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9664,
+      "url": "https://shamela.ws/book/1681/9664",
+      "internalRoute": "/hadith-scan/?n=6441",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6441"
+  }
+}

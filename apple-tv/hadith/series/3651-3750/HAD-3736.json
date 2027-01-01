@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3736",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Saʿīd berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Leute von den Anṣār baten den Gesandten Allahs ﷺ, und keiner von ihnen bat ihn, ohne dass er ihm gab, bis das, was bei ihm war, zu Ende ging. Als alles zu Ende war, was er mit seinen Händen ausgegeben hatte, sagte er zu ihnen: Was bei mir an Gutem ist, halte ich nicht vor euch zurück. Wer sich der Bitte enthält, den macht Allah enthaltsam. Wer sich zur Geduld zwingt, dem gibt Allah Geduld. Wer sich genügen lässt, den macht Allah reich. Und euch wird keine Gabe gegeben, die besser und weiter ist als die Geduld.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6470",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb aṣ-ṣabr ʿan maḥārim Allāh",
+  "sourceHadithNumber": 6470,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "99",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 183,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 183. https://shamela.ws/book/10486/5125",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb aṣ-ṣabr ʿan maḥārim Allāh",
+  "sharhText": "Ibn Baṭṭāl zitiert Abū Saʿīd: Die Anṣār baten, bis nichts mehr blieb. Dann sagte der Prophet: Wer sich der Bitte enthält, den macht Allah enthaltsam; wer sich zur Geduld zwingt, dem gibt Allah Geduld; die beste Gabe ist die Geduld. Er erklärt: Die höchste Geduld ist die Geduld vor den Verboten Allahs und bei Seinem Gehorsam. «Wer sich der Bitte enthält, den macht Allah enthaltsam» bedeutet die vorausgehende Befähigung durch Allah.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 99 und Shamela 1681/9702. Primärtext: https://sunnah.com/bukhari:6470. Scan: S. 99, Zeilen 16–18. Zeile 15 ist der Kapiteltitel. Bestandsabgleich: HAD-1415, HAD-1416 und HAD-1564 sind die kürzeren Sätze zu Enthaltsamkeit und Geduld. 6470 ist der volle Bericht des Abū Saʿīd, in dem die Anṣār baten, bis nichts blieb. Ibn Baṭṭāl zitiert den Bericht auf Bd. 10, S. 182 und erklärt ihn auf S. 183.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 99,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p099.webp",
+    "pages": [
+      {
+        "page": 99,
+        "pdfPage": 102,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p099.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 99,
+            "x": 0.259,
+            "y": 0.6834,
+            "w": 0.6923,
+            "h": 0.13
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 99,
+        "x": 0.259,
+        "y": 0.6834,
+        "w": 0.6923,
+        "h": 0.13
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9702,
+      "url": "https://shamela.ws/book/1681/9702",
+      "internalRoute": "/hadith-scan/?n=6470",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6470"
+  }
+}

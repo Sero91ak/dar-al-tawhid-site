@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3735",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas ibn Mālik berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Der Gesandte Allahs ﷺ betete uns eines Tages das Gebet, dann stieg er auf die Kanzel und zeigte mit seiner Hand zur Gebetsrichtung der Moschee. Er sagte: Mir wurden jetzt, seit ich euch das Gebet leitete, das Paradies und das Feuer dargestellt, abgebildet vor dieser Wand. Ich habe wie heute nichts im Guten und im Schlechten gesehen. Ich habe wie heute nichts im Guten und im Schlechten gesehen.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6468",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb al-qaṣd wa-l-mudāwamah ʿalā l-ʿamal",
+  "sourceHadithNumber": 6468,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "99",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 179,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 179. https://shamela.ws/book/10486/5121",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb al-qaṣd wa-l-mudāwamah ʿalā l-ʿamal",
+  "sharhText": "Ibn Baṭṭāl zitiert Anas: Nach dem Gebet stieg der Prophet auf die Kanzel und sagte, Paradies und Feuer seien ihm vor der Wand dargestellt worden. Er erklärt: Der Bericht fordert beständige Taten, indem er Paradies und Feuer vor Augen stellt. Er löst auch den scheinbaren Widerspruch zu dem Vers, das Paradies sei wegen der Taten ererbt: Der Eintritt geschieht durch Barmherzigkeit, die Rangstufen durch die Taten. Viel Fasten im Šaʿbān widerspricht dem nicht, weil der Gottesdienst der Kraft, der Reise und dem Kampf folgte.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 99 und Shamela 1681/9698. Primärtext: https://sunnah.com/bukhari:6468. Scan: S. 99, Zeilen 5–8. Zeile 8 schließt den wiederholten Satz. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6468. Ibn Baṭṭāl zitiert den Bericht auf Bd. 10, S. 179; die Erklärung setzt sich auf S. 180 fort.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 99,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p099.webp",
+    "pages": [
+      {
+        "page": 99,
+        "pdfPage": 102,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p099.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 99,
+            "x": 0.259,
+            "y": 0.1982,
+            "w": 0.6923,
+            "h": 0.1641
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 99,
+        "x": 0.259,
+        "y": 0.1982,
+        "w": 0.6923,
+        "h": 0.1641
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9698,
+      "url": "https://shamela.ws/book/1681/9698",
+      "internalRoute": "/hadith-scan/?n=6468",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6468"
+  }
+}

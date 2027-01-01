@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3720",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Mirdās al-Aslamī berichtete:",
+  "speakerLabel": "Der Prophet ﷺ sagte:",
+  "textMarkdown": "Die Rechtschaffenen gehen dahin, einer nach dem anderen, und es bleibt ein Bodensatz wie der Bodensatz der Gerste oder der Datteln. Allah kümmert sich nicht um sie. Abū ʿAbd Allāh sagte: Man sagt ḥufālah und ḥuṯālah.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6434",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb ḏahāb aṣ-ṣāliḥīn",
+  "sourceHadithNumber": 6434,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "92",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 158,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 158. https://shamela.ws/book/10486/5100",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb ḏahāb aṣ-ṣāliḥīn",
+  "sharhText": "Ibn Baṭṭāl zitiert Mirdās: Die Rechtschaffenen gehen dahin, einer nach dem anderen, und es bleibt ein Bodensatz wie der Bodensatz der Gerste oder der Datteln; Allah kümmert sich nicht um sie. Er erklärt: Das Dahingehen der Rechtschaffenen gehört zu den Zeichen der Stunde. Ḥufālah bedeutet den Bodensatz der Menschen, die nichts taugen. Der Bericht warnt davor, den Weg der Rechtschaffenen zu verlassen.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 92 und Shamela 1681/9655, einschließlich der Bemerkung des Buḫārī zu ḥufālah und ḥuṯālah. Primärtext: https://sunnah.com/bukhari:6434. Scan: S. 92, Zeilen 12–13. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6434. Ibn Baṭṭāl zitiert und erklärt den Bericht auf Bd. 10, S. 158.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 92,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p092.webp",
+    "pages": [
+      {
+        "page": 92,
+        "pdfPage": 95,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p092.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 92,
+            "x": 0.0436,
+            "y": 0.5112,
+            "w": 0.6897,
+            "h": 0.0825
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 92,
+        "x": 0.0436,
+        "y": 0.5112,
+        "w": 0.6897,
+        "h": 0.0825
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9655,
+      "url": "https://shamela.ws/book/1681/9655",
+      "internalRoute": "/hadith-scan/?n=6434",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6434"
+  }
+}

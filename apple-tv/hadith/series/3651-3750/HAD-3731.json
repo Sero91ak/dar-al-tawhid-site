@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3731",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah berichtete:",
+  "speakerLabel": "Der Gesandte Allahs ﷺ sagte:",
+  "textMarkdown": "O Allah, versorge die Familie Muḥammads mit dem Lebensunterhalt.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6460",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb kayfa kāna ʿayš an-nabī wa-aṣḥābihi",
+  "sourceHadithNumber": 6460,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "98",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 177,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 177. https://shamela.ws/book/10486/5119",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb kayfa kāna ʿayš an-nabī wa-aṣḥābihi",
+  "sharhText": "Ibn Baṭṭāl zitiert Abū Hurayrah: Der Gesandte Allahs sagte: O Allah, versorge die Familie Muḥammads mit dem Lebensunterhalt. Er erklärt: Das zeigt die Vorliebe für das Genügen und dafür, von der Welt nur das Nötige zu nehmen.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 98 und Shamela 1681/9689. Primärtext: https://sunnah.com/bukhari:6460. Scan: S. 98, Zeilen 4–5. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6460. Ibn Baṭṭāl zitiert und erklärt den Bericht auf Bd. 10, S. 177.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 98,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p098.webp",
+    "pages": [
+      {
+        "page": 98,
+        "pdfPage": 101,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p098.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 98,
+            "x": 0.0436,
+            "y": 0.165,
+            "w": 0.6897,
+            "h": 0.0762
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 98,
+        "x": 0.0436,
+        "y": 0.165,
+        "w": 0.6897,
+        "h": 0.0762
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9689,
+      "url": "https://shamela.ws/book/1681/9689",
+      "internalRoute": "/hadith-scan/?n=6460",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6460"
+  }
+}

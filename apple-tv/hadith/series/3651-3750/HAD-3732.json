@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3732",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Masrūq berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Ich fragte ʿĀʾišah: Welche Tat war dem Propheten ﷺ am liebsten? Sie sagte: Die beständige. Ich sagte: Und zu welcher Zeit stand er auf? Sie sagte: Er stand auf, wenn er den Hahnenschrei hörte.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6461",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb al-qaṣd wa-l-mudāwamah ʿalā l-ʿamal",
+  "sourceHadithNumber": 6461,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "98",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 178,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 178. https://shamela.ws/book/10486/5120",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb al-qaṣd wa-l-mudāwamah ʿalā l-ʿamal",
+  "sharhText": "Ibn Baṭṭāl zitiert Masrūq: Er fragte ʿĀʾišah, welche Tat dem Propheten am liebsten war. Sie sagte: Die beständige. Und er stand auf, wenn er den Hahnenschrei hörte. Die Erklärung auf der folgenden Seite sagt: Der Prophet forderte Maß und Beständigkeit, auch wenn die Tat wenig ist, damit viel Gottesdienst nicht aufgegeben wird.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 98 und Shamela 1681/9691. Primärtext: https://sunnah.com/bukhari:6461. Scan: S. 98, Zeilen 6–8. Bestandsabgleich: die kürzeren Einträge zur beständigen Tat, darunter HAD-0936, HAD-1469 und HAD-2133, sind nicht dieser Bericht mit dem Hahnenschrei. Ibn Baṭṭāl zitiert den Bericht auf Bd. 10, S. 178; die Erklärung zu Maß und Beständigkeit steht auf S. 179.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 98,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p098.webp",
+    "pages": [
+      {
+        "page": 98,
+        "pdfPage": 101,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p098.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 98,
+            "x": 0.0436,
+            "y": 0.2466,
+            "w": 0.6897,
+            "h": 0.1247
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 98,
+        "x": 0.0436,
+        "y": 0.2466,
+        "w": 0.6897,
+        "h": 0.1247
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9691,
+      "url": "https://shamela.ws/book/1681/9691",
+      "internalRoute": "/hadith-scan/?n=6461",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6461"
+  }
+}
