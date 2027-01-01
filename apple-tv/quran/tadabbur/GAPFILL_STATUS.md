@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 01.01.2027 · Batch 06-338
+## Aktueller Katalogstand · 01.01.2027 · Batch 06-339
+
+- `catalog.json` und `entries-index.json`: **5.549** eindeutige Referenzen; `missing-references.report.json`: **687** offen, 0 Duplikate.
+- Batch `entries-gap-06-339.json`: 5:37, ʿIkrimah über den Muṣannaf ʿAbd ar-Razzāq, Bericht 20858, Band 11, Seite 411, mit benannter Kette und `isnād ḥasan`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 01.01.2027 · Batch 06-338
 
 - `catalog.json` und `entries-index.json`: **5.548** eindeutige Referenzen; `missing-references.report.json`: **688** offen, 0 Duplikate.
 - Batch `entries-gap-06-338.json`: 5:63, aḍ-Ḍaḥḥāk ibn Muzāḥim über aṭ-Ṭabarī, Bericht 12238, mit benannter Kette und `isnād ḥasan`.
