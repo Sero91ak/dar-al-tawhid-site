@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3714",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah رضي الله عنه berichtete:",
+  "speakerLabel": "Der Gesandte Allahs ﷺ sagte:",
+  "textMarkdown": "Allah, der Erhabene, sagt: Für Meinen gläubigen Diener gibt es bei Mir keinen Lohn, wenn Ich seinen Liebling unter den Leuten der Welt nehme und er es in Erwartung des Lohns erträgt, außer dem Paradies.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6424",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb al-ʿamal allaḏī yubtaġā bihi waǧh Allāh",
+  "sourceHadithNumber": 6424,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "90",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 152,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 152. https://shamela.ws/book/10486/5094",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb man balaġa sittīn sanah",
+  "sharhText": "Ibn Baṭṭāl zitiert Abū Hurayrah: Allah sagt: Für Meinen gläubigen Diener gibt es bei Mir keinen Lohn, wenn Ich seinen Liebling unter den Leuten der Welt nehme und er es in Erwartung des Lohns erträgt, außer dem Paradies. Auf S. 154 erklärt er: Dieses Wort ist allgemein. Es zeigt, dass dem, dem ein einziges Kind stirbt und der es in Erwartung des Lohns erträgt, das Paradies zusteht. Das ist die Erklärung des Wortes des Überlieferers „und wir fragten ihn nicht nach dem einen“, als der Prophet ﷺ sagte: Wem drei Kinder sterben, den führt Allah ins Paradies. Man sagte: Und zwei, o Gesandter Allahs? Er sagte: Und zwei. Und wir fragten ihn nicht nach dem einen. Denn kein Liebling steht den Seelen näher als das Kind.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 90 und Shamela 1681/9642: «مَا لِعَبْدِي الْمُؤْمِنِ عِنْدِي جَزَاءٌ إِذَا قَبَضْتُ صَفِيَّهُ مِنْ أَهْلِ الدُّنْيَا ثُمَّ احْتَسَبَهُ إِلَّا الْجَنَّةُ». Überlieferung: Qutaybah → Yaʿqūb ibn ʿAbd ar-Raḥmān → ʿAmr → Saʿīd al-Maqburī → Abū Hurayrah. Primärtext: https://sunnah.com/bukhari:6424. Scan: S. 90, Zeilen 13–15. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6424.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 90,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p090.webp",
+    "pages": [
+      {
+        "page": 90,
+        "pdfPage": 93,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p090.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 90,
+            "x": 0.0436,
+            "y": 0.5444,
+            "w": 0.6897,
+            "h": 0.1175
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 90,
+        "x": 0.0436,
+        "y": 0.5444,
+        "w": 0.6897,
+        "h": 0.1175
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9642,
+      "url": "https://shamela.ws/book/1681/9642",
+      "internalRoute": "/hadith-scan/?n=6424",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6424"
+  }
+}

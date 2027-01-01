@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3707",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Sahl ibn Saʿd رضي الله عنه berichtete:",
+  "speakerLabel": "Ich hörte den Propheten ﷺ sagen:",
+  "textMarkdown": "Der Platz einer Peitsche im Paradies ist besser als die Welt und was in ihr ist. Und ein Morgen oder ein Abend auf dem Weg Allahs ist besser als die Welt und was in ihr ist.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6415",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb maṯal ad-dunyā fī l-āḫirah",
+  "sourceHadithNumber": 6415,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "88",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 147,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 147. https://shamela.ws/book/10486/5089",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb maṯal ad-dunyā fī l-āḫirah",
+  "sharhText": "Ibn Baṭṭāl zitiert Sahl: Der Prophet ﷺ sagte: Der Platz einer Peitsche im Paradies ist besser als die Welt und was in ihr ist. Das Kapitel stellt das Gleichnis der Welt gegenüber dem Jenseits und den Vers: Das diesseitige Leben ist nur Spiel und Zerstreuung, bis zu: außer einem trügerischen Genuss.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 88 und Shamela 1681/9630: «مَوْضِعُ سَوْطٍ فِي الْجَنَّةِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا وَلَغَدْوَةٌ فِي سَبِيلِ اللهِ أَوْ رَوْحَةٌ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيهَا». Überlieferung: ʿAbd Allāh ibn Maslamah → ʿAbd al-ʿAzīz ibn Abī Ḥāzim → sein Vater → Sahl. Primärtext: https://sunnah.com/bukhari:6415. Scan: S. 88, Zeilen 17–18. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6415. Ibn Baṭṭāl zitiert auf S. 147 nur den ersten Satz über den Platz der Peitsche.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 88,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p088.webp",
+    "pages": [
+      {
+        "page": 88,
+        "pdfPage": 91,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p088.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 88,
+            "x": 0.0436,
+            "y": 0.7578,
+            "w": 0.6897,
+            "h": 0.0852
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 88,
+        "x": 0.0436,
+        "y": 0.7578,
+        "w": 0.6897,
+        "h": 0.0852
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9630,
+      "url": "https://shamela.ws/book/1681/9630",
+      "internalRoute": "/hadith-scan/?n=6415",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6415"
+  }
+}

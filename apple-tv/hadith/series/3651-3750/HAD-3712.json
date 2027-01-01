@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3712",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas ibn Mālik رضي الله عنه berichtete:",
+  "speakerLabel": "Der Gesandte Allahs ﷺ sagte:",
+  "textMarkdown": "Der Sohn Adams wird alt, und mit ihm werden zwei alt: die Liebe zum Besitz und das lange Leben. Šuʿbah überlieferte es von Qatādah.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6421",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb man balaġa sittīn sanah fa-qad aʿḏara Allāh ilayhi fī l-ʿumur",
+  "sourceHadithNumber": 6421,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "90",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 151,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 151. https://shamela.ws/book/10486/5093",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb man balaġa sittīn sanah fa-qad aʿḏara Allāh ilayhi fī l-ʿumur",
+  "sharhText": "Ibn Baṭṭāl zitiert Anas vom Propheten ﷺ: Der Sohn Adams wird alt, und mit ihm werden zwei alt: die Liebe zum Besitz und das lange Leben. Er stellt diesen Bericht neben den des Abū Hurayrah über das Herz des Alten, das in der Liebe zur Welt und in der langen Hoffnung jung bleibt.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 90 und Shamela 1681/9639: «يَكْبَرُ ابْنُ آدَمَ وَيَكْبَرُ مَعَهُ اثْنَانِ حُبُّ الْمَالِ وَطُولُ الْعُمُرِ» und «رَوَاهُ شُعْبَةُ عَنْ قَتَادَةَ». Überlieferung: Muslim ibn Ibrāhīm → Hišām → Qatādah → Anas. Primärtext: https://sunnah.com/bukhari:6421. Scan: S. 90, Zeilen 6–7. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6421. HAD-3711 ist der Bericht des Abū Hurayrah 6420 mit anderem Wortlaut.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 90,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p090.webp",
+    "pages": [
+      {
+        "page": 90,
+        "pdfPage": 93,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p090.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 90,
+            "x": 0.0436,
+            "y": 0.2493,
+            "w": 0.6897,
+            "h": 0.0807
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 90,
+        "x": 0.0436,
+        "y": 0.2493,
+        "w": 0.6897,
+        "h": 0.0807
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9639,
+      "url": "https://shamela.ws/book/1681/9639",
+      "internalRoute": "/hadith-scan/?n=6421",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6421"
+  }
+}

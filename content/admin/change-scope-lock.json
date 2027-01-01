@@ -10422,6 +10422,27 @@
         "content/admin/change-scope-lock.json"
       ],
       "expiresAt": "2027-03-31T23:59:59+01:00"
+    },
+    {
+      "id": "canonical-hadith-wave22-scans-20270101",
+      "at": "2027-01-01T21:40:00+00:00",
+      "approvedBy": "owner-serhat-wave22-bukhari-scans-20270101",
+      "reason": "Owner orders Wave 22 from HAD-3700 with verified Bulaq scans, the red stamp, nine languages, and a native news item. Scope is canonical hadith content, i18n drafts, screensaver count, scan assets, Dar Test library data, and the news file. No Kids, push, iOS project, or deletion. globalLock stays on.",
+      "paths": [
+        "apple-tv/hadith/",
+        "apple-tv/screensaver/",
+        "assets/i18n/content/",
+        "assets/hadith-scans/",
+        "test/assets/hadith-scans/",
+        "assets/hadith-library-data.js",
+        "test/assets/hadith-library-data.js",
+        "data/hadith-library/catalog.json",
+        "test/data/hadith-library/catalog.json",
+        "test/data/hadith/",
+        "content/updates/current.json",
+        "content/admin/change-scope-lock.json"
+      ],
+      "expiresAt": "2027-03-31T23:59:59+01:00"
     }
   ],
   "enabled": true

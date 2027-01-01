@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3702",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah رضي الله عنه berichtete:",
+  "speakerLabel": "Abū l-Qāsim ﷺ sagte:",
+  "textMarkdown": "Am Freitag gibt es eine Stunde. Trifft ein Muslim sie, während er steht und betet und um Gutes bittet, so gibt Er es ihm. Er deutete mit der Hand. Wir sagten: Er macht sie klein, er macht sie gering.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6400",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ fī s-sāʿah allatī fī yawm al-ǧumuʿah",
+  "sourceHadithNumber": 6400,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "85",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 2,
+  "sharhPage": 520,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 2, S. 520. https://shamela.ws/book/10486/982",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb al-Ǧumuʿah",
+  "sharhSection": "Bāb as-sāʿah allatī fī yawm al-ǧumuʿah",
+  "sharhText": "Ibn Baṭṭāl zitiert den Bericht des Abū Hurayrah über die Stunde am Freitag und sagt, die Vorfahren seien über diese Stunde uneinig gewesen. Von Abū Hurayrah wird überliefert: Sie liegt zwischen dem Aufgang der Morgenröte und dem Sonnenaufgang und zwischen dem Nachmittagsgebet und dem Sonnenuntergang. al-Ḥasan und Abū l-ʿĀliyah sagten: Sie liegt beim Sonnenuntergang der Mittagszeit. Im Kapitel der Bittgebete verweist er auf diese frühere Behandlung: https://shamela.ws/book/10486/5072.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 85 und Shamela 1681/9604: «فِي الْجُمُعَةِ سَاعَةٌ لَا يُوَافِقُهَا مُسْلِمٌ وَهْوَ قَائِمٌ يُصَلِّي يَسْأَلُ خَيْرًا إِلَّا أَعْطَاهُ» und «قُلْنَا يُقَلِّلُهَا يُزَهِّدُهَا». Überlieferung: Musaddad → Ismāʿīl ibn Ibrāhīm → Ayyūb → Muḥammad → Abū Hurayrah. Primärtext: https://sunnah.com/bukhari:6400. Scan: S. 85, Zeilen 9–10. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6400. Der direkte Šarḥ steht im Freitagskapitel, Bd. 2, S. 520–521; Bd. 10, S. 130 verweist nur darauf.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 85,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p085.webp",
+    "pages": [
+      {
+        "page": 85,
+        "pdfPage": 88,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p085.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 85,
+            "x": 0.259,
+            "y": 0.3794,
+            "w": 0.6923,
+            "h": 0.0825
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 85,
+        "x": 0.259,
+        "y": 0.3794,
+        "w": 0.6923,
+        "h": 0.0825
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9604,
+      "url": "https://shamela.ws/book/1681/9604",
+      "internalRoute": "/hadith-scan/?n=6400",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6400"
+  }
+}
