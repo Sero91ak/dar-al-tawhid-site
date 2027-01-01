@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3728",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Saʿd berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Ich war der erste unter den Arabern, der einen Pfeil auf dem Weg Allahs abschoss. Wir zogen in den Kampf, und wir hatten keine Speise außer dem Blatt der Ḥublah und diesem Samur. Einer von uns schied aus wie das Schaf, ohne Beimischung. Dann begannen die Banū Asad, mich über den Islam zurechtzuweisen. Dann wäre ich verloren, und mein Streben wäre fehlgegangen.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6453",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb kayfa kāna ʿayš an-nabī wa-aṣḥābihi",
+  "sourceHadithNumber": 6453,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "97",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 9,
+  "sharhPage": 479,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 9, S. 479. https://shamela.ws/book/10486/4859",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb al-Aṭʿimah",
+  "sharhSection": "Bāb mā kāna n-nabī wa-aṣḥābuhu yaʾkulūn",
+  "sharhText": "Ibn Baṭṭāl zitiert Qays von Saʿd: Sie hatten keine Speise außer dem Blatt der Ḥublah, bis einer von ihnen ausschied wie das Schaf. Dann begannen die Banū Asad, ihn über den Islam zurechtzuweisen. Er erklärt: «Die Banū Asad weisen mich über den Islam zurecht» bedeutet, sie belehren mich und weisen mich zurecht. Taʿzīr bedeutet hier Zucht und Zurechtweisung.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 97 und Shamela 1681/9682, einschließlich des ersten Pfeils, der Blätter von Ḥublah und Samur und der Banū Asad. Primärtext: https://sunnah.com/bukhari:6453. Scan: S. 97, Zeilen 8–10. Bestandsabgleich: HAD-3191 enthält nur den ersten Satz vom ersten Pfeil aus Muslim 2966 und ist nicht dieser volle Bericht. Ibn Baṭṭāl zitiert Qays von Saʿd im Kitāb al-Aṭʿimah, Bd. 9, S. 479; die Erklärung von tuʿazzirunī steht auf S. 483.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 97,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p097.webp",
+    "pages": [
+      {
+        "page": 97,
+        "pdfPage": 100,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p097.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 97,
+            "x": 0.259,
+            "y": 0.3516,
+            "w": 0.6923,
+            "h": 0.1166
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 97,
+        "x": 0.259,
+        "y": 0.3516,
+        "w": 0.6923,
+        "h": 0.1166
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9682,
+      "url": "https://shamela.ws/book/1681/9682",
+      "internalRoute": "/hadith-scan/?n=6453",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6453"
+  }
+}

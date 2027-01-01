@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3721",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah berichtete:",
+  "speakerLabel": "Der Gesandte Allahs ﷺ sagte:",
+  "textMarkdown": "Zugrunde gehe der Knecht des Dinars, des Dirhams, des Samtgewands und des Ḫamīṣah. Wird ihm gegeben, ist er zufrieden; wird ihm nicht gegeben, ist er nicht zufrieden.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6435",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb mā yuttaqā min fitnat al-māl",
+  "sourceHadithNumber": 6435,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "92",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 159,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 159. https://shamela.ws/book/10486/5101",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb mā yuttaqā min fitnat al-māl",
+  "sharhText": "Ibn Baṭṭāl zitiert Abū Hurayrah: Zugrunde gehe der Knecht des Dinars, des Dirhams, des Samtgewands und des Ḫamīṣah; wird ihm gegeben, ist er zufrieden, wird ihm nicht gegeben, ist er nicht zufrieden. Er erklärt: Taʿisa bedeutet zugrunde gehen oder auf das Gesicht fallen. Der Bericht tadelt den, den das vergängliche Gut der Welt versklavt.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 92 und Shamela 1681/9657. Primärtext: https://sunnah.com/bukhari:6435. Scan: S. 92, Zeilen 15–16. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6435 und kein Treffer für «عبد الدينار». Ibn Baṭṭāl zitiert den Bericht auf Bd. 10, S. 159; die Erklärung von taʿisa steht auf S. 160.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 92,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p092.webp",
+    "pages": [
+      {
+        "page": 92,
+        "pdfPage": 95,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p092.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 92,
+            "x": 0.0436,
+            "y": 0.6484,
+            "w": 0.6897,
+            "h": 0.0762
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 92,
+        "x": 0.0436,
+        "y": 0.6484,
+        "w": 0.6897,
+        "h": 0.0762
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9657,
+      "url": "https://shamela.ws/book/1681/9657",
+      "internalRoute": "/hadith-scan/?n=6435",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6435"
+  }
+}

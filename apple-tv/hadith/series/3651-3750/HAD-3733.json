@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3733",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah berichtete:",
+  "speakerLabel": "Der Gesandte Allahs ﷺ sagte:",
+  "textMarkdown": "Keinen von euch wird seine Tat retten. Sie sagten: Auch dich nicht, o Gesandter Allahs? Er sagte: Auch mich nicht, außer dass Allah mich mit Barmherzigkeit umfängt. So seid recht und kommt nahe, geht am Morgen und am Abend und in einem Teil der Nacht. Und das Maß, das Maß: so werdet ihr ankommen.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6463",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb al-qaṣd wa-l-mudāwamah ʿalā l-ʿamal",
+  "sourceHadithNumber": 6463,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "98",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 179,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 179. https://shamela.ws/book/10486/5121",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb al-qaṣd wa-l-mudāwamah ʿalā l-ʿamal",
+  "sharhText": "Ibn Baṭṭāl zitiert Abū Hurayrah: Keinen von euch wird seine Tat retten, auch den Propheten nicht, außer dass Allah ihn mit Barmherzigkeit umfängt. Dann: Seid recht und kommt nahe, und haltet das Maß. Er erklärt: Der Prophet forderte Maß und Beständigkeit, auch wenn die Tat wenig ist, damit viel Gottesdienst nicht aufgegeben wird.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 98 und Shamela 1681/9693. Primärtext: https://sunnah.com/bukhari:6463. Scan: S. 98, Zeilen 10–12. Bestandsabgleich: HAD-2571 enthält nur den Satz, dass allein das Werk niemanden ins Paradies bringt. 6463 enthält zusätzlich die Frage, die Barmherzigkeit und die Aufforderung zu Maß und Beständigkeit. Ibn Baṭṭāl erklärt den Bericht auf Bd. 10, S. 179.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 98,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p098.webp",
+    "pages": [
+      {
+        "page": 98,
+        "pdfPage": 101,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p098.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 98,
+            "x": 0.0436,
+            "y": 0.4179,
+            "w": 0.6897,
+            "h": 0.1211
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 98,
+        "x": 0.0436,
+        "y": 0.4179,
+        "w": 0.6897,
+        "h": 0.1211
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9693,
+      "url": "https://shamela.ws/book/1681/9693",
+      "internalRoute": "/hadith-scan/?n=6463",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6463"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3723",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "ʿAbd Allāh ibn Masʿūd berichtete:",
+  "speakerLabel": "Der Prophet ﷺ sagte:",
+  "textMarkdown": "Wem von euch ist das Vermögen seines Erben lieber als sein eigenes Vermögen? Sie sagten: O Gesandter Allahs, es gibt keinen unter uns, dem nicht sein eigenes Vermögen lieber wäre. Er sagte: Sein Vermögen ist das, was er vorausgeschickt hat, und das Vermögen seines Erben ist das, was er zurückgelassen hat.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6442",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb mā qaddama min mālihi fa-huwa lah",
+  "sourceHadithNumber": 6442,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "93",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 162,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 162. https://shamela.ws/book/10486/5104",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb mā qaddama min mālihi fa-huwa lah",
+  "sharhText": "Ibn Baṭṭāl zitiert ʿAbd Allāh: Der Prophet fragte, wem das Vermögen seines Erben lieber sei als das eigene. Sie antworteten, jedem sei das eigene Vermögen lieber. Er sagte: Sein Vermögen ist das, was er vorausgeschickt hat, und das Vermögen seines Erben ist das, was er zurückgelassen hat. Ibn Baṭṭāl erklärt: Der Mensch soll sein Vermögen vorausschicken. Das widerspricht nicht dem Rat, die Erben reich zu hinterlassen, denn der Fall des Saʿd war besonders, und Abū Lubābah wurde gesagt, ein Drittel genüge.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 93 und Shamela 1681/9666. Primärtext: https://sunnah.com/bukhari:6442. Scan: S. 93, Zeilen 18–19. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6442. Ibn Baṭṭāl zitiert und erklärt den Bericht auf Bd. 10, S. 162.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 93,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p093.webp",
+    "pages": [
+      {
+        "page": 93,
+        "pdfPage": 96,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p093.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 93,
+            "x": 0.259,
+            "y": 0.7587,
+            "w": 0.6923,
+            "h": 0.0753
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 93,
+        "x": 0.259,
+        "y": 0.7587,
+        "w": 0.6923,
+        "h": 0.0753
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9666,
+      "url": "https://shamela.ws/book/1681/9666",
+      "internalRoute": "/hadith-scan/?n=6442",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6442"
+  }
+}

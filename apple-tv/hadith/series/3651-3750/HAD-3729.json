@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3729",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "ʿĀʾišah berichtete:",
+  "speakerLabel": "Sie berichtete:",
+  "textMarkdown": "Das Lager des Gesandten Allahs ﷺ war aus Leder, und seine Füllung war aus Palmfasern.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6456",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb kayfa kāna ʿayš an-nabī wa-aṣḥābihi",
+  "sourceHadithNumber": 6456,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "97",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 176,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 176. https://shamela.ws/book/10486/5118",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb kayfa kāna ʿayš an-nabī wa-aṣḥābihi",
+  "sharhText": "Ibn Baṭṭāl zitiert ʿĀʾišah: Das Lager des Gesandten Allahs war aus Leder, und seine Füllung war aus Palmfasern. In der Erklärung, die aṭ-Ṭabarī wiedergibt, heißt es: Der Prophet und die Besten der Gefährten wählten ein hartes Leben und nahmen nur den Lebensunterhalt. Er hungerte und band sich einen Stein auf den Bauch.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 97 und Shamela 1681/9685. Primärtext: https://sunnah.com/bukhari:6456. Scan: S. 97, Zeilen 14–15. Bestandsabgleich: HAD-3623 nennt ein Lederkissen mit Palmfasern im Fastenbericht, nicht das Lager des Propheten. Ibn Baṭṭāl zitiert den Bericht auf Bd. 10, S. 176 und gibt dort die Erklärung aṭ-Ṭabarīs zum harten Leben.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 97,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p097.webp",
+    "pages": [
+      {
+        "page": 97,
+        "pdfPage": 100,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p097.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 97,
+            "x": 0.259,
+            "y": 0.5973,
+            "w": 0.6923,
+            "h": 0.0762
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 97,
+        "x": 0.259,
+        "y": 0.5973,
+        "w": 0.6923,
+        "h": 0.0762
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9685,
+      "url": "https://shamela.ws/book/1681/9685",
+      "internalRoute": "/hadith-scan/?n=6456",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6456"
+  }
+}

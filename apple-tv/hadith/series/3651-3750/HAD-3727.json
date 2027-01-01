@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3727",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Der Prophet ﷺ aß nicht an einem Tisch, bis er starb, und er aß kein dünnes Brot, bis er starb.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6450",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb faḍl al-faqr",
+  "sourceHadithNumber": 6450,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "96",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 9,
+  "sharhPage": 469,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 9, S. 469. https://shamela.ws/book/10486/4849",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb al-Aṭʿimah",
+  "sharhSection": "Bāb al-ḫubz al-muraqqaq wa-l-akl ʿalā l-ḫiwān wa-s-sufrah",
+  "sharhText": "Ibn Baṭṭāl erklärt im Kapitel über dünnes Brot und das Essen am Tisch: Dünnes Brot zu essen ist erlaubt. Der Prophet ﷺ mied es aus Enthaltsamkeit gegenüber der Welt, nicht weil es verboten wäre. Ebenso ist das Essen an einem Tisch erlaubt. Dass Anas berichtet, der Prophet habe nicht an einem Tisch gegessen und kein geröstetes Schaf gegessen, widerspricht nicht dem, der überliefert, er habe an einem Tisch gegessen und Gebratenes gegessen. Jeder berichtete, was er wusste. Ibn ʿAbbās sagt, die Wüstenagamen seien am Tisch des Propheten gegessen worden, und bestätigt damit einen Tisch. Das Gute ist erlaubt, außer wenn jemand es aus Enthaltsamkeit lässt.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 96 und Shamela 1681/9678. Primärtext: https://sunnah.com/bukhari:6450. Scan: S. 96, Zeilen 6–8. Das Kapitel «كيف كان عيش» beginnt auf derselben Seite in Zeile 9; der Druck stellt 6450 noch unter Bāb faḍl al-faqr. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6450. 6457 teilt den Satz vom dünnen Brot, ist aber Qatādahs Bericht mit dem Bäcker und dem gerösteten Schaf. Der früheste geprüfte direkte Šarḥ steht bei Ibn Baṭṭāl im Kitāb al-Aṭʿimah, Bd. 9, S. 469. Seite 480 zitiert den Wortlaut; Seite 482 enthält diese Erklärung nicht.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 96,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p096.webp",
+    "pages": [
+      {
+        "page": 96,
+        "pdfPage": 99,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p096.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 96,
+            "x": 0.0436,
+            "y": 0.2413,
+            "w": 0.6897,
+            "h": 0.1166
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 96,
+        "x": 0.0436,
+        "y": 0.2413,
+        "w": 0.6897,
+        "h": 0.1166
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9678,
+      "url": "https://shamela.ws/book/1681/9678",
+      "internalRoute": "/hadith-scan/?n=6450",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6450"
+  }
+}

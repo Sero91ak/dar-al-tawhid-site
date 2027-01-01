@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3739",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah berichtete:",
+  "speakerLabel": "Ich hörte den Gesandten Allahs ﷺ sagen:",
+  "textMarkdown": "Mein Gleichnis und das Gleichnis der Menschen ist wie das Gleichnis eines Mannes, der ein Feuer entzündete. Als es erleuchtete, was um ihn war, begannen die Motten und diese Tiere, die ins Feuer fallen, hineinzufallen. Er begann, sie herauszuziehen, und sie überwältigten ihn und stürzten sich hinein. So halte ich euch an euren Gürteln vom Feuer zurück, und sie stürzen sich hinein.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6483",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb al-intihāʾ ʿan al-maʿāṣī",
+  "sourceHadithNumber": 6483,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "102",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 194,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 194. https://shamela.ws/book/10486/5136",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb al-intihāʾ ʿan al-maʿāṣī",
+  "sharhText": "Ibn Baṭṭāl zitiert Abū Hurayrah: Das Gleichnis des Propheten und der Menschen ist wie ein Mann, der ein Feuer entzündete; die Motten fielen hinein, er zog sie heraus, und sie überwältigten ihn. Der Prophet sagte: Ich halte euch an euren Gürteln vom Feuer zurück, und sie stürzen sich hinein. Er erklärt: Das Folgen der Begierden, die zum Feuer führen, gleicht dem Fallen der Motte ins Feuer. Die Motte folgt dem Licht, bis sie hineinfällt; ebenso führt die Begierde zur Strafe. Die Unwissenheit dessen, der der Begierde folgt, gleicht der Unwissenheit der Motte, die nicht meint, das Feuer werde sie verbrennen, bis sie sich hineinstürzt.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 102 und Shamela 1681/9721: «وَهُمْ يَقْتَحِمُونَ فِيهَا». Die Sunnah-Fassung hat «وأنتم تقتحمون»; maßgeblich ist der Būlāq-Druck. Primärtext: https://sunnah.com/bukhari:6483. Scan: S. 102, Zeilen 2–4. Zeile 2 beginnt mit dem Ende von 6482; Zeile 5 beginnt den folgenden Bericht. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6483 und kein Treffer für das Gleichnis der Motten. Ibn Baṭṭāl zitiert und erklärt den Bericht auf Bd. 10, S. 194.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 102,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p102.webp",
+    "pages": [
+      {
+        "page": 102,
+        "pdfPage": 105,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p102.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 102,
+            "x": 0.0436,
+            "y": 0.122,
+            "w": 0.6897,
+            "h": 0.1614
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 102,
+        "x": 0.0436,
+        "y": 0.122,
+        "w": 0.6897,
+        "h": 0.1614
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9721,
+      "url": "https://shamela.ws/book/1681/9721",
+      "internalRoute": "/hadith-scan/?n=6483",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6483"
+  }
+}

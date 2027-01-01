@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3730",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Qatādah berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Wir kamen zu Anas ibn Mālik, und sein Bäcker stand da. Er sagte: Esst. Ich weiß nicht, dass der Prophet ﷺ einen dünnen Brotfladen gesehen hätte, bis er Allah begegnete, und er hat mit seinem Auge niemals ein geröstetes Schaf gesehen.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6457",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb kayfa kāna ʿayš an-nabī wa-aṣḥābihi",
+  "sourceHadithNumber": 6457,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "97",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 176,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 176. https://shamela.ws/book/10486/5118",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb kayfa kāna ʿayš an-nabī wa-aṣḥābihi",
+  "sharhText": "Ibn Baṭṭāl zitiert Qatādah: Sie kamen zu Anas, und sein Bäcker stand da. Anas sagte: Esst. Er wisse nicht, dass der Prophet einen dünnen Brotfladen gesehen habe, bis er Allah begegnete, und er habe niemals ein geröstetes Schaf gesehen. Die Erklärung auf derselben Seite, nach aṭ-Ṭabarī, nennt das harte Leben des Propheten und der besten Gefährten.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 97 und Shamela 1681/9686. Primärtext: https://sunnah.com/bukhari:6457. Scan: S. 97, Zeilen 16–18. Bestandsabgleich: 6450 ist Anas’ eigener Bericht über Tisch und dünnes Brot; 6457 ist Qatādahs Bericht mit dem Bäcker und dem gerösteten Schaf. Ibn Baṭṭāl zitiert den Bericht auf Bd. 10, S. 176.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 97,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p097.webp",
+    "pages": [
+      {
+        "page": 97,
+        "pdfPage": 100,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p097.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 97,
+            "x": 0.259,
+            "y": 0.6816,
+            "w": 0.6923,
+            "h": 0.1175
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 97,
+        "x": 0.259,
+        "y": 0.6816,
+        "w": 0.6923,
+        "h": 0.1175
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9686,
+      "url": "https://shamela.ws/book/1681/9686",
+      "internalRoute": "/hadith-scan/?n=6457",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6457"
+  }
+}

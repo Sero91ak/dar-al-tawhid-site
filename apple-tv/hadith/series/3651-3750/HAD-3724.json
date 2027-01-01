@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3724",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Sahl ibn Saʿd as-Sāʿidī berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Ein Mann ging am Gesandten Allahs ﷺ vorüber. Er sagte zu einem Mann, der bei ihm saß: Was meinst du zu diesem? Er sagte: Ein Mann von den Vornehmen der Leute. Bei Allah, dieser ist würdig: wenn er um eine Frau wirbt, dass man ihn verheiratet, und wenn er Fürsprache einlegt, dass seine Fürsprache angenommen wird. Der Gesandte Allahs ﷺ schwieg. Dann ging ein Mann vorüber, und der Gesandte Allahs ﷺ sagte zu ihm: Was meinst du zu diesem? Er sagte: O Gesandter Allahs, dieser ist ein Mann von den Armen der Muslime. Dieser ist würdig: wenn er wirbt, dass man ihn nicht verheiratet, wenn er Fürsprache einlegt, dass seine Fürsprache nicht angenommen wird, und wenn er spricht, dass man seiner Rede nicht zuhört. Da sagte der Gesandte Allahs ﷺ: Dieser ist besser als die Erde voll von solchen wie jenem.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6447",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb faḍl al-faqr",
+  "sourceHadithNumber": 6447,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "95",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 173,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 173. https://shamela.ws/book/10486/5115",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb faḍl al-faqr",
+  "sharhText": "Ibn Baṭṭāl zitiert Sahl: Der Prophet fragte nach einem Vornehmen und nach einem Armen. Dann sagte er: Dieser ist besser als die Erde voll von solchen wie jenem. Ibn Baṭṭāl erklärt: Der Arme in Sahls Bericht ist besser wegen seines Vorzugs, nicht bloß wegen der Armut. Der Satz, die meisten Bewohner des Paradieses seien die Armen, berichtet, dass die Armen zahlreicher sind; sie treten durch Rechtschaffenheit mit Armut ein, nicht durch die Armut selbst.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 95 und Shamela 1681/9675. Primärtext: https://sunnah.com/bukhari:6447. Scan: S. 95, Zeilen 13–17. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6447. Ibn Baṭṭāl zitiert den Bericht auf Bd. 10, S. 166 und erklärt ihn auf S. 173.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 95,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p095.webp",
+    "pages": [
+      {
+        "page": 95,
+        "pdfPage": 98,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p095.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 95,
+            "x": 0.259,
+            "y": 0.5381,
+            "w": 0.6923,
+            "h": 0.2188
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 95,
+        "x": 0.259,
+        "y": 0.5381,
+        "w": 0.6923,
+        "h": 0.2188
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9675,
+      "url": "https://shamela.ws/book/1681/9675",
+      "internalRoute": "/hadith-scan/?n=6447",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6447"
+  }
+}
