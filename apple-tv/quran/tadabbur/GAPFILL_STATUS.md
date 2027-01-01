@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 01.01.2027 · Batch 06-347
+## Aktueller Katalogstand · 01.01.2027 · Batch 06-348
+
+- `catalog.json` und `entries-index.json`: **5.565** eindeutige Referenzen; `missing-references.report.json`: **671** offen, 0 Duplikate.
+- Batch `entries-gap-06-348.json`: 3:133 ʿUmar, aṭ-Ṭabarī Band 7, Seiten 211–212, Bericht 7833, `isnād ṣaḥīḥ mawqūf`; 6:57 Ibn Masʿūd, Band 11, Seiten 398–399, Bericht 13302, `isnād ṣaḥīḥ mawqūf`; 9:72 Ibn Masʿūd, Band 14, Seite 353, Bericht 16947, `isnād ḥasan mawqūf`; 17:101 Ṣafwān ibn ʿAssāl, Band 17, Seiten 566–567, `isnād ḥasan`; 18:83 ʿAlī, Band 18, Seite 93, `isnād ṣaḥīḥ mawqūf`; 18:99 ʿAbd Allāh ibn ʿAmr, Band 18, Seite 121, `isnād ḥasan`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 01.01.2027 · Batch 06-347
 
 - `catalog.json` und `entries-index.json`: **5.559** eindeutige Referenzen; `missing-references.report.json`: **677** offen, 0 Duplikate.
 - Batch `entries-gap-06-347.json`: 8:63, Muǧāhid ibn Ǧabr über Tafsīr Ibn Abī Ḥātim, Bericht 9132, Band 5, Seite 1727, `isnād ṣaḥīḥ`; 16:88, ʿUbayd ibn ʿUmayr über Tafsīr aṭ-Ṭabarī, Band 17, Seite 277, `isnād ḥasan`.
