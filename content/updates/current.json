@@ -1,6 +1,66 @@
 {
   "items": [
     {
+      "id": "tadabbur-gap-06-357-2027-01-01",
+      "type": "feature",
+      "title": "Neuer Tadabbur",
+      "text": "Geprüfter Tadabbur zu 15:63 und 17:50.",
+      "badge": "Neu",
+      "nav": "",
+      "value": "",
+      "createdAt": "2027-01-01T21:50:00.000Z",
+      "ttlHours": 336,
+      "visible": true,
+      "locales": {
+        "de": {
+          "title": "Neuer Tadabbur",
+          "text": "Geprüfter Tadabbur zu 15:63 und 17:50."
+        },
+        "ar": {
+          "title": "تدبر جديد",
+          "text": "تدبر موثق للآيتين 15:63 و17:50."
+        },
+        "en": {
+          "title": "New Tadabbur",
+          "text": "Reviewed Tadabbur for 15:63 and 17:50."
+        },
+        "tr": {
+          "title": "Yeni Tedebbür",
+          "text": "15:63 ve 17:50 için incelenmiş tedebbür."
+        },
+        "ku": {
+          "title": "Tedebbura nû",
+          "text": "Tedebbura kontrolkirî ji bo 15:63 û 17:50."
+        },
+        "ckb": {
+          "title": "تەدەببوری نوێ",
+          "text": "تەدەببوری پشکنراو بۆ 15:63 و 17:50."
+        },
+        "bs": {
+          "title": "Novi tedebbur",
+          "text": "Provjereni tedebbur za 15:63 i 17:50."
+        },
+        "fr": {
+          "title": "Nouveau Tadabbur",
+          "text": "Tadabbur vérifié pour 15:63 et 17:50."
+        },
+        "es": {
+          "title": "Nuevo Tadabbur",
+          "text": "Tadabbur revisado para 15:63 y 17:50."
+        }
+      },
+      "links": [
+        {
+          "label": "15:63",
+          "url": "darnext://quran-surah/15/63"
+        },
+        {
+          "label": "17:50",
+          "url": "darnext://quran-surah/17/50"
+        }
+      ]
+    },
+    {
       "id": "hadith-welle-22-had-3700-3719",
       "type": "feature",
       "title": "Neue Ḥadīṯe HAD-3700 bis HAD-3719",
