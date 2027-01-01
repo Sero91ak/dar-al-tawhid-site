@@ -5,7 +5,7 @@
   "target": "shared-tvOS-iOS-iPadOS-Android-web",
   "remoteLoad": true,
   "offlineCache": true,
-  "entriesCount": 5568,
+  "entriesCount": 5570,
   "contentKind": "quran-tadabbur-for-verse",
   "notHadithLibrary": true,
   "doNotHideBecauseSahabiOrSalaf": true,
@@ -617,7 +617,8 @@
     "entries-gap-06-346.json",
     "entries-gap-06-347.json",
     "entries-gap-06-348.json",
-    "entries-gap-06-349.json"
+    "entries-gap-06-349.json",
+    "entries-gap-06-350.json"
   ],
   "coveragePath": "coverage.json",
   "schemaPath": "schema.json",
@@ -652,5 +653,5 @@
     "Android WebView"
   ],
   "webLoaderPath": "/assets/quran-tadabbur-shared.js",
-  "contentRevision": "tadabbur-2027-01-01-gap-06-349"
+  "contentRevision": "tadabbur-2027-01-01-gap-06-350"
 }
