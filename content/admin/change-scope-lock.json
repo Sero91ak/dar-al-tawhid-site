@@ -10312,6 +10312,30 @@
         "scripts/test-kids-academy-v9.js"
       ],
       "expiresAt": "2026-12-31T23:59:59+01:00"
+    },
+    {
+      "id": "canonical-hadith-scans-pilot-20270101",
+      "at": "2027-01-01T11:19:00+00:00",
+      "approvedBy": "owner-serhat-explicit-original-scans-in-app-20270101",
+      "reason": "Owner orders public-domain original book-page scans inside the adult app before Wave 19. Pilot covers Wave 18 Bukhari 6299-6319. Scope is scan assets, shared catalog fields, website and Dar Test viewer, and the internal fallback page. No Kids, push, iOS project, or deletion. globalLock stays on.",
+      "paths": [
+        "apple-tv/hadith/",
+        "assets/hadith-scans/",
+        "test/assets/hadith-scans/",
+        "assets/hadith-scan-viewer-v1.js",
+        "assets/hadith-scan-viewer-v1.css",
+        "test/assets/hadith-scan-viewer-v1.js",
+        "test/assets/hadith-scan-viewer-v1.css",
+        "assets/hadith-visitor-parity-v1397.js",
+        "test/assets/hadith-library-reframe-v1299.js",
+        "assets/hadith-library-data.js",
+        "test/assets/hadith-library-data.js",
+        "hadith-scan/",
+        "test/hadith-scan/",
+        "cloudflare/test-app-worker.js",
+        "content/admin/change-scope-lock.json"
+      ],
+      "expiresAt": "2027-03-31T23:59:59+01:00"
     }
   ],
   "enabled": true

@@ -1,0 +1,16 @@
+/* DĀR AL TAWḤĪD · original book-page scan viewer. Marks are data rectangles. */
+.hadith-scan-block{margin:14px 0 8px;padding:12px 0 4px;border-top:1px solid color-mix(in srgb, currentColor 16%, transparent)}
+.hadith-scan-kicker{margin:0 0 4px;font-size:.78rem;letter-spacing:.04em;opacity:.78}
+.hadith-scan-title{margin:0 0 8px;font-size:1.05rem;line-height:1.35}
+.hadith-scan-meta{margin:0 0 10px;font-size:.86rem;line-height:1.45;opacity:.86}
+.hadith-scan-page{position:relative;margin:0 0 12px;background:#f7f1e4;border:1px solid color-mix(in srgb, currentColor 18%, transparent)}
+.hadith-scan-page img{display:block;width:100%;height:auto}
+.hadith-scan-mark{position:absolute;box-sizing:border-box;border:2px solid rgba(168,92,18,.88);background:rgba(214,146,42,.22);pointer-events:none}
+.hadith-scan-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.hadith-scan-actions button{appearance:none;border:1px solid color-mix(in srgb, currentColor 28%, transparent);background:transparent;color:inherit;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+.hadith-scan-overlay{position:fixed;inset:0;z-index:80;display:flex;align-items:stretch;justify-content:center;background:rgba(18,16,12,.55);padding:12px}
+.hadith-scan-panel{display:flex;flex-direction:column;width:min(920px,100%);max-height:100%;background:var(--bg,#f6f1e7);color:inherit;border-radius:16px;overflow:hidden}
+.hadith-scan-panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid color-mix(in srgb, currentColor 14%, transparent)}
+.hadith-scan-panel iframe{flex:1;width:100%;min-height:62vh;border:0;background:#fff}
+.hadith-scan-note{margin:8px 0 0;font-size:.84rem;line-height:1.45}
+html[dir="rtl"] .hadith-scan-block,body[dir="rtl"] .hadith-scan-block{text-align:right}

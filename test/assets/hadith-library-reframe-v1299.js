@@ -72,7 +72,7 @@
     const sourceNumber=publicHadithNumber(h.hadithNumber);
     const detailKicker=`${esc(publicHadithText(h.bookTitle||"Ḥadīṯ-Werk"))}${sourceNumber?` · ${kind.toUpperCase()} NR. ${esc(sourceNumber)}`:""}`;
     const detailPath=renderHadithBreadcrumb(crumbBook,crumbChapter,crumbSection,sourceNumber?(kind+" "+sourceNumber):kind);
-    return`<article class="article post-reader hadith-detail hadith-detail--v1303"><header class="post-reader-title"><div class="kicker">${detailKicker}</div><h2>${esc(detailTitle)}</h2></header>${detailPath}<section class="post-reader-main">${narrator}${speaker}${german}${arabic}${h.grade?`<p class="hadith-card-grade">${esc(publicHadithText(h.grade))}</p>`:""}${h.babTitle?`<p class="hadith-meta-line">${esc(publicHadithText(h.babTitle))}</p>`:""}${cite}${sharh}${actions}${renderHadithSiblingNav(h)}</section></article>`;
+    return`<article class="article post-reader hadith-detail hadith-detail--v1303"><header class="post-reader-title"><div class="kicker">${detailKicker}</div><h2>${esc(detailTitle)}</h2></header>${detailPath}<section class="post-reader-main">${narrator}${speaker}${german}${arabic}${h.grade?`<p class="hadith-card-grade">${esc(publicHadithText(h.grade))}</p>`:""}${h.babTitle?`<p class="hadith-meta-line">${esc(publicHadithText(h.babTitle))}</p>`:""}${cite}${window.DARHadithScanViewer?window.DARHadithScanViewer.section(h):""}${sharh}${actions}${renderHadithSiblingNav(h)}</section></article>`;
   }
   function newBookPanel(book,route){
     if(!book)return"";

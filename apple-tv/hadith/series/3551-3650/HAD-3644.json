@@ -3,9 +3,9 @@
   "categoryLabel": "ḤADĪṮ",
   "language": "de",
   "sourceBook": "Ṣaḥīḥ al-Buḫārī",
-  "sourceVolume": null,
-  "sourcePage": null,
-  "sourceEdition": "Online-Zählung Sunnah.com / Fatḥ-Zählung; konkrete Druckseite nicht gesetzt",
+  "sourceVolume": "8",
+  "sourcePage": "68",
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
   "grade": "Ṣaḥīḥ",
   "sharhStatus": "verified",
   "sharhLanguage": "de",
@@ -26,5 +26,61 @@
   "sharhVolume": "10",
   "sharhPage": "82",
   "sharhSection": "Bāb aḍ-ḍaǧʿ ʿalā š-šiqq al-ayman",
-  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 82. https://shamela.ws/book/10486/5024"
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 82. https://shamela.ws/book/10486/5024",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 68,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p068.webp",
+    "pages": [
+      {
+        "page": 68,
+        "pdfPage": 71,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p068.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 68,
+            "x": 0.0462,
+            "y": 0.5507,
+            "w": 0.6949,
+            "h": 0.1085
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 68,
+        "x": 0.0462,
+        "y": 0.5507,
+        "w": 0.6949,
+        "h": 0.1085
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9459,
+      "url": "https://shamela.ws/book/1681/9459",
+      "internalRoute": "/hadith-scan/?n=6310",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6310"
+  }
 }

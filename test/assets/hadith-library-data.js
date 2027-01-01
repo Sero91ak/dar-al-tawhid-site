@@ -99,6 +99,7 @@
         out[key] = record[key] || null;
       });
     }
+    if (record.scan) out.scan = record.scan;
     return out;
   }
 
