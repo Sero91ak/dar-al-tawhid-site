@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3699",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Hurayrah رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Aṭ-Ṭufayl ibn ʿAmr kam zum Propheten ﷺ und sagte: Daws hat den Gehorsam verweigert und sich widersetzt. So rufe Allah gegen sie an. Man meinte, er werde sie verfluchen. Er sagte: O Allah, leite Daws und bringe sie her.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6397",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ lil-mušrikīn",
+  "sourceHadithNumber": 6397,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "84",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 128,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 128. https://shamela.ws/book/10486/5070",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ lil-mušrikīn",
+  "sharhText": "Ibn Baṭṭāl erklärt: Die Leute erwarteten einen Fluch gegen Daws. Der Prophet ﷺ sagte: O Allah, leite Daws und bringe sie her. Die Sache ist bereits im Ǧihād behandelt. Die Kapitelüberschrift Buḫārīs zeigt das Bittgebet für die Götzendiener um Rechtleitung, um sie zu gewinnen.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 84 und Shamela 1681/9599: «جَاءَ الطُّفَيْلُ بْنُ عَمْرٍو إِلَى النَّبِيِّ ﷺ فَقَالَ: إِنَّ دَوْسًا قَدْ عَصَتْ وَأَبَتْ» und «اللَّهُمَّ اهْدِ دَوْسًا وَأْتِ بِهِمْ». Überlieferung: ʿAlī → Sufyān → Abū z-Zinād → al-Aʿraǧ → Abū Hurayrah. Primärtext: https://sunnah.com/bukhari:6397. Scan: S. 84, Zeilen 16–18. 9598 ist nur die Kapitelüberschrift. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6397. HAD-3104 bis HAD-3107 betreffen Muslim 2906/2907 über Daws und die Stunde, nicht diesen Bericht.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 84,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p084.webp",
+    "pages": [
+      {
+        "page": 84,
+        "pdfPage": 87,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p084.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 84,
+            "x": 0.0436,
+            "y": 0.678,
+            "w": 0.6897,
+            "h": 0.1139
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 84,
+        "x": 0.0436,
+        "y": 0.678,
+        "w": 0.6897,
+        "h": 0.1139
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9599,
+      "url": "https://shamela.ws/book/1681/9599",
+      "internalRoute": "/hadith-scan/?n=6397",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6397"
+  }
+}

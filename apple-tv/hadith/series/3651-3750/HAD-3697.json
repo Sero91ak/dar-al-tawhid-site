@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3697",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Der Prophet ﷺ sandte eine Schar, die man die Qurʾān-Leser nannte, und sie wurden getötet. Ich sah den Propheten ﷺ über nichts so betrübt wie über sie. Er sprach einen Monat lang das Qunūt im Morgengebet und sagte: ʿUṣayyah hat Allah und Seinem Gesandten den Gehorsam verweigert.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6394",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ ʿalā al-mušrikīn",
+  "sourceHadithNumber": 6394,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "84",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 126,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 126–127. https://shamela.ws/book/10486/5068",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ ʿalā al-mušrikīn",
+  "sharhText": "Ibn Baṭṭāl nennt diesen Bericht unter dem Bittgebet gegen die Götzendiener. Der Prophet ﷺ sprach einen Monat das Qunūt wegen der Qurʾān-Leser, die ʿUṣayyah getötet hatte. Das Maß des Bittgebets folgte der Schwere des Schadens. Das Bittgebet gegen die Götzendiener bleibt nach den meisten Gelehrten erlaubt.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 84 und Shamela 1681/9595: «بَعَثَ النَّبِيُّ ﷺ سَرِيَّةً يُقَالُ لَهُمُ الْقُرَّاءُ فَأُصِيبُوا» und «فَقَنَتَ شَهْرًا فِي صَلَاةِ الْفَجْرِ» und «إِنَّ عُصَيَّةَ عَصَوُا اللهَ وَرَسُولَهُ». Überlieferung: Muʿāḏ ibn Faḍālah → Hišām → Qatādah → Anas. Primärtext: https://sunnah.com/bukhari:6394. 6393 ist HAD-3577 und wurde nicht aufgenommen. Scan: S. 84, Zeilen 6–9. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6394.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 84,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p084.webp",
+    "pages": [
+      {
+        "page": 84,
+        "pdfPage": 87,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p084.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 84,
+            "x": 0.0436,
+            "y": 0.2377,
+            "w": 0.6897,
+            "h": 0.1641
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 84,
+        "x": 0.0436,
+        "y": 0.2377,
+        "w": 0.6897,
+        "h": 0.1641
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9595,
+      "url": "https://shamela.ws/book/1681/9595",
+      "internalRoute": "/hadith-scan/?n=6394",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6394"
+  }
+}

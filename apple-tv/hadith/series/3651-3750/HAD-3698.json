@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3698",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "ʿAlī رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Wir waren mit dem Propheten ﷺ am Tag des Grabens, und er sagte: Allah fülle ihre Gräber und ihre Häuser mit Feuer, wie sie uns vom mittleren Gebet abgehalten haben, bis die Sonne unterging. Und es ist das ʿAṣr-Gebet.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6396",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ ʿalā al-mušrikīn",
+  "sourceHadithNumber": 6396,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "84",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 126,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 126–127. https://shamela.ws/book/10486/5068",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb ad-duʿāʾ ʿalā al-mušrikīn",
+  "sharhText": "Ibn Baṭṭāl nennt den Bericht des ʿAlī am Graben: Der Prophet ﷺ bat, Feuer in ihre Gräber und Häuser zu legen, weil sie die Muslime vom mittleren Gebet abgehalten hatten, bis die Sonne unterging. Das mittlere Gebet ist hier das ʿAṣr. Das Bittgebet entsprach der Schwere des Schadens.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 84 und Shamela 1681/9597: «مَلَأَ اللهُ قُبُورَهُمْ وَبُيُوتَهُمْ نَارًا، كَمَا شَغَلُونَا عَنِ الصَّلَاةِ الْوُسْطَى حَتَّى غَابَتِ الشَّمْسُ» und «وَهِيَ صَلَاةُ الْعَصْرِ». Überlieferung: Ibrāhīm ibn Mūsā → ʿĪsā → Hišām → Muḥammad → ʿAbīdah → ʿAlī. Primärtext: https://sunnah.com/bukhari:6396. 6395 ist HAD-3608 und wurde nicht aufgenommen. Scan: S. 84, Zeilen 13–15. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6396.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 84,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p084.webp",
+    "pages": [
+      {
+        "page": 84,
+        "pdfPage": 87,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p084.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 84,
+            "x": 0.0436,
+            "y": 0.5453,
+            "w": 0.6897,
+            "h": 0.1229
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 84,
+        "x": 0.0436,
+        "y": 0.5453,
+        "w": 0.6897,
+        "h": 0.1229
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9597,
+      "url": "https://shamela.ws/book/1681/9597",
+      "internalRoute": "/hadith-scan/?n=6396",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6396"
+  }
+}

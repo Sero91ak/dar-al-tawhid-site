@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3694",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Ibn ʿAbbās رضي الله عنهما berichtete:",
+  "speakerLabel": "Der Prophet ﷺ sagte:",
+  "textMarkdown": "Wenn einer von ihnen zu seiner Frau kommt und sagt: Im Namen Allahs. O Allah, halte den Satan von uns fern und halte den Satan von dem fern, was Du uns schenkst — und es wird ihnen dann ein Kind bestimmt, so schadet ihm der Satan niemals.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6388",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb mā yaqūlu iḏā atā ahlahu",
+  "sourceHadithNumber": 6388,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "83",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 1,
+  "sharhPage": 230,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 1, S. 230–231. https://shamela.ws/book/10486/201 und https://shamela.ws/book/10486/202",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb al-Wuḍūʾ",
+  "sharhSection": "Bāb at-tasmiyah ʿalā kull ḥāl wa-ʿinda al-wiqāʿ",
+  "sharhText": "Im Kitāb ad-Duʿāʾ verweist Ibn Baṭṭāl auf das Kitāb al-Wuḍūʾ. Dort erklärt er die Nennung des Namens Allahs in jedem Zustand und beim Beischlaf. Das entspricht Maryams Bitte, ihre Nachkommen in Allahs Schutz zu stellen. Es ermutigt zum Gedenken Allahs in jedem Zustand, gegen die, die es einschränkten. Die Tasmiyah zu Beginn jeder Handlung ist empfohlen. Mālik und die meisten Rechtsgutachter empfehlen sie bei der Gebetswaschung. Die Mehrheit macht sie dort nicht zur Pflicht, weil der Vers sie nicht nennt. Aḥmad hielt den Bericht „keine Waschung für den, der Allahs Namen nicht nennt“ nicht für gesund; selbst wenn er gesund wäre, meinte er eine unvollständige Waschung.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 83 und Shamela 1681/9585: «بِاسْمِ اللهِ، اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا» und «لَمْ يَضُرَّهُ شَيْطَانٌ أَبَدًا». Überlieferung: ʿUṯmān ibn Abī Šaybah → Ǧarīr → Manṣūr → Sālim → Kurayb → Ibn ʿAbbās. Primärtext: https://sunnah.com/bukhari:6388. Scan: S. 83, Zeilen 3–4. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6388.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 83,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p083.webp",
+    "pages": [
+      {
+        "page": 83,
+        "pdfPage": 86,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p083.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 83,
+            "x": 0.259,
+            "y": 0.1184,
+            "w": 0.6923,
+            "h": 0.0709
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 83,
+        "x": 0.259,
+        "y": 0.1184,
+        "w": 0.6923,
+        "h": 0.0709
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9585,
+      "url": "https://shamela.ws/book/1681/9585",
+      "internalRoute": "/hadith-scan/?n=6388",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6388"
+  }
+}
