@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3701",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Abū Mūsā al-Ašʿarī رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Er pflegte zu bitten: O Allah, vergib mir meine Verfehlung, meine Unwissenheit, meine Maßlosigkeit in meiner Angelegenheit und das, was Du besser weißt als ich. O Allah, vergib mir meinen Scherz und meinen Ernst, meine Fehler und mein Vorsätzliches, und all das ist bei mir.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6399",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb qawl an-nabī ﷺ: Allāhumma ġfir lī mā qaddamtu wa-mā aḫḫartu",
+  "sourceHadithNumber": 6399,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "85",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 128,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 128. https://shamela.ws/book/10486/5070",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb qawl an-nabī ﷺ: Allāhumma ġfir lī mā qaddamtu wa-mā aḫḫartu",
+  "sharhText": "Ibn Baṭṭāl behandelt in diesem Kapitel das längere Bittgebet des Abū Mūsā aus 6398. Der kürzere Wortlaut von 6399 steht im selben Kapitel bei al-Buḫārī. aṭ-Ṭabarī erklärt, dass das Bitten um Vergebung nach der bereits mitgeteilten Vergebung dem Befehl der Sure an-Naṣr folgt: So preise deinen Herrn und bitte Ihn um Vergebung.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 85 und Shamela 1681/9602: «اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي وَإِسْرَافِي فِي أَمْرِي» bis «وَكُلُّ ذَلِكَ عِنْدِي». Überlieferung: Muḥammad ibn al-Muṯannā → ʿUbayd Allāh ibn ʿAbd al-Maǧīd → Isrāʾīl → Abū Isḥāq → Abū Bakr ibn Abī Mūsā und Abū Burdah, mit dem Wort «أَحْسِبُهُ» über Abū Mūsā. Der Zweifel des Überlieferers bleibt im Wortlaut stehen. Primärtext: https://sunnah.com/bukhari:6399. Scan: S. 85, Zeilen 5–7. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6399. HAD-3700 ist der längere Bericht 6398 mit anderem Isnād.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 85,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p085.webp",
+    "pages": [
+      {
+        "page": 85,
+        "pdfPage": 88,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p085.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 85,
+            "x": 0.259,
+            "y": 0.2009,
+            "w": 0.6923,
+            "h": 0.1265
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 85,
+        "x": 0.259,
+        "y": 0.2009,
+        "w": 0.6923,
+        "h": 0.1265
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9602,
+      "url": "https://shamela.ws/book/1681/9602",
+      "internalRoute": "/hadith-scan/?n=6399",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6399"
+  }
+}

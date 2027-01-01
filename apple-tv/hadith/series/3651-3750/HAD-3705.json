@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3705",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas ibn Mālik رضي الله عنه berichtete:",
+  "speakerLabel": "Der Prophet ﷺ sagte:",
+  "textMarkdown": "O Allah, es gibt kein Leben außer dem Leben des Jenseits. So bessere die Anṣār und die Auswanderer.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6413",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb: lā ʿayša illā ʿayšu l-āḫirah",
+  "sourceHadithNumber": 6413,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "88",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 146,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 146. https://shamela.ws/book/10486/5088",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb: lā ʿayša illā ʿayšu l-āḫirah",
+  "sharhText": "Ibn Baṭṭāl zitiert Anas und Sahl: Wir waren mit dem Propheten ﷺ am Graben, er grub, und wir trugen die Erde. Er sah uns und sagte: O Allah, es gibt kein Leben außer dem Leben des Jenseits, so vergib den Anṣār und den Auswanderern. Die Fortsetzung auf S. 147 erklärt: Mit „O Allah, es gibt kein Leben außer dem Leben des Jenseits“ machte er seine Gemeinde auf die Geringheit der Welt, ihre Trübung, die Trübung ihrer Genüsse und ihr schnelles Vergehen aufmerksam. Was so beschaffen ist, verdient nicht, dass man sich damit vom bleibenden Leben ablenkt, dessen Genüsse ungetrübt sind.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 88 und Shamela 1681/9627: «اللَّهُمَّ لَا عَيْشَ إِلَّا عَيْشُ الْآخِرَهْ فَأَصْلِحِ الْأَنْصَارَ وَالْمُهَاجِرَهْ». Überlieferung: Muḥammad ibn Baššār → Ġundar → Šuʿbah → Muʿāwiyah ibn Qurrah → Anas. Primärtext: https://sunnah.com/bukhari:6413. Scan: S. 88, Zeilen 11–12. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6413. HAD-3706 ist der Bericht Sahls 6414 mit «فَاغْفِرْ» statt «فَأَصْلِحِ». Ibn Baṭṭāl fasst beide Berichte zusammen und zitiert dabei die Fassung mit «فاغفر».",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 88,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p088.webp",
+    "pages": [
+      {
+        "page": 88,
+        "pdfPage": 91,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p088.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 88,
+            "x": 0.0436,
+            "y": 0.47,
+            "w": 0.6897,
+            "h": 0.0807
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 88,
+        "x": 0.0436,
+        "y": 0.47,
+        "w": 0.6897,
+        "h": 0.0807
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9627,
+      "url": "https://shamela.ws/book/1681/9627",
+      "internalRoute": "/hadith-scan/?n=6413",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6413"
+  }
+}

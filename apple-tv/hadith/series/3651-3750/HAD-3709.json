@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3709",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas ibn Mālik رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Der Prophet ﷺ zog Linien und sagte: Dies ist die Hoffnung, und dies ist seine Lebensfrist. Während er so war, kam die nähere Linie zu ihm.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6418",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb fī l-amal wa-ṭūlih",
+  "sourceHadithNumber": 6418,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "89",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 150,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 150. https://shamela.ws/book/10486/5092",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb fī l-amal wa-ṭūlih",
+  "sharhText": "Ibn Baṭṭāl erklärt den Hadith des Anas zusammen mit dem des Ibn Masʿūd: Die umgebende Linie ist die Lebensfrist und ist dem Menschen näher als die hinausgehenden Linien. Sein Wort „während er so war, kam die nähere Linie“ meint die Lebensfrist. Darin liegt die Mahnung, die Hoffnung zu verkürzen und die Lebensfrist gegenwärtig zu halten, aus Furcht, dass sie in einem Zustand der Unachtsamkeit kommt.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 89 und Shamela 1681/9635: «خَطَّ النَّبِيُّ ﷺ خُطُوطًا فَقَالَ هَذَا الْأَمَلُ وَهَذَا أَجَلُهُ فَبَيْنَمَا هُوَ كَذَلِكَ إِذْ جَاءَهُ الْخَطُّ الْأَقْرَبُ». Überlieferung: Muslim → Hammām → Isḥāq ibn ʿAbd Allāh ibn Abī Ṭalḥah → Anas. Primärtext: https://sunnah.com/bukhari:6418. Scan: S. 89, Zeile 15. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6418. HAD-3708 ist der ausführlichere Bericht des Ibn Masʿūd 6417.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 89,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p089.webp",
+    "pages": [
+      {
+        "page": 89,
+        "pdfPage": 92,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p089.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 89,
+            "x": 0.259,
+            "y": 0.6377,
+            "w": 0.6923,
+            "h": 0.035
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 89,
+        "x": 0.259,
+        "y": 0.6377,
+        "w": 0.6923,
+        "h": 0.035
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9635,
+      "url": "https://shamela.ws/book/1681/9635",
+      "internalRoute": "/hadith-scan/?n=6418",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6418"
+  }
+}

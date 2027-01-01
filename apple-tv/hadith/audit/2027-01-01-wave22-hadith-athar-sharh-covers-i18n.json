@@ -1,0 +1,113 @@
+{
+  "date": "2027-01-01",
+  "wave": 22,
+  "scope": "Canonical Hadith/Athar library, twenty-second source-verified expansion, with Būlāq scans and the red stamp. PR #2184 was merged. Work started from main 9a0e53528a. Hadith and Screensaver move from 3699 to 3719. Existing test collections were preserved.",
+  "baseline": {
+    "main": "9a0e53528a",
+    "total": 3699,
+    "hadith": 2629,
+    "athar": 1070,
+    "latestId": "HAD-3699",
+    "nextId": "HAD-3700",
+    "tadabburCount": 5580,
+    "note": "Bukhari 6398, 6399, 6400, 6402, 6408, 6413, 6414, 6415, 6417, 6418, 6419, 6420, 6421, 6423, 6424, 6425, 6426, 6427, 6428 and 6433 were not present as canonical source numbers. Open wave branches 19–21 and the listed open pull requests did not contain HAD-3700."
+  },
+  "added": {
+    "range": "HAD-3700–HAD-3719",
+    "hadith": [
+      "HAD-3700 Bukhari 6398, Abū Mūsā al-Ašʿarī, Būlāq S. 84–85; Ibn Baṭṭāl 10/128",
+      "HAD-3701 Bukhari 6399, Abū Mūsā al-Ašʿarī, Būlāq S. 85; Ibn Baṭṭāl 10/128",
+      "HAD-3702 Bukhari 6400, Abū Hurayrah, Būlāq S. 85; Ibn Baṭṭāl 2/520",
+      "HAD-3703 Bukhari 6402, Abū Hurayrah, Būlāq S. 85–86; Ibn Baṭṭāl 2/399",
+      "HAD-3704 Bukhari 6408, Abū Hurayrah, Būlāq S. 86–87; Ibn Baṭṭāl 10/135",
+      "HAD-3705 Bukhari 6413, Anas ibn Mālik, Būlāq S. 88; Ibn Baṭṭāl 10/146",
+      "HAD-3706 Bukhari 6414, Sahl ibn Saʿd as-Sāʿidī, Būlāq S. 88; Ibn Baṭṭāl 10/146",
+      "HAD-3707 Bukhari 6415, Sahl ibn Saʿd, Būlāq S. 88; Ibn Baṭṭāl 10/147",
+      "HAD-3708 Bukhari 6417, ʿAbd Allāh ibn Masʿūd, Būlāq S. 89; Ibn Baṭṭāl 10/150",
+      "HAD-3709 Bukhari 6418, Anas ibn Mālik, Būlāq S. 89; Ibn Baṭṭāl 10/150",
+      "HAD-3710 Bukhari 6419, Abū Hurayrah, Būlāq S. 89; Ibn Baṭṭāl 10/151",
+      "HAD-3711 Bukhari 6420, Abū Hurayrah, Būlāq S. 89–90; Ibn Baṭṭāl 10/151",
+      "HAD-3712 Bukhari 6421, Anas ibn Mālik, Būlāq S. 90; Ibn Baṭṭāl 10/151",
+      "HAD-3713 Bukhari 6423, ʿItbān ibn Mālik al-Anṣārī, Būlāq S. 90; Ibn Baṭṭāl 10/151",
+      "HAD-3714 Bukhari 6424, Abū Hurayrah, Būlāq S. 90; Ibn Baṭṭāl 10/152",
+      "HAD-3715 Bukhari 6425, ʿAmr ibn ʿAwf, der Verbündete der Banū ʿĀmir ibn Luʾayy und Teilnehmer von Badr, Būlāq S. 90; Ibn Baṭṭāl 10/154",
+      "HAD-3716 Bukhari 6426, ʿUqbah ibn ʿĀmir, Būlāq S. 90–91; Ibn Baṭṭāl 10/154",
+      "HAD-3717 Bukhari 6427, Abū Saʿīd al-Ḫudrī, Būlāq S. 91; Ibn Baṭṭāl 10/155",
+      "HAD-3718 Bukhari 6428, ʿImrān ibn Ḥuṣayn, Būlāq S. 91; Ibn Baṭṭāl 10/155",
+      "HAD-3719 Bukhari 6433, Ibn Abān, Būlāq S. 92; Ibn Baṭṭāl 10/157"
+    ]
+  },
+  "notAdded": [
+    "Bukhari 6401 already exists as HAD-3608.",
+    "Bukhari 6403–6407, 6409–6412, 6416 and 6422 were not selected for this block.",
+    "Bukhari 6422 is only Mahmud remembering a mouthful of water.",
+    "Bukhari 6429 repeats the best-generation theme of 6428.",
+    "Bukhari 6430 and 6431 belong to the Khabbab family of HAD-3670 / Bukhari 6349.",
+    "Bukhari 6432 was not selected for this block."
+  ],
+  "scans": {
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H.",
+    "newPages": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92
+    ],
+    "page84": "Existing image kept. HAD-3700 highlight added on the record only.",
+    "seal": "/assets/brand/seals/stempel-rot.png",
+    "opacity": 0.32,
+    "position": "center"
+  },
+  "sharhBackfill": [],
+  "notBackfilled": [
+    "No additional Šarḥ was written for older records in this wave"
+  ],
+  "enriched": {
+    "i18nLocales": 8,
+    "i18nIds": 3719,
+    "humanReligiousReview": false,
+    "testLibrary": "Existing test collections were preserved. HAD-3700–HAD-3704 were appended to Kitāb ad-Daʿawāt. HAD-3705–HAD-3719 were appended to Kitāb ar-Riqāq.",
+    "news": "content/updates/current.json received a top item with locales and darnext://hadith links. No push flag."
+  },
+  "remaining": {
+    "total": 3719,
+    "hadith": 2649,
+    "athar": 1070,
+    "latestId": "HAD-3719",
+    "nextId": "HAD-3720",
+    "tadabburCount": 5580
+  },
+  "sources": [
+    "https://sunnah.com/bukhari:6398",
+    "https://sunnah.com/bukhari:6399",
+    "https://sunnah.com/bukhari:6400",
+    "https://sunnah.com/bukhari:6402",
+    "https://sunnah.com/bukhari:6408",
+    "https://sunnah.com/bukhari:6413",
+    "https://sunnah.com/bukhari:6414",
+    "https://sunnah.com/bukhari:6415",
+    "https://sunnah.com/bukhari:6417",
+    "https://sunnah.com/bukhari:6418",
+    "https://sunnah.com/bukhari:6419",
+    "https://sunnah.com/bukhari:6420",
+    "https://sunnah.com/bukhari:6421",
+    "https://sunnah.com/bukhari:6423",
+    "https://sunnah.com/bukhari:6424",
+    "https://sunnah.com/bukhari:6425",
+    "https://sunnah.com/bukhari:6426",
+    "https://sunnah.com/bukhari:6427",
+    "https://sunnah.com/bukhari:6428",
+    "https://sunnah.com/bukhari:6433",
+    "https://shamela.ws/book/1681/9601",
+    "https://shamela.ws/book/10486/5070",
+    "https://shamela.ws/book/10486/5096",
+    "https://shamela.ws/book/10486/5097",
+    "https://shamela.ws/book/10486/5098",
+    "https://shamela.ws/book/10486/5099",
+    "https://archive.org/details/BukhariSultanya"
+  ]
+}

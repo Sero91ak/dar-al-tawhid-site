@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3713",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "ʿItbān ibn Mālik al-Anṣārī رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Der Gesandte Allahs ﷺ kam am Morgen zu mir und sagte: Kein Diener kommt am Tag der Auferstehung und sagt: Es gibt keinen Gott außer Allah, und sucht damit das Angesicht Allahs, ohne dass Allah ihm das Feuer verbietet.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6423",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ar-Riqāq",
+  "sourceSection": "Bāb al-ʿamal allaḏī yubtaġā bihi waǧh Allāh",
+  "sourceHadithNumber": 6423,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "90",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 151,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 151. https://shamela.ws/book/10486/5093",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ar-Riqāq",
+  "sharhSection": "Bāb man balaġa sittīn sanah",
+  "sharhText": "Ibn Baṭṭāl zitiert ʿItbān ibn Mālik: Der Prophet ﷺ sagte: Kein Diener kommt am Tag der Auferstehung und sagt: Es gibt keinen Gott außer Allah, und sucht damit das Angesicht Allahs, ohne dass Allah ihm das Feuer verbietet. Auf S. 153 erklärt er, warum dieser Bericht in das Kapitel über den gestellt wurde, der sechzig Jahre erreicht: Das Wort über den gläubigen Diener, dem Allah das Paradies gibt, wenn Er seinen Liebling nimmt, ist allgemein für jedes Lebensalter, ob er die Sechzig erreicht hat oder darüber hinausgegangen ist.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 90 und Shamela 1681/9641: «لَنْ يُوَافِيَ عَبْدٌ يَوْمَ الْقِيَامَةِ يَقُولُ لَا إِلَهَ إِلَّا اللهُ يَبْتَغِي بِهِ وَجْهَ اللهِ إِلَّا حَرَّمَ اللهُ عَلَيْهِ النَّارَ». Überlieferung: Muʿāḏ ibn Asad → ʿAbd Allāh → Maʿmar → az-Zuhrī → Maḥmūd ibn ar-Rabīʿ → ʿItbān ibn Mālik. Der vorausgehende Bericht 6422 über den Schluck Wasser des Maḥmūd wurde nicht aufgenommen. Primärtext: https://sunnah.com/bukhari:6423. Scan: S. 90, Zeilen 9–11. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6423. HAD-0419 enthält ʿItbān nur noch in einer alten Prüfnotiz; der kanonische Text dort ist der Bericht der Maymūnah zu Buḫārī 379.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 90,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p090.webp",
+    "pages": [
+      {
+        "page": 90,
+        "pdfPage": 93,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p090.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 90,
+            "x": 0.0436,
+            "y": 0.3767,
+            "w": 0.6897,
+            "h": 0.1166
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 90,
+        "x": 0.0436,
+        "y": 0.3767,
+        "w": 0.6897,
+        "h": 0.1166
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/stempel-rot.png",
+      "baked": true,
+      "opacity": 0.32,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9641,
+      "url": "https://shamela.ws/book/1681/9641",
+      "internalRoute": "/hadith-scan/?n=6423",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6423"
+  }
+}
