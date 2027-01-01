@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 01.01.2027 · Batch 06-348
+## Aktueller Katalogstand · 01.01.2027 · Batch 06-349
+
+- `catalog.json` und `entries-index.json`: **5.568** eindeutige Referenzen; `missing-references.report.json`: **668** offen, 0 Duplikate.
+- Batch `entries-gap-06-349.json`: 8:55 Saʿīd ibn Ǧubayr, Tafsīr Saʿīd ibn Manṣūr Band 5, Seite 222, Bericht 998, `isnād ṣaḥīḥ bis Überlieferer; Bericht mursal`; 9:127 Ibn ʿAbbās, Band 5, Seite 301, Bericht 1052, `isnād ḥasan mawqūf`; 18:104 Saʿd ibn Abī Waqqāṣ, Band 6, Seiten 204–206, Bericht 1366, `isnād ṣaḥīḥ mawqūf`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 01.01.2027 · Batch 06-348
 
 - `catalog.json` und `entries-index.json`: **5.565** eindeutige Referenzen; `missing-references.report.json`: **671** offen, 0 Duplikate.
 - Batch `entries-gap-06-348.json`: 3:133 ʿUmar, aṭ-Ṭabarī Band 7, Seiten 211–212, Bericht 7833, `isnād ṣaḥīḥ mawqūf`; 6:57 Ibn Masʿūd, Band 11, Seiten 398–399, Bericht 13302, `isnād ṣaḥīḥ mawqūf`; 9:72 Ibn Masʿūd, Band 14, Seite 353, Bericht 16947, `isnād ḥasan mawqūf`; 17:101 Ṣafwān ibn ʿAssāl, Band 17, Seiten 566–567, `isnād ḥasan`; 18:83 ʿAlī, Band 18, Seite 93, `isnād ṣaḥīḥ mawqūf`; 18:99 ʿAbd Allāh ibn ʿAmr, Band 18, Seite 121, `isnād ḥasan`.
