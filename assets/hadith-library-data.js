@@ -99,6 +99,7 @@
         out[key] = record[key] || null;
       });
     }
+    if (record.scan) out.scan = record.scan;
     return out;
   }
 
@@ -289,6 +290,6 @@
     hasVerifiedSharh: hasVerifiedSharh,
     sourceCatalog: RAW_CATALOG,
     sourceRoot: RAW_ROOT,
-    version: "2.0.0+HAD-3649+tad5548"
+    version: "2.0.0+HAD-3649+tad5549"
   };
 })();

@@ -325,8 +325,10 @@ async function finalizeDarTestHomeV1193(asset) {
   // before the final </html>, and its closing </script> must be valid HTML.
   if (!html.includes('id="darHadithReframeScriptV1307"')) {
     const hadithCss = '<link rel="stylesheet" id="darHadithReframeFinalV1307" href="/test/assets/ilm-hadith-v1243.css?v=hadith-sharh-v1307">';
+    const scanCss = html.includes('id="darHadithScanViewerV1"') ? "" : '<link rel="stylesheet" id="darHadithScanViewerV1" href="/test/assets/hadith-scan-viewer-v1.css?v=20270101">';
+    const scanJs = html.includes('id="darHadithScanViewerScriptV1"') || html.includes('src="/test/assets/hadith-scan-viewer-v1.js') ? "" : '<script id="darHadithScanViewerScriptV1" src="/test/assets/hadith-scan-viewer-v1.js?v=20270101"></script>';
     const hadithJs = '<script id="darHadithReframeScriptV1307" src="/test/assets/hadith-library-reframe-v1299.js?v=hadith-sharh-v1307"></script>';
-    const hadithAssets = hadithCss + hadithJs;
+    const hadithAssets = hadithCss + scanCss + scanJs + hadithJs;
     if (html.includes("</html>")) html = html.replace("</html>", hadithAssets + "</html>");
     else html += hadithAssets;
   }

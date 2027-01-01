@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Originalseite</title>
+  <link rel="stylesheet" href="/assets/hadith-scan-viewer-v1.css?v=20270101">
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #f4efe4; color: #1d1a16; }
+    main { max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    .cite { margin: 0 0 12px; line-height: 1.45; }
+    .arabic { direction: rtl; text-align: right; font-size: 1.25rem; line-height: 1.9; background: #fffaf1; padding: 12px; }
+    .arabic mark { background: rgba(214,146,42,.35); color: inherit; }
+    iframe.fallback-frame { width: 100%; min-height: 70vh; border: 1px solid #cbbfa8; background: #fff; }
+    body.embed main { padding-top: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="scanTitle">Originalseite</h1>
+    <p class="cite" id="scanCite"></p>
+    <div id="scanMount"></div>
+    <section id="fallbackMount" hidden>
+      <p class="cite" id="fallbackNote"></p>
+      <div class="arabic" id="fallbackArabic"></div>
+      <iframe class="fallback-frame" id="fallbackFrame" title="Lesefassung" hidden></iframe>
+    </section>
+  </main>
+  <script src="/assets/i18n/adult-component-i18n-v1.js?v=20261227"></script>
+  <script src="/assets/hadith-scan-viewer-v1.js?v=20270101"></script>
+  <script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var number = String(params.get("n") || "").replace(/[^\d]/g, "");
+    if (params.get("embed") === "1") document.body.classList.add("embed");
+    var viewer = window.DARHadithScanViewer;
+    function shellUrl() {
+      return "/apple-tv/hadith/library-shell.json";
+    }
+    function findRecord(records) {
+      return (records || []).find(function (rec) {
+        return String(rec.sourceHadithNumber || "").replace(/[^\d]/g, "") === number;
+      }) || null;
+    }
+    function showFallback(rec) {
+      var mount = document.getElementById("fallbackMount");
+      mount.hidden = false;
+      document.getElementById("fallbackNote").textContent = viewer.t("blocked");
+      var arabic = document.getElementById("fallbackArabic");
+      var text = String(rec.arabicText || rec.arabic || rec.textMarkdown || "").replace(/\*\*/g, "");
+      arabic.textContent = text;
+      if (!rec.arabicText && !rec.arabic) arabic.removeAttribute("dir");
+      var frame = document.getElementById("fallbackFrame");
+      var url = rec.scan && rec.scan.fallback && rec.scan.fallback.url;
+      if (!url) return;
+      frame.hidden = false;
+      frame.src = url;
+      frame.addEventListener("error", function () { frame.hidden = true; });
+    }
+    fetch(shellUrl(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
+      var rec = findRecord(data.records);
+      if (!rec) {
+        document.getElementById("scanCite").textContent = viewer.t("missing");
+        return;
+      }
+      document.getElementById("scanTitle").textContent = viewer.t("title");
+      document.getElementById("scanCite").textContent = [rec.sourceBook, rec.sourceHadithNumber ? ("Nr. " + rec.sourceHadithNumber) : "", rec.sourceEdition].filter(Boolean).join(" · ");
+      var mapped = {
+        hadithNumber: rec.sourceHadithNumber,
+        scan: rec.scan || null
+      };
+      if (rec.scan && rec.scan.status === "verified") {
+        document.getElementById("scanMount").innerHTML = viewer.section(mapped).replace(/data-hadith-scan-open="[^"]*"/g, "hidden");
+      } else {
+        showFallback(rec);
+      }
+      if (rec.scan && rec.scan.fallback && rec.scan.fallback.url && rec.scan.status !== "verified") showFallback(rec);
+    }).catch(function () {
+      document.getElementById("scanCite").textContent = viewer.t("missing");
+    });
+  })();
+  </script>
+</body>
+</html>
