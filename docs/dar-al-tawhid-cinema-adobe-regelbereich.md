@@ -34,6 +34,7 @@ Stand: 13.12.2026 · Für Serhat Abu Malik und Sarah Umm Dawud · 16:9 und 9:16
 ## Vor jedem Projekt: verbindlichen Master lesen
 - [Aktueller Cinema-Master in GitHub](https://github.com/Sero91ak/dar-al-tawhid-site/blob/main/docs/dar-al-tawhid-cinema-produktionsstandard-20261210.md)
 - [Cinema-Master in Google Drive](https://drive.google.com/file/d/15yKgfc9f2VN1adNXczcGFfRUxFplUdlM/view)
+- [Premium-Standard für Code, Skript und Code-Render (15.12.2026)](cinema-code-render-premium.md)
 - Diese Übersicht ist der Einstieg. Der aktuelle Master und die jüngste konkrete Freigabe bestimmen alle Maße, Farben, Materialien, Quellen- und Sonderregeln. Niemals eine alte Vorlage als neuen Master verwenden. Arbeitsgerät ist Serhats Mac mini.
 
 ## 1 | After Effects: Gestaltung und Animation
