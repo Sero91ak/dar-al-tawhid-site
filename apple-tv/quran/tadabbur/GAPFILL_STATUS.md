@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 01.01.2027 · Batch 06-350
+## Aktueller Katalogstand · 01.01.2027 · Batch 06-351
+
+- `catalog.json` und `entries-index.json`: **5.572** eindeutige Referenzen; `missing-references.report.json`: **664** offen, 0 Duplikate.
+- Batch `entries-gap-06-351.json`: 10:13 Zayd ibn Aslam, Ibn Abī Ḥātim Band 6, Seite 1933, Bericht 10264, `isnād ṣaḥīḥ`; 11:38 Zayd ibn Aslam, Band 6, Seite 2026, Bericht 10846, `isnād ṣaḥīḥ`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 01.01.2027 · Batch 06-350
 
 - `catalog.json` und `entries-index.json`: **5.570** eindeutige Referenzen; `missing-references.report.json`: **666** offen, 0 Duplikate.
 - Batch `entries-gap-06-350.json`: 7:6 Sufyān aṯ-Ṯawrī, Ibn Abī Ḥātim Band 5, Seite 1439, Bericht 8216, `isnād ḥasan`; 7:9 Muǧāhid ibn Ǧabr, Band 5, Seite 1441, Bericht 8228, `isnād ḥasan`.
