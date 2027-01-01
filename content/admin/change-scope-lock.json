@@ -10408,6 +10408,20 @@
         "content/admin/change-scope-lock.json"
       ],
       "expiresAt": "2027-03-31T23:59:59+01:00"
+    },
+    {
+      "id": "bulaq-stempel-rot-20270101",
+      "at": "2027-01-01T21:10:00+00:00",
+      "approvedBy": "owner-serhat-stempel-20270101",
+      "reason": "Owner supplied official stamps and ordered the red stamp baked centered and semi-transparent onto all existing Bulaq scan images and their Dar Test mirrors, with provenance and record seal paths updated. Existing seal files stay. No Kids, push, or deletion. globalLock stays on.",
+      "paths": [
+        "assets/brand/seals/",
+        "assets/hadith-scans/",
+        "test/assets/hadith-scans/",
+        "apple-tv/hadith/",
+        "content/admin/change-scope-lock.json"
+      ],
+      "expiresAt": "2027-03-31T23:59:59+01:00"
     }
   ],
   "enabled": true
