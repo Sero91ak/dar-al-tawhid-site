@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
   "wave": 19,
-  "scope": "Canonical Hadith/Athar library, nineteenth source-verified expansion, with Būlāq scans. PR #2137, the scan pilot for Būlāq volume 8 pages 66–70, was squash-merged as 909ad0a1. The owner verified the highlight on page 66 for Bukhari 6299. This branch was fast-forwarded to main 32465ef96b before the Wave 19 commit so Tadabbur 5556 and the later Wissensbereich stand were not reset. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
+  "scope": "Canonical Hadith/Athar library, nineteenth source-verified expansion, with Būlāq scans. PR #2137, the scan pilot for Būlāq volume 8 pages 66–70, was squash-merged as 909ad0a1. The owner verified the highlight on page 66 for Bukhari 6299. This branch was fast-forwarded to main 32465ef96b before the Wave 19 commit. Main then advanced to 1f3a07b4be with Tadabbur 5557; that Tadabbur stand is kept. Existing test collections, including Ibn ʿAbd al-Barr and Ibn Abī Šaybah, were preserved.",
   "baseline": {
     "main": "32465ef96b",
     "scanPilotMerge": "909ad0a1",
@@ -10,7 +10,7 @@
     "athar": 1070,
     "latestId": "HAD-3649",
     "nextId": "HAD-3650",
-    "tadabburCount": 5556,
+    "tadabburCount": 5557,
     "note": "Bukhari 6320, 6321, 6322, 6326, 6327, 6329, 6330, 6332, 6333 and 6334 were not present as canonical source numbers."
   },
   "added": {
@@ -63,7 +63,7 @@
     "missingSourceBook": 0,
     "missingSourceChapter": 1493,
     "missingSourceHadithNumber": 1661,
-    "tadabburCount": 5556
+    "tadabburCount": 5557
   },
   "sources": [
     "https://sunnah.com/bukhari:6320",
