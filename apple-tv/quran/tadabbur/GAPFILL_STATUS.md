@@ -4,7 +4,14 @@ Status: verbindliche Fortsetzung nach Abschluss des fortlaufenden Verslaufs
 Branch: `main` (Live für Web, iOS, Android, Apple TV)  
 Letzter Voll-Audit: 24.09.2026
 
-## Aktueller Katalogstand · 01.01.2027 · Batch 06-349
+## Aktueller Katalogstand · 01.01.2027 · Batch 06-350
+
+- `catalog.json` und `entries-index.json`: **5.570** eindeutige Referenzen; `missing-references.report.json`: **666** offen, 0 Duplikate.
+- Batch `entries-gap-06-350.json`: 7:6 Sufyān aṯ-Ṯawrī, Ibn Abī Ḥātim Band 5, Seite 1439, Bericht 8216, `isnād ḥasan`; 7:9 Muǧāhid ibn Ǧabr, Band 5, Seite 1441, Bericht 8228, `isnād ḥasan`.
+- 9:35 und 10:90 bleiben offen, weil der noch offene Pull Request #1990 diese Referenzen bereits führt.
+- Dieser Stand ist App-Inhalt. Ein Git-Commit ist kein Live-Nachweis.
+
+## Vorheriger Katalogstand · 01.01.2027 · Batch 06-349
 
 - `catalog.json` und `entries-index.json`: **5.568** eindeutige Referenzen; `missing-references.report.json`: **668** offen, 0 Duplikate.
 - Batch `entries-gap-06-349.json`: 8:55 Saʿīd ibn Ǧubayr, Tafsīr Saʿīd ibn Manṣūr Band 5, Seite 222, Bericht 998, `isnād ṣaḥīḥ bis Überlieferer; Bericht mursal`; 9:127 Ibn ʿAbbās, Band 5, Seite 301, Bericht 1052, `isnād ḥasan mawqūf`; 18:104 Saʿd ibn Abī Waqqāṣ, Band 6, Seiten 204–206, Bericht 1366, `isnād ṣaḥīḥ mawqūf`.
