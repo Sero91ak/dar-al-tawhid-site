@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3683",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Muṣʿab berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Saʿd pflegte fünf Dinge zu gebieten und erwähnte sie vom Propheten ﷺ, dass er sie zu gebieten pflegte: O Allah, ich suche Zuflucht bei Dir vor dem Geiz, und ich suche Zuflucht bei Dir vor der Feigheit, und ich suche Zuflucht bei Dir davor, in das elendeste Alter zurückgebracht zu werden, und ich suche Zuflucht bei Dir vor der Prüfung der Welt — das heißt der Prüfung des Daǧǧāl — und ich suche Zuflucht bei Dir vor der Strafe des Grabes.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6365",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb at-taʿawwuḏ min ʿaḏāb al-qabr",
+  "sourceHadithNumber": 6365,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "78",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 117,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 117–121. https://shamela.ws/book/10486/5059",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb at-taʿawwuḏ min al-maʾṯam wa-l-maġram",
+  "sharhText": "Ibn Baṭṭāl fasst die Zufluchten dieses Kapitels zusammen. Geiz hält Rechte zurück. Feigheit ist Erniedrigung. Das elendeste Alter ist arḏal al-ʿumur. Die Prüfung der Welt wird in diesem Bericht als Prüfung des Daǧǧāl gedeutet. Die Grabesstrafe gehört zu denselben Zufluchten, die der Prophet ﷺ zu sprechen pflegte.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 78 und Shamela 1681/9547: «كَانَ سَعْدٌ يَأْمُرُ بِخَمْسٍ» und «مِنْ فِتْنَةِ الدُّنْيَا يَعْنِي فِتْنَةَ الدَّجَّالِ». Überlieferung: Ādam → Šuʿbah → ʿAbd al-Malik → Muṣʿab. Primärtext: https://sunnah.com/bukhari:6365. Scan: S. 78, Zeilen 17–19. 6370 und 6374 sind kürzere Parallelen und wurden nicht aufgenommen. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6365.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 78,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p078.webp",
+    "pages": [
+      {
+        "page": 78,
+        "pdfPage": 81,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p078.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 78,
+            "x": 0.0436,
+            "y": 0.6789,
+            "w": 0.6897,
+            "h": 0.1202
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 78,
+        "x": 0.0436,
+        "y": 0.6789,
+        "w": 0.6897,
+        "h": 0.1202
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9547,
+      "url": "https://shamela.ws/book/1681/9547",
+      "internalRoute": "/hadith-scan/?n=6365",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6365"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3682",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Umm Ḫālid bint Ḫālid رضي الله عنها berichtete:",
+  "speakerLabel": "Sie berichtete:",
+  "textMarkdown": "Ich hörte den Propheten ﷺ Zuflucht suchen vor der Strafe des Grabes. Sufyān sagte: Ich habe von niemandem gehört, der vom Propheten ﷺ gehört hat, außer von ihr.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6364",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb at-taʿawwuḏ min ʿaḏāb al-qabr",
+  "sourceHadithNumber": 6364,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "78",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 3,
+  "sharhPage": 364,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 3, S. 364. https://shamela.ws/book/10486/1411",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb al-Ǧanāʾiz",
+  "sharhSection": "Bāb at-taʿawwuḏ min ʿaḏāb al-qabr",
+  "sharhText": "Ibn Baṭṭāl erklärt die Zuflucht vor der Grabesstrafe im Kitāb al-Ǧanāʾiz, wo derselbe Bericht der Umm Ḫālid und der Bericht der ʿĀʾišah über die beiden jüdischen Frauen stehen. Die Grabesstrafe ist nach den Leuten der Sunnah wahr. Dass der Prophet ﷺ trotz der ihm gewährten Vergebung Zuflucht suchte, zeigt die Bedürftigkeit, das Anerkennen der Wohltaten und die Dankbarkeit: Soll ich nicht ein dankbarer Diener sein?",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 78 und Shamela 1681/9546: «سَمِعْتُ النَّبِيَّ ﷺ يَتَعَوَّذُ مِنْ عَذَابِ الْقَبْرِ» und «وَلَمْ أَسْمَعْ أَحَدًا سَمِعَ مِنَ النَّبِيِّ ﷺ غَيْرَهَا». Überlieferung: al-Ḥumaydī → Sufyān → Mūsā ibn ʿUqbah → Umm Ḫālid bint Ḫālid. Primärtext: https://sunnah.com/bukhari:6364. Der früheste direkte Šarḥ steht bei Ibn Baṭṭāl im Kitāb al-Ǧanāʾiz, Bd. 3, S. 364. Scan: S. 78, Zeilen 15–16. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6364.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 78,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p078.webp",
+    "pages": [
+      {
+        "page": 78,
+        "pdfPage": 81,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p078.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 78,
+            "x": 0.0436,
+            "y": 0.5991,
+            "w": 0.6897,
+            "h": 0.0691
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 78,
+        "x": 0.0436,
+        "y": 0.5991,
+        "w": 0.6897,
+        "h": 0.0691
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9546,
+      "url": "https://shamela.ws/book/1681/9546",
+      "internalRoute": "/hadith-scan/?n=6364",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6364"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3695",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Das häufigste Bittgebet des Propheten ﷺ war: O Allah, unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes und bewahre uns vor der Strafe des Feuers.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6389",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb qawl an-nabī ﷺ rabbanā ātinā fī d-dunyā ḥasanah",
+  "sourceHadithNumber": 6389,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "83",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 10,
+  "sharhPage": 125,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 10, S. 125. https://shamela.ws/book/10486/5067",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb ad-Duʿāʾ",
+  "sharhSection": "Bāb qawl an-nabī ﷺ rabbanā ātinā fī d-dunyā ḥasanah",
+  "sharhText": "Ibn Baṭṭāl berichtet die Meinungsverschiedenheit der Ausleger, ohne eine einzige Deutung als die alleinige festzulegen. Al-Ḥasan sagte: Wissen und Anbetung im Diesseits und das Paradies im Jenseits. Qatādah sagte: Wohlbefinden in beiden. As-Suddī sagte: Vermögen im Diesseits und das Paradies im Jenseits.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 83 und Shamela 1681/9587: «كَانَ أَكْثَرُ دُعَاءِ النَّبِيِّ ﷺ: اللَّهُمَّ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ». Überlieferung: Musaddad → ʿAbd al-Wāriṯ → ʿAbd al-ʿAzīz → Anas. Primärtext: https://sunnah.com/bukhari:6389. Scan: S. 83, Zeilen 5–8. 6390 ist eine Parallele und wurde nicht aufgenommen. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6389.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 83,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p083.webp",
+    "pages": [
+      {
+        "page": 83,
+        "pdfPage": 86,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p083.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 83,
+            "x": 0.259,
+            "y": 0.1874,
+            "w": 0.6923,
+            "h": 0.1812
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 83,
+        "x": 0.259,
+        "y": 0.1874,
+        "w": 0.6923,
+        "h": 0.1812
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9587,
+      "url": "https://shamela.ws/book/1681/9587",
+      "internalRoute": "/hadith-scan/?n=6389",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6389"
+  }
+}

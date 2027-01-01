@@ -1,0 +1,86 @@
+{
+  "id": "HAD-3692",
+  "recordType": "hadith",
+  "grade": "Ṣaḥīḥ",
+  "narratorLine": "Anas رضي الله عنه berichtete:",
+  "speakerLabel": "Er berichtete:",
+  "textMarkdown": "Der Prophet ﷺ sah an ʿAbd ar-Raḥmān ibn ʿAwf eine gelbe Spur und sagte: Was ist das? Er sagte: Ich habe eine Frau für das Gewicht eines Dattelkerns an Gold geheiratet. Er sagte: Allah segne dich. Gib ein Hochzeitsmahl, und sei es mit einem Schaf.",
+  "source": "Ṣaḥīḥ al-Buḫārī, Nr. 6386",
+  "sourceBook": "Ṣaḥīḥ al-Buḫārī",
+  "sourceChapter": "Kitāb ad-Daʿawāt",
+  "sourceSection": "Bāb ad-duʿāʾ lil-mutazawwiǧ",
+  "sourceHadithNumber": 6386,
+  "sourceEdition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+  "sourceVolume": "8",
+  "sourcePage": "82",
+  "sharhScholar": "Ibn Baṭṭāl (gest. 449 n. H.)",
+  "sharhBook": "Šarḥ Ṣaḥīḥ al-Buḫārī",
+  "sharhVolume": 7,
+  "sharhPage": 275,
+  "sharhReference": "Ibn Baṭṭāl, Šarḥ Ṣaḥīḥ al-Buḫārī, Bd. 7, S. 275. https://shamela.ws/book/10486/3508",
+  "sharhStatus": "verified",
+  "sharhLanguage": "de",
+  "sharhEdition": "Maktabat ar-Rušd, Riyāḍ, 1423/2003",
+  "sharhChapter": "Kitāb an-Nikāḥ",
+  "sharhSection": "Bāb kayfa yudʿā lil-mutazawwiǧ",
+  "sharhText": "Im Kitāb ad-Duʿāʾ verweist Ibn Baṭṭāl auf das Kitāb an-Nikāḥ. Dort erklärt er im Kapitel, wie man dem Verheirateten wünscht: Das Kapitel ersetzt den Gruß der Ǧāhiliyyah «بالرفاء والبنين» durch den Segen des Propheten ﷺ und führt genau diesen Bericht des Anas an. Das Hochzeitsmahl «und sei es mit einem Schaf» erklärt er in Bd. 7, S. 285: Es richtet sich nach dem Vermögen und verbietet nicht weniger. Das Schaf war für ʿAbd ar-Raḥmān wegen seines Reichtums die obere Grenze der Leichtigkeit.",
+  "verificationNote": "Arabischer Wortlaut nach Būlāq Bd. 8, S. 82 und Shamela 1681/9582: «رَأَى النَّبِيُّ ﷺ عَلَى عَبْدِ الرَّحْمَنِ بْنِ عَوْفٍ أَثَرَ صُفْرَةٍ» und «مَهْيَمْ، أَوْ مَهْ» und «بَارَكَ اللهُ لَكَ، أَوْلِمْ وَلَوْ بِشَاةٍ». Überlieferung: Musaddad → Ḥammād ibn Zayd → Ṯābit → Anas. Primärtext: https://sunnah.com/bukhari:6386. Scan: S. 82, Zeilen 14–19. Bestandsabgleich: kein kanonischer Eintrag mit Buḫārī 6386.",
+  "categoryLabel": "ḤADĪṮ",
+  "language": "de",
+  "scan": {
+    "status": "verified",
+    "edition": "al-Maṭbaʿah al-Kubrā al-Amīriyyah, Būlāq, 1311 n. H. (aṭ-ṭabʿah as-sulṭāniyyah)",
+    "publisher": "al-Maṭbaʿah al-Kubrā al-Amīriyyah",
+    "place": "Būlāq",
+    "yearAh": 1311,
+    "volume": 8,
+    "page": 82,
+    "license": "Public Domain",
+    "licenseNote": "Public domain: Druck 1311 n. H. / 1893–94. Scan ist eine unveränderte Wiedergabe dieses Drucks (archive.org BukhariSultanya, Band 8). Keine moderne Verlagsausgabe.",
+    "sourceUrl": "https://archive.org/details/BukhariSultanya",
+    "sourceFile": "0180_08.pdf",
+    "imagePath": "/assets/hadith-scans/bukhari/v08/p082.webp",
+    "pages": [
+      {
+        "page": 82,
+        "pdfPage": 85,
+        "imagePath": "/assets/hadith-scans/bukhari/v08/p082.webp",
+        "width": 780,
+        "height": 1115,
+        "highlights": [
+          {
+            "page": 82,
+            "x": 0.0436,
+            "y": 0.5937,
+            "w": 0.6897,
+            "h": 0.2484
+          }
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "page": 82,
+        "x": 0.0436,
+        "y": 0.5937,
+        "w": 0.6897,
+        "h": 0.2484
+      }
+    ],
+    "seal": {
+      "asset": "/assets/brand/seals/seal-navy-1024.png",
+      "baked": true,
+      "opacity": 0.16,
+      "position": "center"
+    },
+    "fallback": {
+      "provider": "shamela",
+      "bookId": 1681,
+      "pageId": 9582,
+      "url": "https://shamela.ws/book/1681/9582",
+      "internalRoute": "/hadith-scan/?n=6386",
+      "open": "in-app"
+    },
+    "internalRoute": "/hadith-scan/?n=6386"
+  }
+}
